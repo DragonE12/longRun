@@ -1,48 +1,47 @@
 # Longrun (prototype)
 
-Pick how long you will be out and how you will move. It finds loops from a start point that pass drinking water and toilets (from OpenStreetMap), estimates shade from mapped trees, and shows elevation, photos and reviews for each loop. One file, no installs, no build step.
+Plan a run by time or distance. Longrun finds loops and out-and-backs from your start point that pass drinking water and bathrooms (from OpenStreetMap), and shows elevation, turn-by-turn notes, photos and reviews for each route. One page, no installs, no build step.
 
-## Run it in a Codespace (recommended: server.py)
-1. Put `index.html` and `server.py` in the same folder of your repo and open it in a Codespace.
+## Run it
+1. Put `index.html` and `server.py` in the same folder (or open the repo in a Codespace).
 2. In the terminal: `python3 server.py`
-3. Open the "Ports" tab and click the globe icon next to port 8000 (a normal browser tab, not the editor preview).
+3. Open http://localhost:8000 (in a Codespace: "Ports" tab, globe icon next to port 8000).
 
-`server.py` retries three public map servers, sends a proper User-Agent, and saves results in `.cache/`, so a repeat search is instant and ad blockers or browser limits can't get in the way. You can still use `python3 -m http.server 8000` or double-click `index.html`; the page then talks to the public servers directly, which is less reliable.
-
-It must be served (step 2) or opened in a browser with internet access. The page calls two free public services directly from your browser:
-- Nominatim (place and trail search)
-- Overpass API (OpenStreetMap): paths, `amenity=drinking_water`, `amenity=toilets`, `natural=tree`
-- Open-Meteo Elevation API: elevation along the route
-
-If either is unreachable, it falls back to a made-up demo park or sample elevation and says so on the page.
+`server.py` is the fast way to run it: it can use the quickest public map server (which refuses requests made directly from browsers), spreads requests across servers, and saves answers in `.cache/`. You can also use `python3 -m http.server 8000` or open `index.html` directly; the page then calls the public servers itself, which works but is slower.
 
 ## Using it
-- Type a city or a trail name (or press Near me). Place lookup uses OpenStreetMap's Nominatim service. If you enter a trail, a card checks whether it fits your time: out-and-back time, turnaround point, shade and amenities.
-- Slide the time and type your own pace (min:sec per mile), or tap Walk / Easy jog / Run.
-- The map is yours to move: drag to pan, scroll or pinch to zoom, double-click to zoom in, or use + / - and the fit button. Hover or click any trail to see how long it takes at your pace and whether it fits your time, then press "Plan loops from here".
-- After panning or zooming, press "Search this area" to load trails there. Areas wider than about 8 km are refused to keep it fast.
-- Trails only by default; tick "Include streets" for neighborhoods without trails (slower).
-- With no search yet, it opens near the Highway 85 / US 101 interchange in south San Jose (approximate).
-- Trail names are matched against OSM path names within about 1.8 km of the result, so very long trails are only checked for the part near that point.
+- **Search** a city, park or trail. Suggestions appear as you type; results near the map you're looking at come first. Or press **Near me**.
+- **Your run:** choose **Time** or **Distance**, set your pace (or tap Walk / Easy jog / Run), and pick **mi** or **km**. Settings are remembered in your browser.
+- **Routes:** up to three options, each a **loop** or an **out and back**, each with a small drawing of its shape, time at your pace, water stops, bathrooms and climbing. Hover a card to preview it on the map; "Shuffle" finds new ones.
+- **Start somewhere else:** click a trail and press "Start routes here", or click any empty spot on the map and press "Start here".
+- **Route details:** an elevation chart (hover or use the arrow keys, and a dot follows along on the map), plus an "Along the way" list showing when you reach each trail, water stop, bathroom and turnaround.
+- **Take it with you:** "Send to watch (GPX)" downloads the route with water and bathroom waypoints (works with Garmin, Coros, Strava, Apple Watch apps, etc.). "Share" copies a link that opens the exact same route.
+- **Long runs:** the map loads more area automatically when your distance needs it. Trails alone are often split by roads, so if a long run finds nothing, tick "Include streets" (under More options, or the button shown when no route is found). Streets are drawn as thin grey lines.
+- **Map:** drag, scroll or pinch to zoom, or use the arrow keys and +/-. The layers button switches between Map, Satellite and Plain. Press `/` to jump to the search box.
+
+## Why the map loads faster now
+Testing the public Overpass servers showed that almost all of the wait is queueing on the server, not data: a 3 km × 3 km area takes the same 4–30 s as a 1 km one, and each answer is only 10–50 KB compressed. The old page sent three separate queries (trails, street map, trees for shade) for every 1 km cell, about 36 requests for one search, two at a time, so a new area could take minutes. Now:
+
+- **About 4 requests instead of about 36.** Cells are about 3 km, and each cell is a single query that returns trails, water and bathrooms together.
+- **Base map from a tile server.** The background map comes from Esri map images, which appear instantly, instead of being built from OpenStreetMap data.
+- **Fastest server first.** Requests are spread across several public servers (each allows about 2 at a time per visitor), and the server that answers fastest is tried first.
+- **Backup on slow answers.** If an answer takes more than 8 s, the same request is also sent to a second server and the first answer wins. Servers that fail are rested for a while.
+- **Trimmed answers.** `server.py` keeps only the fields the page uses before caching (about 30% smaller).
+- **Routes appear early.** Routes are computed as soon as the first area arrives.
+- **Caching.** Results are saved in the browser (14 days) and in `.cache/` (with `server.py`), so a repeat visit loads in about 0.3 s.
+
+Measured from a home connection: a new area in south San Jose showed trails in about 4 s and finished in about 9 s with `server.py`, or about 15 s without it. A reload took 0.35 s.
 
 ## Honest limits
-- **Shade** is a proxy: share of the path within about 15 m of a tree mapped in OSM. Mapping coverage varies a lot by neighborhood.
-- **Water and toilets** are only as complete as OSM. Fountains that are off in winter or broken will still show.
-- **Loops** come from a randomized search over a simplified path graph and can include street segments. Scoring weights are in `findRoutes()`.
-- **Photos and reviews** are stored in the browser's localStorage only. To share them between people you need a backend (Supabase or Firebase are easy options).
-- Overpass is a shared free service. Be gentle with reloads, and cache results if you grow.
+- **No shade estimate.** Trees are mapped too unevenly in OpenStreetMap to estimate shade reliably, so the app doesn't guess.
+- **Water and bathrooms** are only as complete as OSM. Fountains that are off in winter or broken will still show.
+- **Routes** come from a randomized search plus a waypoint method for long loops. Gaps under 35 m between path ends (usually road crossings) are joined automatically, so check crossings when you run. Scoring weights are in `findRoutes()`.
+- **Elevation** comes from the free Open-Meteo service, which limits how many requests you can make. If it is busy, the page says so and offers to try again rather than guessing.
+- **Photos and reviews** are stored in this browser only. Sharing them between people needs a backend (Supabase or Firebase are easy options).
+- **Map tiles:** Esri (map and satellite) are free for light, non-commercial use.
+- Overpass is a shared free service. Be gentle with reloads; caching does most of the work.
 
-## How loading works (and why it is fast now)
-The map is split into small cells of about 1 km. Each cell is a small request (paths and amenities first, then the street map, then trees for shade), fetched three at a time, nearest to the center first. Trails appear as soon as the first cell arrives, and everything is cached (in `.cache/` when you use `server.py`), so a repeat search is instant. If a cell fails it is retried once on another public server; anything still missing is listed under the search bar with a "Retry missing areas" button that only re-fetches those cells. Public Overpass servers are free and sometimes busy, which is why `server.py` is the recommended way to run it.
-
-The street map is drawn by the page itself from OpenStreetMap data (roads, parks, water, street names), so there is no tile server or API key. The map button cycles Streets, Satellite (Esri imagery tiles, free for light use) and Plain. If Satellite shows errors, switch back to Streets.
-
-## If the public map servers keep timing out
-The free Overpass servers allow only about 2 requests at a time per visitor, and they are often overloaded. `server.py` keeps to 2 at once, never asks for the same cell twice at the same time (even if you reload the page), tries six public servers starting with the one that last worked, and saves every answer. If the terminal still shows many "mirror failed ... timed out" lines, the servers are overloaded or are limiting shared cloud IP addresses like Codespaces. Things that help: wait a few minutes (results already fetched are kept), or run `python3 server.py` on your own computer, whose home internet address is usually treated better than a cloud machine's.
-
-## Speed and safety features
-- **Pan to load:** drag or zoom past the loaded area and the next few cells load by themselves. Bigger jumps show a "Search this area" button; if the view is too big it says "Zoom in to load trails".
-- **Instant repeats:** every cell is saved in the browser (IndexedDB, 14 days) as well as in `.cache/` when you use `server.py`. In my test a reload went from about 0.9 s to 0.35 s with no server requests.
-- **Prefetch:** after a load finishes with no failures, the ring of cells around the view is fetched quietly so the next pan is instant.
-- **Less to download:** responses are gzip-compressed, and the street-map data is only fetched when the map style is Streets.
-- **Limits that prevent crashes:** at most 25 cells per search, 60 cells kept in the graph (the farthest are dropped), 2 requests at a time, and no code paths that choke on very large data sets.
+## Settings for server.py (optional environment variables)
+- `LONGRUN_OVERPASS`: comma-separated list of Overpass servers to use
+- `LONGRUN_SLOTS`: requests at once per server (default 2, the public limit)
+- `LONGRUN_HEDGE`: seconds before also asking a second server (default 8)
