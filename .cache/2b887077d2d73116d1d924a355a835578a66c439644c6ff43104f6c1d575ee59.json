@@ -1,0 +1,60 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T02:21:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 8033355531,
+  "lat": 37.2945182,
+  "lon": -121.8518653
+},
+{
+  "type": "node",
+  "id": 8033355532,
+  "lat": 37.2944327,
+  "lon": -121.8515731
+},
+{
+  "type": "node",
+  "id": 8033355533,
+  "lat": 37.2945211,
+  "lon": -121.8514987
+},
+{
+  "type": "node",
+  "id": 8033355534,
+  "lat": 37.2944057,
+  "lon": -121.8517486
+},
+{
+  "type": "node",
+  "id": 8033355535,
+  "lat": 37.2943487,
+  "lon": -121.8516907
+},
+{
+  "type": "node",
+  "id": 8033355536,
+  "lat": 37.2942537,
+  "lon": -121.8515998
+},
+{
+  "type": "node",
+  "id": 8033355537,
+  "lat": 37.2941338,
+  "lon": -121.8514868
+},
+{
+  "type": "node",
+  "id": 8033355547,
+  "lat": 37.2940202,
+  "lon": -121.8513749
+}
+
+  ]
+}

@@ -1,0 +1,2809 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-27T08:25:29Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 393510205,
+  "bounds": {
+    "minlat": 37.4097921,
+    "minlon": -121.9566478,
+    "maxlat": 37.4111997,
+    "maxlon": -121.9535192
+  },
+  "nodes": [
+    4200114290,
+    65470119,
+    1353208900,
+    65470122,
+    65470126,
+    65470127,
+    1353208874,
+    65470129,
+    65470133,
+    1353208969,
+    4707074907,
+    3967035176
+  ],
+  "geometry": [
+    { "lat": 37.4111997, "lon": -121.9566478 },
+    { "lat": 37.4111767, "lon": -121.9564619 },
+    { "lat": 37.4111536, "lon": -121.9563071 },
+    { "lat": 37.4111309, "lon": -121.9561628 },
+    { "lat": 37.4110777, "lon": -121.9559334 },
+    { "lat": 37.4110084, "lon": -121.9557041 },
+    { "lat": 37.4109424, "lon": -121.9555150 },
+    { "lat": 37.4108582, "lon": -121.9553085 },
+    { "lat": 37.4107572, "lon": -121.9551046 },
+    { "lat": 37.4106501, "lon": -121.9549146 },
+    { "lat": 37.4101553, "lon": -121.9541029 },
+    { "lat": 37.4097921, "lon": -121.9535192 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Tasman Drive",
+    "oneway": "yes",
+    "wikidata": "Q117090129"
+  }
+},
+{
+  "type": "way",
+  "id": 415821277,
+  "bounds": {
+    "minlat": 37.4103634,
+    "minlon": -121.9558221,
+    "maxlat": 37.4112500,
+    "maxlon": -121.9540402
+  },
+  "nodes": [
+    4895989935,
+    1353208983,
+    1353208914,
+    33463505,
+    1353208962,
+    4895989968,
+    312963042
+  ],
+  "geometry": [
+    { "lat": 37.4103634, "lon": -121.9540402 },
+    { "lat": 37.4108084, "lon": -121.9547653 },
+    { "lat": 37.4109251, "lon": -121.9549717 },
+    { "lat": 37.4110282, "lon": -121.9551809 },
+    { "lat": 37.4111194, "lon": -121.9554035 },
+    { "lat": 37.4112068, "lon": -121.9556586 },
+    { "lat": 37.4112500, "lon": -121.9558221 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Tasman Drive",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q117090129"
+  }
+},
+{
+  "type": "way",
+  "id": 415824756,
+  "bounds": {
+    "minlat": 37.4110281,
+    "minlon": -121.9494230,
+    "maxlat": 37.4122582,
+    "maxlon": -121.9474102
+  },
+  "nodes": [
+    65459952,
+    4936021987,
+    6841597808,
+    4895989744,
+    4167759098
+  ],
+  "geometry": [
+    { "lat": 37.4122582, "lon": -121.9494230 },
+    { "lat": 37.4121900, "lon": -121.9493111 },
+    { "lat": 37.4121014, "lon": -121.9491662 },
+    { "lat": 37.4114980, "lon": -121.9481797 },
+    { "lat": 37.4110281, "lon": -121.9474102 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 509059045,
+  "bounds": {
+    "minlat": 37.4091264,
+    "minlon": -121.9506012,
+    "maxlat": 37.4111629,
+    "maxlon": -121.9480953
+  },
+  "nodes": [
+    4983492778,
+    4983492779,
+    4983492780,
+    4983492781,
+    4983492782,
+    4983492783,
+    4983492784,
+    4983492785,
+    4983492796,
+    4983492797,
+    4983492791,
+    4983492790,
+    4983492789,
+    4983492787,
+    4983492786,
+    4983492788,
+    4983492795,
+    12358394125,
+    4983492794,
+    4983492793,
+    12358394124,
+    4983492792,
+    4983492777,
+    4983492778
+  ],
+  "geometry": [
+    { "lat": 37.4093706, "lon": -121.9502082 },
+    { "lat": 37.4099730, "lon": -121.9496343 },
+    { "lat": 37.4099410, "lon": -121.9495652 },
+    { "lat": 37.4099874, "lon": -121.9495223 },
+    { "lat": 37.4091264, "lon": -121.9481370 },
+    { "lat": 37.4091485, "lon": -121.9480953 },
+    { "lat": 37.4100252, "lon": -121.9495250 },
+    { "lat": 37.4100508, "lon": -121.9495001 },
+    { "lat": 37.4100849, "lon": -121.9495484 },
+    { "lat": 37.4103634, "lon": -121.9492802 },
+    { "lat": 37.4103970, "lon": -121.9493352 },
+    { "lat": 37.4103831, "lon": -121.9493499 },
+    { "lat": 37.4110856, "lon": -121.9505154 },
+    { "lat": 37.4111187, "lon": -121.9504892 },
+    { "lat": 37.4111629, "lon": -121.9505610 },
+    { "lat": 37.4111091, "lon": -121.9506012 },
+    { "lat": 37.4103757, "lon": -121.9493862 },
+    { "lat": 37.4103584, "lon": -121.9494018 },
+    { "lat": 37.4103086, "lon": -121.9494465 },
+    { "lat": 37.4102819, "lon": -121.9494016 },
+    { "lat": 37.4094700, "lon": -121.9501953 },
+    { "lat": 37.4093690, "lon": -121.9502941 },
+    { "lat": 37.4093578, "lon": -121.9502538 },
+    { "lat": 37.4093706, "lon": -121.9502082 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 26103957,
+  "bounds": {
+    "minlat": 37.4096686,
+    "minlon": -121.9528320,
+    "maxlat": 37.4100066,
+    "maxlon": -121.9525030
+  },
+  "nodes": [
+    285744256,
+    4936021761,
+    8895704907
+  ],
+  "geometry": [
+    { "lat": 37.4096686, "lon": -121.9528320 },
+    { "lat": 37.4097298, "lon": -121.9527733 },
+    { "lat": 37.4100066, "lon": -121.9525030 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "Champion Court",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 961680883,
+  "bounds": {
+    "minlat": 37.4100066,
+    "minlon": -121.9525030,
+    "maxlat": 37.4105081,
+    "maxlon": -121.9520237
+  },
+  "nodes": [
+    8895704907,
+    4895989807,
+    8895704905,
+    285744254
+  ],
+  "geometry": [
+    { "lat": 37.4100066, "lon": -121.9525030 },
+    { "lat": 37.4100314, "lon": -121.9524788 },
+    { "lat": 37.4100571, "lon": -121.9524543 },
+    { "lat": 37.4105081, "lon": -121.9520237 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Champion Court"
+  }
+},
+{
+  "type": "way",
+  "id": 1112327795,
+  "bounds": {
+    "minlat": 37.4096686,
+    "minlon": -121.9540402,
+    "maxlat": 37.4103634,
+    "maxlon": -121.9528320
+  },
+  "nodes": [
+    285744256,
+    1353208970,
+    1353208853,
+    1353208923,
+    1353208891,
+    4895989935
+  ],
+  "geometry": [
+    { "lat": 37.4096686, "lon": -121.9528320 },
+    { "lat": 37.4097433, "lon": -121.9529599 },
+    { "lat": 37.4098346, "lon": -121.9531137 },
+    { "lat": 37.4101258, "lon": -121.9536385 },
+    { "lat": 37.4103314, "lon": -121.9539876 },
+    { "lat": 37.4103634, "lon": -121.9540402 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "35 mph",
+    "name": "Tasman Drive",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q117090129"
+  }
+},
+{
+  "type": "way",
+  "id": 8938418,
+  "bounds": {
+    "minlat": 37.4155199,
+    "minlon": -121.9533363,
+    "maxlat": 37.4170931,
+    "maxlon": -121.9517967
+  },
+  "nodes": [
+    65497218,
+    6737538083,
+    3331411158,
+    65497219,
+    4895989353,
+    4895989247,
+    4200113882,
+    65497221
+  ],
+  "geometry": [
+    { "lat": 37.4155199, "lon": -121.9533363 },
+    { "lat": 37.4156116, "lon": -121.9532452 },
+    { "lat": 37.4160549, "lon": -121.9528045 },
+    { "lat": 37.4161409, "lon": -121.9527127 },
+    { "lat": 37.4162002, "lon": -121.9526550 },
+    { "lat": 37.4164332, "lon": -121.9524310 },
+    { "lat": 37.4169918, "lon": -121.9518926 },
+    { "lat": 37.4170931, "lon": -121.9517967 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Headquarters Drive",
+    "sidewalk": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 8948912,
+  "bounds": {
+    "minlat": 37.4169933,
+    "minlon": -121.9517967,
+    "maxlat": 37.4170931,
+    "maxlon": -121.9515787
+  },
+  "nodes": [
+    65497221,
+    4200114315,
+    4200114307
+  ],
+  "geometry": [
+    { "lat": 37.4170931, "lon": -121.9517967 },
+    { "lat": 37.4170587, "lon": -121.9517216 },
+    { "lat": 37.4169933, "lon": -121.9515787 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Rose Orchard Way",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41"
+  }
+},
+{
+  "type": "way",
+  "id": 393510175,
+  "bounds": {
+    "minlat": 37.4155247,
+    "minlon": -121.9549482,
+    "maxlat": 37.4156370,
+    "maxlon": -121.9547649
+  },
+  "nodes": [
+    3967035187,
+    4104305129
+  ],
+  "geometry": [
+    { "lat": 37.4156370, "lon": -121.9549482 },
+    { "lat": 37.4155247, "lon": -121.9547649 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510177,
+  "bounds": {
+    "minlat": 37.4122582,
+    "minlon": -121.9500295,
+    "maxlat": 37.4126306,
+    "maxlon": -121.9494230
+  },
+  "nodes": [
+    3967035179,
+    3967035178,
+    4936021984,
+    65459952
+  ],
+  "geometry": [
+    { "lat": 37.4126306, "lon": -121.9500295 },
+    { "lat": 37.4123496, "lon": -121.9495748 },
+    { "lat": 37.4123260, "lon": -121.9495366 },
+    { "lat": 37.4122582, "lon": -121.9494230 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510181,
+  "bounds": {
+    "minlat": 37.4145686,
+    "minlon": -121.9537510,
+    "maxlat": 37.4150964,
+    "maxlon": -121.9529015
+  },
+  "nodes": [
+    3967035184,
+    4200114308,
+    277823226
+  ],
+  "geometry": [
+    { "lat": 37.4145686, "lon": -121.9529015 },
+    { "lat": 37.4150193, "lon": -121.9536246 },
+    { "lat": 37.4150964, "lon": -121.9537510 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510185,
+  "bounds": {
+    "minlat": 37.4136237,
+    "minlon": -121.9529015,
+    "maxlat": 37.4145686,
+    "maxlon": -121.9513569
+  },
+  "nodes": [
+    4895989435,
+    6841597803,
+    4895989364,
+    4895989361,
+    3967035184
+  ],
+  "geometry": [
+    { "lat": 37.4136237, "lon": -121.9513569 },
+    { "lat": 37.4138344, "lon": -121.9517029 },
+    { "lat": 37.4142376, "lon": -121.9523633 },
+    { "lat": 37.4143648, "lon": -121.9525721 },
+    { "lat": 37.4145686, "lon": -121.9529015 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510187,
+  "bounds": {
+    "minlat": 37.4131603,
+    "minlon": -121.9513569,
+    "maxlat": 37.4136237,
+    "maxlon": -121.9506001
+  },
+  "nodes": [
+    3967035180,
+    3967035181,
+    4895989435
+  ],
+  "geometry": [
+    { "lat": 37.4131603, "lon": -121.9506001 },
+    { "lat": 37.4135188, "lon": -121.9511855 },
+    { "lat": 37.4136237, "lon": -121.9513569 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510200,
+  "bounds": {
+    "minlat": 37.4140010,
+    "minlon": -121.9538599,
+    "maxlat": 37.4149704,
+    "maxlon": -121.9522740
+  },
+  "nodes": [
+    65459956,
+    4200113877,
+    7151075600,
+    3967035183
+  ],
+  "geometry": [
+    { "lat": 37.4149704, "lon": -121.9538599 },
+    { "lat": 37.4148991, "lon": -121.9537432 },
+    { "lat": 37.4142042, "lon": -121.9526064 },
+    { "lat": 37.4140010, "lon": -121.9522740 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510202,
+  "bounds": {
+    "minlat": 37.4134814,
+    "minlon": -121.9522740,
+    "maxlat": 37.4140010,
+    "maxlon": -121.9514240
+  },
+  "nodes": [
+    3967035183,
+    6841597804,
+    3967035182,
+    3659162934,
+    3659162932
+  ],
+  "geometry": [
+    { "lat": 37.4140010, "lon": -121.9522740 },
+    { "lat": 37.4137351, "lon": -121.9518390 },
+    { "lat": 37.4135892, "lon": -121.9516003 },
+    { "lat": 37.4135318, "lon": -121.9515064 },
+    { "lat": 37.4134814, "lon": -121.9514240 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510203,
+  "bounds": {
+    "minlat": 37.4150964,
+    "minlon": -121.9550690,
+    "maxlat": 37.4158946,
+    "maxlon": -121.9537510
+  },
+  "nodes": [
+    277823226,
+    4200114289,
+    6841597810,
+    3331411159,
+    3967053626
+  ],
+  "geometry": [
+    { "lat": 37.4150964, "lon": -121.9537510 },
+    { "lat": 37.4151727, "lon": -121.9538772 },
+    { "lat": 37.4154797, "lon": -121.9543852 },
+    { "lat": 37.4156350, "lon": -121.9546422 },
+    { "lat": 37.4158946, "lon": -121.9550690 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510965,
+  "bounds": {
+    "minlat": 37.4158946,
+    "minlon": -121.9552840,
+    "maxlat": 37.4160253,
+    "maxlon": -121.9550690
+  },
+  "nodes": [
+    3967053626,
+    4104470854
+  ],
+  "geometry": [
+    { "lat": 37.4158946, "lon": -121.9550690 },
+    { "lat": 37.4160253, "lon": -121.9552840 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 408521971,
+  "bounds": {
+    "minlat": 37.4149704,
+    "minlon": -121.9547649,
+    "maxlat": 37.4155247,
+    "maxlon": -121.9538599
+  },
+  "nodes": [
+    4104305129,
+    4200113884,
+    65459956
+  ],
+  "geometry": [
+    { "lat": 37.4155247, "lon": -121.9547649 },
+    { "lat": 37.4150527, "lon": -121.9539946 },
+    { "lat": 37.4149704, "lon": -121.9538599 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "cycleway:right:lane": "exclusive",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 408546744,
+  "bounds": {
+    "minlat": 37.4161598,
+    "minlon": -121.9559166,
+    "maxlat": 37.4164103,
+    "maxlon": -121.9555053
+  },
+  "nodes": [
+    10207522294,
+    5742825621,
+    3967053627,
+    277823240
+  ],
+  "geometry": [
+    { "lat": 37.4161598, "lon": -121.9555053 },
+    { "lat": 37.4163370, "lon": -121.9557967 },
+    { "lat": 37.4163432, "lon": -121.9558070 },
+    { "lat": 37.4164103, "lon": -121.9559166 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 415822038,
+  "bounds": {
+    "minlat": 37.4134736,
+    "minlon": -121.9558703,
+    "maxlat": 37.4138261,
+    "maxlon": -121.9552876
+  },
+  "nodes": [
+    4167738628,
+    4200113886,
+    65490942
+  ],
+  "geometry": [
+    { "lat": 37.4138261, "lon": -121.9558703 },
+    { "lat": 37.4135564, "lon": -121.9554217 },
+    { "lat": 37.4134736, "lon": -121.9552876 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Renaissance Drive",
+    "name_1": "Rio Linda",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Renaissance",
+    "tiger:name_base_1": "Rio Linda",
+    "tiger:name_type": "Dr",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 415822335,
+  "bounds": {
+    "minlat": 37.4150964,
+    "minlon": -121.9537510,
+    "maxlat": 37.4155199,
+    "maxlon": -121.9533363
+  },
+  "nodes": [
+    277823226,
+    5436093507,
+    65497218
+  ],
+  "geometry": [
+    { "lat": 37.4150964, "lon": -121.9537510 },
+    { "lat": 37.4151940, "lon": -121.9536555 },
+    { "lat": 37.4155199, "lon": -121.9533363 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "lit": "yes",
+    "name": "Headquarters Drive",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 415822339,
+  "bounds": {
+    "minlat": 37.4149704,
+    "minlon": -121.9538599,
+    "maxlat": 37.4150964,
+    "maxlon": -121.9537510
+  },
+  "nodes": [
+    65459956,
+    277823226
+  ],
+  "geometry": [
+    { "lat": 37.4149704, "lon": -121.9538599 },
+    { "lat": 37.4150964, "lon": -121.9537510 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "name": "Headquarters Drive",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|none",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 415822342,
+  "bounds": {
+    "minlat": 37.4129426,
+    "minlon": -121.9557955,
+    "maxlat": 37.4134736,
+    "maxlon": -121.9552876
+  },
+  "nodes": [
+    4167743585,
+    4200113876,
+    65490942
+  ],
+  "geometry": [
+    { "lat": 37.4129426, "lon": -121.9557955 },
+    { "lat": 37.4133674, "lon": -121.9553891 },
+    { "lat": 37.4134736, "lon": -121.9552876 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "maxspeed": "25 mph",
+    "name": "Vista Montaña",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Vista Montaña",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 415822345,
+  "bounds": {
+    "minlat": 37.4140493,
+    "minlon": -121.9547401,
+    "maxlat": 37.4149704,
+    "maxlon": -121.9538599
+  },
+  "nodes": [
+    4167743586,
+    6737538082,
+    4200114311,
+    65459956
+  ],
+  "geometry": [
+    { "lat": 37.4140493, "lon": -121.9547401 },
+    { "lat": 37.4147003, "lon": -121.9541101 },
+    { "lat": 37.4148639, "lon": -121.9539518 },
+    { "lat": 37.4149704, "lon": -121.9538599 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "maxspeed": "25 mph",
+    "name": "Vista Montaña",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 415822348,
+  "bounds": {
+    "minlat": 37.4134736,
+    "minlon": -121.9552876,
+    "maxlat": 37.4137288,
+    "maxlon": -121.9550422
+  },
+  "nodes": [
+    65490942,
+    4200114295,
+    3659162941
+  ],
+  "geometry": [
+    { "lat": 37.4134736, "lon": -121.9552876 },
+    { "lat": 37.4135746, "lon": -121.9551907 },
+    { "lat": 37.4137288, "lon": -121.9550422 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "maxspeed": "25 mph",
+    "name": "Vista Montaña",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41"
+  }
+},
+{
+  "type": "way",
+  "id": 479612824,
+  "bounds": {
+    "minlat": 37.4129704,
+    "minlon": -121.9549948,
+    "maxlat": 37.4147645,
+    "maxlon": -121.9527318
+  },
+  "nodes": [
+    4726881010,
+    4726881014,
+    4726881013,
+    4726870899,
+    4726870900,
+    4726870901,
+    4726870902,
+    4726870903,
+    4726870904,
+    4726870905,
+    4726870906,
+    4726870907,
+    4726870908,
+    4726870909,
+    4726881010
+  ],
+  "geometry": [
+    { "lat": 37.4136217, "lon": -121.9549948 },
+    { "lat": 37.4129704, "lon": -121.9538767 },
+    { "lat": 37.4141670, "lon": -121.9527318 },
+    { "lat": 37.4146780, "lon": -121.9535725 },
+    { "lat": 37.4146649, "lon": -121.9535848 },
+    { "lat": 37.4147237, "lon": -121.9536835 },
+    { "lat": 37.4147514, "lon": -121.9537349 },
+    { "lat": 37.4147645, "lon": -121.9537801 },
+    { "lat": 37.4147645, "lon": -121.9538253 },
+    { "lat": 37.4147547, "lon": -121.9538767 },
+    { "lat": 37.4147139, "lon": -121.9539383 },
+    { "lat": 37.4147237, "lon": -121.9539630 },
+    { "lat": 37.4137442, "lon": -121.9549023 },
+    { "lat": 37.4137181, "lon": -121.9549003 },
+    { "lat": 37.4136217, "lon": -121.9549948 }
+  ],
+  "tags": {
+    "addr:city": "San José",
+    "addr:housenumber": "4041",
+    "addr:postcode": "95134",
+    "addr:state": "CA",
+    "addr:street": "North 1st Street",
+    "leisure": "park",
+    "name": "Vista Montaña Park",
+    "operator": "San José Parks, Recreation and Neighborhood Services",
+    "operator:type": "public",
+    "operator:wikidata": "Q106709038"
+  }
+},
+{
+  "type": "way",
+  "id": 550190818,
+  "bounds": {
+    "minlat": 37.4171810,
+    "minlon": -121.9551728,
+    "maxlat": 37.4173695,
+    "maxlon": -121.9549644
+  },
+  "nodes": [
+    1059626180,
+    65660179,
+    1323202156
+  ],
+  "geometry": [
+    { "lat": 37.4173695, "lon": -121.9549644 },
+    { "lat": 37.4172722, "lon": -121.9550773 },
+    { "lat": 37.4171810, "lon": -121.9551728 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "Holger Way",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 550190819,
+  "bounds": {
+    "minlat": 37.4164103,
+    "minlon": -121.9559166,
+    "maxlat": 37.4171810,
+    "maxlon": -121.9551728
+  },
+  "nodes": [
+    1323202156,
+    65660183,
+    5436093516,
+    277823240
+  ],
+  "geometry": [
+    { "lat": 37.4171810, "lon": -121.9551728 },
+    { "lat": 37.4170953, "lon": -121.9552599 },
+    { "lat": 37.4164959, "lon": -121.9558346 },
+    { "lat": 37.4164103, "lon": -121.9559166 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "residential",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "name": "Holger Way",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 550190820,
+  "bounds": {
+    "minlat": 37.4126306,
+    "minlon": -121.9514240,
+    "maxlat": 37.4134814,
+    "maxlon": -121.9500295
+  },
+  "nodes": [
+    3659162932,
+    3967035179
+  ],
+  "geometry": [
+    { "lat": 37.4134814, "lon": -121.9514240 },
+    { "lat": 37.4126306, "lon": -121.9500295 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 573841329,
+  "bounds": {
+    "minlat": 37.4137288,
+    "minlon": -121.9550422,
+    "maxlat": 37.4140493,
+    "maxlon": -121.9547401
+  },
+  "nodes": [
+    3659162941,
+    4167743586
+  ],
+  "geometry": [
+    { "lat": 37.4137288, "lon": -121.9550422 },
+    { "lat": 37.4140493, "lon": -121.9547401 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "maxspeed": "25 mph",
+    "name": "Vista Montaña",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41"
+  }
+},
+{
+  "type": "way",
+  "id": 1116020147,
+  "bounds": {
+    "minlat": 37.4160253,
+    "minlon": -121.9555053,
+    "maxlat": 37.4161598,
+    "maxlon": -121.9552840
+  },
+  "nodes": [
+    4104470854,
+    10207522294
+  ],
+  "geometry": [
+    { "lat": 37.4160253, "lon": -121.9552840 },
+    { "lat": 37.4161598, "lon": -121.9555053 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 8966119,
+  "bounds": {
+    "minlat": 37.4186430,
+    "minlon": -121.9508071,
+    "maxlat": 37.4192611,
+    "maxlon": -121.9402048
+  },
+  "nodes": [
+    340342839,
+    725884272,
+    65660157,
+    725884273,
+    6737540585,
+    6737540586,
+    4895989565,
+    4895989730,
+    4895989564,
+    65660160,
+    725884274,
+    725884275,
+    725884276,
+    65660162,
+    725884239,
+    4895989560,
+    725884234,
+    4895989559,
+    725884240,
+    4895989535,
+    65660164,
+    4895989534,
+    725884235,
+    725884236,
+    4895989605,
+    4895989601,
+    65660166,
+    4895989600,
+    4895989587,
+    65660170,
+    4895989586,
+    6737538075,
+    6737538074,
+    4895989576,
+    65660172,
+    4895989575,
+    340342840,
+    1323202148,
+    1323202173,
+    1323202167,
+    1323202165,
+    5436098925,
+    1323202170
+  ],
+  "geometry": [
+    { "lat": 37.4186430, "lon": -121.9402048 },
+    { "lat": 37.4187104, "lon": -121.9402998 },
+    { "lat": 37.4187651, "lon": -121.9404028 },
+    { "lat": 37.4187925, "lon": -121.9404609 },
+    { "lat": 37.4188353, "lon": -121.9405732 },
+    { "lat": 37.4190924, "lon": -121.9412584 },
+    { "lat": 37.4191302, "lon": -121.9413645 },
+    { "lat": 37.4191439, "lon": -121.9414009 },
+    { "lat": 37.4191587, "lon": -121.9414403 },
+    { "lat": 37.4191836, "lon": -121.9415074 },
+    { "lat": 37.4192107, "lon": -121.9415977 },
+    { "lat": 37.4192380, "lon": -121.9417120 },
+    { "lat": 37.4192534, "lon": -121.9418238 },
+    { "lat": 37.4192611, "lon": -121.9419517 },
+    { "lat": 37.4192536, "lon": -121.9420976 },
+    { "lat": 37.4191665, "lon": -121.9430599 },
+    { "lat": 37.4191636, "lon": -121.9430953 },
+    { "lat": 37.4191594, "lon": -121.9431456 },
+    { "lat": 37.4190508, "lon": -121.9444622 },
+    { "lat": 37.4190387, "lon": -121.9446343 },
+    { "lat": 37.4190359, "lon": -121.9446741 },
+    { "lat": 37.4190333, "lon": -121.9447199 },
+    { "lat": 37.4190231, "lon": -121.9448994 },
+    { "lat": 37.4190167, "lon": -121.9451167 },
+    { "lat": 37.4190186, "lon": -121.9459695 },
+    { "lat": 37.4190209, "lon": -121.9469888 },
+    { "lat": 37.4190210, "lon": -121.9470237 },
+    { "lat": 37.4190211, "lon": -121.9470934 },
+    { "lat": 37.4190263, "lon": -121.9482421 },
+    { "lat": 37.4190264, "lon": -121.9483173 },
+    { "lat": 37.4190263, "lon": -121.9483681 },
+    { "lat": 37.4190262, "lon": -121.9484710 },
+    { "lat": 37.4190296, "lon": -121.9491185 },
+    { "lat": 37.4190302, "lon": -121.9498783 },
+    { "lat": 37.4190301, "lon": -121.9499289 },
+    { "lat": 37.4190302, "lon": -121.9499667 },
+    { "lat": 37.4190312, "lon": -121.9503962 },
+    { "lat": 37.4190287, "lon": -121.9504563 },
+    { "lat": 37.4190106, "lon": -121.9505704 },
+    { "lat": 37.4189744, "lon": -121.9506663 },
+    { "lat": 37.4189309, "lon": -121.9507350 },
+    { "lat": 37.4189121, "lon": -121.9507592 },
+    { "lat": 37.4188750, "lon": -121.9508071 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Holger Way",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 23011290,
+  "bounds": {
+    "minlat": 37.4190306,
+    "minlon": -121.9605352,
+    "maxlat": 37.4193058,
+    "maxlon": -121.9491367
+  },
+  "nodes": [
+    33717299,
+    33466456,
+    725893685,
+    725893720,
+    340342877,
+    33466457,
+    5314967707
+  ],
+  "geometry": [
+    { "lat": 37.4190306, "lon": -121.9605352 },
+    { "lat": 37.4190842, "lon": -121.9598817 },
+    { "lat": 37.4192397, "lon": -121.9579478 },
+    { "lat": 37.4192823, "lon": -121.9573631 },
+    { "lat": 37.4193058, "lon": -121.9567301 },
+    { "lat": 37.4192941, "lon": -121.9544019 },
+    { "lat": 37.4192879, "lon": -121.9491367 }
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "surface": "asphalt",
+    "toll:hov": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 158256781,
+  "bounds": {
+    "minlat": 37.4119051,
+    "minlon": -121.9565385,
+    "maxlat": 37.4129426,
+    "maxlon": -121.9557955
+  },
+  "nodes": [
+    1704928915,
+    1704928918,
+    1704928920,
+    1704928922,
+    4552101570,
+    1704928931,
+    1704928934,
+    1704928937,
+    4167743585
+  ],
+  "geometry": [
+    { "lat": 37.4119051, "lon": -121.9565385 },
+    { "lat": 37.4120293, "lon": -121.9564955 },
+    { "lat": 37.4121523, "lon": -121.9564408 },
+    { "lat": 37.4122672, "lon": -121.9563764 },
+    { "lat": 37.4123597, "lon": -121.9563225 },
+    { "lat": 37.4124984, "lon": -121.9562115 },
+    { "lat": 37.4126305, "lon": -121.9560970 },
+    { "lat": 37.4127299, "lon": -121.9560058 },
+    { "lat": 37.4129426, "lon": -121.9557955 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:both_ways": "1",
+    "lanes:forward": "1",
+    "maxspeed": "25 mph",
+    "name": "Vista Montaña",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "turn:lanes:both_ways": "left"
+  }
+},
+{
+  "type": "way",
+  "id": 222950746,
+  "bounds": {
+    "minlat": 37.4138261,
+    "minlon": -121.9568231,
+    "maxlat": 37.4143594,
+    "maxlon": -121.9558703
+  },
+  "nodes": [
+    65414142,
+    7547240331,
+    4725336512,
+    4167738629,
+    4167738628
+  ],
+  "geometry": [
+    { "lat": 37.4143594, "lon": -121.9568231 },
+    { "lat": 37.4143303, "lon": -121.9567528 },
+    { "lat": 37.4142278, "lon": -121.9565403 },
+    { "lat": 37.4141298, "lon": -121.9563678 },
+    { "lat": 37.4138261, "lon": -121.9558703 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Renaissance Drive",
+    "name_1": "Rio Linda",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Renaissance",
+    "tiger:name_base_1": "Rio Linda",
+    "tiger:name_type": "Dr"
+  }
+},
+{
+  "type": "way",
+  "id": 393509736,
+  "bounds": {
+    "minlat": 37.4112500,
+    "minlon": -121.9566280,
+    "maxlat": 37.4114009,
+    "maxlon": -121.9558221
+  },
+  "nodes": [
+    312963042,
+    1353208848,
+    33463511,
+    1353208819,
+    1353208943,
+    261618313
+  ],
+  "geometry": [
+    { "lat": 37.4112500, "lon": -121.9558221 },
+    { "lat": 37.4112603, "lon": -121.9558599 },
+    { "lat": 37.4113102, "lon": -121.9560600 },
+    { "lat": 37.4113498, "lon": -121.9562638 },
+    { "lat": 37.4113778, "lon": -121.9564522 },
+    { "lat": 37.4114009, "lon": -121.9566280 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "35 mph",
+    "name": "Tasman Drive",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;left|none|none",
+    "wikidata": "Q117090129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510197,
+  "bounds": {
+    "minlat": 37.4123729,
+    "minlon": -121.9506001,
+    "maxlat": 37.4131603,
+    "maxlon": -121.9493124
+  },
+  "nodes": [
+    277823228,
+    4936021983,
+    6841597809,
+    4895989428,
+    4895989433,
+    3967035180
+  ],
+  "geometry": [
+    { "lat": 37.4123729, "lon": -121.9493124 },
+    { "lat": 37.4124405, "lon": -121.9494231 },
+    { "lat": 37.4128402, "lon": -121.9500768 },
+    { "lat": 37.4128790, "lon": -121.9501403 },
+    { "lat": 37.4129950, "lon": -121.9503305 },
+    { "lat": 37.4131603, "lon": -121.9506001 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510201,
+  "bounds": {
+    "minlat": 37.4156370,
+    "minlon": -121.9560266,
+    "maxlat": 37.4162974,
+    "maxlon": -121.9549482
+  },
+  "nodes": [
+    65459962,
+    5742825622,
+    6841597811,
+    4725336506,
+    3967035187
+  ],
+  "geometry": [
+    { "lat": 37.4162974, "lon": -121.9560266 },
+    { "lat": 37.4162233, "lon": -121.9559056 },
+    { "lat": 37.4160151, "lon": -121.9555656 },
+    { "lat": 37.4159665, "lon": -121.9554863 },
+    { "lat": 37.4156370, "lon": -121.9549482 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510966,
+  "bounds": {
+    "minlat": 37.4164103,
+    "minlon": -121.9571576,
+    "maxlat": 37.4171898,
+    "maxlon": -121.9559166
+  },
+  "nodes": [
+    277823240,
+    5742825887,
+    6841597812,
+    1323202150,
+    10207522297
+  ],
+  "geometry": [
+    { "lat": 37.4164103, "lon": -121.9559166 },
+    { "lat": 37.4165001, "lon": -121.9560615 },
+    { "lat": 37.4167501, "lon": -121.9564647 },
+    { "lat": 37.4169304, "lon": -121.9567554 },
+    { "lat": 37.4171898, "lon": -121.9571576 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 420023830,
+  "bounds": {
+    "minlat": 37.4122582,
+    "minlon": -121.9515787,
+    "maxlat": 37.4169933,
+    "maxlon": -121.9471218
+  },
+  "nodes": [
+    4200114307,
+    3790285432,
+    4895989356,
+    3790285408,
+    4895989357,
+    3790285411,
+    4895989390,
+    725883898,
+    3790285400,
+    725891079,
+    3790285396,
+    725891080,
+    725891081,
+    725891082,
+    725883899,
+    4895989431,
+    4895989430,
+    3790285394,
+    725883900,
+    725891083,
+    725891084,
+    725891085,
+    725891086,
+    725891087,
+    65559739,
+    7257027724,
+    4895989416,
+    4895989446,
+    4895989419,
+    65559742,
+    4895989495,
+    4895989424,
+    4936021985,
+    277823228,
+    65459952
+  ],
+  "geometry": [
+    { "lat": 37.4169933, "lon": -121.9515787 },
+    { "lat": 37.4165931, "lon": -121.9507045 },
+    { "lat": 37.4165382, "lon": -121.9505845 },
+    { "lat": 37.4164316, "lon": -121.9503499 },
+    { "lat": 37.4164178, "lon": -121.9503215 },
+    { "lat": 37.4163931, "lon": -121.9502577 },
+    { "lat": 37.4159244, "lon": -121.9492435 },
+    { "lat": 37.4158586, "lon": -121.9490998 },
+    { "lat": 37.4158172, "lon": -121.9490201 },
+    { "lat": 37.4157910, "lon": -121.9489698 },
+    { "lat": 37.4157608, "lon": -121.9489263 },
+    { "lat": 37.4157090, "lon": -121.9488518 },
+    { "lat": 37.4156249, "lon": -121.9487459 },
+    { "lat": 37.4155567, "lon": -121.9486386 },
+    { "lat": 37.4154964, "lon": -121.9485177 },
+    { "lat": 37.4153137, "lon": -121.9481221 },
+    { "lat": 37.4152233, "lon": -121.9479265 },
+    { "lat": 37.4152087, "lon": -121.9478948 },
+    { "lat": 37.4149191, "lon": -121.9472678 },
+    { "lat": 37.4148761, "lon": -121.9471982 },
+    { "lat": 37.4148271, "lon": -121.9471526 },
+    { "lat": 37.4147653, "lon": -121.9471231 },
+    { "lat": 37.4146982, "lon": -121.9471218 },
+    { "lat": 37.4146364, "lon": -121.9471406 },
+    { "lat": 37.4145825, "lon": -121.9471833 },
+    { "lat": 37.4145154, "lon": -121.9472478 },
+    { "lat": 37.4141268, "lon": -121.9476218 },
+    { "lat": 37.4137255, "lon": -121.9480079 },
+    { "lat": 37.4134258, "lon": -121.9483001 },
+    { "lat": 37.4131509, "lon": -121.9485673 },
+    { "lat": 37.4128759, "lon": -121.9488274 },
+    { "lat": 37.4127045, "lon": -121.9489927 },
+    { "lat": 37.4124757, "lon": -121.9492115 },
+    { "lat": 37.4123729, "lon": -121.9493124 },
+    { "lat": 37.4122582, "lon": -121.9494230 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Rose Orchard Way",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Rose Orchard",
+    "tiger:name_type": "Way"
+  }
+},
+{
+  "type": "way",
+  "id": 420023833,
+  "bounds": {
+    "minlat": 37.4170931,
+    "minlon": -121.9517967,
+    "maxlat": 37.4188750,
+    "maxlon": -121.9508071
+  },
+  "nodes": [
+    65497221,
+    4200114314,
+    4895989263,
+    10972912748,
+    10972912755,
+    65497222,
+    65497224,
+    65497227,
+    65497230,
+    65497232,
+    725884030,
+    1323202142,
+    340342849,
+    5436093518,
+    1323202170
+  ],
+  "geometry": [
+    { "lat": 37.4170931, "lon": -121.9517967 },
+    { "lat": 37.4172535, "lon": -121.9516427 },
+    { "lat": 37.4173960, "lon": -121.9515058 },
+    { "lat": 37.4176055, "lon": -121.9513039 },
+    { "lat": 37.4176654, "lon": -121.9512463 },
+    { "lat": 37.4178834, "lon": -121.9510377 },
+    { "lat": 37.4179612, "lon": -121.9509760 },
+    { "lat": 37.4180560, "lon": -121.9509344 },
+    { "lat": 37.4181519, "lon": -121.9509237 },
+    { "lat": 37.4186111, "lon": -121.9509339 },
+    { "lat": 37.4186829, "lon": -121.9509247 },
+    { "lat": 37.4187525, "lon": -121.9509003 },
+    { "lat": 37.4188102, "lon": -121.9508637 },
+    { "lat": 37.4188304, "lon": -121.9508460 },
+    { "lat": 37.4188750, "lon": -121.9508071 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Headquarters Drive",
+    "sidewalk": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 550190817,
+  "bounds": {
+    "minlat": 37.4173695,
+    "minlon": -121.9549644,
+    "maxlat": 37.4178224,
+    "maxlon": -121.9543981
+  },
+  "nodes": [
+    5314269455,
+    1323202149,
+    1059626180
+  ],
+  "geometry": [
+    { "lat": 37.4178224, "lon": -121.9543981 },
+    { "lat": 37.4177065, "lon": -121.9545367 },
+    { "lat": 37.4173695, "lon": -121.9549644 }
+  ],
+  "tags": {
+    "cyclestreet": "yes",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "residential",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "maxspeed": "25 mph",
+    "name": "Holger Way",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "none|merge_to_left",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 550284605,
+  "bounds": {
+    "minlat": 37.4192696,
+    "minlon": -121.9606193,
+    "maxlat": 37.4194639,
+    "maxlon": -121.9559169
+  },
+  "nodes": [
+    262911480,
+    725893737,
+    725893686,
+    32790345,
+    32790346
+  ],
+  "geometry": [
+    { "lat": 37.4194639, "lon": -121.9559169 },
+    { "lat": 37.4194485, "lon": -121.9567435 },
+    { "lat": 37.4194357, "lon": -121.9573604 },
+    { "lat": 37.4194080, "lon": -121.9579639 },
+    { "lat": 37.4192696, "lon": -121.9606193 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "toll:hov": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 554260214,
+  "bounds": {
+    "minlat": 37.4194421,
+    "minlon": -121.9525163,
+    "maxlat": 37.4194473,
+    "maxlon": -121.9482368
+  },
+  "nodes": [
+    5349070392,
+    32790344
+  ],
+  "geometry": [
+    { "lat": 37.4194473, "lon": -121.9482368 },
+    { "lat": 37.4194421, "lon": -121.9525163 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "toll:hov": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1118282769,
+  "bounds": {
+    "minlat": 37.4162974,
+    "minlon": -121.9560266,
+    "maxlat": 37.4164103,
+    "maxlon": -121.9559166
+  },
+  "nodes": [
+    277823240,
+    65459962
+  ],
+  "geometry": [
+    { "lat": 37.4164103, "lon": -121.9559166 },
+    { "lat": 37.4162974, "lon": -121.9560266 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "residential",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "name": "Holger Way",
+    "turn:lanes:forward": "left|left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 58587747,
+  "bounds": {
+    "minlat": 37.4185725,
+    "minlon": -121.9535002,
+    "maxlat": 37.4190417,
+    "maxlon": -121.9518638
+  },
+  "nodes": [
+    4895989275,
+    65660175,
+    725883847,
+    1323202159,
+    725883848,
+    65660177,
+    725883849,
+    725883850,
+    9767844850
+  ],
+  "geometry": [
+    { "lat": 37.4190417, "lon": -121.9518638 },
+    { "lat": 37.4190339, "lon": -121.9525052 },
+    { "lat": 37.4190248, "lon": -121.9526425 },
+    { "lat": 37.4189993, "lon": -121.9527777 },
+    { "lat": 37.4189620, "lon": -121.9529029 },
+    { "lat": 37.4189148, "lon": -121.9530134 },
+    { "lat": 37.4188594, "lon": -121.9531136 },
+    { "lat": 37.4188012, "lon": -121.9531983 },
+    { "lat": 37.4185725, "lon": -121.9535002 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Holger Way",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 550284606,
+  "bounds": {
+    "minlat": 37.4194421,
+    "minlon": -121.9559169,
+    "maxlat": 37.4194639,
+    "maxlon": -121.9525163
+  },
+  "nodes": [
+    32790344,
+    262911480
+  ],
+  "geometry": [
+    { "lat": 37.4194421, "lon": -121.9525163 },
+    { "lat": 37.4194639, "lon": -121.9559169 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "destination:lanes": "none|none|none;North First Street",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "toll:hov": "no",
+    "turn:lanes": "none|none|through;slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360764,
+  "bounds": {
+    "minlat": 37.4190399,
+    "minlon": -121.9515735,
+    "maxlat": 37.4190431,
+    "maxlon": -121.9512330
+  },
+  "nodes": [
+    725884029,
+    9767844849
+  ],
+  "geometry": [
+    { "lat": 37.4190399, "lon": -121.9512330 },
+    { "lat": 37.4190431, "lon": -121.9515735 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Holger Way",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360765,
+  "bounds": {
+    "minlat": 37.4190417,
+    "minlon": -121.9518638,
+    "maxlat": 37.4190431,
+    "maxlon": -121.9515735
+  },
+  "nodes": [
+    9767844849,
+    4895989275
+  ],
+  "geometry": [
+    { "lat": 37.4190431, "lon": -121.9515735 },
+    { "lat": 37.4190417, "lon": -121.9518638 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Holger Way",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360766,
+  "bounds": {
+    "minlat": 37.4188750,
+    "minlon": -121.9512330,
+    "maxlat": 37.4190399,
+    "maxlon": -121.9508071
+  },
+  "nodes": [
+    1323202170,
+    5436093509,
+    1323202144,
+    1323202151,
+    1323202140,
+    725884029
+  ],
+  "geometry": [
+    { "lat": 37.4188750, "lon": -121.9508071 },
+    { "lat": 37.4189215, "lon": -121.9508792 },
+    { "lat": 37.4189946, "lon": -121.9510042 },
+    { "lat": 37.4190234, "lon": -121.9510780 },
+    { "lat": 37.4190373, "lon": -121.9511450 },
+    { "lat": 37.4190399, "lon": -121.9512330 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "Holger Way",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360767,
+  "bounds": {
+    "minlat": 37.4178224,
+    "minlon": -121.9543981,
+    "maxlat": 37.4179015,
+    "maxlon": -121.9543304
+  },
+  "nodes": [
+    9767844851,
+    5314269455
+  ],
+  "geometry": [
+    { "lat": 37.4179015, "lon": -121.9543304 },
+    { "lat": 37.4178224, "lon": -121.9543981 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:both_ways": "1",
+    "lanes:forward": "1",
+    "name": "Holger Way",
+    "surface": "asphalt",
+    "turn:lanes:both_ways": "left"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360768,
+  "bounds": {
+    "minlat": 37.4179015,
+    "minlon": -121.9543304,
+    "maxlat": 37.4182322,
+    "maxlon": -121.9539212
+  },
+  "nodes": [
+    1323202162,
+    9767844851
+  ],
+  "geometry": [
+    { "lat": 37.4182322, "lon": -121.9539212 },
+    { "lat": 37.4179015, "lon": -121.9543304 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "Holger Way",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 1063360769,
+  "bounds": {
+    "minlat": 37.4182322,
+    "minlon": -121.9539212,
+    "maxlat": 37.4185725,
+    "maxlon": -121.9535002
+  },
+  "nodes": [
+    9767844850,
+    1323202162
+  ],
+  "geometry": [
+    { "lat": 37.4185725, "lon": -121.9535002 },
+    { "lat": 37.4182322, "lon": -121.9539212 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Holger Way",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 350988471,
+  "bounds": {
+    "minlat": 37.4106472,
+    "minlon": -121.9467905,
+    "maxlat": 37.4140058,
+    "maxlon": -121.9436796
+  },
+  "nodes": [
+    65459951,
+    277823227,
+    4936022033,
+    5436093505,
+    4921023279,
+    65639144,
+    9719189358,
+    9719189359,
+    4895989508,
+    65505059,
+    276329197
+  ],
+  "geometry": [
+    { "lat": 37.4106472, "lon": -121.9467905 },
+    { "lat": 37.4107643, "lon": -121.9466838 },
+    { "lat": 37.4108708, "lon": -121.9465860 },
+    { "lat": 37.4108744, "lon": -121.9465826 },
+    { "lat": 37.4109590, "lon": -121.9465022 },
+    { "lat": 37.4110840, "lon": -121.9463855 },
+    { "lat": 37.4119112, "lon": -121.9456196 },
+    { "lat": 37.4126370, "lon": -121.9449481 },
+    { "lat": 37.4134661, "lon": -121.9441814 },
+    { "lat": 37.4136488, "lon": -121.9440124 },
+    { "lat": 37.4140058, "lon": -121.9436796 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Nicholson Lane",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Nicholson",
+    "tiger:name_type": "Ln"
+  }
+},
+{
+  "type": "way",
+  "id": 415824752,
+  "bounds": {
+    "minlat": 37.4107643,
+    "minlon": -121.9484734,
+    "maxlat": 37.4118608,
+    "maxlon": -121.9466838
+  },
+  "nodes": [
+    277823227,
+    4936022029,
+    6841597807,
+    4895989503,
+    4895989511,
+    4895989483,
+    4895989480,
+    3967035177
+  ],
+  "geometry": [
+    { "lat": 37.4107643, "lon": -121.9466838 },
+    { "lat": 37.4108460, "lon": -121.9468182 },
+    { "lat": 37.4109932, "lon": -121.9470571 },
+    { "lat": 37.4111635, "lon": -121.9473354 },
+    { "lat": 37.4113664, "lon": -121.9476664 },
+    { "lat": 37.4117810, "lon": -121.9483441 },
+    { "lat": 37.4118313, "lon": -121.9484257 },
+    { "lat": 37.4118608, "lon": -121.9484734 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393507599,
+  "bounds": {
+    "minlat": 37.4099165,
+    "minlon": -121.9461004,
+    "maxlat": 37.4102265,
+    "maxlon": -121.9456311
+  },
+  "nodes": [
+    65459950,
+    725891738,
+    725891739,
+    725891740
+  ],
+  "geometry": [
+    { "lat": 37.4102265, "lon": -121.9461004 },
+    { "lat": 37.4101114, "lon": -121.9459108 },
+    { "lat": 37.4100092, "lon": -121.9457571 },
+    { "lat": 37.4099165, "lon": -121.9456311 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393507600,
+  "bounds": {
+    "minlat": 37.4093784,
+    "minlon": -121.9456107,
+    "maxlat": 37.4101000,
+    "maxlon": -121.9447892
+  },
+  "nodes": [
+    258968746,
+    4936022141,
+    725891726,
+    725891727,
+    725891734,
+    6841597805,
+    725891735,
+    258968747,
+    4921023283
+  ],
+  "geometry": [
+    { "lat": 37.4093784, "lon": -121.9447892 },
+    { "lat": 37.4094652, "lon": -121.9448592 },
+    { "lat": 37.4095238, "lon": -121.9449064 },
+    { "lat": 37.4096549, "lon": -121.9450309 },
+    { "lat": 37.4097846, "lon": -121.9451747 },
+    { "lat": 37.4098827, "lon": -121.9452911 },
+    { "lat": 37.4099182, "lon": -121.9453394 },
+    { "lat": 37.4100362, "lon": -121.9455183 },
+    { "lat": 37.4101000, "lon": -121.9456107 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 415824751,
+  "bounds": {
+    "minlat": 37.4103410,
+    "minlon": -121.9466838,
+    "maxlat": 37.4107643,
+    "maxlon": -121.9459899
+  },
+  "nodes": [
+    4167759097,
+    4936022032,
+    277823227
+  ],
+  "geometry": [
+    { "lat": 37.4103410, "lon": -121.9459899 },
+    { "lat": 37.4107002, "lon": -121.9465783 },
+    { "lat": 37.4107643, "lon": -121.9466838 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 415824755,
+  "bounds": {
+    "minlat": 37.4106472,
+    "minlon": -121.9474102,
+    "maxlat": 37.4110281,
+    "maxlon": -121.9467905
+  },
+  "nodes": [
+    4167759098,
+    6841597806,
+    4936022030,
+    65459951
+  ],
+  "geometry": [
+    { "lat": 37.4110281, "lon": -121.9474102 },
+    { "lat": 37.4109582, "lon": -121.9472965 },
+    { "lat": 37.4107243, "lon": -121.9469158 },
+    { "lat": 37.4106472, "lon": -121.9467905 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "reverse;left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 504493771,
+  "bounds": {
+    "minlat": 37.4101000,
+    "minlon": -121.9458040,
+    "maxlat": 37.4102234,
+    "maxlon": -121.9456107
+  },
+  "nodes": [
+    4921023283,
+    9748962006
+  ],
+  "geometry": [
+    { "lat": 37.4101000, "lon": -121.9456107 },
+    { "lat": 37.4102234, "lon": -121.9458040 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 508769118,
+  "bounds": {
+    "minlat": 37.4104106,
+    "minlon": -121.9492629,
+    "maxlat": 37.4109513,
+    "maxlon": -121.9487196
+  },
+  "nodes": [
+    4980174341,
+    4980174342,
+    4980174343,
+    4980174348,
+    4980174347,
+    4980174346,
+    4980174345,
+    4980174344,
+    4980174341
+  ],
+  "geometry": [
+    { "lat": 37.4104106, "lon": -121.9492261 },
+    { "lat": 37.4108839, "lon": -121.9487790 },
+    { "lat": 37.4108568, "lon": -121.9487347 },
+    { "lat": 37.4108737, "lon": -121.9487196 },
+    { "lat": 37.4109513, "lon": -121.9488410 },
+    { "lat": 37.4109315, "lon": -121.9488604 },
+    { "lat": 37.4109046, "lon": -121.9488175 },
+    { "lat": 37.4104324, "lon": -121.9492629 },
+    { "lat": 37.4104106, "lon": -121.9492261 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 509059046,
+  "bounds": {
+    "minlat": 37.4097552,
+    "minlon": -121.9490053,
+    "maxlat": 37.4100960,
+    "maxlon": -121.9487357
+  },
+  "nodes": [
+    4983492807,
+    4983492798,
+    4983492799,
+    4983492800,
+    4983492801,
+    4983492802,
+    4983492803,
+    4983492804,
+    4983492805,
+    4983492806,
+    4983492811,
+    4983492810,
+    4983492809,
+    4983492808,
+    4983492807
+  ],
+  "geometry": [
+    { "lat": 37.4100422, "lon": -121.9489181 },
+    { "lat": 37.4100534, "lon": -121.9489262 },
+    { "lat": 37.4100651, "lon": -121.9488973 },
+    { "lat": 37.4100960, "lon": -121.9489080 },
+    { "lat": 37.4100518, "lon": -121.9490053 },
+    { "lat": 37.4100305, "lon": -121.9489919 },
+    { "lat": 37.4100460, "lon": -121.9489543 },
+    { "lat": 37.4100263, "lon": -121.9489422 },
+    { "lat": 37.4098233, "lon": -121.9488008 },
+    { "lat": 37.4097839, "lon": -121.9488256 },
+    { "lat": 37.4097552, "lon": -121.9487974 },
+    { "lat": 37.4098217, "lon": -121.9487357 },
+    { "lat": 37.4098633, "lon": -121.9487625 },
+    { "lat": 37.4098510, "lon": -121.9487887 },
+    { "lat": 37.4100422, "lon": -121.9489181 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 509059047,
+  "bounds": {
+    "minlat": 37.4098540,
+    "minlon": -121.9493781,
+    "maxlat": 37.4102175,
+    "maxlon": -121.9489939
+  },
+  "nodes": [
+    4983492821,
+    4983492820,
+    4983492754,
+    4983492755,
+    4983492819,
+    4983492818,
+    4983492817,
+    4983492816,
+    4983492771,
+    4983492772,
+    4983492773,
+    4983492774,
+    4983492815,
+    4983492814,
+    4983492813,
+    4983492812,
+    4983492821
+  ],
+  "geometry": [
+    { "lat": 37.4100119, "lon": -121.9490971 },
+    { "lat": 37.4098705, "lon": -121.9489939 },
+    { "lat": 37.4098540, "lon": -121.9490136 },
+    { "lat": 37.4098926, "lon": -121.9490688 },
+    { "lat": 37.4099184, "lon": -121.9490422 },
+    { "lat": 37.4100902, "lon": -121.9493151 },
+    { "lat": 37.4100641, "lon": -121.9493459 },
+    { "lat": 37.4100811, "lon": -121.9493781 },
+    { "lat": 37.4101223, "lon": -121.9493430 },
+    { "lat": 37.4100842, "lon": -121.9492826 },
+    { "lat": 37.4101240, "lon": -121.9492495 },
+    { "lat": 37.4101629, "lon": -121.9493083 },
+    { "lat": 37.4102175, "lon": -121.9492608 },
+    { "lat": 37.4101876, "lon": -121.9492359 },
+    { "lat": 37.4101584, "lon": -121.9492634 },
+    { "lat": 37.4099970, "lon": -121.9491434 },
+    { "lat": 37.4100119, "lon": -121.9490971 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 509059048,
+  "bounds": {
+    "minlat": 37.4102540,
+    "minlon": -121.9490566,
+    "maxlat": 37.4106572,
+    "maxlon": -121.9487300
+  },
+  "nodes": [
+    4983492828,
+    4983492830,
+    4983492829,
+    4983492825,
+    4983492824,
+    4983492822,
+    4983492823,
+    4983492826,
+    4983492827,
+    4983492828
+  ],
+  "geometry": [
+    { "lat": 37.4102662, "lon": -121.9489023 },
+    { "lat": 37.4102540, "lon": -121.9489292 },
+    { "lat": 37.4103421, "lon": -121.9489922 },
+    { "lat": 37.4104449, "lon": -121.9490566 },
+    { "lat": 37.4105248, "lon": -121.9489137 },
+    { "lat": 37.4105743, "lon": -121.9488403 },
+    { "lat": 37.4106572, "lon": -121.9487873 },
+    { "lat": 37.4105762, "lon": -121.9487300 },
+    { "lat": 37.4104414, "lon": -121.9490264 },
+    { "lat": 37.4102662, "lon": -121.9489023 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 509059049,
+  "bounds": {
+    "minlat": 37.4101629,
+    "minlon": -121.9491900,
+    "maxlat": 37.4103722,
+    "maxlon": -121.9490344
+  },
+  "nodes": [
+    4983492838,
+    4983492837,
+    4983492836,
+    4983492835,
+    4983492834,
+    4983492833,
+    4983492832,
+    4983492831,
+    4983492838
+  ],
+  "geometry": [
+    { "lat": 37.4101717, "lon": -121.9490344 },
+    { "lat": 37.4103110, "lon": -121.9491298 },
+    { "lat": 37.4103461, "lon": -121.9490924 },
+    { "lat": 37.4103722, "lon": -121.9491116 },
+    { "lat": 37.4102926, "lon": -121.9491900 },
+    { "lat": 37.4102665, "lon": -121.9491702 },
+    { "lat": 37.4102926, "lon": -121.9491444 },
+    { "lat": 37.4101629, "lon": -121.9490517 },
+    { "lat": 37.4101717, "lon": -121.9490344 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 961680887,
+  "bounds": {
+    "minlat": 37.4102265,
+    "minlon": -121.9467905,
+    "maxlat": 37.4106472,
+    "maxlon": -121.9461004
+  },
+  "nodes": [
+    65459951,
+    4936022031,
+    65459950
+  ],
+  "geometry": [
+    { "lat": 37.4106472, "lon": -121.9467905 },
+    { "lat": 37.4105709, "lon": -121.9466653 },
+    { "lat": 37.4102265, "lon": -121.9461004 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "turn:lanes": "||merge_to_left",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 1061058956,
+  "bounds": {
+    "minlat": 37.4102234,
+    "minlon": -121.9459899,
+    "maxlat": 37.4103410,
+    "maxlon": -121.9458040
+  },
+  "nodes": [
+    9748962006,
+    4167759097
+  ],
+  "geometry": [
+    { "lat": 37.4102234, "lon": -121.9458040 },
+    { "lat": 37.4103410, "lon": -121.9459899 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 393510190,
+  "bounds": {
+    "minlat": 37.4118608,
+    "minlon": -121.9487084,
+    "maxlat": 37.4120037,
+    "maxlon": -121.9484734
+  },
+  "nodes": [
+    3967035177,
+    4104270546
+  ],
+  "geometry": [
+    { "lat": 37.4118608, "lon": -121.9484734 },
+    { "lat": 37.4120037, "lon": -121.9487084 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "cycleway:right:lane": "exclusive",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 408518131,
+  "bounds": {
+    "minlat": 37.4120037,
+    "minlon": -121.9493124,
+    "maxlat": 37.4123729,
+    "maxlon": -121.9487084
+  },
+  "nodes": [
+    4104270546,
+    4936021986,
+    277823228
+  ],
+  "geometry": [
+    { "lat": 37.4120037, "lon": -121.9487084 },
+    { "lat": 37.4123098, "lon": -121.9492091 },
+    { "lat": 37.4123729, "lon": -121.9493124 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "45 mph",
+    "name": "North 1st Street",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|none",
+    "wikidata": "Q114628129"
+  }
+},
+{
+  "type": "way",
+  "id": 123592887,
+  "bounds": {
+    "minlat": 37.4194536,
+    "minlon": -121.9459429,
+    "maxlat": 37.4201481,
+    "maxlon": -121.9408647
+  },
+  "nodes": [
+    13321586088,
+    32790341,
+    728171717,
+    1384156141,
+    262911512,
+    32790342,
+    13321598272
+  ],
+  "geometry": [
+    { "lat": 37.4201481, "lon": -121.9408647 },
+    { "lat": 37.4196648, "lon": -121.9429383 },
+    { "lat": 37.4195640, "lon": -121.9433996 },
+    { "lat": 37.4194974, "lon": -121.9438581 },
+    { "lat": 37.4194632, "lon": -121.9442739 },
+    { "lat": 37.4194547, "lon": -121.9446557 },
+    { "lat": 37.4194536, "lon": -121.9459429 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "change:lanes": "no|not_left|yes",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "toll:hov": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 550271867,
+  "bounds": {
+    "minlat": 37.4192879,
+    "minlon": -121.9491367,
+    "maxlat": 37.4192920,
+    "maxlon": -121.9482476
+  },
+  "nodes": [
+    5314967707,
+    5349070391
+  ],
+  "geometry": [
+    { "lat": 37.4192879, "lon": -121.9491367 },
+    { "lat": 37.4192920, "lon": -121.9482476 }
+  ],
+  "tags": {
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "surface": "asphalt",
+    "toll:hov": "no",
+    "turn:lanes": "none|none|through;slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 554260211,
+  "bounds": {
+    "minlat": 37.4192920,
+    "minlon": -121.9482476,
+    "maxlat": 37.4193116,
+    "maxlon": -121.9439626
+  },
+  "nodes": [
+    5349070391,
+    33466459
+  ],
+  "geometry": [
+    { "lat": 37.4192920, "lon": -121.9482476 },
+    { "lat": 37.4193116, "lon": -121.9439626 }
+  ],
+  "tags": {
+    "destination:lanes": "none|none|none;Zanker Road",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "surface": "asphalt",
+    "toll:hov": "no",
+    "turn:lanes": "none|none|through;slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 1452577105,
+  "bounds": {
+    "minlat": 37.4194473,
+    "minlon": -121.9482368,
+    "maxlat": 37.4194536,
+    "maxlon": -121.9459429
+  },
+  "nodes": [
+    13321598272,
+    5349070392
+  ],
+  "geometry": [
+    { "lat": 37.4194536, "lon": -121.9459429 },
+    { "lat": 37.4194473, "lon": -121.9482368 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "hgv": "designated",
+    "hgv:national_network": "terminal_access",
+    "highway": "motorway",
+    "hov:lanes": "designated||",
+    "lanes": "3",
+    "maxspeed": "65 mph",
+    "maxspeed:hgv": "55 mph",
+    "maxspeed:trailer": "55 mph",
+    "name": "Southbay Freeway",
+    "oneway": "yes",
+    "ref": "CA 237",
+    "source:hgv:national_network": "Caltrans http://www.dot.ca.gov/hq/traffops/trucks/truckmap/",
+    "toll:hov": "no"
+  }
+}
+
+  ]
+}

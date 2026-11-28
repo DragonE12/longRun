@@ -1,0 +1,116 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T02:18:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 9349971560,
+  "lat": 37.2308711,
+  "lon": -121.7832839,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 9349971561,
+  "lat": 37.2309070,
+  "lon": -121.7832873,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 9349971562,
+  "lat": 37.2310069,
+  "lon": -121.7834669,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 9349971563,
+  "lat": 37.2310001,
+  "lon": -121.7835032,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 9349971571,
+  "lat": 37.2310184,
+  "lon": -121.7834873,
+  "tags": {
+    "barrier": "kerb",
+    "kerb": "flush"
+  }
+},
+{
+  "type": "node",
+  "id": 9349971572,
+  "lat": 37.2308916,
+  "lon": -121.7832595
+},
+{
+  "type": "way",
+  "id": 1428905418,
+  "nodes": [
+    9349971563,
+    9349971571
+  ],
+  "tags": {
+    "footway": "traffic_island",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1428905419,
+  "nodes": [
+    9349971562,
+    9349971571
+  ],
+  "tags": {
+    "footway": "traffic_island",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1428905420,
+  "nodes": [
+    9349971572,
+    9349971561
+  ],
+  "tags": {
+    "footway": "traffic_island",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1428905421,
+  "nodes": [
+    9349971572,
+    9349971560
+  ],
+  "tags": {
+    "footway": "traffic_island",
+    "highway": "footway"
+  }
+}
+
+  ]
+}

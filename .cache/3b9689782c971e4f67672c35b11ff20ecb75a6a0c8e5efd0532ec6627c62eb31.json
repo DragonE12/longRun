@@ -1,0 +1,83 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T02:22:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 12498974664,
+  "lat": 37.3195118,
+  "lon": -121.8666695,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 12498974665,
+  "lat": 37.3195007,
+  "lon": -121.8666602
+},
+{
+  "type": "node",
+  "id": 12498974666,
+  "lat": 37.3197361,
+  "lon": -121.8668593
+},
+{
+  "type": "node",
+  "id": 12499005707,
+  "lat": 37.3196037,
+  "lon": -121.8667564
+},
+{
+  "type": "node",
+  "id": 12499005708,
+  "lat": 37.3197721,
+  "lon": -121.8667846
+},
+{
+  "type": "node",
+  "id": 12499005709,
+  "lat": 37.3197102,
+  "lon": -121.8669106
+},
+{
+  "type": "node",
+  "id": 12499005710,
+  "lat": 37.3204333,
+  "lon": -121.8674484
+},
+{
+  "type": "way",
+  "id": 1351008470,
+  "nodes": [
+    12498974666,
+    12499005707,
+    12498974664,
+    12498974665
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1351008484,
+  "nodes": [
+    12499005708,
+    12498974666,
+    12499005709,
+    12499005710
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+}
+
+  ]
+}

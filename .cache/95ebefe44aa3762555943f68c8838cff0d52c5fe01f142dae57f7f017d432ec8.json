@@ -1,0 +1,4049 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.7 375dc00a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T02:20:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 8964221,
+  "bounds": {
+    "minlat": 37.2781100,
+    "minlon": -121.8319309,
+    "maxlat": 37.2868299,
+    "maxlon": -121.8270081
+  },
+  "nodes": [
+    65500754,
+    5285206733,
+    4913449750,
+    5861498292,
+    65597396,
+    5861498290,
+    65604856,
+    65515971,
+    285858637,
+    285858639,
+    285858640,
+    285858641,
+    4913449751,
+    285858644,
+    285858645,
+    5861498170,
+    65554751,
+    5861498168,
+    8870324576,
+    5861498173,
+    65463739,
+    5861498171,
+    4913449752,
+    4913449753,
+    65647738,
+    5861498147,
+    65633708,
+    65647750,
+    5861498148,
+    65500859
+  ],
+  "geometry": [
+    { "lat": 37.2781100, "lon": -121.8313957 },
+    { "lat": 37.2782058, "lon": -121.8314117 },
+    { "lat": 37.2785765, "lon": -121.8314105 },
+    { "lat": 37.2787569, "lon": -121.8314447 },
+    { "lat": 37.2788418, "lon": -121.8314637 },
+    { "lat": 37.2789226, "lon": -121.8314816 },
+    { "lat": 37.2804364, "lon": -121.8315252 },
+    { "lat": 37.2809982, "lon": -121.8315386 },
+    { "lat": 37.2813008, "lon": -121.8315755 },
+    { "lat": 37.2817158, "lon": -121.8317109 },
+    { "lat": 37.2821341, "lon": -121.8318772 },
+    { "lat": 37.2823892, "lon": -121.8319282 },
+    { "lat": 37.2825759, "lon": -121.8319309 },
+    { "lat": 37.2827274, "lon": -121.8318973 },
+    { "lat": 37.2828736, "lon": -121.8318571 },
+    { "lat": 37.2834282, "lon": -121.8316478 },
+    { "lat": 37.2834969, "lon": -121.8316014 },
+    { "lat": 37.2835637, "lon": -121.8315563 },
+    { "lat": 37.2836522, "lon": -121.8315166 },
+    { "lat": 37.2841014, "lon": -121.8313568 },
+    { "lat": 37.2841718, "lon": -121.8313245 },
+    { "lat": 37.2842499, "lon": -121.8312973 },
+    { "lat": 37.2843893, "lon": -121.8312429 },
+    { "lat": 37.2844929, "lon": -121.8311564 },
+    { "lat": 37.2845820, "lon": -121.8310472 },
+    { "lat": 37.2854590, "lon": -121.8294719 },
+    { "lat": 37.2854995, "lon": -121.8293869 },
+    { "lat": 37.2863907, "lon": -121.8277881 },
+    { "lat": 37.2867549, "lon": -121.8271431 },
+    { "lat": 37.2868299, "lon": -121.8270081 }
+  ],
+  "tags": {
+    "highway": "unclassified",
+    "name": "Ezie Street",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Ezie",
+    "tiger:name_type": "St"
+  }
+},
+{
+  "type": "way",
+  "id": 415862657,
+  "bounds": {
+    "minlat": 37.2791073,
+    "minlon": -121.8321981,
+    "maxlat": 37.2804227,
+    "maxlon": -121.8320862
+  },
+  "nodes": [
+    65469904,
+    4913449754,
+    6838809231,
+    3642912697,
+    4913472480,
+    1105792650,
+    4168067339
+  ],
+  "geometry": [
+    { "lat": 37.2804227, "lon": -121.8320970 },
+    { "lat": 37.2803871, "lon": -121.8320951 },
+    { "lat": 37.2803100, "lon": -121.8320920 },
+    { "lat": 37.2798434, "lon": -121.8320862 },
+    { "lat": 37.2796761, "lon": -121.8320887 },
+    { "lat": 37.2796150, "lon": -121.8320953 },
+    { "lat": 37.2791073, "lon": -121.8321981 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Seven Trees Boulevard"
+  }
+},
+{
+  "type": "way",
+  "id": 8935677,
+  "bounds": {
+    "minlat": 37.2781076,
+    "minlon": -121.8270973,
+    "maxlat": 37.2818308,
+    "maxlon": -121.8269978
+  },
+  "nodes": [
+    65474283,
+    5861498155,
+    5861498301,
+    65474284,
+    5861498299,
+    5285206757,
+    65474288
+  ],
+  "geometry": [
+    { "lat": 37.2818308, "lon": -121.8270904 },
+    { "lat": 37.2817481, "lon": -121.8270973 },
+    { "lat": 37.2789382, "lon": -121.8270144 },
+    { "lat": 37.2788467, "lon": -121.8270116 },
+    { "lat": 37.2787584, "lon": -121.8270097 },
+    { "lat": 37.2782095, "lon": -121.8269996 },
+    { "lat": 37.2781076, "lon": -121.8269978 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Ramon Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Ramon",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8937279,
+  "bounds": {
+    "minlat": 37.2788486,
+    "minlon": -121.8253047,
+    "maxlat": 37.2817574,
+    "maxlon": -121.8252267
+  },
+  "nodes": [
+    65476603,
+    5861498141,
+    5861498298,
+    65488488
+  ],
+  "geometry": [
+    { "lat": 37.2817574, "lon": -121.8252936 },
+    { "lat": 37.2816612, "lon": -121.8253047 },
+    { "lat": 37.2789334, "lon": -121.8252267 },
+    { "lat": 37.2788486, "lon": -121.8252287 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Santa Rita Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Santa Rita",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8938107,
+  "bounds": {
+    "minlat": 37.2788461,
+    "minlon": -121.8279880,
+    "maxlat": 37.2826207,
+    "maxlon": -121.8278834
+  },
+  "nodes": [
+    65495231,
+    5861498144,
+    1289475434,
+    65476598,
+    5861498296,
+    65495232
+  ],
+  "geometry": [
+    { "lat": 37.2826207, "lon": -121.8278834 },
+    { "lat": 37.2825471, "lon": -121.8279081 },
+    { "lat": 37.2822686, "lon": -121.8279880 },
+    { "lat": 37.2818108, "lon": -121.8279840 },
+    { "lat": 37.2789349, "lon": -121.8279110 },
+    { "lat": 37.2788461, "lon": -121.8279087 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Bernardino Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Bernardino",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8949893,
+  "bounds": {
+    "minlat": 37.2788434,
+    "minlon": -121.8306481,
+    "maxlat": 37.2810068,
+    "maxlon": -121.8305874
+  },
+  "nodes": [
+    65515973,
+    5861498158,
+    5861498294,
+    65567857
+  ],
+  "geometry": [
+    { "lat": 37.2810068, "lon": -121.8306481 },
+    { "lat": 37.2809211, "lon": -121.8306462 },
+    { "lat": 37.2789299, "lon": -121.8305898 },
+    { "lat": 37.2788434, "lon": -121.8305874 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Ysidro Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Ysidro",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8952259,
+  "bounds": {
+    "minlat": 37.2788453,
+    "minlon": -121.8262021,
+    "maxlat": 37.2817909,
+    "maxlon": -121.8261169
+  },
+  "nodes": [
+    65476600,
+    5861498142,
+    5861498297,
+    65581256
+  ],
+  "geometry": [
+    { "lat": 37.2817909, "lon": -121.8261953 },
+    { "lat": 37.2817059, "lon": -121.8262021 },
+    { "lat": 37.2789389, "lon": -121.8261186 },
+    { "lat": 37.2788453, "lon": -121.8261169 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Miguel Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Miguel",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8953800,
+  "bounds": {
+    "minlat": 37.2788443,
+    "minlon": -121.8297368,
+    "maxlat": 37.2810076,
+    "maxlon": -121.8296892
+  },
+  "nodes": [
+    65515976,
+    5861498159,
+    5861498293,
+    65588969
+  ],
+  "geometry": [
+    { "lat": 37.2810076, "lon": -121.8297340 },
+    { "lat": 37.2809241, "lon": -121.8297368 },
+    { "lat": 37.2789297, "lon": -121.8296899 },
+    { "lat": 37.2788443, "lon": -121.8296892 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Simeon Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Simeon",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8964506,
+  "bounds": {
+    "minlat": 37.2788452,
+    "minlon": -121.8289079,
+    "maxlat": 37.2828518,
+    "maxlon": -121.8288005
+  },
+  "nodes": [
+    65554755,
+    5861498165,
+    6122953088,
+    281145892,
+    6122952806,
+    6122952820,
+    5861498163,
+    65515978,
+    5861498295,
+    65597398
+  ],
+  "geometry": [
+    { "lat": 37.2828518, "lon": -121.8288293 },
+    { "lat": 37.2827732, "lon": -121.8288534 },
+    { "lat": 37.2826414, "lon": -121.8288920 },
+    { "lat": 37.2825054, "lon": -121.8289079 },
+    { "lat": 37.2822115, "lon": -121.8288912 },
+    { "lat": 37.2818270, "lon": -121.8288806 },
+    { "lat": 37.2810911, "lon": -121.8288671 },
+    { "lat": 37.2810054, "lon": -121.8288638 },
+    { "lat": 37.2789222, "lon": -121.8288028 },
+    { "lat": 37.2788452, "lon": -121.8288005 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Mira Loma Way",
+    "oneway": "no",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Miraloma",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 523752552,
+  "bounds": {
+    "minlat": 37.2789328,
+    "minlon": -121.8244665,
+    "maxlat": 37.2816811,
+    "maxlon": -121.8243424
+  },
+  "nodes": [
+    8867186365,
+    65595498,
+    281145720,
+    65463810,
+    8867183483,
+    8867183480,
+    65476607
+  ],
+  "geometry": [
+    { "lat": 37.2789328, "lon": -121.8244665 },
+    { "lat": 37.2790298, "lon": -121.8243778 },
+    { "lat": 37.2791305, "lon": -121.8243424 },
+    { "lat": 37.2805258, "lon": -121.8243836 },
+    { "lat": 37.2816117, "lon": -121.8244112 },
+    { "lat": 37.2816502, "lon": -121.8244227 },
+    { "lat": 37.2816811, "lon": -121.8244469 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Santa Susana Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Santa Rosa; Santa Susana",
+    "tiger:name_type": "Dr; Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8932311,
+  "bounds": {
+    "minlat": 37.2804865,
+    "minlon": -121.8363491,
+    "maxlat": 37.2821254,
+    "maxlon": -121.8345199
+  },
+  "nodes": [
+    65417966,
+    285861143,
+    370490304,
+    285861144,
+    370490305,
+    285861145,
+    258974641
+  ],
+  "geometry": [
+    { "lat": 37.2804865, "lon": -121.8363491 },
+    { "lat": 37.2809163, "lon": -121.8356791 },
+    { "lat": 37.2811653, "lon": -121.8353502 },
+    { "lat": 37.2815071, "lon": -121.8349914 },
+    { "lat": 37.2817666, "lon": -121.8347636 },
+    { "lat": 37.2819877, "lon": -121.8346061 },
+    { "lat": 37.2821254, "lon": -121.8345199 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "foot": "no",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "sidewalk": "no",
+    "tiger:county": "Santa Clara, CA"
+  }
+},
+{
+  "type": "way",
+  "id": 8935025,
+  "bounds": {
+    "minlat": 37.2839473,
+    "minlon": -121.8346682,
+    "maxlat": 37.2839477,
+    "maxlon": -121.8345496
+  },
+  "nodes": [
+    4169869989,
+    1105792758
+  ],
+  "geometry": [
+    { "lat": 37.2839473, "lon": -121.8346682 },
+    { "lat": 37.2839477, "lon": -121.8345496 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Seven Trees",
+    "tiger:name_type": "Blvd",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 8937278,
+  "bounds": {
+    "minlat": 37.2846349,
+    "minlon": -121.8352187,
+    "maxlat": 37.2850411,
+    "maxlon": -121.8350046
+  },
+  "nodes": [
+    65488482,
+    65488484,
+    285840491
+  ],
+  "geometry": [
+    { "lat": 37.2850411, "lon": -121.8352187 },
+    { "lat": 37.2847473, "lon": -121.8350387 },
+    { "lat": 37.2846349, "lon": -121.8350046 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Sylvandale Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Sylvandale",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8957110,
+  "bounds": {
+    "minlat": 37.2804227,
+    "minlon": -121.8320970,
+    "maxlat": 37.2804364,
+    "maxlon": -121.8315252
+  },
+  "nodes": [
+    65604856,
+    12249336531,
+    5861498161,
+    65469904
+  ],
+  "geometry": [
+    { "lat": 37.2804364, "lon": -121.8315252 },
+    { "lat": 37.2804338, "lon": -121.8316237 },
+    { "lat": 37.2804242, "lon": -121.8319932 },
+    { "lat": 37.2804227, "lon": -121.8320970 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Mateo Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Mateo",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 95347442,
+  "bounds": {
+    "minlat": 37.2807371,
+    "minlon": -121.8328783,
+    "maxlat": 37.2835261,
+    "maxlon": -121.8321094
+  },
+  "nodes": [
+    65469902,
+    8867187962,
+    6838809229,
+    4913451989,
+    285858863,
+    285858865,
+    285858868,
+    285858869,
+    4913451990,
+    285858871,
+    285823686,
+    6838809230,
+    285823687,
+    4913451971,
+    3642912702,
+    4168067341
+  ],
+  "geometry": [
+    { "lat": 37.2835261, "lon": -121.8328783 },
+    { "lat": 37.2834503, "lon": -121.8328093 },
+    { "lat": 37.2834006, "lon": -121.8327639 },
+    { "lat": 37.2833277, "lon": -121.8327121 },
+    { "lat": 37.2831585, "lon": -121.8326122 },
+    { "lat": 37.2829558, "lon": -121.8325424 },
+    { "lat": 37.2828277, "lon": -121.8325143 },
+    { "lat": 37.2824756, "lon": -121.8325196 },
+    { "lat": 37.2822910, "lon": -121.8325069 },
+    { "lat": 37.2820829, "lon": -121.8324485 },
+    { "lat": 37.2816757, "lon": -121.8323001 },
+    { "lat": 37.2815168, "lon": -121.8322573 },
+    { "lat": 37.2812709, "lon": -121.8321911 },
+    { "lat": 37.2812153, "lon": -121.8321794 },
+    { "lat": 37.2810090, "lon": -121.8321359 },
+    { "lat": 37.2807371, "lon": -121.8321094 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Seven Trees Boulevard"
+  }
+},
+{
+  "type": "way",
+  "id": 394448405,
+  "bounds": {
+    "minlat": 37.2805102,
+    "minlon": -121.8365605,
+    "maxlat": 37.2839560,
+    "maxlon": -121.8342144
+  },
+  "nodes": [
+    370490273,
+    6122953128,
+    370490276,
+    370490277,
+    370490278,
+    370490279,
+    11262399658,
+    11262399661,
+    11262399657,
+    11262399656,
+    370490283,
+    11262399660,
+    370490343,
+    11262388734,
+    370490344,
+    370490345,
+    11262388735,
+    11262399659,
+    370490346,
+    370490347,
+    2915291818
+  ],
+  "geometry": [
+    { "lat": 37.2839560, "lon": -121.8342153 },
+    { "lat": 37.2838772, "lon": -121.8342144 },
+    { "lat": 37.2836397, "lon": -121.8342223 },
+    { "lat": 37.2834120, "lon": -121.8342544 },
+    { "lat": 37.2831788, "lon": -121.8342927 },
+    { "lat": 37.2830067, "lon": -121.8343395 },
+    { "lat": 37.2827971, "lon": -121.8344063 },
+    { "lat": 37.2826160, "lon": -121.8344742 },
+    { "lat": 37.2824189, "lon": -121.8345689 },
+    { "lat": 37.2822436, "lon": -121.8346639 },
+    { "lat": 37.2820604, "lon": -121.8347806 },
+    { "lat": 37.2819172, "lon": -121.8348824 },
+    { "lat": 37.2817730, "lon": -121.8349935 },
+    { "lat": 37.2815978, "lon": -121.8351443 },
+    { "lat": 37.2814450, "lon": -121.8352871 },
+    { "lat": 37.2812815, "lon": -121.8354603 },
+    { "lat": 37.2811467, "lon": -121.8356227 },
+    { "lat": 37.2810014, "lon": -121.8358159 },
+    { "lat": 37.2808753, "lon": -121.8359957 },
+    { "lat": 37.2807183, "lon": -121.8362407 },
+    { "lat": 37.2805102, "lon": -121.8365605 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 394448406,
+  "bounds": {
+    "minlat": 37.2839560,
+    "minlon": -121.8342230,
+    "maxlat": 37.2842794,
+    "maxlon": -121.8342153
+  },
+  "nodes": [
+    1105792623,
+    9540059831,
+    6122953145,
+    370490273
+  ],
+  "geometry": [
+    { "lat": 37.2842794, "lon": -121.8342230 },
+    { "lat": 37.2840781, "lon": -121.8342169 },
+    { "lat": 37.2840607, "lon": -121.8342164 },
+    { "lat": 37.2839560, "lon": -121.8342153 }
+  ],
+  "tags": {
+    "change:lanes": "no|not_left|yes|yes",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "turn:lanes": "reverse;left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 394448407,
+  "bounds": {
+    "minlat": 37.2836402,
+    "minlon": -121.8340262,
+    "maxlat": 37.2839673,
+    "maxlon": -121.8340223
+  },
+  "nodes": [
+    285861147,
+    9540059833,
+    6122953129,
+    65450313
+  ],
+  "geometry": [
+    { "lat": 37.2836402, "lon": -121.8340262 },
+    { "lat": 37.2838636, "lon": -121.8340226 },
+    { "lat": 37.2838825, "lon": -121.8340223 },
+    { "lat": 37.2839673, "lon": -121.8340226 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "turn:lanes": "reverse;left|through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 394448408,
+  "bounds": {
+    "minlat": 37.2847431,
+    "minlon": -121.8342614,
+    "maxlat": 37.2857155,
+    "maxlon": -121.8342347
+  },
+  "nodes": [
+    4104740924,
+    370490275,
+    10197466631
+  ],
+  "geometry": [
+    { "lat": 37.2857155, "lon": -121.8342614 },
+    { "lat": 37.2850998, "lon": -121.8342448 },
+    { "lat": 37.2847431, "lon": -121.8342347 }
+  ],
+  "tags": {
+    "change:lanes": "no|not_left|yes|yes",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "turn:lanes": "reverse;left|||"
+  }
+},
+{
+  "type": "way",
+  "id": 408582744,
+  "bounds": {
+    "minlat": 37.2857155,
+    "minlon": -121.8342622,
+    "maxlat": 37.2858600,
+    "maxlon": -121.8342614
+  },
+  "nodes": [
+    3974589638,
+    4104740924
+  ],
+  "geometry": [
+    { "lat": 37.2858600, "lon": -121.8342622 },
+    { "lat": 37.2857155, "lon": -121.8342614 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 415862655,
+  "bounds": {
+    "minlat": 37.2804227,
+    "minlon": -121.8321094,
+    "maxlat": 37.2807371,
+    "maxlon": -121.8320970
+  },
+  "nodes": [
+    4168067341,
+    4913449759,
+    5285206773,
+    65469904
+  ],
+  "geometry": [
+    { "lat": 37.2807371, "lon": -121.8321094 },
+    { "lat": 37.2806309, "lon": -121.8321036 },
+    { "lat": 37.2804863, "lon": -121.8321005 },
+    { "lat": 37.2804227, "lon": -121.8320970 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Seven Trees Boulevard",
+    "placement:forward": "left_of:1",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 416157555,
+  "bounds": {
+    "minlat": 37.2839381,
+    "minlon": -121.8358840,
+    "maxlat": 37.2839473,
+    "maxlon": -121.8346682
+  },
+  "nodes": [
+    65469900,
+    5864274753,
+    7241295611,
+    8333065904,
+    4169869989
+  ],
+  "geometry": [
+    { "lat": 37.2839381, "lon": -121.8358840 },
+    { "lat": 37.2839428, "lon": -121.8357931 },
+    { "lat": 37.2839445, "lon": -121.8349675 },
+    { "lat": 37.2839467, "lon": -121.8347964 },
+    { "lat": 37.2839473, "lon": -121.8346682 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Seven Trees Boulevard",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Seven Trees",
+    "tiger:name_type": "Blvd"
+  }
+},
+{
+  "type": "way",
+  "id": 517501009,
+  "bounds": {
+    "minlat": 37.2857417,
+    "minlon": -121.8340798,
+    "maxlat": 37.2862776,
+    "maxlon": -121.8340664
+  },
+  "nodes": [
+    3112012462,
+    5049978041,
+    9022795056
+  ],
+  "geometry": [
+    { "lat": 37.2857417, "lon": -121.8340664 },
+    { "lat": 37.2859576, "lon": -121.8340714 },
+    { "lat": 37.2862776, "lon": -121.8340798 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:2",
+    "ref": "CR G21",
+    "sidewalk": "no",
+    "tiger:county": "Santa Clara, CA",
+    "turn:lanes": "|||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 517501013,
+  "bounds": {
+    "minlat": 37.2839673,
+    "minlon": -121.8340468,
+    "maxlat": 37.2849373,
+    "maxlon": -121.8340226
+  },
+  "nodes": [
+    65450313,
+    6122953146,
+    6739113496,
+    9540059810
+  ],
+  "geometry": [
+    { "lat": 37.2839673, "lon": -121.8340226 },
+    { "lat": 37.2840869, "lon": -121.8340284 },
+    { "lat": 37.2843949, "lon": -121.8340347 },
+    { "lat": 37.2849373, "lon": -121.8340468 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA"
+  }
+},
+{
+  "type": "way",
+  "id": 517501141,
+  "bounds": {
+    "minlat": 37.2839560,
+    "minlon": -121.8342153,
+    "maxlat": 37.2839673,
+    "maxlon": -121.8340226
+  },
+  "nodes": [
+    370490273,
+    65450313
+  ],
+  "geometry": [
+    { "lat": 37.2839560, "lon": -121.8342153 },
+    { "lat": 37.2839673, "lon": -121.8340226 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Seven Trees",
+    "tiger:name_type": "Blvd"
+  }
+},
+{
+  "type": "way",
+  "id": 517501142,
+  "bounds": {
+    "minlat": 37.2839106,
+    "minlon": -121.8340226,
+    "maxlat": 37.2839742,
+    "maxlon": -121.8336049
+  },
+  "nodes": [
+    65450313,
+    6122953151,
+    9540059832,
+    8867187967,
+    285823671
+  ],
+  "geometry": [
+    { "lat": 37.2839673, "lon": -121.8340226 },
+    { "lat": 37.2839742, "lon": -121.8339050 },
+    { "lat": 37.2839728, "lon": -121.8338864 },
+    { "lat": 37.2839490, "lon": -121.8337652 },
+    { "lat": 37.2839106, "lon": -121.8336049 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "lanes:forward": "1",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Seven Trees",
+    "tiger:name_type": "Blvd",
+    "turn:lanes:backward": "left||right"
+  }
+},
+{
+  "type": "way",
+  "id": 534815335,
+  "bounds": {
+    "minlat": 37.2839477,
+    "minlon": -121.8345496,
+    "maxlat": 37.2839560,
+    "maxlon": -121.8342153
+  },
+  "nodes": [
+    1105792758,
+    9540059830,
+    6122953138,
+    370490273
+  ],
+  "geometry": [
+    { "lat": 37.2839477, "lon": -121.8345496 },
+    { "lat": 37.2839484, "lon": -121.8343648 },
+    { "lat": 37.2839485, "lon": -121.8343431 },
+    { "lat": 37.2839560, "lon": -121.8342153 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Seven Trees",
+    "tiger:name_type": "Blvd",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 534815336,
+  "bounds": {
+    "minlat": 37.2838794,
+    "minlon": -121.8336049,
+    "maxlat": 37.2839106,
+    "maxlon": -121.8335073
+  },
+  "nodes": [
+    285823671,
+    5049977881
+  ],
+  "geometry": [
+    { "lat": 37.2839106, "lon": -121.8336049 },
+    { "lat": 37.2838794, "lon": -121.8335073 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "lanes:forward": "1",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate",
+    "turn:lanes:backward": "left||right"
+  }
+},
+{
+  "type": "way",
+  "id": 777932146,
+  "bounds": {
+    "minlat": 37.2844699,
+    "minlon": -121.8324758,
+    "maxlat": 37.2852058,
+    "maxlon": -121.8314947
+  },
+  "nodes": [
+    7260190541,
+    9763302383,
+    4913446342,
+    1105792618,
+    4913446340,
+    4913446341,
+    6122567838,
+    65463737
+  ],
+  "geometry": [
+    { "lat": 37.2852058, "lon": -121.8314947 },
+    { "lat": 37.2849243, "lon": -121.8319983 },
+    { "lat": 37.2847630, "lon": -121.8322867 },
+    { "lat": 37.2846898, "lon": -121.8323777 },
+    { "lat": 37.2846182, "lon": -121.8324385 },
+    { "lat": 37.2845524, "lon": -121.8324718 },
+    { "lat": 37.2845185, "lon": -121.8324758 },
+    { "lat": 37.2844699, "lon": -121.8324734 }
+  ],
+  "tags": {
+    "alt_name": "Los Arboles Avenue",
+    "highway": "residential",
+    "name": "Los Arboles Street",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Los Arboles",
+    "tiger:name_type": "Ave"
+  }
+},
+{
+  "type": "way",
+  "id": 879153047,
+  "bounds": {
+    "minlat": 37.2842794,
+    "minlon": -121.8342245,
+    "maxlat": 37.2843859,
+    "maxlon": -121.8342230
+  },
+  "nodes": [
+    8178710515,
+    1105792623
+  ],
+  "geometry": [
+    { "lat": 37.2843859, "lon": -121.8342245 },
+    { "lat": 37.2842794, "lon": -121.8342230 }
+  ],
+  "tags": {
+    "change:lanes": "no|not_left|yes|not_right|no",
+    "cycleway": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "5",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "turn:lanes": "reverse;left|through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 958331027,
+  "bounds": {
+    "minlat": 37.2835261,
+    "minlon": -121.8335073,
+    "maxlat": 37.2838794,
+    "maxlon": -121.8328783
+  },
+  "nodes": [
+    5049977881,
+    285823672,
+    4913449760,
+    285823673,
+    4913446323,
+    4913449762,
+    65469902
+  ],
+  "geometry": [
+    { "lat": 37.2838794, "lon": -121.8335073 },
+    { "lat": 37.2838567, "lon": -121.8334395 },
+    { "lat": 37.2838103, "lon": -121.8333214 },
+    { "lat": 37.2837670, "lon": -121.8332319 },
+    { "lat": 37.2837417, "lon": -121.8331905 },
+    { "lat": 37.2836666, "lon": -121.8330634 },
+    { "lat": 37.2835261, "lon": -121.8328783 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Seven Trees Boulevard",
+    "sidewalk": "separate"
+  }
+},
+{
+  "type": "way",
+  "id": 958672887,
+  "bounds": {
+    "minlat": 37.2835103,
+    "minlon": -121.8340392,
+    "maxlat": 37.2836402,
+    "maxlon": -121.8340262
+  },
+  "nodes": [
+    8870326599,
+    8178710514,
+    285861147
+  ],
+  "geometry": [
+    { "lat": 37.2835103, "lon": -121.8340392 },
+    { "lat": 37.2835921, "lon": -121.8340275 },
+    { "lat": 37.2836402, "lon": -121.8340262 }
+  ],
+  "tags": {
+    "cycleway": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "turn:lanes": "reverse;left|||"
+  }
+},
+{
+  "type": "way",
+  "id": 974991816,
+  "bounds": {
+    "minlat": 37.2862776,
+    "minlon": -121.8340893,
+    "maxlat": 37.2866413,
+    "maxlon": -121.8340798
+  },
+  "nodes": [
+    9022795056,
+    5049978040
+  ],
+  "geometry": [
+    { "lat": 37.2862776, "lon": -121.8340798 },
+    { "lat": 37.2866413, "lon": -121.8340893 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:2",
+    "ref": "CR G21",
+    "sidewalk": "no",
+    "tiger:county": "Santa Clara, CA"
+  }
+},
+{
+  "type": "way",
+  "id": 1035511826,
+  "bounds": {
+    "minlat": 37.2849373,
+    "minlon": -121.8340508,
+    "maxlat": 37.2851152,
+    "maxlon": -121.8340468
+  },
+  "nodes": [
+    9540059810,
+    3974566913
+  ],
+  "geometry": [
+    { "lat": 37.2849373, "lon": -121.8340468 },
+    { "lat": 37.2851152, "lon": -121.8340508 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "sidewalk": "separate",
+    "tiger:county": "Santa Clara, CA",
+    "turn:lanes": "none|none|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 1035511832,
+  "bounds": {
+    "minlat": 37.2851152,
+    "minlon": -121.8340664,
+    "maxlat": 37.2857417,
+    "maxlon": -121.8340508
+  },
+  "nodes": [
+    3974566913,
+    3112012462
+  ],
+  "geometry": [
+    { "lat": 37.2851152, "lon": -121.8340508 },
+    { "lat": 37.2857417, "lon": -121.8340664 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "sidewalk": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1114953341,
+  "bounds": {
+    "minlat": 37.2843859,
+    "minlon": -121.8342347,
+    "maxlat": 37.2847431,
+    "maxlon": -121.8342245
+  },
+  "nodes": [
+    10197466631,
+    8178710515
+  ],
+  "geometry": [
+    { "lat": 37.2847431, "lon": -121.8342347 },
+    { "lat": 37.2843859, "lon": -121.8342245 }
+  ],
+  "tags": {
+    "change:lanes": "no|not_left|yes|yes",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:3",
+    "ref": "CR G21",
+    "turn:lanes": "reverse;left|||"
+  }
+},
+{
+  "type": "way",
+  "id": 1215548888,
+  "bounds": {
+    "minlat": 37.2822551,
+    "minlon": -121.8344460,
+    "maxlat": 37.2835103,
+    "maxlon": -121.8340392
+  },
+  "nodes": [
+    11262399662,
+    11262399663,
+    11262399664,
+    370490207,
+    11262399665,
+    65386794,
+    8870326599
+  ],
+  "geometry": [
+    { "lat": 37.2822551, "lon": -121.8344460 },
+    { "lat": 37.2824388, "lon": -121.8343456 },
+    { "lat": 37.2826232, "lon": -121.8342664 },
+    { "lat": 37.2828237, "lon": -121.8341926 },
+    { "lat": 37.2829998, "lon": -121.8341371 },
+    { "lat": 37.2832153, "lon": -121.8340883 },
+    { "lat": 37.2835103, "lon": -121.8340392 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "tiger:county": "Santa Clara, CA"
+  }
+},
+{
+  "type": "way",
+  "id": 1215548889,
+  "bounds": {
+    "minlat": 37.2821254,
+    "minlon": -121.8345199,
+    "maxlat": 37.2822551,
+    "maxlon": -121.8344460
+  },
+  "nodes": [
+    258974641,
+    11262399662
+  ],
+  "geometry": [
+    { "lat": 37.2821254, "lon": -121.8345199 },
+    { "lat": 37.2822551, "lon": -121.8344460 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "tiger:county": "Santa Clara, CA",
+    "turn:lanes": "|||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 8930617,
+  "bounds": {
+    "minlat": 37.2891013,
+    "minlon": -121.8339308,
+    "maxlat": 37.2910907,
+    "maxlon": -121.8308238
+  },
+  "nodes": [
+    65438748,
+    6122566331,
+    6122566332,
+    1105792756,
+    65438750,
+    65438752,
+    65422618,
+    65438755,
+    65438757,
+    65438763,
+    65438769,
+    5861498162,
+    65438771
+  ],
+  "geometry": [
+    { "lat": 37.2891013, "lon": -121.8339308 },
+    { "lat": 37.2891145, "lon": -121.8338313 },
+    { "lat": 37.2891373, "lon": -121.8337150 },
+    { "lat": 37.2891740, "lon": -121.8336139 },
+    { "lat": 37.2893628, "lon": -121.8333358 },
+    { "lat": 37.2894180, "lon": -121.8332554 },
+    { "lat": 37.2897875, "lon": -121.8327169 },
+    { "lat": 37.2901943, "lon": -121.8321202 },
+    { "lat": 37.2904118, "lon": -121.8318071 },
+    { "lat": 37.2906006, "lon": -121.8315319 },
+    { "lat": 37.2908646, "lon": -121.8311471 },
+    { "lat": 37.2910073, "lon": -121.8309378 },
+    { "lat": 37.2910907, "lon": -121.8308238 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Carpentier Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Carpentier",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8935784,
+  "bounds": {
+    "minlat": 37.2869442,
+    "minlon": -121.8338912,
+    "maxlat": 37.2897171,
+    "maxlon": -121.8295397
+  },
+  "nodes": [
+    65463763,
+    6122566321,
+    6122566320,
+    65463724,
+    6122566319,
+    285825725,
+    6122566318,
+    65475126,
+    65475128,
+    65475134,
+    65475136,
+    65475138,
+    65475140,
+    65468517,
+    65463935,
+    5861498157,
+    65475144
+  ],
+  "geometry": [
+    { "lat": 37.2870279, "lon": -121.8338912 },
+    { "lat": 37.2869958, "lon": -121.8338663 },
+    { "lat": 37.2869638, "lon": -121.8338194 },
+    { "lat": 37.2869442, "lon": -121.8337510 },
+    { "lat": 37.2869524, "lon": -121.8336737 },
+    { "lat": 37.2869727, "lon": -121.8335880 },
+    { "lat": 37.2870164, "lon": -121.8334794 },
+    { "lat": 37.2873972, "lon": -121.8329488 },
+    { "lat": 37.2877867, "lon": -121.8323852 },
+    { "lat": 37.2882063, "lon": -121.8317406 },
+    { "lat": 37.2883213, "lon": -121.8316271 },
+    { "lat": 37.2885840, "lon": -121.8312167 },
+    { "lat": 37.2886822, "lon": -121.8310797 },
+    { "lat": 37.2891031, "lon": -121.8304698 },
+    { "lat": 37.2894654, "lon": -121.8299568 },
+    { "lat": 37.2896486, "lon": -121.8296658 },
+    { "lat": 37.2897171, "lon": -121.8295397 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Cedro Street",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Cedro",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8938048,
+  "bounds": {
+    "minlat": 37.2862819,
+    "minlon": -121.8408965,
+    "maxlat": 37.2886672,
+    "maxlon": -121.8345094
+  },
+  "nodes": [
+    65494795,
+    65494796,
+    65494799,
+    65494802,
+    65494804,
+    7257543901,
+    7257543902,
+    7257543903,
+    65435250,
+    370488339
+  ],
+  "geometry": [
+    { "lat": 37.2862819, "lon": -121.8408965 },
+    { "lat": 37.2866847, "lon": -121.8399630 },
+    { "lat": 37.2870939, "lon": -121.8390113 },
+    { "lat": 37.2875032, "lon": -121.8380767 },
+    { "lat": 37.2882769, "lon": -121.8363182 },
+    { "lat": 37.2885581, "lon": -121.8356700 },
+    { "lat": 37.2886314, "lon": -121.8354445 },
+    { "lat": 37.2886580, "lon": -121.8352250 },
+    { "lat": 37.2886576, "lon": -121.8349954 },
+    { "lat": 37.2886672, "lon": -121.8345094 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Singleton Road",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Singleton",
+    "tiger:name_type": "Rd",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8941561,
+  "bounds": {
+    "minlat": 37.2809982,
+    "minlon": -121.8315386,
+    "maxlat": 37.2810076,
+    "maxlon": -121.8288638
+  },
+  "nodes": [
+    65515971,
+    5861498160,
+    65515973,
+    65515976,
+    5861498164,
+    65515978
+  ],
+  "geometry": [
+    { "lat": 37.2809982, "lon": -121.8315386 },
+    { "lat": 37.2810050, "lon": -121.8314496 },
+    { "lat": 37.2810068, "lon": -121.8306481 },
+    { "lat": 37.2810076, "lon": -121.8297340 },
+    { "lat": 37.2810059, "lon": -121.8289561 },
+    { "lat": 37.2810054, "lon": -121.8288638 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Rio Chico Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Rio Chico",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8941978,
+  "bounds": {
+    "minlat": 37.2834171,
+    "minlon": -121.8389302,
+    "maxlat": 37.2851191,
+    "maxlon": -121.8344781
+  },
+  "nodes": [
+    65518280,
+    65518283,
+    65518284,
+    65518287,
+    65488482,
+    8869016143,
+    65518290,
+    65518294
+  ],
+  "geometry": [
+    { "lat": 37.2834171, "lon": -121.8389302 },
+    { "lat": 37.2838292, "lon": -121.8379912 },
+    { "lat": 37.2842362, "lon": -121.8370632 },
+    { "lat": 37.2846435, "lon": -121.8361334 },
+    { "lat": 37.2850411, "lon": -121.8352187 },
+    { "lat": 37.2850995, "lon": -121.8350744 },
+    { "lat": 37.2851164, "lon": -121.8349658 },
+    { "lat": 37.2851191, "lon": -121.8344781 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Sylvandale Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Sylvandale",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8947127,
+  "bounds": {
+    "minlat": 37.2851164,
+    "minlon": -121.8349954,
+    "maxlat": 37.2886576,
+    "maxlon": -121.8349658
+  },
+  "nodes": [
+    65518290,
+    65435250
+  ],
+  "geometry": [
+    { "lat": 37.2851164, "lon": -121.8349658 },
+    { "lat": 37.2886576, "lon": -121.8349954 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Potts Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Potts",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8948332,
+  "bounds": {
+    "minlat": 37.2823929,
+    "minlon": -121.8328783,
+    "maxlat": 37.2836964,
+    "maxlon": -121.8235305
+  },
+  "nodes": [
+    65469902,
+    5861498145,
+    6122953122,
+    6122953123,
+    285822225,
+    285822227,
+    285822229,
+    5861498167,
+    65554751,
+    5861498169,
+    5936096509,
+    5936096516,
+    6122952604,
+    65554755,
+    5861498166,
+    65495231,
+    1097706647,
+    65470587,
+    8867186881,
+    65554759,
+    5861498285,
+    65500866
+  ],
+  "geometry": [
+    { "lat": 37.2835261, "lon": -121.8328783 },
+    { "lat": 37.2835901, "lon": -121.8327838 },
+    { "lat": 37.2836045, "lon": -121.8327647 },
+    { "lat": 37.2836457, "lon": -121.8327042 },
+    { "lat": 37.2836794, "lon": -121.8326274 },
+    { "lat": 37.2836964, "lon": -121.8325260 },
+    { "lat": 37.2836924, "lon": -121.8324370 },
+    { "lat": 37.2835205, "lon": -121.8316959 },
+    { "lat": 37.2834969, "lon": -121.8316014 },
+    { "lat": 37.2834725, "lon": -121.8315091 },
+    { "lat": 37.2833538, "lon": -121.8309964 },
+    { "lat": 37.2831801, "lon": -121.8302467 },
+    { "lat": 37.2831300, "lon": -121.8300300 },
+    { "lat": 37.2828518, "lon": -121.8288293 },
+    { "lat": 37.2828307, "lon": -121.8287229 },
+    { "lat": 37.2826207, "lon": -121.8278834 },
+    { "lat": 37.2825411, "lon": -121.8274432 },
+    { "lat": 37.2825526, "lon": -121.8272171 },
+    { "lat": 37.2825033, "lon": -121.8261293 },
+    { "lat": 37.2824246, "lon": -121.8243932 },
+    { "lat": 37.2823942, "lon": -121.8236425 },
+    { "lat": 37.2823929, "lon": -121.8235305 }
+  ],
+  "tags": {
+    "highway": "unclassified",
+    "name": "El Cajon Drive",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "El Cajon",
+    "tiger:name_type": "Dr"
+  }
+},
+{
+  "type": "way",
+  "id": 8969044,
+  "bounds": {
+    "minlat": 37.2852058,
+    "minlon": -121.8314947,
+    "maxlat": 37.2860587,
+    "maxlon": -121.8298989
+  },
+  "nodes": [
+    65633705,
+    8870324926,
+    7678064080,
+    7678064077,
+    6122566352,
+    6122567847,
+    3112012469,
+    7260190541
+  ],
+  "geometry": [
+    { "lat": 37.2860587, "lon": -121.8298989 },
+    { "lat": 37.2860432, "lon": -121.8299806 },
+    { "lat": 37.2858670, "lon": -121.8303012 },
+    { "lat": 37.2855360, "lon": -121.8309037 },
+    { "lat": 37.2854425, "lon": -121.8310739 },
+    { "lat": 37.2853559, "lon": -121.8312288 },
+    { "lat": 37.2852139, "lon": -121.8314790 },
+    { "lat": 37.2852058, "lon": -121.8314947 }
+  ],
+  "tags": {
+    "alt_name": "Los Arboles Avenue",
+    "highway": "residential",
+    "name": "Los Arboles Street",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Los Arboles",
+    "tiger:name_type": "Ave"
+  }
+},
+{
+  "type": "way",
+  "id": 95347452,
+  "bounds": {
+    "minlat": 37.2831784,
+    "minlon": -121.8338356,
+    "maxlat": 37.2853912,
+    "maxlon": -121.8270904
+  },
+  "nodes": [
+    65463729,
+    3112012454,
+    9540059820,
+    6122567756,
+    3112012455,
+    6122567755,
+    5283008925,
+    5280298589,
+    65463733,
+    6122567747,
+    4913446337,
+    6122567751,
+    6122567750,
+    4913446325,
+    6122567753,
+    4913446326,
+    4913446328,
+    6122567754,
+    6122567839,
+    65463737,
+    4913446339,
+    4913446338,
+    5861498172,
+    65463739,
+    5861498174,
+    65456173,
+    65463741,
+    65463743,
+    5861498178,
+    65463747
+  ],
+  "geometry": [
+    { "lat": 37.2853912, "lon": -121.8337276 },
+    { "lat": 37.2853207, "lon": -121.8337088 },
+    { "lat": 37.2852804, "lon": -121.8337234 },
+    { "lat": 37.2850630, "lon": -121.8338021 },
+    { "lat": 37.2849695, "lon": -121.8338340 },
+    { "lat": 37.2848798, "lon": -121.8338356 },
+    { "lat": 37.2848395, "lon": -121.8338321 },
+    { "lat": 37.2847620, "lon": -121.8337854 },
+    { "lat": 37.2847328, "lon": -121.8337369 },
+    { "lat": 37.2847010, "lon": -121.8336206 },
+    { "lat": 37.2846817, "lon": -121.8335333 },
+    { "lat": 37.2846317, "lon": -121.8333214 },
+    { "lat": 37.2846160, "lon": -121.8332550 },
+    { "lat": 37.2845876, "lon": -121.8331348 },
+    { "lat": 37.2845550, "lon": -121.8330031 },
+    { "lat": 37.2845388, "lon": -121.8329358 },
+    { "lat": 37.2844918, "lon": -121.8327449 },
+    { "lat": 37.2844676, "lon": -121.8326372 },
+    { "lat": 37.2844690, "lon": -121.8325663 },
+    { "lat": 37.2844699, "lon": -121.8324734 },
+    { "lat": 37.2844302, "lon": -121.8323983 },
+    { "lat": 37.2843781, "lon": -121.8322271 },
+    { "lat": 37.2841953, "lon": -121.8314240 },
+    { "lat": 37.2841718, "lon": -121.8313245 },
+    { "lat": 37.2841509, "lon": -121.8312401 },
+    { "lat": 37.2839268, "lon": -121.8302451 },
+    { "lat": 37.2836558, "lon": -121.8291106 },
+    { "lat": 37.2834152, "lon": -121.8280332 },
+    { "lat": 37.2832076, "lon": -121.8271820 },
+    { "lat": 37.2831784, "lon": -121.8270904 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Cas Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Cas",
+    "tiger:name_type": "Dr"
+  }
+},
+{
+  "type": "way",
+  "id": 653288809,
+  "bounds": {
+    "minlat": 37.2849486,
+    "minlon": -121.8338684,
+    "maxlat": 37.2871133,
+    "maxlon": -121.8315946
+  },
+  "nodes": [
+    6122567595,
+    6122567596,
+    6122567597,
+    6122567598,
+    6122567599,
+    6122567600,
+    6122567601,
+    6122567602,
+    6122567603,
+    6122567604,
+    6122567605,
+    6122567722,
+    6122567606,
+    6122567607,
+    6122567608,
+    6122567609,
+    6122567610,
+    6122567611,
+    6122567723,
+    6122567612,
+    6122567613,
+    6122567614,
+    6122567615,
+    6122567616,
+    6122567617,
+    6122567618,
+    6122567619,
+    6122567620,
+    6122567621,
+    6122567622,
+    6122567678,
+    6122567677,
+    6122567807,
+    6122567806,
+    6122567623,
+    6122567624,
+    6122567625,
+    6122566293,
+    6122566376,
+    6122566370,
+    7699826609,
+    8609401330,
+    8609401329,
+    6122567595
+  ],
+  "geometry": [
+    { "lat": 37.2871133, "lon": -121.8332193 },
+    { "lat": 37.2869574, "lon": -121.8334481 },
+    { "lat": 37.2869312, "lon": -121.8335054 },
+    { "lat": 37.2869009, "lon": -121.8335922 },
+    { "lat": 37.2868914, "lon": -121.8336380 },
+    { "lat": 37.2868830, "lon": -121.8337063 },
+    { "lat": 37.2868323, "lon": -121.8337211 },
+    { "lat": 37.2868051, "lon": -121.8337382 },
+    { "lat": 37.2867716, "lon": -121.8337737 },
+    { "lat": 37.2867240, "lon": -121.8338256 },
+    { "lat": 37.2866958, "lon": -121.8338473 },
+    { "lat": 37.2866838, "lon": -121.8338528 },
+    { "lat": 37.2866654, "lon": -121.8338612 },
+    { "lat": 37.2866372, "lon": -121.8338684 },
+    { "lat": 37.2866194, "lon": -121.8338677 },
+    { "lat": 37.2866073, "lon": -121.8338625 },
+    { "lat": 37.2865603, "lon": -121.8338007 },
+    { "lat": 37.2865503, "lon": -121.8337961 },
+    { "lat": 37.2862304, "lon": -121.8337880 },
+    { "lat": 37.2858846, "lon": -121.8337794 },
+    { "lat": 37.2858402, "lon": -121.8338501 },
+    { "lat": 37.2856284, "lon": -121.8338464 },
+    { "lat": 37.2856150, "lon": -121.8338389 },
+    { "lat": 37.2856054, "lon": -121.8338259 },
+    { "lat": 37.2855973, "lon": -121.8337849 },
+    { "lat": 37.2854936, "lon": -121.8336730 },
+    { "lat": 37.2854597, "lon": -121.8336737 },
+    { "lat": 37.2853931, "lon": -121.8336284 },
+    { "lat": 37.2852826, "lon": -121.8331468 },
+    { "lat": 37.2853898, "lon": -121.8331083 },
+    { "lat": 37.2853833, "lon": -121.8330784 },
+    { "lat": 37.2853689, "lon": -121.8330111 },
+    { "lat": 37.2853922, "lon": -121.8330034 },
+    { "lat": 37.2853859, "lon": -121.8329723 },
+    { "lat": 37.2852766, "lon": -121.8325003 },
+    { "lat": 37.2850560, "lon": -121.8325836 },
+    { "lat": 37.2849486, "lon": -121.8321182 },
+    { "lat": 37.2852406, "lon": -121.8315946 },
+    { "lat": 37.2858760, "lon": -121.8321455 },
+    { "lat": 37.2865089, "lon": -121.8326942 },
+    { "lat": 37.2866230, "lon": -121.8327931 },
+    { "lat": 37.2866546, "lon": -121.8328205 },
+    { "lat": 37.2868854, "lon": -121.8330223 },
+    { "lat": 37.2871133, "lon": -121.8332193 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Solari Park"
+  }
+},
+{
+  "type": "way",
+  "id": 653288818,
+  "bounds": {
+    "minlat": 37.2855350,
+    "minlon": -121.8338684,
+    "maxlat": 37.2870118,
+    "maxlon": -121.8323222
+  },
+  "nodes": [
+    6122567699,
+    6122567710,
+    6122567711,
+    6122567712,
+    6122567713,
+    6122567714,
+    6122567715,
+    6122567716,
+    6122567717,
+    6122567718,
+    6122567719,
+    6122567720,
+    6122567721,
+    6122567722,
+    6122567606,
+    6122567607,
+    6122567608,
+    6122567609,
+    6122567610,
+    6122567611,
+    6122567723,
+    6122567703,
+    8870327444,
+    8870327443,
+    8870327442,
+    8870327441,
+    8870327440,
+    8870327439,
+    8870327445,
+    6122567699
+  ],
+  "geometry": [
+    { "lat": 37.2856482, "lon": -121.8330718 },
+    { "lat": 37.2856436, "lon": -121.8328489 },
+    { "lat": 37.2857332, "lon": -121.8324420 },
+    { "lat": 37.2855629, "lon": -121.8324963 },
+    { "lat": 37.2855350, "lon": -121.8324515 },
+    { "lat": 37.2855369, "lon": -121.8324183 },
+    { "lat": 37.2857842, "lon": -121.8323222 },
+    { "lat": 37.2858937, "lon": -121.8323364 },
+    { "lat": 37.2859881, "lon": -121.8323697 },
+    { "lat": 37.2860777, "lon": -121.8324159 },
+    { "lat": 37.2861504, "lon": -121.8324646 },
+    { "lat": 37.2863401, "lon": -121.8326306 },
+    { "lat": 37.2870118, "lon": -121.8333068 },
+    { "lat": 37.2866838, "lon": -121.8338528 },
+    { "lat": 37.2866654, "lon": -121.8338612 },
+    { "lat": 37.2866372, "lon": -121.8338684 },
+    { "lat": 37.2866194, "lon": -121.8338677 },
+    { "lat": 37.2866073, "lon": -121.8338625 },
+    { "lat": 37.2865603, "lon": -121.8338007 },
+    { "lat": 37.2865503, "lon": -121.8337961 },
+    { "lat": 37.2862304, "lon": -121.8337880 },
+    { "lat": 37.2862208, "lon": -121.8337484 },
+    { "lat": 37.2859809, "lon": -121.8337528 },
+    { "lat": 37.2859936, "lon": -121.8335027 },
+    { "lat": 37.2859328, "lon": -121.8333900 },
+    { "lat": 37.2858762, "lon": -121.8333364 },
+    { "lat": 37.2857802, "lon": -121.8333162 },
+    { "lat": 37.2856938, "lon": -121.8333256 },
+    { "lat": 37.2856451, "lon": -121.8332998 },
+    { "lat": 37.2856482, "lon": -121.8330718 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 653329788,
+  "bounds": {
+    "minlat": 37.2814071,
+    "minlon": -121.8314288,
+    "maxlat": 37.2825647,
+    "maxlon": -121.8303799
+  },
+  "nodes": [
+    6122952828,
+    6122952829,
+    6122952830,
+    6122952831,
+    6122952832,
+    6122952833,
+    6122952834,
+    6122952835,
+    6122952836,
+    6122952837,
+    6122952838,
+    6122952839,
+    6122952840,
+    6122952841,
+    6122952842,
+    6122952843,
+    6122952844,
+    6122952845,
+    6122952846,
+    6122952847,
+    6122952848,
+    6122952849,
+    6122952850,
+    6122952851,
+    6122952852,
+    6122952853,
+    6122952854,
+    6122952855,
+    6122952828
+  ],
+  "geometry": [
+    { "lat": 37.2814648, "lon": -121.8303799 },
+    { "lat": 37.2814420, "lon": -121.8303833 },
+    { "lat": 37.2814232, "lon": -121.8303935 },
+    { "lat": 37.2814124, "lon": -121.8304086 },
+    { "lat": 37.2814071, "lon": -121.8304297 },
+    { "lat": 37.2814077, "lon": -121.8310147 },
+    { "lat": 37.2814144, "lon": -121.8310493 },
+    { "lat": 37.2814252, "lon": -121.8310746 },
+    { "lat": 37.2814453, "lon": -121.8310999 },
+    { "lat": 37.2814729, "lon": -121.8311168 },
+    { "lat": 37.2822252, "lon": -121.8313912 },
+    { "lat": 37.2823140, "lon": -121.8314113 },
+    { "lat": 37.2825168, "lon": -121.8314288 },
+    { "lat": 37.2825362, "lon": -121.8314183 },
+    { "lat": 37.2825459, "lon": -121.8313982 },
+    { "lat": 37.2825494, "lon": -121.8313668 },
+    { "lat": 37.2825647, "lon": -121.8307045 },
+    { "lat": 37.2825598, "lon": -121.8306750 },
+    { "lat": 37.2825510, "lon": -121.8306558 },
+    { "lat": 37.2825390, "lon": -121.8306462 },
+    { "lat": 37.2825200, "lon": -121.8306407 },
+    { "lat": 37.2824572, "lon": -121.8306401 },
+    { "lat": 37.2824283, "lon": -121.8306318 },
+    { "lat": 37.2824016, "lon": -121.8306161 },
+    { "lat": 37.2823819, "lon": -121.8305948 },
+    { "lat": 37.2823765, "lon": -121.8305736 },
+    { "lat": 37.2823742, "lon": -121.8304737 },
+    { "lat": 37.2823737, "lon": -121.8303966 },
+    { "lat": 37.2814648, "lon": -121.8303799 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 688083624,
+  "bounds": {
+    "minlat": 37.2858600,
+    "minlon": -121.8343330,
+    "maxlat": 37.2887614,
+    "maxlon": -121.8342622
+  },
+  "nodes": [
+    10197466630,
+    370490274,
+    3974589638
+  ],
+  "geometry": [
+    { "lat": 37.2887614, "lon": -121.8343330 },
+    { "lat": 37.2886521, "lon": -121.8343312 },
+    { "lat": 37.2858600, "lon": -121.8342622 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 846071900,
+  "bounds": {
+    "minlat": 37.2819015,
+    "minlon": -121.8386444,
+    "maxlat": 37.2846435,
+    "maxlon": -121.8358785
+  },
+  "nodes": [
+    4913446367,
+    4913446345,
+    4913446354,
+    7225820562,
+    8741546856,
+    7130454726,
+    4913446356,
+    4913446343,
+    4913446359,
+    8416872696,
+    5936096518,
+    65679883,
+    4182035438,
+    4182035439,
+    4182035440,
+    5936096526,
+    8498964604,
+    65572847,
+    65469900,
+    8869015001,
+    65679886,
+    8869015000,
+    65518287
+  ],
+  "geometry": [
+    { "lat": 37.2819015, "lon": -121.8386444 },
+    { "lat": 37.2819085, "lon": -121.8386280 },
+    { "lat": 37.2820403, "lon": -121.8383200 },
+    { "lat": 37.2820826, "lon": -121.8382213 },
+    { "lat": 37.2821583, "lon": -121.8380444 },
+    { "lat": 37.2822437, "lon": -121.8378447 },
+    { "lat": 37.2822829, "lon": -121.8377531 },
+    { "lat": 37.2824528, "lon": -121.8373559 },
+    { "lat": 37.2826839, "lon": -121.8368156 },
+    { "lat": 37.2827580, "lon": -121.8366571 },
+    { "lat": 37.2827704, "lon": -121.8366273 },
+    { "lat": 37.2830488, "lon": -121.8360228 },
+    { "lat": 37.2831105, "lon": -121.8359455 },
+    { "lat": 37.2831724, "lon": -121.8359053 },
+    { "lat": 37.2832994, "lon": -121.8358785 },
+    { "lat": 37.2834015, "lon": -121.8358787 },
+    { "lat": 37.2835630, "lon": -121.8358785 },
+    { "lat": 37.2836522, "lon": -121.8358813 },
+    { "lat": 37.2839381, "lon": -121.8358840 },
+    { "lat": 37.2842532, "lon": -121.8358899 },
+    { "lat": 37.2843262, "lon": -121.8359024 },
+    { "lat": 37.2843975, "lon": -121.8359391 },
+    { "lat": 37.2846435, "lon": -121.8361334 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Rancho Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Rancho",
+    "tiger:name_type": "Dr"
+  }
+},
+{
+  "type": "way",
+  "id": 1035511830,
+  "bounds": {
+    "minlat": 37.2866413,
+    "minlon": -121.8341528,
+    "maxlat": 37.2891627,
+    "maxlon": -121.8340893
+  },
+  "nodes": [
+    5049978040,
+    65450323,
+    3112012468
+  ],
+  "geometry": [
+    { "lat": 37.2866413, "lon": -121.8340893 },
+    { "lat": 37.2886474, "lon": -121.8341385 },
+    { "lat": 37.2891627, "lon": -121.8341528 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21",
+    "sidewalk": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8929880,
+  "bounds": {
+    "minlat": 37.2886576,
+    "minlon": -121.8350333,
+    "maxlat": 37.2890988,
+    "maxlon": -121.8349943
+  },
+  "nodes": [
+    65435250,
+    8869017566,
+    65435252
+  ],
+  "geometry": [
+    { "lat": 37.2886576, "lon": -121.8349954 },
+    { "lat": 37.2889727, "lon": -121.8349943 },
+    { "lat": 37.2890988, "lon": -121.8350333 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Potts Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Potts",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8932930,
+  "bounds": {
+    "minlat": 37.2896090,
+    "minlon": -121.8357984,
+    "maxlat": 37.2919893,
+    "maxlon": -121.8352763
+  },
+  "nodes": [
+    65455791,
+    285810189,
+    285810191,
+    65437873,
+    8175268918,
+    65455793,
+    285810192,
+    8175268917,
+    285808258,
+    5864274748,
+    65455799
+  ],
+  "geometry": [
+    { "lat": 37.2919893, "lon": -121.8357984 },
+    { "lat": 37.2915935, "lon": -121.8353706 },
+    { "lat": 37.2914819, "lon": -121.8352956 },
+    { "lat": 37.2913126, "lon": -121.8352763 },
+    { "lat": 37.2908313, "lon": -121.8353735 },
+    { "lat": 37.2904604, "lon": -121.8354162 },
+    { "lat": 37.2900187, "lon": -121.8354631 },
+    { "lat": 37.2899209, "lon": -121.8354520 },
+    { "lat": 37.2898115, "lon": -121.8354159 },
+    { "lat": 37.2896734, "lon": -121.8353299 },
+    { "lat": 37.2896090, "lon": -121.8352827 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Bourgeois Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Bourgeois",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8934077,
+  "bounds": {
+    "minlat": 37.2870279,
+    "minlon": -121.8339442,
+    "maxlat": 37.2891013,
+    "maxlon": -121.8338912
+  },
+  "nodes": [
+    65438748,
+    6122566330,
+    65463756,
+    65463759,
+    65463761,
+    6122566322,
+    65463763
+  ],
+  "geometry": [
+    { "lat": 37.2891013, "lon": -121.8339308 },
+    { "lat": 37.2890416, "lon": -121.8339442 },
+    { "lat": 37.2887437, "lon": -121.8339368 },
+    { "lat": 37.2881312, "lon": -121.8339307 },
+    { "lat": 37.2875252, "lon": -121.8339113 },
+    { "lat": 37.2870879, "lon": -121.8339047 },
+    { "lat": 37.2870279, "lon": -121.8338912 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Cas Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Cas",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8957845,
+  "bounds": {
+    "minlat": 37.2893003,
+    "minlon": -121.8359994,
+    "maxlat": 37.2898586,
+    "maxlon": -121.8347040
+  },
+  "nodes": [
+    65609585,
+    8869017611,
+    65455799,
+    65609589
+  ],
+  "geometry": [
+    { "lat": 37.2893003, "lon": -121.8359994 },
+    { "lat": 37.2893534, "lon": -121.8358658 },
+    { "lat": 37.2896090, "lon": -121.8352827 },
+    { "lat": 37.2898586, "lon": -121.8347040 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Stroud Place",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Stroud",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 394448409,
+  "bounds": {
+    "minlat": 37.2891627,
+    "minlon": -121.8341950,
+    "maxlat": 37.2911474,
+    "maxlon": -121.8341528
+  },
+  "nodes": [
+    3112012468,
+    65450330,
+    6451174831,
+    10197466629
+  ],
+  "geometry": [
+    { "lat": 37.2891627, "lon": -121.8341528 },
+    { "lat": 37.2898403, "lon": -121.8341676 },
+    { "lat": 37.2910908, "lon": -121.8341950 },
+    { "lat": 37.2911474, "lon": -121.8341913 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 688083613,
+  "bounds": {
+    "minlat": 37.2895975,
+    "minlon": -121.8343659,
+    "maxlat": 37.2900899,
+    "maxlon": -121.8343533
+  },
+  "nodes": [
+    4550135999,
+    370488254,
+    4550136004
+  ],
+  "geometry": [
+    { "lat": 37.2900899, "lon": -121.8343659 },
+    { "lat": 37.2898619, "lon": -121.8343601 },
+    { "lat": 37.2895975, "lon": -121.8343533 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 688083630,
+  "bounds": {
+    "minlat": 37.2892252,
+    "minlon": -121.8343533,
+    "maxlat": 37.2895975,
+    "maxlon": -121.8343408
+  },
+  "nodes": [
+    4550136004,
+    6451174850
+  ],
+  "geometry": [
+    { "lat": 37.2895975, "lon": -121.8343533 },
+    { "lat": 37.2892252, "lon": -121.8343408 }
+  ],
+  "tags": {
+    "change": "yes",
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "placement": "middle_of:2",
+    "ref": "CR G21",
+    "turn:lanes": "|||merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 1114953340,
+  "bounds": {
+    "minlat": 37.2887614,
+    "minlon": -121.8343408,
+    "maxlat": 37.2892252,
+    "maxlon": -121.8343330
+  },
+  "nodes": [
+    6451174850,
+    10197466630
+  ],
+  "geometry": [
+    { "lat": 37.2892252, "lon": -121.8343408 },
+    { "lat": 37.2887614, "lon": -121.8343330 }
+  ],
+  "tags": {
+    "expressway": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "50 mph",
+    "maxspeed:advisory": "50 mph",
+    "name": "East Capitol Expressway",
+    "name:etymology": "Capitol Avenue",
+    "name:etymology:wikidata": "Q109419599",
+    "oneway": "yes",
+    "ref": "CR G21"
+  }
+},
+{
+  "type": "way",
+  "id": 8932968,
+  "bounds": {
+    "minlat": 37.2839268,
+    "minlon": -121.8302451,
+    "maxlat": 37.2857922,
+    "maxlon": -121.8272832
+  },
+  "nodes": [
+    65456173,
+    5861498175,
+    8870325170,
+    65456175,
+    5861498150,
+    65456177
+  ],
+  "geometry": [
+    { "lat": 37.2839268, "lon": -121.8302451 },
+    { "lat": 37.2840129, "lon": -121.8302111 },
+    { "lat": 37.2841605, "lon": -121.8301481 },
+    { "lat": 37.2843022, "lon": -121.8299863 },
+    { "lat": 37.2857418, "lon": -121.8273684 },
+    { "lat": 37.2857922, "lon": -121.8272832 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Nerdy Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Nerdy",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8935122,
+  "bounds": {
+    "minlat": 37.2825526,
+    "minlon": -121.8272189,
+    "maxlat": 37.2844750,
+    "maxlon": -121.8249786
+  },
+  "nodes": [
+    65470587,
+    5861498179,
+    1289475432,
+    65463747,
+    1289475431,
+    65470590,
+    65470593,
+    5861498153,
+    65470595
+  ],
+  "geometry": [
+    { "lat": 37.2825526, "lon": -121.8272171 },
+    { "lat": 37.2826364, "lon": -121.8272189 },
+    { "lat": 37.2829187, "lon": -121.8271935 },
+    { "lat": 37.2831784, "lon": -121.8270904 },
+    { "lat": 37.2833624, "lon": -121.8269224 },
+    { "lat": 37.2834861, "lon": -121.8267643 },
+    { "lat": 37.2840377, "lon": -121.8257550 },
+    { "lat": 37.2844013, "lon": -121.8251052 },
+    { "lat": 37.2844750, "lon": -121.8249786 }
+  ],
+  "tags": {
+    "alt_name": "Sebastian Way",
+    "highway": "residential",
+    "name": "Sebasian Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Sebastian",
+    "tiger:name_type": "Way"
+  }
+},
+{
+  "type": "way",
+  "id": 8935897,
+  "bounds": {
+    "minlat": 37.2834152,
+    "minlon": -121.8280332,
+    "maxlat": 37.2846207,
+    "maxlon": -121.8262548
+  },
+  "nodes": [
+    65463743,
+    5861498177,
+    1289475435,
+    8870325168,
+    5861498152,
+    65476006
+  ],
+  "geometry": [
+    { "lat": 37.2834152, "lon": -121.8280332 },
+    { "lat": 37.2834969, "lon": -121.8280064 },
+    { "lat": 37.2836602, "lon": -121.8279223 },
+    { "lat": 37.2837781, "lon": -121.8277931 },
+    { "lat": 37.2845713, "lon": -121.8263505 },
+    { "lat": 37.2846207, "lon": -121.8262548 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Skall Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Skall",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8946951,
+  "bounds": {
+    "minlat": 37.2832269,
+    "minlon": -121.8267643,
+    "maxlat": 37.2834861,
+    "maxlon": -121.8264934
+  },
+  "nodes": [
+    65470590,
+    65543560
+  ],
+  "geometry": [
+    { "lat": 37.2834861, "lon": -121.8267643 },
+    { "lat": 37.2832269, "lon": -121.8264934 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Gilmore Court",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Gilmore",
+    "tiger:name_type": "Ct",
+    "tiger:reviewed": "yes",
+    "tiger:separated": "no",
+    "tiger:source": "tiger_import_dch_v0.6_20070809",
+    "tiger:tlid": "122916041"
+  }
+},
+{
+  "type": "way",
+  "id": 8955578,
+  "bounds": {
+    "minlat": 37.2836558,
+    "minlon": -121.8291106,
+    "maxlat": 37.2852154,
+    "maxlon": -121.8267717
+  },
+  "nodes": [
+    65597957,
+    5861498151,
+    8870325169,
+    65597960,
+    5861498176,
+    65463741
+  ],
+  "geometry": [
+    { "lat": 37.2852154, "lon": -121.8267717 },
+    { "lat": 37.2851645, "lon": -121.8268628 },
+    { "lat": 37.2840724, "lon": -121.8288304 },
+    { "lat": 37.2839363, "lon": -121.8289849 },
+    { "lat": 37.2837496, "lon": -121.8290820 },
+    { "lat": 37.2836558, "lon": -121.8291106 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Mignot Lane",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Mignot",
+    "tiger:name_type": "Ln",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8961660,
+  "bounds": {
+    "minlat": 37.2854995,
+    "minlon": -121.8298989,
+    "maxlat": 37.2860587,
+    "maxlon": -121.8293869
+  },
+  "nodes": [
+    65633705,
+    8870324927,
+    5861498146,
+    65633708
+  ],
+  "geometry": [
+    { "lat": 37.2860587, "lon": -121.8298989 },
+    { "lat": 37.2860223, "lon": -121.8298565 },
+    { "lat": 37.2855661, "lon": -121.8294470 },
+    { "lat": 37.2854995, "lon": -121.8293869 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Richdale Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Richdale",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8965977,
+  "bounds": {
+    "minlat": 37.2832000,
+    "minlon": -121.8257550,
+    "maxlat": 37.2840377,
+    "maxlon": -121.8255141
+  },
+  "nodes": [
+    65470593,
+    8867186880,
+    281145904,
+    281145905,
+    281145906,
+    65659056
+  ],
+  "geometry": [
+    { "lat": 37.2840377, "lon": -121.8257550 },
+    { "lat": 37.2839424, "lon": -121.8256688 },
+    { "lat": 37.2837631, "lon": -121.8255553 },
+    { "lat": 37.2836063, "lon": -121.8255141 },
+    { "lat": 37.2833137, "lon": -121.8255250 },
+    { "lat": 37.2832000, "lon": -121.8255744 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Arden Farms Place",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Arden Farms",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8967177,
+  "bounds": {
+    "minlat": 37.2852933,
+    "minlon": -121.8249954,
+    "maxlat": 37.2858075,
+    "maxlon": -121.8249544
+  },
+  "nodes": [
+    65666290,
+    8837565874,
+    13937653853,
+    65578391
+  ],
+  "geometry": [
+    { "lat": 37.2852933, "lon": -121.8249544 },
+    { "lat": 37.2854356, "lon": -121.8249954 },
+    { "lat": 37.2857295, "lon": -121.8249744 },
+    { "lat": 37.2858075, "lon": -121.8249666 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Trimar Court",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Trimar",
+    "tiger:name_type": "Ct"
+  }
+},
+{
+  "type": "way",
+  "id": 8967180,
+  "bounds": {
+    "minlat": 37.2840377,
+    "minlon": -121.8277881,
+    "maxlat": 37.2863907,
+    "maxlon": -121.8257550
+  },
+  "nodes": [
+    65647750,
+    5861498149,
+    65456177,
+    65597957,
+    65476006,
+    5861498154,
+    65470593
+  ],
+  "geometry": [
+    { "lat": 37.2863907, "lon": -121.8277881 },
+    { "lat": 37.2863238, "lon": -121.8277413 },
+    { "lat": 37.2857922, "lon": -121.8272832 },
+    { "lat": 37.2852154, "lon": -121.8267717 },
+    { "lat": 37.2846207, "lon": -121.8262548 },
+    { "lat": 37.2841097, "lon": -121.8258199 },
+    { "lat": 37.2840377, "lon": -121.8257550 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Dottielyn Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Dottielyn",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 95347422,
+  "bounds": {
+    "minlat": 37.2849403,
+    "minlon": -121.8268412,
+    "maxlat": 37.2866323,
+    "maxlon": -121.8253805
+  },
+  "nodes": [
+    4169855307,
+    65500862,
+    65500863,
+    8870324378
+  ],
+  "geometry": [
+    { "lat": 37.2866323, "lon": -121.8268412 },
+    { "lat": 37.2861380, "lon": -121.8264112 },
+    { "lat": 37.2856658, "lon": -121.8260019 },
+    { "lat": 37.2849403, "lon": -121.8253805 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 416153609,
+  "bounds": {
+    "minlat": 37.2844750,
+    "minlon": -121.8251963,
+    "maxlat": 37.2847252,
+    "maxlon": -121.8249786
+  },
+  "nodes": [
+    4169840313,
+    8870324382,
+    5866127757,
+    65470595
+  ],
+  "geometry": [
+    { "lat": 37.2847252, "lon": -121.8251963 },
+    { "lat": 37.2846515, "lon": -121.8251321 },
+    { "lat": 37.2845519, "lon": -121.8250455 },
+    { "lat": 37.2844750, "lon": -121.8249786 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "placement:forward": "left_of:1",
+    "turn:lanes:forward": "left|",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 1115249372,
+  "bounds": {
+    "minlat": 37.2847252,
+    "minlon": -121.8253805,
+    "maxlat": 37.2849403,
+    "maxlon": -121.8251963
+  },
+  "nodes": [
+    8870324378,
+    4169840313
+  ],
+  "geometry": [
+    { "lat": 37.2849403, "lon": -121.8253805 },
+    { "lat": 37.2847252, "lon": -121.8251963 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 8934082,
+  "bounds": {
+    "minlat": 37.2805258,
+    "minlon": -121.8243836,
+    "maxlat": 37.2805458,
+    "maxlon": -121.8234371
+  },
+  "nodes": [
+    65463808,
+    5285206761,
+    5861498143,
+    65463810
+  ],
+  "geometry": [
+    { "lat": 37.2805458, "lon": -121.8234371 },
+    { "lat": 37.2805427, "lon": -121.8235799 },
+    { "lat": 37.2805293, "lon": -121.8242709 },
+    { "lat": 37.2805258, "lon": -121.8243836 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "San Gregario Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "San Gregario",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8935939,
+  "bounds": {
+    "minlat": 37.2852477,
+    "minlon": -121.8241875,
+    "maxlat": 37.2857712,
+    "maxlon": -121.8241657
+  },
+  "nodes": [
+    65476427,
+    13937653856,
+    65476430
+  ],
+  "geometry": [
+    { "lat": 37.2852477, "lon": -121.8241875 },
+    { "lat": 37.2856974, "lon": -121.8241670 },
+    { "lat": 37.2857712, "lon": -121.8241657 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Park Charles Court",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Park Charles",
+    "tiger:name_type": "Ct"
+  }
+},
+{
+  "type": "way",
+  "id": 8968442,
+  "bounds": {
+    "minlat": 37.2824671,
+    "minlon": -121.8243715,
+    "maxlat": 37.2838641,
+    "maxlon": -121.8219027
+  },
+  "nodes": [
+    65500864,
+    5866127761,
+    281145694,
+    8830622390,
+    281145695,
+    8830622389,
+    281145696,
+    65673916,
+    8830622391,
+    65576465
+  ],
+  "geometry": [
+    { "lat": 37.2837749, "lon": -121.8243715 },
+    { "lat": 37.2838301, "lon": -121.8242181 },
+    { "lat": 37.2838641, "lon": -121.8240501 },
+    { "lat": 37.2838203, "lon": -121.8229843 },
+    { "lat": 37.2837847, "lon": -121.8227054 },
+    { "lat": 37.2836854, "lon": -121.8223732 },
+    { "lat": 37.2836578, "lon": -121.8222163 },
+    { "lat": 37.2836450, "lon": -121.8219027 },
+    { "lat": 37.2826028, "lon": -121.8219721 },
+    { "lat": 37.2824671, "lon": -121.8219486 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Forestbrook Way",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Forestbrook",
+    "tiger:name_type": "Way",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 416153610,
+  "bounds": {
+    "minlat": 37.2830372,
+    "minlon": -121.8245518,
+    "maxlat": 37.2839798,
+    "maxlon": -121.8237249
+  },
+  "nodes": [
+    7908354780,
+    65500864,
+    6791560179,
+    7908356003,
+    65491033,
+    4168067352
+  ],
+  "geometry": [
+    { "lat": 37.2839798, "lon": -121.8245518 },
+    { "lat": 37.2837749, "lon": -121.8243715 },
+    { "lat": 37.2837393, "lon": -121.8243393 },
+    { "lat": 37.2832952, "lon": -121.8239567 },
+    { "lat": 37.2830778, "lon": -121.8237660 },
+    { "lat": 37.2830372, "lon": -121.8237249 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 954100032,
+  "bounds": {
+    "minlat": 37.2839798,
+    "minlon": -121.8246968,
+    "maxlat": 37.2841511,
+    "maxlon": -121.8245518
+  },
+  "nodes": [
+    4169840312,
+    7908354780
+  ],
+  "geometry": [
+    { "lat": 37.2841511, "lon": -121.8246968 },
+    { "lat": 37.2839798, "lon": -121.8245518 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 8935374,
+  "bounds": {
+    "minlat": 37.2841628,
+    "minlon": -121.8249786,
+    "maxlat": 37.2846055,
+    "maxlon": -121.8141668
+  },
+  "nodes": [
+    65470595,
+    5866127756,
+    65472203,
+    65472204,
+    7238919784,
+    7238919773,
+    65472213,
+    5866127758,
+    65451671,
+    65443153,
+    7155651127,
+    7155651137,
+    65472217,
+    65472219,
+    5866127724,
+    665682251,
+    5127194139
+  ],
+  "geometry": [
+    { "lat": 37.2844750, "lon": -121.8249786 },
+    { "lat": 37.2845398, "lon": -121.8248418 },
+    { "lat": 37.2845829, "lon": -121.8247467 },
+    { "lat": 37.2846055, "lon": -121.8246063 },
+    { "lat": 37.2844994, "lon": -121.8220732 },
+    { "lat": 37.2844386, "lon": -121.8206021 },
+    { "lat": 37.2844155, "lon": -121.8200634 },
+    { "lat": 37.2844107, "lon": -121.8199615 },
+    { "lat": 37.2843931, "lon": -121.8194884 },
+    { "lat": 37.2843739, "lon": -121.8190623 },
+    { "lat": 37.2843661, "lon": -121.8188765 },
+    { "lat": 37.2843129, "lon": -121.8176613 },
+    { "lat": 37.2842946, "lon": -121.8172019 },
+    { "lat": 37.2842287, "lon": -121.8156009 },
+    { "lat": 37.2841775, "lon": -121.8144462 },
+    { "lat": 37.2841734, "lon": -121.8143286 },
+    { "lat": 37.2841628, "lon": -121.8141668 }
+  ],
+  "tags": {
+    "HFCS": "Urban Collector",
+    "cycleway": "shared_lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Hellyer Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Hellyer",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8935952,
+  "bounds": {
+    "minlat": 37.2816811,
+    "minlon": -121.8279840,
+    "maxlat": 37.2818308,
+    "maxlon": -121.8244469
+  },
+  "nodes": [
+    65476598,
+    5861498156,
+    65474283,
+    65476600,
+    65476603,
+    8867183484,
+    8867183482,
+    8867183481,
+    65476607
+  ],
+  "geometry": [
+    { "lat": 37.2818108, "lon": -121.8279840 },
+    { "lat": 37.2818135, "lon": -121.8278848 },
+    { "lat": 37.2818308, "lon": -121.8270904 },
+    { "lat": 37.2817909, "lon": -121.8261953 },
+    { "lat": 37.2817574, "lon": -121.8252936 },
+    { "lat": 37.2817194, "lon": -121.8246105 },
+    { "lat": 37.2817188, "lon": -121.8245373 },
+    { "lat": 37.2817016, "lon": -121.8244831 },
+    { "lat": 37.2816811, "lon": -121.8244469 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Costa Mesa Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Costa Mesa",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8941941,
+  "bounds": {
+    "minlat": 37.2864463,
+    "minlon": -121.8242589,
+    "maxlat": 37.2878411,
+    "maxlon": -121.8241656
+  },
+  "nodes": [
+    65518104,
+    65518106
+  ],
+  "geometry": [
+    { "lat": 37.2864463, "lon": -121.8242589 },
+    { "lat": 37.2878411, "lon": -121.8241656 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Nash Court",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Nash",
+    "tiger:name_type": "Ct",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8948047,
+  "bounds": {
+    "minlat": 37.2865390,
+    "minlon": -121.8260374,
+    "maxlat": 37.2870102,
+    "maxlon": -121.8259897
+  },
+  "nodes": [
+    65552742,
+    8837565996,
+    65552747
+  ],
+  "geometry": [
+    { "lat": 37.2870102, "lon": -121.8259897 },
+    { "lat": 37.2866729, "lon": -121.8260002 },
+    { "lat": 37.2865390, "lon": -121.8260374 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Ashton Court",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Ashton",
+    "tiger:name_type": "Ct",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8951495,
+  "bounds": {
+    "minlat": 37.2856658,
+    "minlon": -121.8260019,
+    "maxlat": 37.2858326,
+    "maxlon": -121.8225263
+  },
+  "nodes": [
+    65500863,
+    5835609227,
+    8837565873,
+    281145507,
+    65578391,
+    65476430,
+    13937653857,
+    65486129,
+    13937653859,
+    65553592
+  ],
+  "geometry": [
+    { "lat": 37.2856658, "lon": -121.8260019 },
+    { "lat": 37.2857301, "lon": -121.8258771 },
+    { "lat": 37.2858000, "lon": -121.8257417 },
+    { "lat": 37.2858326, "lon": -121.8255640 },
+    { "lat": 37.2858075, "lon": -121.8249666 },
+    { "lat": 37.2857712, "lon": -121.8241657 },
+    { "lat": 37.2857433, "lon": -121.8235000 },
+    { "lat": 37.2857386, "lon": -121.8234060 },
+    { "lat": 37.2857339, "lon": -121.8233120 },
+    { "lat": 37.2857061, "lon": -121.8225263 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Park Johnson Place",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Park Johnson",
+    "tiger:name_type": "Pl"
+  }
+},
+{
+  "type": "way",
+  "id": 8970423,
+  "bounds": {
+    "minlat": 37.2864862,
+    "minlon": -121.8251626,
+    "maxlat": 37.2878241,
+    "maxlon": -121.8250796
+  },
+  "nodes": [
+    65684505,
+    65518263
+  ],
+  "geometry": [
+    { "lat": 37.2864862, "lon": -121.8251626 },
+    { "lat": 37.2878241, "lon": -121.8250796 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Masters Court",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Masters",
+    "tiger:name_type": "Ct",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 416153606,
+  "bounds": {
+    "minlat": 37.2841511,
+    "minlon": -121.8249786,
+    "maxlat": 37.2844750,
+    "maxlon": -121.8246968
+  },
+  "nodes": [
+    65470595,
+    5866127755,
+    4169840312
+  ],
+  "geometry": [
+    { "lat": 37.2844750, "lon": -121.8249786 },
+    { "lat": 37.2843896, "lon": -121.8249043 },
+    { "lat": 37.2841511, "lon": -121.8246968 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "turn:lanes:backward": "left||right",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 416155803,
+  "bounds": {
+    "minlat": 37.2866323,
+    "minlon": -121.8270081,
+    "maxlat": 37.2868299,
+    "maxlon": -121.8268412
+  },
+  "nodes": [
+    65500859,
+    4169855307
+  ],
+  "geometry": [
+    { "lat": 37.2868299, "lon": -121.8270081 },
+    { "lat": 37.2866323, "lon": -121.8268412 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "turn:lanes:backward": "left|",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 416156897,
+  "bounds": {
+    "minlat": 37.2877835,
+    "minlon": -121.8269260,
+    "maxlat": 37.2879219,
+    "maxlon": -121.8232843
+  },
+  "nodes": [
+    1082448777,
+    6791579577,
+    65468145,
+    65518261,
+    65518263,
+    6061176628,
+    6791579576,
+    65518106,
+    6791579580,
+    6791579575,
+    4169863048,
+    5835609261,
+    65518264
+  ],
+  "geometry": [
+    { "lat": 37.2877835, "lon": -121.8269260 },
+    { "lat": 37.2877858, "lon": -121.8268179 },
+    { "lat": 37.2877935, "lon": -121.8264408 },
+    { "lat": 37.2878039, "lon": -121.8259506 },
+    { "lat": 37.2878241, "lon": -121.8250796 },
+    { "lat": 37.2878290, "lon": -121.8248291 },
+    { "lat": 37.2878353, "lon": -121.8245333 },
+    { "lat": 37.2878411, "lon": -121.8241656 },
+    { "lat": 37.2878499, "lon": -121.8239269 },
+    { "lat": 37.2878566, "lon": -121.8238505 },
+    { "lat": 37.2878660, "lon": -121.8237205 },
+    { "lat": 37.2879035, "lon": -121.8234240 },
+    { "lat": 37.2879219, "lon": -121.8232843 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Sylvandale Avenue"
+  }
+},
+{
+  "type": "way",
+  "id": 644486210,
+  "bounds": {
+    "minlat": 37.2894235,
+    "minlon": -121.8251542,
+    "maxlat": 37.2902597,
+    "maxlon": -121.8236696
+  },
+  "nodes": [
+    6061176652,
+    6061176653,
+    6061176654,
+    6061176655,
+    6061176644,
+    6061176651,
+    6061176650,
+    6061176649,
+    6061176648,
+    6061176647,
+    6061176656,
+    6061176657,
+    6061176658,
+    6061176659,
+    5246585819,
+    5246586139,
+    5246585818,
+    5246586138,
+    5246585817,
+    5246586137,
+    5246585816,
+    5246586136,
+    5246585815,
+    5246586135,
+    5246585814,
+    5246586134,
+    5246585813,
+    5246586133,
+    6061176652
+  ],
+  "geometry": [
+    { "lat": 37.2900337, "lon": -121.8236696 },
+    { "lat": 37.2902597, "lon": -121.8241610 },
+    { "lat": 37.2902566, "lon": -121.8245848 },
+    { "lat": 37.2902466, "lon": -121.8246133 },
+    { "lat": 37.2902128, "lon": -121.8246661 },
+    { "lat": 37.2900234, "lon": -121.8246280 },
+    { "lat": 37.2899669, "lon": -121.8246451 },
+    { "lat": 37.2899324, "lon": -121.8246819 },
+    { "lat": 37.2899177, "lon": -121.8247674 },
+    { "lat": 37.2899324, "lon": -121.8249936 },
+    { "lat": 37.2895679, "lon": -121.8250332 },
+    { "lat": 37.2895219, "lon": -121.8251542 },
+    { "lat": 37.2894235, "lon": -121.8250963 },
+    { "lat": 37.2894422, "lon": -121.8241602 },
+    { "lat": 37.2894762, "lon": -121.8241803 },
+    { "lat": 37.2895308, "lon": -121.8242001 },
+    { "lat": 37.2895876, "lon": -121.8242091 },
+    { "lat": 37.2896444, "lon": -121.8242068 },
+    { "lat": 37.2897006, "lon": -121.8241932 },
+    { "lat": 37.2897540, "lon": -121.8241690 },
+    { "lat": 37.2898041, "lon": -121.8241343 },
+    { "lat": 37.2898490, "lon": -121.8240905 },
+    { "lat": 37.2898881, "lon": -121.8240380 },
+    { "lat": 37.2899200, "lon": -121.8239789 },
+    { "lat": 37.2899443, "lon": -121.8239137 },
+    { "lat": 37.2899601, "lon": -121.8238452 },
+    { "lat": 37.2899672, "lon": -121.8237738 },
+    { "lat": 37.2899654, "lon": -121.8237025 },
+    { "lat": 37.2900337, "lon": -121.8236696 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 8934758,
+  "bounds": {
+    "minlat": 37.2877935,
+    "minlon": -121.8289384,
+    "maxlat": 37.2915987,
+    "maxlon": -121.8264408
+  },
+  "nodes": [
+    65468140,
+    65468141,
+    65458375,
+    8883942401,
+    8883942402,
+    65468143,
+    8883942400,
+    5835609211,
+    65468145
+  ],
+  "geometry": [
+    { "lat": 37.2915987, "lon": -121.8289384 },
+    { "lat": 37.2910251, "lon": -121.8284413 },
+    { "lat": 37.2904362, "lon": -121.8279123 },
+    { "lat": 37.2896101, "lon": -121.8272130 },
+    { "lat": 37.2887691, "lon": -121.8266939 },
+    { "lat": 37.2885444, "lon": -121.8265822 },
+    { "lat": 37.2884005, "lon": -121.8265356 },
+    { "lat": 37.2879153, "lon": -121.8264452 },
+    { "lat": 37.2877935, "lon": -121.8264408 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Verdi Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Verdi",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8938560,
+  "bounds": {
+    "minlat": 37.2886018,
+    "minlon": -121.8270715,
+    "maxlat": 37.2910181,
+    "maxlon": -121.8256539
+  },
+  "nodes": [
+    65458378,
+    8227003894,
+    8227003889,
+    8883942398,
+    65498240
+  ],
+  "geometry": [
+    { "lat": 37.2910181, "lon": -121.8270715 },
+    { "lat": 37.2893891, "lon": -121.8260757 },
+    { "lat": 37.2890162, "lon": -121.8258587 },
+    { "lat": 37.2887789, "lon": -121.8257206 },
+    { "lat": 37.2886018, "lon": -121.8256539 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Bayou Drive",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Bayou",
+    "tiger:name_type": "Dr",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 8941974,
+  "bounds": {
+    "minlat": 37.2876967,
+    "minlon": -121.8277847,
+    "maxlat": 37.2877835,
+    "maxlon": -121.8269260
+  },
+  "nodes": [
+    65500855,
+    5835609219,
+    1082448912,
+    1082448777
+  ],
+  "geometry": [
+    { "lat": 37.2876967, "lon": -121.8277847 },
+    { "lat": 37.2877338, "lon": -121.8276600 },
+    { "lat": 37.2877429, "lon": -121.8272634 },
+    { "lat": 37.2877835, "lon": -121.8269260 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "1",
+    "name": "Sylvandale Avenue",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8949484,
+  "bounds": {
+    "minlat": 37.2885332,
+    "minlon": -121.8296332,
+    "maxlat": 37.2911207,
+    "maxlon": -121.8265822
+  },
+  "nodes": [
+    65494812,
+    5835609255,
+    5933423526,
+    65565308,
+    8883942404,
+    65565310,
+    65468143
+  ],
+  "geometry": [
+    { "lat": 37.2911207, "lon": -121.8296332 },
+    { "lat": 37.2910688, "lon": -121.8295707 },
+    { "lat": 37.2910454, "lon": -121.8295454 },
+    { "lat": 37.2886102, "lon": -121.8274207 },
+    { "lat": 37.2885521, "lon": -121.8273459 },
+    { "lat": 37.2885332, "lon": -121.8272410 },
+    { "lat": 37.2885444, "lon": -121.8265822 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Pitcairn Way",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Pitcairn",
+    "tiger:name_type": "Way"
+  }
+},
+{
+  "type": "way",
+  "id": 8949485,
+  "bounds": {
+    "minlat": 37.2885444,
+    "minlon": -121.8265822,
+    "maxlat": 37.2886018,
+    "maxlon": -121.8256539
+  },
+  "nodes": [
+    65468143,
+    8883942403,
+    8883942399,
+    65498240
+  ],
+  "geometry": [
+    { "lat": 37.2885444, "lon": -121.8265822 },
+    { "lat": 37.2885447, "lon": -121.8264644 },
+    { "lat": 37.2885587, "lon": -121.8258530 },
+    { "lat": 37.2886018, "lon": -121.8256539 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Pitcairn Way",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Pitcairn",
+    "tiger:name_type": "Way"
+  }
+},
+{
+  "type": "way",
+  "id": 8954572,
+  "bounds": {
+    "minlat": 37.2869452,
+    "minlon": -121.8268445,
+    "maxlat": 37.2875016,
+    "maxlon": -121.8259897
+  },
+  "nodes": [
+    65552742,
+    65593833,
+    8837565997,
+    65593835
+  ],
+  "geometry": [
+    { "lat": 37.2870102, "lon": -121.8259897 },
+    { "lat": 37.2869452, "lon": -121.8264364 },
+    { "lat": 37.2873589, "lon": -121.8267949 },
+    { "lat": 37.2875016, "lon": -121.8268445 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Chilton Court",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Chilton",
+    "tiger:name_type": "Ct",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 8969395,
+  "bounds": {
+    "minlat": 37.2870102,
+    "minlon": -121.8259897,
+    "maxlat": 37.2878039,
+    "maxlon": -121.8259506
+  },
+  "nodes": [
+    65518261,
+    65552742
+  ],
+  "geometry": [
+    { "lat": 37.2878039, "lon": -121.8259506 },
+    { "lat": 37.2870102, "lon": -121.8259897 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "Ashton Lane",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Santa Clara, CA",
+    "tiger:name_base": "Ashton",
+    "tiger:name_type": "Ln",
+    "tiger:reviewed": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 28590237,
+  "bounds": {
+    "minlat": 37.2873692,
+    "minlon": -121.8277847,
+    "maxlat": 37.2876967,
+    "maxlon": -121.8275037
+  },
+  "nodes": [
+    65500855,
+    6791560180,
+    65500858
+  ],
+  "geometry": [
+    { "lat": 37.2876967, "lon": -121.8277847 },
+    { "lat": 37.2875378, "lon": -121.8276485 },
+    { "lat": 37.2873692, "lon": -121.8275037 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 93354476,
+  "bounds": {
+    "minlat": 37.2877835,
+    "minlon": -121.8272457,
+    "maxlat": 37.2878056,
+    "maxlon": -121.8269260
+  },
+  "nodes": [
+    1082448777,
+    1082448853
+  ],
+  "geometry": [
+    { "lat": 37.2877835, "lon": -121.8269260 },
+    { "lat": 37.2878056, "lon": -121.8272457 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "secondary",
+    "name": "Sylvandale Avenue",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 416153607,
+  "bounds": {
+    "minlat": 37.2877661,
+    "minlon": -121.8283646,
+    "maxlat": 37.2883601,
+    "maxlon": -121.8278430
+  },
+  "nodes": [
+    65500854,
+    6791643515,
+    5835609221,
+    1082448967
+  ],
+  "geometry": [
+    { "lat": 37.2883601, "lon": -121.8283646 },
+    { "lat": 37.2879561, "lon": -121.8280155 },
+    { "lat": 37.2878091, "lon": -121.8278861 },
+    { "lat": 37.2877661, "lon": -121.8278430 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "bicycle": "designated",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "turn:lanes:forward": "left||",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 416153608,
+  "bounds": {
+    "minlat": 37.2876967,
+    "minlon": -121.8278430,
+    "maxlat": 37.2877661,
+    "maxlon": -121.8277847
+  },
+  "nodes": [
+    1082448967,
+    65500855
+  ],
+  "geometry": [
+    { "lat": 37.2877661, "lon": -121.8278430 },
+    { "lat": 37.2876967, "lon": -121.8277847 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "bicycle": "designated",
+    "cycleway:left": "lane",
+    "cycleway:left:buffer": "no",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "turn:lanes:forward": "left||",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 416155256,
+  "bounds": {
+    "minlat": 37.2877661,
+    "minlon": -121.8278430,
+    "maxlat": 37.2878056,
+    "maxlon": -121.8272457
+  },
+  "nodes": [
+    1082448853,
+    5835609220,
+    1082448967
+  ],
+  "geometry": [
+    { "lat": 37.2878056, "lon": -121.8272457 },
+    { "lat": 37.2877995, "lon": -121.8277110 },
+    { "lat": 37.2877661, "lon": -121.8278430 }
+  ],
+  "tags": {
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Sylvandale Avenue",
+    "oneway": "yes",
+    "turn:lanes": "left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 416155800,
+  "bounds": {
+    "minlat": 37.2871219,
+    "minlon": -121.8275037,
+    "maxlat": 37.2873692,
+    "maxlon": -121.8272764
+  },
+  "nodes": [
+    65500858,
+    8837565998
+  ],
+  "geometry": [
+    { "lat": 37.2873692, "lon": -121.8275037 },
+    { "lat": 37.2871219, "lon": -121.8272764 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "placement:backward": "middle_of:1",
+    "turn:lanes:backward": "left|",
+    "turn:lanes:forward": "|merge_to_left",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 954805851,
+  "bounds": {
+    "minlat": 37.2868299,
+    "minlon": -121.8272764,
+    "maxlat": 37.2871219,
+    "maxlon": -121.8270081
+  },
+  "nodes": [
+    8837565998,
+    65500859
+  ],
+  "geometry": [
+    { "lat": 37.2871219, "lon": -121.8272764 },
+    { "lat": 37.2868299, "lon": -121.8270081 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "cycleway:left": "track",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 1116033538,
+  "bounds": {
+    "minlat": 37.2897171,
+    "minlon": -121.8300574,
+    "maxlat": 37.2903247,
+    "maxlon": -121.8295397
+  },
+  "nodes": [
+    10207624555,
+    65500850,
+    65475144
+  ],
+  "geometry": [
+    { "lat": 37.2903247, "lon": -121.8300574 },
+    { "lat": 37.2899860, "lon": -121.8297710 },
+    { "lat": 37.2897171, "lon": -121.8295397 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "bicycle": "designated",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "yes",
+    "highway": "secondary",
+    "lanes": "4",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+},
+{
+  "type": "way",
+  "id": 1116033539,
+  "bounds": {
+    "minlat": 37.2883601,
+    "minlon": -121.8295397,
+    "maxlat": 37.2897171,
+    "maxlon": -121.8283646
+  },
+  "nodes": [
+    65475144,
+    65500852,
+    65500854
+  ],
+  "geometry": [
+    { "lat": 37.2897171, "lon": -121.8295397 },
+    { "lat": 37.2891109, "lon": -121.8290134 },
+    { "lat": 37.2883601, "lon": -121.8283646 }
+  ],
+  "tags": {
+    "HFCS": "Urban Minor Arterial",
+    "bicycle": "designated",
+    "cycleway:left": "lane",
+    "cycleway:left:buffer": "yes",
+    "cycleway:right": "track",
+    "highway": "secondary",
+    "lanes": "4",
+    "name": "Senter Road",
+    "name:etymology": "German Senter",
+    "name:etymology:wikidata": "Q115903282",
+    "wikidata": "Q115903278"
+  }
+}
+
+  ]
+}
