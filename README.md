@@ -18,7 +18,8 @@ Plan a run by time or distance. Longrun finds loops and out-and-backs from your 
 - **Start somewhere else:** click a trail and press "Start routes here", or click any empty spot on the map and press "Start here".
 - **Route details:** an elevation chart (hover or use the arrow keys, and a dot follows along on the map), plus an "Along the way" list showing when you reach each trail, water stop, bathroom and turnaround.
 - **Take it with you:** "Send to watch (GPX)" downloads the route with water and bathroom waypoints (works with Garmin, Coros, Strava, Apple Watch apps, etc.). "Share" copies a link that opens the exact same route.
-- **Long runs:** the map loads the whole area your distance needs before the list is final ("Still loading trails" shows until then). Trails alone are often split by roads, so if a long run finds nothing or only laps, tick "Include streets" (under More options, or the button in the list). Streets are drawn as thin grey lines.
+- **Long runs:** the map loads the whole area your distance needs (up to about 6 km around the start) before showing any routes, so the list doesn't change after it appears. Long loops are planned to hop from fountain to fountain spread around the whole loop (and past a bathroom if you ask for one), not just near the start. Trails alone are often split by roads, so if a long run finds nothing or only laps, tick "Include streets" (under More options, or the button in the list). Streets, including main roads, are drawn as thin grey lines.
+- **Nothing found?** The list suggests the biggest named trails around where you searched.
 - **Map:** drag, scroll or pinch to zoom, or use the arrow keys and +/-. The layers button switches between Map, Satellite and Plain. Press `/` to jump to the search box.
 
 ## Where the map data comes from
@@ -35,9 +36,9 @@ Overpass is still the **backup**: if the tile server can't be reached, each miss
 
 ## Honest limits
 - **No shade estimate.** Trees are mapped too unevenly in OpenStreetMap to estimate shade reliably, so the app doesn't guess.
-- **Water and bathrooms** are only as complete as OSM. Fountains that are off in winter or broken will still show.
+- **Water and bathrooms** are only as complete as OSM. Fountains that are off in winter or broken will still show. Where few are mapped (central Philadelphia has under 20 within reach), a 15-mile route can still have a 7-mile stretch without water.
 - **Sidewalk detection** is a rule of thumb (see above): an unnamed path right next to a road can be dropped, and a sidewalk far from its road can stay.
-- **Routes** come from a randomized search plus a waypoint method for long loops. Gaps under 35 m between path ends (usually road crossings) are joined automatically, so check crossings when you run. Scoring weights are in `findRoutes()`.
+- **Routes** come from a randomized search plus two waypoint methods for long loops (one through trail ends, one hopping between fountains). Gaps under 35 m between path ends (usually road crossings) are joined automatically, so check crossings when you run. Scoring weights are in `findRoutes()`.
 - **Elevation** comes from the free Open-Meteo service, which charges each point against a limit per network (600 a minute, 10,000 a day). The page snaps points to its ~90 m grid so routes share them, remembers them in the browser, waits until loading finishes, and when the service refuses it fills in the climb by itself once the wait is over. It never guesses.
 - **Photos and reviews** are stored in this browser only. Sharing them between people needs a backend (Supabase or Firebase are easy options).
 - **Map tiles:** Esri (map and satellite) are free for light, non-commercial use. OpenFreeMap asks for attribution, which is shown on the map.

@@ -234,7 +234,7 @@ const paceU=()=>isKm()?S.pace/KM:S.pace;
 const fpace=()=>{const p=paceU();let m=Math.floor(p),s=Math.round((p-m)*60);if(s===60){m++;s=0}return m+':'+String(s).padStart(2,'0')+' /'+S.units};
 const targetMi=()=>S.mode==='time'?S.min/S.pace:S.dist,targetMin=()=>S.mode==='time'?S.min:S.dist*S.pace;
 const elevU=ft=>isKm()?Math.round(ft/3.281)+' m':Math.round(ft)+' ft';
-const radiusFor=mi=>Math.max(1200,Math.min(4000,mi*1609.34*.3));
+const radiusFor=mi=>Math.max(1200,Math.min(6000,mi*1609.34*.3));
 
 let G=null,start=null,startAuto=true,routes=[],sel=0,mem={},showing='loop',selT=null,lastClick=null,moved=false,TRAIL=null,SHARED=null;
 let userPicked=false,preview=-1,hoverPt=null,pin=null,why='',AVOID=new Set();
@@ -251,7 +251,7 @@ if(S.last)C=S.last;
 /* ---------- Map data from OpenStreetMap ---------- */
 /* Public Overpass servers spend most of their time queueing, not sending data: a 3 km cell takes as long as a 1 km one.
    So the map is split into few large cells (about 3 km), each fetched with ONE query (paths, water, bathrooms). */
-const MAXC=64,KEEP=100,HEDGE=8000;
+const MAXC=100,KEEP=150,HEDGE=8000;
 const MS=[['https://maps.mail.ru/osm/tools/overpass/api/interpreter',6000],['https://overpass-api.de/api/interpreter',15000],['https://overpass.kumi.systems/api/interpreter',25000],['https://overpass.private.coffee/api/interpreter',25000]].map(([u,ms])=>({u,ms,busy:0,fail:0,until:0}));
 let proxy=location.protocol.startsWith('http'),LG=0,lastErr='',lastB=null,rt=0,active=0;
 const cstore=new Map(),ACTIVE=new Set(),FAILED=new Set();
@@ -337,7 +337,7 @@ function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]
    if(type!==2)continue;const cl=tg.class;let kd;
    if(nm==='transportation_name'){if(!tg.name)continue;for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.N.push([tg.name,pc]);continue}
    if(cl==='path'&&WALK.test(tg.subclass||''))kd=tg.subclass==='cycleway'?'c':'p';else if(cl==='track')kd='p';
-   else if(/^(minor|tertiary|secondary)$/.test(cl))kd='s';else if(/^(primary|trunk|service|motorway)$/.test(cl))kd='r';else continue;
+   else if(/^(minor|tertiary|secondary|primary)$/.test(cl))kd='s';else if(/^(trunk|service|motorway)$/.test(cl))kd='r';else continue;/* s: runnable with "Include streets" (big avenues too: their sidewalks are left out) */
    if(kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private)$/.test(tg.foot||'')))continue;
    const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0;/* how far a sidewalk can be from the road's centre line, m */
    for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.L.push([kd,lay,pc,wd])}}
@@ -414,12 +414,12 @@ const ckey=c=>'t'+keyOf2(c);
 /* Fetch tiles (memory, then browser cache, then network), several at a time; failures are retried once. Returns the tiles still missing. */
 async function pull(cells,gen,each){await idbReady;let todo=cells,done=0;
  for(let pass=0;pass<2&&todo.length&&gen===LG;pass++){let k=0;const bad=[],list=todo;
-  const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='mt1:'+keyOf2(c);
+  const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='mt2:'+keyOf2(c);
    if(!cstore.has(key)){const hit=await idbGet(ik);if(hit)cstore.set(key,hit)}
    if(cstore.has(key)){done++;each(done,cells.length);continue}
    try{let data;try{data=await fetchTile(c);idbPut(ik,data)}
     catch(e){/* tile server unreachable: ask Overpass for this tile (slower, not saved) */lastErr=e.message;data=split((await overpass(qCell(bx(c[0],c[1])))).elements||[]);data.o=1}
-    cstore.set(key,data);if(cstore.size>150)cstore.delete(cstore.keys().next().value);done++;each(done,cells.length)}
+    cstore.set(key,data);if(cstore.size>220)cstore.delete(cstore.keys().next().value);done++;each(done,cells.length)}
    catch(e){bad.push(c);lastErr=(e&&e.message)||String(e)}}};
   await Promise.all(Array.from({length:Math.min(list.length,6)},worker));todo=bad}
  return gen===LG?todo:[]}
@@ -530,6 +530,43 @@ function outBacks(target,ds,prev){const half=target/2,c=[];
   r.turn=piece.pts[piece.pts.length-1];return r}).filter(Boolean)}
 /* Long loops: pick two waypoints about a third of the distance out, at different bearings, and join
    start -> A -> B -> start with shortest paths. Finds good long loops on big networks where trial and error can't. */
+/* Shortest path between two points (A*: searches toward the goal, so legs are fast even on big street networks) */
+function astar(s,t){if(s==t)return [];const P=G.P,pt=P[t],cl=Math.cos(pt[0]*rd),k=R*rd*.995,h=n=>{const q=P[n],dy=q[0]-pt[0],dx=(q[1]-pt[1])*cl;return Math.sqrt(dx*dx+dy*dy)*k};
+ const g={[s]:0},prev={},H=[[h(s),s,0]];
+ const push=x=>{H.push(x);let i=H.length-1;while(i>0){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}};
+ const pop=()=>{const top=H[0],l=H.pop();if(H.length){H[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(b<H.length&&H[b][0]<H[m][0])m=b;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return top};
+ while(H.length){const [,u,gu]=pop();if(gu>g[u])continue;if(u==t)break;
+  for(const [v,sg,f] of G.adj[u]){const nd=gu+sg.len;if(g[v]===undefined||nd<g[v]){g[v]=nd;prev[v]=[u,sg,f];push([nd+h(v),v,nd])}}}
+ return g[t]===undefined?null:pathTo(prev,t,s)}
+/* Long loops that keep passing water: plan a circle through the start, put waypoints evenly around it, move each one to the
+   nearest path with a fountain (one to a bathroom when that's required), and join them with shortest paths. The circle's
+   size is corrected once so the loop comes out at the right length. */
+function hopLoops(target,ds){const out=[],t0=performance.now(),sp=G.P[start],cl=Math.cos(sp[0]*rd),DEG=R*rd;
+ const wet=G.segs.filter(s=>s.hw&&ds[s.a]!==undefined),wc=S.needwc?G.segs.filter(s=>ds[s.a]!==undefined&&s.am.some(m=>m.k==='t')):[];
+ if(!wet.length&&!wc.length)return out;
+ const gap=Math.min(S.gap<99?S.gap*.8:2.5,2.5)/(S.pref==='water'?1.4:1),k=Math.max(3,Math.min(10,Math.ceil(target/gap)-1));
+ const mid=s=>s.pts[s.pts.length>>1],d2=(a,b)=>{const dy=a[0]-b[0],dx=(a[1]-b[1])*cl;return dx*dx+dy*dy};
+ const off=(p,b,d)=>[p[0]+d*Math.cos(b*rd)/DEG,p[1]+d*Math.sin(b*rd)/(DEG*cl)];
+ const pick=(list,p,max)=>{let b=null,bd=(max/DEG)**2;for(const s of list){const d=d2(mid(s),p);if(d<bd){bd=d;b=s}}return b};
+ /* reachable points in a coarse grid, for waypoints with no fountain close by */
+ const NG={},gk=p=>Math.floor(p[0]/.004)+','+Math.floor(p[1]/.005);for(const n in ds){const q=G.P[n];if(q)(NG[gk(q)]||(NG[gk(q)]=[])).push(+n)}
+ const nodeAt=p=>{const [a,b]=gk(p).split(',').map(Number);let bn=null,bd=Infinity;for(let r=0;r<4&&bn===null;r++)for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)for(const n of NG[(a+i)+','+(b+j)]||[]){const d=d2(G.P[n],p);if(d<bd){bd=d;bn=n}}return bn};
+ const base=rng()*360;
+ for(let j=0;j<10&&performance.now()-t0<1500;j++){const th=base+j*36;let Rc=target/(2*Math.PI*1.9);/* paths wander: a loop runs ~1.9x the circle */
+  for(let it=0;it<3;it++){const c=off(sp,th,Rc),pts=[];for(let i=1;i<=k;i++)pts.push(off(c,th+180+i*360/(k+1),Rc));
+   /* each waypoint: a path with a fountain if one is close to the circle, else just the nearest path point */
+   let wps=pts.map(p=>pick(wet,p,Math.max(.25,Rc*.3))||nodeAt(p));
+   if(wc.length){let bi=-1,bs=null,bd=1e9;pts.forEach((p,i)=>{const s=pick(wc,p,Math.max(.5,Rc*.6));if(s&&d2(mid(s),p)<bd){bd=d2(mid(s),p);bi=i;bs=s}});if(bs)wps[bi]=bs}
+   wps=wps.filter((w,i,a)=>w!==null&&w!==start&&a.indexOf(w)===i);if(wps.length<2)break;
+   let cur=start,path=[];
+   for(const w of wps){if(typeof w==='number'){const leg=astar(cur,w);if(!leg){path=null;break}path.push(...leg);cur=w;continue}
+    /* walk along the fountain's path piece, so the fountain is really passed */
+    const fa=d2(G.P[w.a],G.P[cur])<=d2(G.P[w.bn],G.P[cur]),leg=astar(cur,fa?w.a:w.bn);if(!leg){path=null;break}path.push(...leg,[w,fa?1:0]);cur=fa?w.bn:w.a}
+   const back=path&&astar(cur,start);if(!back)break;path.push(...back);
+   const r=measure(path,'loop'),seen=new Set();let rep=0;for(const [sg] of r.path){if(seen.has(sg))rep+=sg.len;seen.add(sg)}r.rep=rep/r.dist;
+   if(Math.abs(r.dist-target)<=Math.max(.3,target*.12)){if(r.rep<=.3)out.push(r);break}
+   Rc*=(target/r.dist)**.8}}
+ return out}
 const pathTo=(prev,n,root)=>{const o=[];let u=n;while(u!=root){const p=prev[u];if(!p)return null;o.unshift([p[1],p[2]]);u=p[0]}return o};
 const rev=p=>p.slice().reverse().map(([s,f])=>[s,f?0:1]);
 function wayLoops(target,ds,prev,tries=8){const t0=performance.now(),out=[],sp=G.P[start],side=target/3.3;
@@ -569,21 +606,23 @@ function resolve(enc){if(!G||!enc)return null;const path=[];let ob=false;
 let SH=0,near=false;/* SH: Shuffle count (part of the seed). near: no route passes the water/bathroom options, showing the closest */
 function findRoutes(o={}){
  /* more map data arrived on its own (panning): keep the routes on screen if they still exist, so they don't change under you */
- if(o.stay&&routes.length&&G){const rs=routes.map(r=>resolve(encPath(r)));if(rs.every(Boolean)){rs.forEach((r,i)=>r.el=routes[i].el);routes=rs;refresh();return}}
+ if(o.stay&&routes.length&&G){routes=routes.map(r=>{const n=resolve(encPath(r));if(!n)return r;n.el=r.el;return n});refresh();return}
+ /* the run needs map area that isn't loaded yet: load it first, so routes don't change again a moment later */
+ if(!o.quick&&!active&&G&&start!==null&&needCells().length){routes=[];refresh();loadArea(startBox(),false);return}
  const target=targetMi(),tol=Math.max(.25,target*.12),pref=S.pref;
  const keep=o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null;
  routes=[];sel=0;preview=-1;why='';near=false;
  if(G&&start!==null&&G.adj[start]){
   rng=seeded(hash([start,target.toFixed(2),S.streets,S.gap,S.needwc,pref,SH].join('|')));
   const wet=S.gap<99||pref==='water',steps=o.quick?30000:90000,pass=r=>r.maxW<=S.gap&&(!S.needwc||r.nt>0);
-  const {ds,prev}=dijk(start),all=search(target,tol,ds,steps,wet?.35:0).map(p=>measure(p,'loop')).concat(outBacks(target,ds,prev),o.quick?[]:wayLoops(target,ds,prev,16));
+  const {ds,prev}=dijk(start),all=search(target,tol,ds,steps,wet?.35:0).map(p=>measure(p,'loop')).concat(outBacks(target,ds,prev),o.quick?[]:wayLoops(target,ds,prev,16),o.quick||target<2?[]:hopLoops(target,ds));
   const sp=G.P[start],sc=r=>-r.maxW*(pref==='water'?30:12)-r.maxT*3-Math.abs(r.dist-target)*8-r.path.length/r.dist*.3-(r.kind==='ob'?5:0)-(r.rep||0)*25-(r.laps-1)*15
    +(S.streets?r.trail*(pref==='trail'?40:12):0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
   /* best first, each mostly different from the ones already picked, at most 2 out-and-backs in different directions */
   const choose=()=>{let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near)ok=all.slice();/* nothing passes: show the closest */
    ok.forEach(r=>{r.key=r.key||keyOf(r);r.s=sc(r)-(AVOID.has(r.key)?1000:0)});ok.sort((a,b)=>b.s-a.s||(a.key<b.key?-1:1));
-   const out=[],seen=new Set(),obB=[],used=new Set();
-   for(const r of ok){if(out.length>=3)break;if(seen.has(r.key))continue;seen.add(r.key);
+   const out=[],seen=new Set(),obB=[],used=new Set(),dry=mn(ok.map(r=>r.maxW))+Math.max(3,target*.2);/* no options far drier than the best one */
+   for(const r of ok){if(out.length>=3)break;if(seen.has(r.key)||r.maxW>dry)continue;seen.add(r.key);
     const segs=new Set(r.path.map(x=>x[0].id.split('@')[0]));let sh=0;for(const [sg] of r.path.slice(0,r.path.length/r.laps))if(used.has(sg.id.split('@')[0]))sh+=sg.len;
     if(out.length&&sh/(r.dist/r.laps)>.7)continue;
     if(r.kind==='ob'){const b=bear(sp,r.turn);if(obB.length>=2||obB.some(x=>adiff(x,b)<45))continue;obB.push(b)}
@@ -707,10 +746,11 @@ function detail(){
   <div class="actions"><button class="btn" id="dsh">${IC.flag}Start routes here</button></div>`+social(K);
   $('dsh').onclick=()=>startHere(g);bindSocial(K);return}
  const r=routes[sel];
- if(!r){el.className='card welcome';el.innerHTML=`<h2>Plan a run that never leaves you thirsty</h2><p class="muted" style="margin:0">Longrun finds loops and out-and-backs that pass drinking fountains and bathrooms from OpenStreetMap.</p>
+ if(!r){const gs=G?G.groups.filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,3):[];/* the longest named trails in the area shown */
+  el.className='card welcome';el.innerHTML=`<h2>Plan a run that never leaves you thirsty</h2><p class="muted" style="margin:0">Longrun finds loops and out-and-backs that pass drinking fountains and bathrooms from OpenStreetMap.</p>
   <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see hills, water stops and directions, then send it to your watch.</span></li></ol>
-  <p class="muted" style="margin:14px 0 8px">Popular trails</p><div class="chips"><button class="chip" data-q="Coyote Creek Trail, San Jose">Coyote Creek Trail</button><button class="chip" data-q="Los Gatos Creek Trail">Los Gatos Creek Trail</button><button class="chip" data-q="Guadalupe River Trail, San Jose">Guadalupe River Trail</button></div>`;
-  el.querySelectorAll('.chip[data-q]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;find()});return}
+`+(gs.length?`<p class="muted" style="margin:14px 0 8px">Trails here</p><div class="chips">${gs.map((g,i)=>`<button class="chip" data-t="${i}">${esc(g.name)}</button>`).join('')}</div>`:'');
+  el.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.t],null,true));return}
  const K=keyOf(r),est=r.dist*S.pace,min=targetMin(),notes=[];
  if(r.anyW&&r.maxW>1.5)notes.push(`The longest stretch without water is ${fd(r.maxW)}, so carry some.`);if(!r.anyW)notes.push('There’s no mapped water on this route, so bring your own.');if(!r.nt)notes.push('There’s no mapped bathroom on this route.');
  const fitTxt=S.mode==='time'?(est>min+5?`A bit over your ${fmt(min)}`:est<min-5?`A little shorter than your ${fmt(min)}`:`Right on your ${fmt(min)}`):`At ${fpace()}`;
@@ -923,19 +963,19 @@ async function runArea(b,fit,stay){
  const all=[...ACTIVE].map(k=>k.split(',').map(Number)).sort((a,c)=>dist(a)-dist(c));
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
  busy(true);lastErr='';const t0=performance.now();list();
- const upd=(n,t)=>{stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length){useGraph(g);if(!routes.length)findRoutes({quick:1})}})};
+ const upd=(n,t)=>{stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
  upd(0,all.length);
  const slow=setTimeout(()=>{if(gen===LG&&!G)stat('The free map servers are busy. Still trying…')},12000);
  const failed=await pull(all,gen,upd);if(gen!==LG)return;
  /* The run must fit around the start, which may not be the middle of the search: load those cells too before finishing,
     so the routes don't change again a moment after the list looks done */
- let g=build(gather());
- if(g.segs.length&&!stay){useGraph(g,true);const need=needCells();
+ let g=build(gather()),picked=false;
+ if(g.segs.length&&!stay){useGraph(g,true);picked=true;const need=needCells();
   if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));const f2=await pull(need,gen,upd);if(gen!==LG)return;failed.push(...f2);g=build(gather())}}
  clearTimeout(slow);clearTimeout(rt);failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');
  if(!g.segs.length){if(failed.length)useDemo(lastErr||'no response');else{G=null;refresh();say('No trails found there. Turn on “Include streets” under More options, or try another place.')}return}
- useGraph(g,!stay);/* panning never moves the start */
+ useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
  if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){start=nearestNode(sh.start);startAuto=false}
   const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say('Showing a shared route. Change anything to plan your own.');return}}
  findRoutes(stay?{stay:true}:{keep:true});
