@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
 <meta charset="utf-8">
+<meta name="google-site-verification" content="BOlppVJIfZ_F3HW1CFW_zjHPPnqBVH1LcwOYZJY_OIU" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e3b34">
 <title>Longrun · run routes with water and bathrooms</title>
@@ -158,7 +158,6 @@ details.soc{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}de
 </style>
 </head>
 <body>
-<meta name="google-site-verification" content="BOlppVJIfZ_F3HW1CFW_zjHPPnqBVH1LcwOYZJY_OIU" />
 <header class="top">
  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="rgba(255,255,255,.1)"/><path d="M7 22c4-11 8 3 12-5s6-6 6-6" stroke="#ff5a36" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="7" cy="22" r="3" fill="#fff"/></svg><span>Longrun<small>Routes with water &amp; bathrooms</small></span></div>
  <div class="combo" role="search"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 10.5 3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -252,7 +251,7 @@ if(S.last)C=S.last;
 /* ---------- Map data from OpenStreetMap ---------- */
 /* Public Overpass servers spend most of their time queueing, not sending data: a 3 km cell takes as long as a 1 km one.
    So the map is split into few large cells (about 3 km), each fetched with ONE query (paths, water, bathrooms). */
-const DLA=.03,DLO=.036,MAXC=16,KEEP=30,HEDGE=8000;
+const MAXC=64,KEEP=100,HEDGE=8000;
 const MS=[['https://maps.mail.ru/osm/tools/overpass/api/interpreter',6000],['https://overpass-api.de/api/interpreter',15000],['https://overpass.kumi.systems/api/interpreter',25000],['https://overpass.private.coffee/api/interpreter',25000]].map(([u,ms])=>({u,ms,busy:0,fail:0,until:0}));
 let proxy=location.protocol.startsWith('http'),LG=0,lastErr='',lastB=null,rt=0,active=0;
 const cstore=new Map(),ACTIVE=new Set(),FAILED=new Set();
@@ -287,13 +286,115 @@ async function overpass(q){
 async function geocode(q){const sig=AbortSignal.timeout(20000),v=viewBounds(),pad=.5,qs='q='+encodeURIComponent(q)+'&limit=5&viewbox='+[v[1]-pad,v[2]+pad,v[3]+pad,v[0]-pad].map(x=>x.toFixed(3)).join(',');/* nearby matches rank first */
  if(proxy){try{const r=await fetch('/api/geocode?'+qs,{signal:sig});if(r.ok)return await r.json()}catch(e){}}
  return await (await fetch('https://nominatim.openstreetmap.org/search?format=json&'+qs,{signal:sig})).json()}
-const bx=(i,j)=>[i*DLA,j*DLO,(i+1)*DLA,(j+1)*DLO].map(v=>v.toFixed(5)).join(',');
+/* ---------- Map data: vector tiles ----------
+   Paths, water and bathrooms come from OpenFreeMap's OpenStreetMap tiles (zoom 14, about 2 km square). A CDN answers in a
+   fraction of a second with no rate limits, where the public Overpass servers can take minutes, or fail, when busy.
+   Overpass is only used for a tile the tile server can't deliver. Tiles have no way or node ids and no sidewalk tag, so
+   the network is rebuilt from shared points, paths cut at tile edges are joined again, junctions are restored, and
+   footways running alongside a road are treated as sidewalks and left out (as the Overpass query does). */
+const TZ=14,Q=4096,QQ=Q*2**TZ;/* one grid for the whole world: 4096 units per tile, about half a metre */
+const tX=lon=>Math.floor(mx(lon)*2**TZ),tY=lat=>Math.floor(my(lat)*2**TZ);
+const bx=(x,y)=>{const n=2**TZ;return [ilat((y+1)/n),ilon(x/n),ilat(y/n),ilon((x+1)/n)].map(v=>v.toFixed(5)).join(',')};
 const keyOf2=c=>c[0]+','+c[1];
-function cellsIn(b){const o=[],cy=(b[0]+b[2])/2,cx=(b[1]+b[3])/2;
- for(let i=Math.floor(b[0]/DLA);i<=Math.floor(b[2]/DLA);i++)for(let j=Math.floor(b[1]/DLO);j<=Math.floor(b[3]/DLO);j++)o.push([i,j]);
- const d=a=>Math.hypot((a[0]+.5)*DLA-cy,((a[1]+.5)*DLO-cx)*.8);return o.sort((a,c)=>d(a)-d(c))}
+function cellsIn(b){const o=[],cx=mx((b[1]+b[3])/2)*2**TZ,cy=my((b[0]+b[2])/2)*2**TZ;
+ for(let x=tX(b[1]);x<=tX(b[3]);x++)for(let y=tY(b[2]);y<=tY(b[0]);y++)o.push([x,y]);
+ const d=a=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy);return o.sort((a,c)=>d(a)-d(c))}
+let TPP=null;/* the tile address changes with each weekly map update, so read it from the tile server (kept for a day) */
+const tileTpl=()=>TPP||(TPP=(async()=>{try{const c=JSON.parse(localStorage.getItem('lr:tj')||'null');if(c&&Date.now()-c.t<864e5)return c.u}catch(e){}
+ try{const u=(await (await fetch('https://tiles.openfreemap.org/planet',{signal:AbortSignal.timeout(10000)})).json()).tiles[0];try{localStorage.setItem('lr:tj',JSON.stringify({t:Date.now(),u}))}catch(e){}return u}
+ catch(e){setTimeout(()=>TPP=null,60000);throw new Error('tile server unreachable')}})());
+/* A minimal reader for the vector tile format (protobuf) */
+const TD=new TextDecoder();
+function pb(b){let p=0;const v=()=>{let r=0,m=1,c;do{c=b[p++];r+=(c&127)*m;m*=128}while(c&128);return r};
+ return {more:()=>p<b.length,v,key(){const k=v();return [Math.floor(k/8),k&7]},bytes(){const n=v(),o=b.subarray(p,p+n);p+=n;return o},skip(t){if(t===0)v();else if(t===1)p+=8;else if(t===2)p+=v();else if(t===5)p+=4}}}
+const zz=n=>n%2?-(n+1)/2:n/2;
+function pval(b){const r=pb(b);while(r.more()){const [f,t]=r.key();if(f===1)return TD.decode(r.bytes());if(t===0){const x=r.v();return f===6?zz(x):x}r.skip(t)}return null}
+function geom(b){const r=pb(b),out=[];let x=0,y=0,cur=null;
+ while(r.more()){const c=r.v(),cmd=c&7,n=c>>3;if(cmd===7)continue;
+  for(let i=0;i<n;i++){x+=zz(r.v());y+=zz(r.v());if(cmd===1){cur=[x,y];out.push(cur)}else cur.push(x,y)}}return out}
+/* Clip a line to its tile (tiles overlap a little), so pieces from neighbouring tiles meet exactly at the edge */
+function clip(a,sc,X0,Y0){const out=[];let cur=null;
+ const put=(x,y)=>{const gx=X0+Math.round(x),gy=Y0+Math.round(y);if(cur.length&&cur[cur.length-2]===gx&&cur[cur.length-1]===gy)return;cur.push(gx,gy)};
+ for(let i=2;i<a.length;i+=2){const x0=a[i-2]*sc,y0=a[i-1]*sc,dx=a[i]*sc-x0,dy=a[i+1]*sc-y0;let t0=0,t1=1,ok=true;
+  for(const [p,q] of [[-dx,x0],[dx,Q-x0],[-dy,y0],[dy,Q-y0]]){if(p===0){if(q<0){ok=false;break}continue}const t=q/p;
+   if(p<0){if(t>t1){ok=false;break}if(t>t0)t0=t}else{if(t<t0){ok=false;break}if(t<t1)t1=t}}
+  if(!ok||t1<=t0){cur=null;continue}
+  if(!cur||t0>0){cur=[];out.push(cur);put(x0+dx*t0,y0+dy*t0)}put(x0+dx*t1,y0+dy*t1);if(t1<1)cur=null}
+ return out.filter(c=>c.length>=4)}
+const WALK=/^(footway|path|cycleway|pedestrian|bridleway)$/;
+/* Keep only what routes need: walkable lines (p path, c cycleway, s street), other roads (r, only to spot sidewalks),
+   trail names (N) and water/bathrooms (A), in world grid units */
+function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]},X0=tx*Q,Y0=ty*Q;
+ while(r.more()){const [f,t]=r.key();if(f!==3){r.skip(t);continue}
+  const lr=pb(r.bytes()),L={name:'',keys:[],vals:[],feats:[],ext:4096};
+  while(lr.more()){const [g,u]=lr.key();if(g===1)L.name=TD.decode(lr.bytes());else if(g===2)L.feats.push(lr.bytes());else if(g===3)L.keys.push(TD.decode(lr.bytes()));else if(g===4)L.vals.push(pval(lr.bytes()));else if(g===5)L.ext=lr.v();else lr.skip(u)}
+  const nm=L.name;if(nm!=='transportation'&&nm!=='transportation_name'&&nm!=='poi')continue;const sc=Q/L.ext;
+  for(const fb of L.feats){const fr=pb(fb),tg={};let type=0,gb=null;
+   while(fr.more()){const [g,u]=fr.key();if(g===2){const x=pb(fr.bytes());while(x.more()){const k=x.v(),v=x.v();tg[L.keys[k]]=L.vals[v]}}else if(g===3)type=fr.v();else if(g===4)gb=fr.bytes();else fr.skip(u)}
+   if(!gb)continue;
+   if(nm==='poi'){const k=tg.class==='drinking_water'||tg.subclass==='water_point'?'w':tg.class==='toilets'?'t':null;if(!k)continue;
+    for(const q of geom(gb)){const x=q[0]*sc,y=q[1]*sc;if(x>=0&&y>=0&&x<Q&&y<Q)o.A.push([k,X0+Math.round(x),Y0+Math.round(y)])}continue}
+   if(type!==2)continue;const cl=tg.class;let kd;
+   if(nm==='transportation_name'){if(!tg.name)continue;for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.N.push([tg.name,pc]);continue}
+   if(cl==='path'&&WALK.test(tg.subclass||''))kd=tg.subclass==='cycleway'?'c':'p';else if(cl==='track')kd='p';
+   else if(/^(minor|tertiary|secondary)$/.test(cl))kd='s';else if(/^(primary|trunk|service|motorway)$/.test(cl))kd='r';else continue;
+   if(kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private)$/.test(tg.foot||'')))continue;
+   const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0;/* how far a sidewalk can be from the road's centre line, m */
+   for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.L.push([kd,lay,pc,wd])}}
+ return o}
+async function fetchTile(c){const u=(await tileTpl()).replace('{z}',TZ).replace('{x}',c[0]).replace('{y}',c[1]);
+ const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(r.status===204||r.status===404)return {L:[],N:[],A:[]};
+ if(!r.ok)throw new Error('tile server '+r.status);return decodeTile(await r.arrayBuffer(),c[0],c[1])}
+/* Rebuild a routable network (ways of node ids, like OpenStreetMap's) from the tiles' lines */
+function fromTiles(tl){const L=[],N=[],A=new Map();
+ for(const t of tl){for(const l of t.L)L.push(l);for(const n of t.N)N.push(n);for(const a of t.A)A.set(a[1]*QQ+a[2],a)}
+ const ways=[],P={},ams=[];if(!L.length&&!A.size)return {ways,P,ams};
+ const y0=(L[0]?L[0][2][1]:[...A.values()][0][2]),upm=QQ/(40075016.7*Math.cos(ilat(y0/QQ)*rd));/* grid units per metre */
+ const K=(x,y)=>x*QQ+y,al=new Map(),bnd=new Map();
+ /* 1. pieces of one path cut at a tile edge meet within a unit or two: make them one point */
+ for(const l of L){const p=l[2];for(const i of [0,p.length-2]){const x=p[i],y=p[i+1];
+  if(x%Q===0){const k='x'+x;(bnd.get(k)||bnd.set(k,[]).get(k)).push([y,x,y])}if(y%Q===0){const k='y'+y;(bnd.get(k)||bnd.set(k,[]).get(k)).push([x,x,y])}}}
+ for(const arr of bnd.values()){arr.sort((a,b)=>a[0]-b[0]);let r=null;for(const e of arr){if(r&&e[0]-r[0]<=3){if(e[1]!==r[1]||e[2]!==r[2])al.set(K(e[1],e[2]),K(r[1],r[2]))}else r=e}}
+ const nk=(x,y)=>{const k=K(x,y);return al.has(k)?al.get(k):k};
+ /* spatial grids of segments [ax,ay,bx,by,payload] */
+ const GS=64,gadd=(m,a,v)=>{for(let i=Math.floor(Math.min(a[0],a[2])/GS);i<=Math.floor(Math.max(a[0],a[2])/GS);i++)for(let j=Math.floor(Math.min(a[1],a[3])/GS);j<=Math.floor(Math.max(a[1],a[3])/GS);j++){const k=i*1e7+j;(m.get(k)||m.set(k,[]).get(k)).push(v)}};
+ const near=(m,x,y,dx,dy,maxd,ang,skip,lim)=>{let best=null,bd=maxd;const i0=Math.floor(x/GS),j0=Math.floor(y/GS),rr=Math.ceil(maxd/GS),l1=Math.hypot(dx,dy)||1,ca=Math.cos(ang*rd);
+  for(let i=i0-rr;i<=i0+rr;i++)for(let j=j0-rr;j<=j0+rr;j++)for(const s of m.get(i*1e7+j)||[]){if(skip&&skip(s))continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1;let t=((x-s[0])*ex+(y-s[1])*ey)/l2;t=t<0?0:t>1?1:t;
+   const d=Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y);if(d>=bd||lim&&d>lim(s))continue;if(ang&&Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;bd=d;best=s}return best};
+ const NG=new Map(),RG=new Map();
+ for(const [name,p] of N)for(let i=2;i<p.length;i+=2)gadd(NG,[p[i-2],p[i-1],p[i],p[i+1]],[p[i-2],p[i-1],p[i],p[i+1],name]);
+ for(const l of L)if(l[0]==='s'||l[0]==='r'){const p=l[2];for(let i=2;i<p.length;i+=2)gadd(RG,[p[i-2],p[i-1],p[i],p[i+1]],[p[i-2],p[i-1],p[i],p[i+1],l[1],(l[3]||20)*upm])}
+ /* 2. name each stretch from the name layer, drop sidewalks, and split lines where the name changes */
+ const runs=[];
+ for(const [kd,lay,p] of L){if(kd==='r'||(kd==='s'&&!S.streets))continue;let cur=null;
+  for(let i=2;i<p.length;i+=2){const ax=p[i-2],ay=p[i-1],bx2=p[i],by2=p[i+1],mx2=(ax+bx2)/2,my2=(ay+by2)/2,dx=bx2-ax,dy=by2-ay;
+   const nb=near(NG,mx2,my2,dx,dy,4*upm,30),name=nb?nb[4]:'';
+   const side=kd==='p'&&!name&&near(RG,mx2,my2,dx,dy,36*upm,25,s=>s[4]!==lay,s=>s[5]);/* unnamed footway beside a road (wider roads: further out): a sidewalk */
+   if(side){cur=null;continue}
+   if(!cur||cur.name!==name){cur={name,st:kd==='s'?1:0,lay,x:[ax,bx2],y:[ay,by2]};runs.push(cur)}else{cur.x.push(bx2);cur.y.push(by2)}}}
+ /* 3. junctions the tile simplification dropped: a point of one path lying on another path's segment becomes a shared point */
+ const EG=new Map();runs.forEach((w,ri)=>{for(let i=1;i<w.x.length;i++)gadd(EG,[w.x[i-1],w.y[i-1],w.x[i],w.y[i]],[w.x[i-1],w.y[i-1],w.x[i],w.y[i],ri,i])});
+ const ins=new Map();
+ runs.forEach((w,ri)=>{for(let i=0;i<w.x.length;i++){const x=w.x[i],y=w.y[i];
+  const s=near(EG,x,y,0,0,3,0,s=>s[4]===ri&&(s[5]===i||s[5]===i+1));/* not its own neighbouring segments */
+  if(!s)continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1,t=((x-s[0])*ex+(y-s[1])*ey)/l2;
+  if(t<=1e-6||t>=1-1e-6||runs[s[4]].lay!==w.lay)continue;const k=s[4]+':'+s[5];(ins.get(k)||ins.set(k,[]).get(k)).push([t,x,y])}});
+ runs.forEach((w,ri)=>{const n=[nk(w.x[0],w.y[0])];
+  for(let i=1;i<w.x.length;i++){const add=ins.get(ri+':'+i);if(add)add.sort((a,b)=>a[0]-b[0]).forEach(a=>n.push(nk(a[1],a[2])));n.push(nk(w.x[i],w.y[i]))}
+  w.n=n.filter((k,i)=>i===0||k!==n[i-1])});
+ /* 4. drop little unnamed clusters under 150 m (street crossings and sidewalk scraps once sidewalks are gone) */
+ const par=new Map(),root=k=>{let r=k;while(par.get(r)!==r)r=par.get(r);while(par.get(k)!==r){const n=par.get(k);par.set(k,r);k=n}return r};
+ for(const w of runs){if(w.n.length<2)continue;for(const k of w.n)if(!par.has(k))par.set(k,k);const r0=root(w.n[0]);for(const k of w.n){const r=root(k);if(r!==r0)par.set(r,r0)}}
+ const len=w=>{let d=0;for(let i=1;i<w.x.length;i++)d+=Math.hypot(w.x[i]-w.x[i-1],w.y[i]-w.y[i-1]);return d/upm};
+ const cl=new Map();for(const w of runs)if(w.n.length>1){const r=root(w.n[0]),c=cl.get(r)||{m:0,nm:0};c.m+=len(w);if(w.name||w.st)c.nm=1;cl.set(r,c)}
+ const keep=runs.filter(w=>{if(w.n.length<2)return false;const c=cl.get(root(w.n[0]));return c.nm||c.m>=150});
+ keep.sort((a,b)=>a.n[0]-b.n[0]||a.n[a.n.length-1]-b.n[b.n.length-1]);
+ let last=null,dup=0;for(const w of keep){const f=w.n[0];dup=f===last?dup+1:0;last=f;ways.push([f.toString(36)+(dup?'.'+dup:''),w.n,w.name,w.st]);
+  for(const k of w.n)if(!P[k]){const x=Math.floor(k/QQ),y=k-x*QQ;P[k]=[ilat(y/QQ),x/QQ*360-180]}}
+ for(const [k,a] of A)ams.push([a[0],ilat(a[2]/QQ),a[1]/QQ*360-180,a[0]+k.toString(36)]);
+ return {ways,P,ams}}
 const HWP=['footway','path','cycleway','track','pedestrian'],STREETS=/^(living_street|residential|unclassified|tertiary|secondary)$/;
-const qCell=bb=>{const hw=HWP.concat(S.streets?['living_street','residential','unclassified','tertiary','secondary']:[]);/* bigger roads have sidewalks and join neighborhoods together */
+const qCell=bb=>{const hw=HWP.concat(['living_street','residential','unclassified','tertiary','secondary']);/* streets are always fetched; "Include streets" just uses them */
  return `[out:json][timeout:25];(${hw.map(h=>`way[highway=${h}]${h==='footway'?'[footway!=sidewalk][footway!=crossing]':''}(${bb});`).join('')})->.w;.w out body qt;node(w.w);out skel qt;`+
   `(node[amenity~"^(drinking_water|toilets|water_point)$"](${bb});node[drinking_water=yes](${bb});way[amenity=toilets](${bb}););out body center qt;`};
 /* Turn an Overpass answer into a compact cell: ways, way nodes, amenities */
@@ -309,22 +410,23 @@ let idb=null;
 const idbReady=new Promise(r=>{try{const q=indexedDB.open('longrun',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
 const idbGet=k=>new Promise(r=>{if(!idb)return r(null);try{const q=idb.transaction('c').objectStore('c').get(k);q.onsuccess=()=>r(q.result&&Date.now()-q.result.t<12096e5?q.result.d:null);q.onerror=()=>r(null)}catch(e){r(null)}});
 const idbPut=(k,d)=>{if(!idb)return;try{idb.transaction('c','readwrite').objectStore('c').put({t:Date.now(),d},k)}catch(e){}};
-const SFX=()=>S.streets?'s2':'',ckey=c=>keyOf2(c)+SFX();
-/* Fetch cells (memory, then browser cache, then network), several at a time; failures are retried once. Returns the cells still missing. */
+const ckey=c=>'t'+keyOf2(c);
+/* Fetch tiles (memory, then browser cache, then network), several at a time; failures are retried once. Returns the tiles still missing. */
 async function pull(cells,gen,each){await idbReady;let todo=cells,done=0;
  for(let pass=0;pass<2&&todo.length&&gen===LG;pass++){let k=0;const bad=[],list=todo;
-  const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='v4:'+key;
+  const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='mt1:'+keyOf2(c);
    if(!cstore.has(key)){const hit=await idbGet(ik);if(hit)cstore.set(key,hit)}
    if(cstore.has(key)){done++;each(done,cells.length);continue}
-   try{const d=await overpass(qCell(bx(c[0],c[1]))),data=split(d.elements||[]);cstore.set(key,data);idbPut(ik,data);
-    if(cstore.size>60)cstore.delete(cstore.keys().next().value);done++;each(done,cells.length)}
+   try{let data;try{data=await fetchTile(c);idbPut(ik,data)}
+    catch(e){/* tile server unreachable: ask Overpass for this tile (slower, not saved) */lastErr=e.message;data=split((await overpass(qCell(bx(c[0],c[1])))).elements||[]);data.o=1}
+    cstore.set(key,data);if(cstore.size>150)cstore.delete(cstore.keys().next().value);done++;each(done,cells.length)}
    catch(e){bad.push(c);lastErr=(e&&e.message)||String(e)}}};
-  await Promise.all(Array.from({length:Math.min(list.length,proxy?6:4)},worker));todo=bad}
+  await Promise.all(Array.from({length:Math.min(list.length,6)},worker));todo=bad}
  return gen===LG?todo:[]}
-function gather(){const Wy=new Map(),P={},A=new Map();
- for(const a of ACTIVE){const c=cstore.get(a+SFX());if(!c)continue;
-  for(const w of c.w)Wy.set(w[0],w);for(const n of c.n)P[n[0]]=[n[1],n[2]];for(const m of c.a)A.set(m[3],m)}
- return {ways:[...Wy.values()],P,ams:[...A.values()]}}
+function gather(){const tl=[],Wy=new Map(),P={},A=new Map();
+ for(const a of ACTIVE){const c=cstore.get('t'+a);if(!c)continue;if(!c.o){tl.push(c);continue}
+  for(const w of c.w)if(S.streets||!w[3])Wy.set(w[0],w);for(const n of c.n)P[n[0]]=[n[1],n[2]];for(const m of c.a)A.set(m[3],m)}
+ const D=fromTiles(tl);for(const w of Wy.values())D.ways.push(w);Object.assign(D.P,P);for(const m of A.values())D.ams.push(m);return D}
 function demo(c){
  const DN={A:[80,300,'wt'],B:[170,220],C:[260,300,'t'],D:[200,365],E:[330,200,'w'],F:[430,290,'wt'],G:[520,200],H:[480,100],I:[350,80,'w'],J:[230,110],K:[120,120,'t'],L:[545,345],M:[320,385],N:[55,200]};
  const ids=Object.keys(DN),pos={},els=[];
@@ -689,9 +791,10 @@ async function share(r){const h=new URLSearchParams({ll:C.lat.toFixed(5)+','+C.l
 
 /* ---------- Map: pan, zoom, tiles, trails (plain canvas, no libraries) ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM=matchMedia('(prefers-color-scheme: dark)');let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
-const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS, OpenStreetMap contributors',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}`},
+const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}`},
  {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
- {n:'Plain',a:'Map data © OpenStreetMap contributors',url:null}];
+ {n:'Plain',a:'',url:null}];
+const TRA='Trails © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors';
 const sc=()=>256*2**V.z;
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
@@ -784,7 +887,7 @@ cv.addEventListener('keydown',e=>{const k=e.key,d=80/sc();if(k==='+'||k==='=')zo
 $('zi').onclick=()=>zoomAt(W/2,H/2,V.z+1);$('zo').onclick=()=>zoomAt(W/2,H/2,V.z-1);
 $('fit').onclick=()=>{const r=routes[sel];if(r&&showing!=='trail'){ensureXY(r);fitBox(r.bb,.8)}else if(G)fitBox(G.box)};
 function lgst(){$('lgst').hidden=!S.streets}
-function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[(S.bg+1)%3].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=STY[S.bg].a;redraw()}
+function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[(S.bg+1)%3].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=[STY[S.bg].a,TRA].filter(Boolean).join(' · ');redraw()}
 $('bg').onclick=()=>{S.bg=(S.bg+1)%3;saveS();setBg();toast('Map style: '+STY[S.bg].n)};
 DM.addEventListener('change',redraw);new ResizeObserver(resize).observe(cv);
 
@@ -816,7 +919,7 @@ async function runArea(b,fit,stay){
  if(cells.length>MAXC){say('That’s a big area. Zoom in a little, then search again.');return}
  if(fit){ACTIVE.clear();FAILED.clear();AVOID.clear();SH=0;start=null;startAuto=true;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
  cells.forEach(c=>ACTIVE.add(keyOf2(c)));
- const cy=(b[0]+b[2])/2,cx=(b[1]+b[3])/2,dist=a=>Math.hypot((a[0]+.5)*DLA-cy,((a[1]+.5)*DLO-cx)*.8);
+ const cx=mx((b[1]+b[3])/2)*2**TZ,cy=my((b[0]+b[2])/2)*2**TZ,dist=a=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy);
  const all=[...ACTIVE].map(k=>k.split(',').map(Number)).sort((a,c)=>dist(a)-dist(c));
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
  busy(true);lastErr='';const t0=performance.now();list();
