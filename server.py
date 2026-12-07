@@ -22,8 +22,9 @@ CACHE = os.path.join(HERE, ".cache")
 os.makedirs(CACHE, exist_ok=True)
 UA = "longrun-prototype/1.0 (personal student project)"
 # Ordered by how fast they answered in testing; the order adapts to measured speed while running.
+# (overpass.openstreetmap.fr was fastest but only accepts whitelisted users since late 2026.)
 OVERPASS = os.environ.get("LONGRUN_OVERPASS",
-    "https://overpass.openstreetmap.fr/api/interpreter,https://maps.mail.ru/osm/tools/overpass/api/interpreter,"
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter,"
     "https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,"
     "https://overpass.private.coffee/api/interpreter").split(",")
 SLOTS = int(os.environ.get("LONGRUN_SLOTS", "2"))      # requests at once per public server (their limit)
