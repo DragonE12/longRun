@@ -14,7 +14,7 @@ Plan a run by time or distance. Longrun finds loops and out-and-backs from your 
 - **Search** a city, park or trail. Suggestions appear as you type; results near the map you're looking at come first. Or press **Near me**.
 - **Your run:** choose **Time** or **Distance**, set your pace (or tap Walk / Easy jog / Run), and pick **mi** or **km**. Settings are remembered in your browser.
 - **Routes:** up to three different options, each a **loop**, an **out and back**, or (in parks too small for one long loop) **2 or 3 laps** of a shorter loop, each with a small drawing of its shape, time at your pace, water stops, bathrooms and climbing. Hover a card to preview it on the map; "Shuffle" finds new ones. The same place and settings always give the same routes.
-- **Water and bathroom options:** a fountain counts when the route passes within about 35 m. If no route meets your options, the closest ones are shown with a note instead of nothing.
+- **Water and bathroom options:** a fountain counts when the route passes within about 35 m. Out-and-backs also try turning around right at a fountain near the halfway point, so you get water at the far end. If no route meets your options, the closest ones are shown with a note instead of nothing.
 - **Start somewhere else:** click a trail and press "Start routes here", or click any empty spot on the map and press "Start here".
 - **Route details:** an elevation chart (hover or use the arrow keys, and a dot follows along on the map), plus an "Along the way" list showing when you reach each trail, water stop, bathroom and turnaround.
 - **Take it with you:** "Send to watch (GPX)" downloads the route with water and bathroom waypoints (works with Garmin, Coros, Strava, Apple Watch apps, etc.). "Share" copies a link that opens the exact same route.
@@ -26,8 +26,8 @@ Plan a run by time or distance. Longrun finds loops and out-and-backs from your 
 Trails, water and bathrooms come from OpenStreetMap, through **OpenFreeMap's vector tiles** (free, no key, no rate limits). The page reads them directly (zoom 14, about 2 km per tile, about 100 KB each) and rebuilds a routable path network:
 
 - Lines cut at tile edges are joined again, and junctions the tiles simplified away are restored.
-- Trail names come from the tiles' name layer.
-- Sidewalks aren't tagged in the tiles, so an unnamed footway running alongside a road (within 15–36 m of its centre line, depending on the road) is treated as a sidewalk and left out, and leftover scraps under 150 m are dropped.
+- Trail names come from the tiles' name layer (paths only take path names, so a sidewalk never borrows its street's name and passes for a trail).
+- Sidewalks aren't tagged in the tiles, so an unnamed footway running alongside a road (within 15–36 m of its centre line, depending on the road) is treated as a sidewalk and left out, and leftover scraps under 150 m are dropped. Unnamed pieces that are still under a quarter mile after short gaps are joined (sidewalk and crosswalk bits) are left off the map too.
 - Tiles are saved in the browser for 14 days, and "Include streets" uses the same tiles (no new download).
 
 Why: the public **Overpass** servers the page used before were overloaded (late 2026, testing from a browser): every one of them timed out, returned errors, or only accepted whitelisted users, so a new area took 1–5 minutes or failed. Measured with no `server.py`: Green Lake in Seattle went from 81 s to 1.7 s, and a 20 km street run in south San Jose from 123 s to under 1 s.
