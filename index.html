@@ -241,7 +241,7 @@ const elevU=ft=>isKm()?Math.round(ft/3.281)+' m':Math.round(ft)+' ft';
 const radiusFor=mi=>Math.max(1200,Math.min(6000,mi*1609.34*.3));
 
 let G=null,start=null,startAuto=true,routes=[],sel=0,mem={},showing='loop',selT=null,lastClick=null,moved=false,TRAIL=null,SHARED=null;
-let userPicked=false,preview=-1,hoverPt=null,pin=null,why='',AVOID=new Set();
+let startPt=null,userPicked=false,preview=-1,hoverPt=null,pin=null,why='',AVOID=new Set();
 let C={lat:37.252,lon:-121.8,label:'south San Jose'};
 if(S.last)C=S.last;
 /* A shared link carries the place, settings and the exact route */
@@ -496,6 +496,28 @@ function build(D){
  return {segs,adj,ams:keep,groups,box,P,comp,clen,segById};
 }
 function nearestNode(p,minLen=0){let bd=1e9,bn=null;for(const n in G.adj){const q=G.P[n];if(!q)continue;const d=hav(q,p)+(G.clen[G.comp[n]]<minLen?3:0);if(d<bd){bd=d;bn=+n}}return bn}
+/* The point on these path pieces closest to p (lat/lon): {s, i, t, p, off, d} with d in miles. Small networks count as further away. */
+function nearestOn(p,segs,minLen=0){const x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bd=Infinity;
+ for(const s of segs){const pen=minLen&&G.clen[G.comp[s.a]]<minLen?3:0,m=(bd-pen)/u;if(m<0)continue;
+  if(x<s.b[0]-m||x>s.b[2]+m||y<s.b[1]-m||y>s.b[3]+m)continue;
+  for(let i=1;i<s.X.length;i++){const ax=s.X[i-1],ay=s.Y[i-1],dx=s.X[i]-ax,dy=s.Y[i]-ay,l=dx*dx+dy*dy;let t=l?((x-ax)*dx+(y-ay)*dy)/l:0;t=t<0?0:t>1?1:t;
+   const d=Math.hypot(ax+dx*t-x,ay+dy*t-y)*u+pen;if(d<bd){bd=d;best={s,i,t,d}}}}
+ if(!best)return null;const {s,i,t}=best,a=s.pts[i-1],b=s.pts[i];
+ best.p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];best.off=s.cum[i-1]+(s.cum[i]-s.cum[i-1])*t;return best}
+/* Start exactly where the person chose: cut the path piece there and add a new junction (its id comes from its position,
+   so the same point gives the same route pieces after more map loads, and in shared links). Near an end, use that end. */
+function splitAt(p,segs,minLen=0,exact=false){const h=nearestOn(p,segs||G.segs,minLen);if(!h)return null;const {s,i,off}=h;
+ if(off<.01)return s.a;if(s.len-off<.01)return s.bn;
+ /* the new point sits on the half-metre world grid, so a shared link's coordinates give back the very same id (exact) */
+ const src=exact?p:h.p,kx=Math.round(mx(src[1])*QQ),ky=Math.round(my(src[0])*QQ),k=kx*QQ+ky,q=[ilat(ky/QQ),ilon(kx/QQ)];if(G.adj[k])return k;
+ const piece=(pts,am,id)=>{const cum=[0];for(let j=1;j<pts.length;j++)cum.push(cum[j-1]+hav(pts[j-1],pts[j]));const X=pts.map(v=>mx(v[1])),Y=pts.map(v=>my(v[0]));
+  const n={id,pts,cum,len:cum[cum.length-1],X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am,name:s.name,st:s.st,g:s.g};if(am.some(m=>m.k==='w'))n.hw=1;return n};
+ const ks=k.toString(36),s1=piece([...s.pts.slice(0,i),q],s.am.filter(m=>m.off<=off),s.id+'.'+ks+'a'),s2=piece([q,...s.pts.slice(i)],s.am.filter(m=>m.off>off).map(m=>({...m,off:m.off-off})),s.id+'.'+ks+'b');
+ s1.a=s.a;s1.bn=k;s2.a=k;s2.bn=s.bn;G.P[k]=q;G.comp[k]=G.comp[s.a];
+ const j=G.segs.indexOf(s);G.segs.splice(j,1,s1,s2);G.segById.set(s1.id,s1);G.segById.set(s2.id,s2);s.g.segs.splice(s.g.segs.indexOf(s),1,s1,s2);
+ const ord=(x,y)=>x[1].id<y[1].id?-1:x[1].id>y[1].id?1:x[2]-y[2];
+ G.adj[s.a]=G.adj[s.a].filter(e=>e[1]!==s).concat([[k,s1,1]]).sort(ord);G.adj[s.bn]=G.adj[s.bn].filter(e=>e[1]!==s).concat([[k,s2,0]]).sort(ord);
+ G.adj[k]=[[s.a,s1,0],[s.bn,s2,1]].sort(ord);return k}
 
 /* ---------- Route search: loops (time-boxed so the page never freezes) and out-and-backs ---------- */
 function dijk(s){const ds={[s]:0},prev={},h=[[0,s]];
@@ -699,12 +721,14 @@ function trails(){
  el.hidden=!gs.length;el.innerHTML='<h2 style="margin-bottom:4px">Trails nearby</h2>'+gs.map((g,i)=>`<button class="tr" data-i="${i}"><b>${esc(g.name)}</b><span>${fd(g.len)} · ${fmt(g.len*p)}</span></button>`).join('');
  el.querySelectorAll('.tr').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.i],null,true));
 }
-function pick(g,pt,fit){selT=g;showing='trail';pin=null;lastClick=pt;if(fit)fitBox(g.box,.65);refresh()}
+function pick(g,pt,fit){selT=g;showing='trail';pin=null;
+ /* where the run would start: the clicked spot on the trail, or (picked from the list) the spot closest to the current start */
+ const ref=pt||(start!==null&&G.P[start]?G.P[start]:[C.lat,C.lon]),h=nearestOn(ref,g.segs);lastClick=h?h.p:null;
+ if(fit)fitBox(g.box,.65);refresh()}
 function verdict(g){const min=targetMin(),p=S.pace,rt=g.len*p*2,tg=S.mode==='time'?fmt(min):fd(S.dist);
  return rt>min+5?`Longer than your ${tg} out and back. Turn around after ${fmt(min/2)} (${fd(min/2/p)}).`:rt<min*.6?`Shorter than your ${tg}, so you’d have time to spare.`:`A good fit for your ${tg}.`}
-function startHere(g){const c=lastClick||g.segs[0].pts[0];let bd=1e9,bn=null;
- for(const s of g.segs)for(const n of [s.a,s.bn]){const d=hav(G.P[n],c);if(d<bd){bd=d;bn=n}}
- start=bn;startAuto=false;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0])}
+function startHere(g){const c=lastClick||g.segs[0].pts[0],k=splitAt(c,g.segs);if(k===null)return;
+ start=k;startPt=G.P[k];startAuto=false;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0])}
 function popup(){
  const el=$('pop');
  if(showing==='pin'&&pin){el.hidden=false;
@@ -714,15 +738,16 @@ function popup(){
  const g=selT,p=S.pace;el.hidden=false;
  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</b>
  <div class="muted">${fd(g.len)} · ${fmt(g.len*p)} one way</div><div style="font-size:.9rem;margin-top:4px">${verdict(g)}</div>
+ <div class="muted" style="margin-top:6px">Your run starts at the marker. Click anywhere else on the trail to move it.</div>
  <div class="actions"><button class="btn" id="lf">${IC.flag}Start routes here</button><button class="btn sec" id="pd">Details</button></div>`;
  $('px').onclick=()=>{selT=null;showing='loop';refresh()};$('pd').onclick=()=>$('detail').scrollIntoView({behavior:'smooth',block:'start'});
  $('lf').onclick=()=>startHere(g);
 }
 /* Start wherever the person clicked: snap to the nearest path, or load that area first */
 function setStartAt(p){pin=null;showing='loop';selT=null;userPicked=false;AVOID.clear();SH=0;
- const n=G?nearestNode(p,.3):null;
- if(n!==null&&hav(G.P[n],p)<.35){start=n;startAuto=false;findRoutes();if(routes[0])showRoute(routes[0]);return}
- C={lat:p[0],lon:p[1],label:'your start point'};start=null;startAuto=true;refresh();loadArea(bbox(C,radiusFor(targetMi())),false)}
+ const h=G?nearestOn(p,G.segs,.3):null;/* the closest point on a path, not just the closest junction */
+ if(h&&h.d<.35){const k=splitAt(h.p);if(k!==null){start=k;startPt=G.P[k];startAuto=false;findRoutes();if(routes[0])showRoute(routes[0]);return}}
+ C={lat:p[0],lon:p[1],label:'your start point'};start=null;startPt=null;startAuto=true;refresh();loadArea(bbox(C,radiusFor(targetMi())),false)}
 function showRoute(r){if(!r)return;ensureXY(r);const s=sc(),v=[V.x-W/2/s,V.y-H/2/s,V.x+W/2/s,V.y+H/2/s];
  if(r.bb[0]<v[0]||r.bb[1]<v[1]||r.bb[2]>v[2]||r.bb[3]>v[3])fitBox(r.bb,.8)}
 
@@ -836,7 +861,7 @@ function gpx(r){const nm=`Longrun ${r.kind==='ob'?'out and back':'loop'} ${fd(r.
  const w=r.stops.filter(s=>{const k=s.k+s.p.join();if(seen.has(k))return false;seen.add(k);return true}).map(s=>`<wpt lat="${s.p[0].toFixed(6)}" lon="${s.p[1].toFixed(6)}"><name>${s.k==='w'?'Water':'Bathroom'}</name><sym>${s.k==='w'?'Drinking Water':'Restroom'}</sym></wpt>`).join('\n');
  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Longrun" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(nm)}</name></metadata>\n${w}\n<trk><name>${esc(nm)}</name><type>running</type><trkseg>\n${r.pts.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('GPX downloaded. Import it into your watch app.')}
-async function share(r){const h=new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(6)).join(','),r:encPath(r)});
+async function share(r){const h=new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:encPath(r)});
  const url=location.origin+location.pathname+'#'+h.toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun route',text:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
@@ -902,6 +927,9 @@ function paint(){
   ctx.beginPath();ctx.moveTo(x-3,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x-3,y+5);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();label(x,y-15,'Start','#1f4a3a','#fff')}
  /* the turnaround goes on top of water and bathroom markers, which often sit right at it */
  if(r&&r.kind==='ob'&&r.turn){const x=SX(mx(r.turn[1])),y=SY(my(r.turn[0]));ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();label(x,y-12,'Turn around','#e9572d','#fff')}
+ /* the spot on a selected trail where "Start routes here" would begin */
+ if(showing==='trail'&&selT&&lastClick){const x=SX(mx(lastClick[1])),y=SY(my(lastClick[0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#fff';ctx.fill();label(x,y-13,'Start here?','#e9572d','#fff')}
  if(hoverPt){const x=SX(mx(hoverPt[1])),y=SY(my(hoverPt[0]));ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#23935b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}
 }
 function zoomAt(px,py,nz){nz=Math.max(5,Math.min(19,nz));const s0=sc(),wx=V.x+(px-W/2)/s0,wy=V.y+(py-H/2)/s0;V.z=nz;const s1=sc();V.x=wx-(px-W/2)/s1;V.y=wy-(py-H/2)/s1;moved=true;showSA();redraw()}
@@ -949,9 +977,10 @@ DM.addEventListener('change',redraw);new ResizeObserver(resize).observe(cv);
 function busy(on){$('mw').classList.toggle('busy',on)}
 function stat(t){const e=$('st');e.textContent=t;e.hidden=!t}
 function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;
+ if(!startAuto&&startPt){const k=splitAt(startPt,null,0,true);if(k!==null)start=k}/* a start the person chose stays put as more map loads */
  if(start===null||!G.adj[start]||(final&&startAuto&&!userPicked))start=nearestNode([C.lat,C.lon],Math.min(1,targetMi()*.5));
  selT=key?(G.groups.find(x=>(x.name||x.segs[0].id)===key)||null):null;if(!selT&&showing==='trail')showing='loop';trails();popup();redraw()}
-function useDemo(why){G=build(demo(C));start=nearestNode([C.lat,C.lon]);startAuto=false;
+function useDemo(why){G=build(demo(C));start=nearestNode([C.lat,C.lon]);startPt=null;startAuto=false;
  fitBox(G.box);findRoutes();say('Couldn’t reach the OpenStreetMap servers ('+(/timed out|abort/i.test(why)?'they were too slow: '+why.slice(0,90):why.slice(0,160))+'), so this is a made-up demo park. Search again to retry. Running python3 server.py helps (see README).')}
 const viewBounds=()=>{const s=sc();return [ilat(V.y+H/2/s),ilon(V.x-W/2/s),ilat(V.y-H/2/s),ilon(V.x+W/2/s)]};
 async function loadArea(b,fit,stay){active++;try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');say('Something went wrong while loading ('+((e&&e.message)||e)+'). Search again to retry.')}finally{active--;showSA();list();if(!active)schedEnsure()}}
@@ -990,7 +1019,7 @@ async function runArea(b,fit,stay){
  busy(false);stat('');
  if(!g.segs.length){if(failed.length)useDemo(lastErr||'no response');else{G=null;refresh();say('No trails found there. Turn on “Include streets” under More options, or try another place.')}return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
- if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){start=nearestNode(sh.start);startAuto=false}
+ if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
   const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say('Showing a shared route. Change anything to plan your own.');return}}
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
