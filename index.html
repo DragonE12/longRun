@@ -201,6 +201,7 @@ dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-siz
   <section class="card" id="saved" aria-label="Saved routes" hidden></section>
   <section class="card" id="detail"></section>
   <section class="card" id="tl" hidden></section>
+  <p class="svm" style="padding:0 20px 20px"><a class="lnk" href="privacy.html">Privacy policy</a></p>
  </aside>
  <section class="mapcol">
   <div id="mw"><div class="bar"></div><canvas id="cv" tabindex="0" role="img" aria-label="Interactive trail map. Drag to move, scroll or pinch to zoom, arrow keys pan, plus and minus zoom. Click a trail for details or an empty spot to start a run there."></canvas>
@@ -219,7 +220,7 @@ dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-siz
   <button class="btn ap" data-p="apple"><svg width="16" height="18" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Continue with Apple</button>
   <div class="or">or</div><form id="siform"><input id="siem" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Email me a sign-in link</button></form></div>
  <div id="siout" hidden><h2>Your account</h2><p id="siwho"></p><button class="btn sec" id="sigout">Sign out</button></div>
- <p class="m" id="sim" role="status"></p></dialog>
+ <p class="m" id="sim" role="status"></p><p class="svm"><a class="lnk" href="privacy.html">Privacy policy</a></p></dialog>
 <script>
 const $=id=>document.getElementById(id),R=3958.8,rd=Math.PI/180,KM=1.609344;
 const mn=a=>a.reduce((x,y)=>y<x?y:x,Infinity),mxv=a=>a.reduce((x,y)=>y>x?y:x,-Infinity);
