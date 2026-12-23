@@ -237,7 +237,7 @@ dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top
    <div class="ctl"><div class="grp"><button id="zi" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="zo" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="grp"><button id="fit" aria-label="Show the whole route" title="Show the whole route"><svg class="i" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="bg" aria-label="Map style"><svg class="i" viewBox="0 0 16 16"><path d="m8 2 6.5 3.5L8 9 1.5 5.5zM1.5 8.5 8 12l6.5-3.5M1.5 11 8 14.5l6.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div></div>
    <div class="pill" id="st" role="status" hidden></div>
-   <button class="pill" id="sa" hidden>Search this area</button><div class="tip" id="tip" hidden></div><div class="pop" id="pop" hidden></div>
+   <button class="pill" id="sa" hidden>Retry missing areas</button><div class="tip" id="tip" hidden></div><div class="pop" id="pop" hidden></div>
    <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln" style="background:#e9572d"></i>Your route</span><span><i style="background:#1b7be0"></i>Water</span><span><i style="background:#7655d6;border-radius:3px"></i>Bathroom</span></div>
    <div class="attr" id="attr"></div></div>
  </section>
@@ -334,8 +334,8 @@ async function post(u,body,ms,ext){const ctl=new AbortController(),t=setTimeout(
 /* Without server.py (overpass.openstreetmap.fr, the fastest, refuses browsers, so only server.py uses it): each public server allows
    about 2 requests at a time per visitor, so spread requests across servers, prefer the fastest, and if one is slow start the same
    request on another (first answer wins). */
-const freeM=tried=>{const now=Date.now();let b=null;for(const m of MS)if(!tried.has(m)&&m.busy<2&&m.until<=now&&(!b||m.ms<b.ms))b=m;return b};
-async function acquire(tried){for(;;){if(MS.every(m=>tried.has(m)))return null;const m=freeM(tried);if(m){m.busy++;return m}await sleep(150)}}
+const freeM=tried=>{const now=Date.now();let b=null;for(const m of MS)if(!tried.has(m)&&m.fail<3&&m.busy<2&&m.until<=now&&(!b||m.ms<b.ms))b=m;return b};
+async function acquire(tried){for(;;){if(MS.every(m=>tried.has(m)||m.fail>2))return null;/* a server that failed 3 times in a row is left alone until the next load */const m=freeM(tried);if(m){m.busy++;return m}await sleep(150)}}
 function overpassDirect(q){const body='data='+encodeURIComponent(q),tried=new Set(),errs=[],ctls=[];
  return new Promise((res,rej)=>{let done=false,live=0;
   const launch=async()=>{live++;const m=await acquire(tried);
@@ -798,8 +798,11 @@ function pick(g,pt,fit){selT=g;showing='trail';pin=null;
  if(fit)fitBox(g.box,.65);refresh()}
 function verdict(g){const min=targetMin(),p=S.pace,rt=g.len*p*2,tg=S.mode==='time'?fmt(min):fd(S.dist);
  return rt>min+5?`Longer than your ${tg} out and back. Turn around after ${fmt(min/2)} (${fd(min/2/p)}).`:rt<min*.6?`Shorter than your ${tg}, so you’d have time to spare.`:`A good fit for your ${tg}.`}
-function startHere(g){const c=lastClick||g.segs[0].pts[0],k=splitAt(c,g.segs);if(k===null)return;
- start=k;startPt=G.P[k];startAuto=false;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0])}
+/* A short scrap of path that links to nothing can't hold a run: use the closest spot on a bigger network, if there is one nearby */
+function goodSpot(h){const need=targetMi()*.5;if(!h||G.clen[G.comp[h.s.a]]>=need)return h;const n=nearestOn(h.p,G.segs,need);return n&&n.d<.3?{...n,moved:n.d}:h}
+const saidMove=h=>{if(h.moved)say('That piece of path isn’t linked to enough others for a run, so this one starts '+fd(h.moved)+' away on the closest bigger trail.')};
+function startHere(g){const h=goodSpot(nearestOn(lastClick||g.segs[0].pts[0],g.segs)),k=h?splitAt(h.p,[h.s]):null;if(k===null)return;
+ start=k;startPt=G.P[k];startAuto=false;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h)}
 function popup(){
  const el=$('pop');
  if(showing==='pin'&&pin){el.hidden=false;
@@ -816,8 +819,8 @@ function popup(){
 }
 /* Start wherever the person clicked: snap to the nearest path, or load that area first */
 function setStartAt(p){pin=null;showing='loop';selT=null;userPicked=false;AVOID.clear();SH=0;
- const h=G?nearestOn(p,G.segs,.3):null;/* the closest point on a path, not just the closest junction */
- if(h&&h.d<.35){const k=splitAt(h.p);if(k!==null){start=k;startPt=G.P[k];startAuto=false;findRoutes();if(routes[0])showRoute(routes[0]);return}}
+ const h=G?goodSpot(nearestOn(p,G.segs,.3)):null;/* the closest point on a path, not just the closest junction */
+ if(h&&(h.moved||h.d<.35)){const k=splitAt(h.p,[h.s]);if(k!==null){start=k;startPt=G.P[k];startAuto=false;findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h);return}}
  C={lat:p[0],lon:p[1],label:'your start point'};start=null;startPt=null;startAuto=true;refresh();loadArea(bbox(C,radiusFor(targetMi())),false)}
 function showRoute(r){if(!r)return;ensureXY(r);const s=sc(),v=[V.x-W/2/s,V.y-H/2/s,V.x+W/2/s,V.y+H/2/s];
  if(r.bb[0]<v[0]||r.bb[1]<v[1]||r.bb[2]>v[2]||r.bb[3]>v[3])fitBox(r.bb,.8)}
@@ -839,12 +842,19 @@ const trailAt=g=>({p_trail:g.name.slice(0,150),p_lat:+ilat((g.box[1]+g.box[3])/2
 async function rpc(f,a){await authReady;if(!sb)throw new Error('Reviews couldn’t load. Check your connection.');let r;try{r=await sb.rpc(f,a||{})}catch(e){r={error:e}}
  if(r.error)throw new Error(r.error.code==='P0001'?r.error.message:'That didn’t work. Check your connection and try again.');return r.data}
 async function photoUrls(l){if(!l.length)return;try{const {data}=await sb.storage.from(BUCKET).createSignedUrls(l.map(p=>p.path),3600),m=new Map((data||[]).map(d=>[d.path,d.signedUrl]));l.forEach(p=>p.url=m.get(p.path)||'')}catch(e){}}
+const postTag=g=>g.name+'|'+(user?user.id:'');
 const comm=g=>authOn&&g.name&&!g.st?'<section class="comm" id="comm" aria-label="Reviews and photos"></section>':'';
-async function loadPosts(g,force){const k=postKey(g),c=POSTS.get(k);if(!force&&c&&Date.now()-c.t<12e4)return drawPosts(g);drawPosts(g);let n;
+const formUp=g=>$('cform')&&$('comm').dataset.t===postTag(g);
+async function loadPosts(g,force){const k=postKey(g),c=POSTS.get(k);if(!force&&c&&Date.now()-c.t<12e4){if(!formUp(g))drawPosts(g);return}if(!formUp(g))drawPosts(g);let n;
  try{const d=await rpc('trail_posts',trailAt(g));await photoUrls(d.photos);n={t:Date.now(),d}}catch(e){n={t:0,err:e.message,d:c&&c.d}}
  POSTS.set(k,n);if(showing==='trail'&&selT&&postKey(selT)===k)drawPosts(selT)}
 const ago=t=>{const d=Math.floor((Date.now()-new Date(t))/864e5);return d<1?'Today':d<2?'Yesterday':d<30?d+' days ago':new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})};
-function drawPosts(g){const el=$('comm');if(!el)return;const k=postKey(g),c=POSTS.get(k),d=c&&c.d,mine=d&&d.reviews.find(r=>r.mine),tk=g.name;
+function drawPosts(g){const el=$('comm');if(!el)return;
+ /* a redraw of the same trail keeps the message, the cursor and the focus */
+ const f=document.activeElement,keep=formUp(g)&&{m:$('cmsg').textContent,id:el.contains(f)&&f.id,a:f.selectionStart,b:f.selectionEnd};
+ fillPosts(g,el);el.dataset.t=postTag(g);
+ if(keep&&$('cform')){cmsg(keep.m);const n=keep.id&&$(keep.id);if(n){n.focus({preventScroll:true});if(keep.a!=null&&n.setSelectionRange)n.setSelectionRange(keep.a,keep.b)}}}
+function fillPosts(g,el){const k=postKey(g),c=POSTS.get(k),d=c&&c.d,mine=d&&d.reviews.find(r=>r.mine),tk=g.name;
  if(draft.k!==tk)draft={k:tk,s:mine?mine.stars:5,t:mine?mine.body:'',own:!!mine};else if(mine&&!draft.own&&!draft.t)draft={k:tk,s:mine.stars,t:mine.body,own:true};
  if(!d){el.innerHTML='<h3>Reviews and photos</h3><p class="avg">'+esc(c&&c.err||'Loading…')+'</p>'+(c&&c.err?'<button class="btn sec" id="cretry">Try again</button>':'');if($('cretry'))$('cretry').onclick=()=>{POSTS.delete(k);loadPosts(g,true)};return}
  const name=draft.n??P.name??'',ph=d.photos.filter(p=>p.url);
@@ -857,16 +867,16 @@ function drawPosts(g){const el=$('comm');if(!el)return;const k=postKey(g),c=POST
  <p class="st1" id="cmsg" role="status"></p><p>Reviews are public right away. Photos are checked first. <a class="lnk s" href="privacy.html#posting">Posting rules</a></p></form>`;
  $('cname').value=name;$('cname').oninput=()=>draft.n=$('cname').value;$('cst').value=draft.s;$('ctx').value=draft.t;$('ctx').oninput=()=>draft.t=$('ctx').value;$('cst').onchange=()=>draft.s=+$('cst').value;
  el.querySelectorAll('[data-av]').forEach(a=>{const r=d.reviews[+a.dataset.av],ini=()=>{a.textContent=[...r.author][0].toUpperCase()};if(!/^https:\/\/lh3\.googleusercontent\.com\//.test(r.avatar||''))return ini();const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=ini;i.src=r.avatar;a.append(i)});
- $('cform').onsubmit=e=>{e.preventDefault();const t=draft.t.trim();if(!t)return cmsg('Write a few words first.');post(g,'to post your review',n=>rpc('trail_review',{...trailAt(g),p_stars:draft.s,p_body:t,p_author:n,p_avatar:gpic()||null}),mine?'Review updated.':'Posted. Thanks for helping other runners.')};
+ $('cform').onsubmit=e=>{e.preventDefault();const t=draft.t.trim();if(!t)return cmsg('Write a few words first.');sharePost(g,'to post your review',n=>rpc('trail_review',{...trailAt(g),p_stars:draft.s,p_body:t,p_author:n,p_avatar:gpic()||null}),mine?'Review updated.':'Posted. Thanks for helping other runners.')};
  $('cph').onclick=()=>{if(canPost('to add a photo'))$('cpf').click()};
- $('cpf').onchange=()=>{const f=$('cpf').files[0];$('cpf').value='';if(f)post(g,'to add a photo',n=>sendPhoto(g,f,n),'Photo sent. It shows here once it’s been checked.')};
+ $('cpf').onchange=()=>{const f=$('cpf').files[0];$('cpf').value='';if(f)sharePost(g,'to add a photo',n=>sendPhoto(g,f,n),'Photo sent. It shows here once it’s been checked.')};
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.del,id=b.dataset.id;if(!confirm('Delete your '+kind+'?'))return;
   try{const x=kind==='photo'&&d.photos.find(p=>p.id===id);if(x)await sb.storage.from(BUCKET).remove([x.path]);await rpc('trail_delete',{p_kind:kind,p_id:id});if(kind==='review')draft={k:'',s:5,t:''};await loadPosts(g,true);cmsg('Deleted.')}catch(e){cmsg(e.message)}});
  el.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.rep;if(!signFirst('to report a post')||!confirm('Report this '+kind+' as against the posting rules?'))return;try{await rpc('trail_report',{p_kind:kind,p_id:b.dataset.id});await loadPosts(g,true);cmsg('Thanks. We’ll take a look.')}catch(e){cmsg(e.message)}})}
 const cmsg=t=>{const m=$('cmsg');if(m)m.textContent=t};
 function signFirst(why){if(user)return true;$('acct').onclick();$('sit').textContent='Sign in '+why+'.';return false}
 function canPost(why){if(!signFirst(why))return false;if($('cname').value.trim())return true;cmsg('Choose a public name first. It’s shown with your post.');$('cname').focus();return false}
-async function post(g,why,f,done){if(!canPost(why))return;const n=$('cname').value.trim().replace(/\s+/g,' ').slice(0,30),bs=document.querySelectorAll('#cform button');bs.forEach(b=>b.disabled=true);cmsg('Sending…');
+async function sharePost(g,why,f,done){if(!canPost(why))return;const n=$('cname').value.trim().replace(/\s+/g,' ').slice(0,30),bs=document.querySelectorAll('#cform button');bs.forEach(b=>b.disabled=true);cmsg('Sending…');
  try{await f(n);if(!P.name&&profOk)edit(()=>{P.name=n});draft.own=true;await loadPosts(g,true);cmsg(done);loadQueue()}catch(e){cmsg(e.message)}finally{bs.forEach(b=>b.disabled=false)}}
 /* redrawn smaller before it's sent, which also drops the hidden location and camera details in the file */
 async function sendPhoto(g,f,n){const u=URL.createObjectURL(f);let blob;
@@ -897,9 +907,11 @@ function cues(r){const p=S.pace,ev=[];let last=null;
 function detail(){
  const el=$('detail');hoverPt=null;el.className='card';
  if(showing==='trail'&&selT){const g=selT,K='trail:'+(g.name||g.segs[0].id);
-  el.innerHTML=`<div class="dh"><div><h2>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</h2><div class="muted">${verdict(g)}</div></div></div>
+  const top=`<div class="dh"><div><h2>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</h2><div class="muted">${verdict(g)}</div></div></div>
   <div class="stats"><div><span>One way</span><b>${fmt(g.len*S.pace)}</b></div><div><span>Mapped</span><b>${fd(g.len)}</b></div><div><span>Water</span><b style="color:var(--water)">${g.nw}</b></div><div><span>Bathrooms</span><b style="color:var(--wc)">${g.nt}</b></div></div>
-  <div class="actions"><button class="btn" id="dsh">${IC.flag}Start routes here</button></div>`+comm(g)+social(K);
+  <div class="actions"><button class="btn" id="dsh">${IC.flag}Start routes here</button></div>`;
+  /* same trail, redrawn because more map loaded: leave the review form alone, someone may be typing in it */
+  if(formUp(g)){$('dtop').innerHTML=top;$('dsoc').innerHTML=social(K)}else el.innerHTML='<div id="dtop">'+top+'</div>'+comm(g)+'<div id="dsoc">'+social(K)+'</div>';
   $('dsh').onclick=()=>startHere(g);bindSocial(K);if($('comm'))loadPosts(g);return}
  const r=routes[sel];
  if(!r){const gs=G?G.groups.filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,3):[];/* the longest named trails in the area shown */
@@ -1269,17 +1281,16 @@ function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;
  if(start===null||!G.adj[start]||(final&&startAuto&&!userPicked))start=nearestNode([C.lat,C.lon],Math.min(1,targetMi()*.5));
  selT=key?(G.groups.find(x=>(x.name||x.segs[0].id)===key)||null):null;if(!selT&&showing==='trail')showing='loop';trails();popup();redraw()}
 function useDemo(why){G=build(demo(C));start=nearestNode([C.lat,C.lon]);startPt=null;startAuto=false;
- fitBox(G.box);findRoutes();say('Couldn’t reach the OpenStreetMap servers ('+(/timed out|abort/i.test(why)?'they were too slow: '+why.slice(0,90):why.slice(0,160))+'), so this is a made-up demo park. Search again to retry. Running python3 server.py helps (see README).')}
+ fitBox(G.box);findRoutes();say('Couldn’t reach the OpenStreetMap servers ('+(/timed out|abort/i.test(why)?'they were too slow: '+why.slice(0,90):why.slice(0,160))+'), so this is a made-up demo park. Press Retry missing areas to try again. Running python3 server.py helps (see README).')}
 const viewBounds=()=>{const s=sc();return [ilat(V.y+H/2/s),ilon(V.x-W/2/s),ilat(V.y-H/2/s),ilon(V.x+W/2/s)]};
 async function loadArea(b,fit,stay){active++;try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');say('Something went wrong while loading ('+((e&&e.message)||e)+'). Search again to retry.')}finally{active--;showSA();list();if(!active)schedEnsure()}}
-/* Pan or zoom past the loaded area: a few new cells load by themselves; bigger jumps use the button */
+/* Move the map past the loaded area and its trails load by themselves; the start and routes stay as they are. The pill only
+   says to zoom in (too much map for one load) or offers another try when some of the map in view failed to load. */
 let idle=0;
-function showSA(){clearTimeout(idle);const sa=$('sa');if(sa.dataset.retry)return;
- idle=setTimeout(()=>{if(!G||active)return;const b=viewBounds(),cells=cellsIn(b),miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
-  if(!miss.length){sa.hidden=true;return}
-  sa.hidden=false;if(cells.length>MAXC){sa.textContent=G.segs.length?'Zoom in to load more trails':'Zoom in to load trails';sa.disabled=true;return}
-  sa.disabled=false;sa.textContent='Search this area';
-  if(miss.length<=4&&V.z>=12){sa.hidden=true;loadArea(b,false,true)}},450)}
+function showSA(){clearTimeout(idle);
+ idle=setTimeout(()=>{if(active)return;const sa=$('sa'),b=viewBounds(),cells=cellsIn(b),big=cells.length>MAXC,miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
+  if(!big&&miss.length){sa.hidden=true;if(!G)C={lat:(b[0]+b[2])/2,lon:(b[1]+b[3])/2,label:'this area'};loadArea(b,false,!!G);return}
+  const bad=cells.some(c=>FAILED.has(keyOf2(c)));sa.hidden=!(big&&miss.length)&&!bad;sa.disabled=big;sa.textContent=big?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails':'Retry missing areas'},450)}
 let ent=0;const schedEnsure=()=>{clearTimeout(ent);ent=setTimeout(ensureArea,900)};
 /* Longer runs need a bigger map: load the extra cells around the start automatically */
 const startBox=()=>bbox(start!==null&&G&&G.P[start]?{lat:G.P[start][0],lon:G.P[start][1]}:C,radiusFor(targetMi()));
@@ -1292,8 +1303,10 @@ async function runArea(b,fit,stay){
  cells.forEach(c=>ACTIVE.add(keyOf2(c)));
  const cx=mx((b[1]+b[3])/2)*2**TZ,cy=my((b[0]+b[2])/2)*2**TZ,dist=a=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy);
  const all=[...ACTIVE].map(k=>k.split(',').map(Number)).sort((a,c)=>dist(a)-dist(c));
+ /* looking around: the area around the start comes first, so it is never dropped to make room */
+ if(stay){const own=new Set(cellsIn(startBox()).map(keyOf2)),k=a=>own.has(a.join(','))?0:1;all.sort((a,c)=>k(a)-k(c)||dist(a)-dist(c))}
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
- busy(true);lastErr='';const t0=performance.now();list();
+ busy(true);lastErr='';MS.forEach(m=>{if(m.fail>2){m.fail=0;m.until=0}});const t0=performance.now();list();
  /* a partial map is built while loading only when loading is slow: on a quick load each extra build just delays the finished one */
  const upd=(n,t)=>{stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(performance.now()-t0<1200)return;later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
  upd(0,all.length);
@@ -1304,7 +1317,7 @@ async function runArea(b,fit,stay){
  let g=build(gather()),picked=false;
  if(g.segs.length&&!stay){useGraph(g,true);picked=true;const need=needCells();
   if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));const f2=await pull(need,gen,upd);if(gen!==LG)return;failed.push(...f2);g=build(gather())}}
- clearTimeout(slow);clearTimeout(rt);failed.forEach(c=>FAILED.add(keyOf2(c)));
+ clearTimeout(slow);clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');
  if(!g.segs.length){if(failed.length)useDemo(lastErr||'no response');else{G=null;refresh();say('No trails found there. Turn on “Include streets” under More options, or try another place.')}return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
@@ -1317,7 +1330,7 @@ async function runArea(b,fit,stay){
  const secs=((performance.now()-t0)/1000).toFixed(1);
  say('Showing '+C.label+(+secs>.5?' · loaded in '+secs+' s':'')+'. Tap a trail or an empty spot on the map to start somewhere else.'+(failed.length?' '+plural(failed.length,'map area')+' didn’t load ('+lastErr.slice(0,70)+').':''));
  if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
- if(failed.length){const sa=$('sa');sa.textContent='Retry missing areas';sa.dataset.retry=1;sa.hidden=false;sa.disabled=false;return}
+ if(failed.length)return;
  /* quietly fetch the closest neighbouring cells so the next pan is instant */
  const ring=new Map();for(const c of cells)for(let di=-1;di<2;di++)for(let dj=-1;dj<2;dj++){const n=[c[0]+di,c[1]+dj];if(!ACTIVE.has(keyOf2(n)))ring.set(keyOf2(n),n)}
  pull([...ring.values()].sort((a,c)=>dist(a)-dist(c)).slice(0,3),gen,()=>{});
@@ -1333,7 +1346,7 @@ async function find(){
   const seen=new Set([lab(g)]),alts=j.slice(1).filter(a=>{const l=lab(a);if(seen.has(l)||hav([+a.lat,+a.lon],[+g.lat,+g.lon])<3)return false;seen.add(l);return true}).slice(0,3),el=$('alts');el.hidden=true;
   if(alts.length){el.hidden=false;el.innerHTML='<span>Not the right place?</span>'+alts.map((a,i)=>`<button class="chip" data-i="${i}">${esc(lab(a))}</button>`).join('');
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=alts[+b.dataset.i];goTo({lat:+a.lat,lon:+a.lon,label:lab(a),trail:tr(a)})})}
- }catch(e){busy(false);say('Place search isn’t reachable right now ('+((e&&e.message)||e)+'). Try again, or pan the map and press Search this area.')}
+ }catch(e){busy(false);say('Place search isn’t reachable right now ('+((e&&e.message)||e)+'). Try again, or move the map to find trails.')}
 }
 /* Suggestions while typing (Photon, OpenStreetMap-based, made for search-as-you-type) */
 let sugs=[],sugI=-1,sugT=0,sugCtl=null;
@@ -1360,11 +1373,7 @@ $('q').addEventListener('keydown',e=>{const open=!$('sug').hidden;
  else if(e.key==='Enter'){e.preventDefault();if(open&&sugI>=0)choose(sugs[sugI]);else find()}});
 $('q').addEventListener('blur',()=>setTimeout(hideSug,150));
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
-$('sa').onclick=()=>{const sa=$('sa');if(sa.disabled)return;let b=lastB;
- if(sa.dataset.retry){delete sa.dataset.retry;FAILED.clear()}
- else{b=viewBounds();C={lat:(b[0]+b[2])/2,lon:(b[1]+b[3])/2,label:'this area'};start=null;startAuto=true;userPicked=false;
-  const r=bbox(C,radiusFor(targetMi())),u=[Math.min(b[0],r[0]),Math.min(b[1],r[1]),Math.max(b[2],r[2]),Math.max(b[3],r[3])];if(cellsIn(u).length<=MAXC)b=u}
- sa.textContent='Search this area';sa.hidden=true;loadArea(b,false)};
+$('sa').onclick=()=>{$('sa').hidden=true;FAILED.clear();loadArea(viewBounds(),false,!!G)};
 $('here').onclick=()=>{if(!navigator.geolocation){say('Location isn’t available in this browser. Type a place instead.');return}say('Finding your location…');
  navigator.geolocation.getCurrentPosition(p=>{$('q').value='';goTo({lat:p.coords.latitude,lon:p.coords.longitude,label:'your location'})},()=>say('Couldn’t get your location. Type a place or trail instead.'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
 
