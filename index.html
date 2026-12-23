@@ -273,7 +273,7 @@ function readHash(str,label){if(!str||!str.includes('ll='))return false;const h=
  const st=(h.get('s')||'').split(',').map(Number);SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r'),label};return true}
 if(readHash(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
 /* back from signing in: reopen the route they were on, then finish what they were doing (see Accounts) */
-const PND=/[?&]code=/.test(location.search)?takePend():null;if(PND&&readHash(PND.h,'')){C.label=PND.place||C.label;SHARED.after=PND.act}
+const BACK=location.search+location.hash,FROMAUTH=/[?&#](code|access_token|error_code)=/.test(BACK),PND=FROMAUTH?takePend():null;if(PND&&readHash(PND.h,'')){C.label=PND.place||C.label;SHARED.after=PND.act}
 
 /* ---------- Map data from OpenStreetMap ---------- */
 /* Public Overpass servers spend most of their time queueing, not sending data: a 3 km cell takes as long as a 1 km one.
@@ -931,8 +931,6 @@ addEventListener('hashchange',hashSaved);
    nothing asks anyone to sign in and saved routes stay in the browser as before. ---------- */
 /* >>> SIGN-IN SETTINGS: paste your Supabase Project URL and anon public key between the quotes below <<< */
 const AUTH={url:'https://iqkwehjfncvaekoezwtp.supabase.co',key:'sb_publishable_El9pRunNGJ3BTr9pJG-qnw_B-aykuOr'};
-/* sign-in buttons to show besides email: add 'google' and/or 'apple' once each is turned on in Supabase, e.g. ['google'] */
-const PROVIDERS=[];
 const authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady=new Promise(r=>authOk=r);
 function takePend(){try{const p=JSON.parse(localStorage.getItem('lr:pend'));localStorage.removeItem('lr:pend');return p&&Date.now()-p.t<36e5?p:null}catch(e){return null}}
 function needSignIn(act,r){if(!authOn||user)return false;
@@ -942,12 +940,14 @@ function needSignIn(act,r){if(!authOn||user)return false;
 function openAcct(){const d=$('signin');$('siin').hidden=!!user;$('siout').hidden=!user;$('sim').textContent='';if(user)$('siwho').textContent='Signed in as '+(user.email||'your account')+'.';
  if(!sb){$('sim').textContent='Sign-in is still loading. Try again in a moment.';authInit()}d.showModal()}
 const back=()=>location.origin+location.pathname;
-document.querySelectorAll('#signin [data-p]').forEach(b=>b.hidden=!PROVIDERS.includes(b.dataset.p));document.querySelector('#signin .or').hidden=!PROVIDERS.length;
+/* the Google and Apple buttons show once each is turned on in Supabase, with no change needed here */
+function showProviders(on){let any=false;document.querySelectorAll('#signin [data-p]').forEach(b=>{b.hidden=!on[b.dataset.p];any=any||!b.hidden});document.querySelector('#signin .or').hidden=!any}
+showProviders({});if(authOn)fetch(AUTH.url+'/auth/v1/settings',{headers:{apikey:AUTH.key}}).then(r=>r.json()).then(d=>showProviders(d.external||{})).catch(()=>{});
 document.querySelectorAll('#signin [data-p]').forEach(b=>b.onclick=async()=>{if(!sb)return;$('sim').textContent='Opening '+(b.dataset.p==='google'?'Google':'Apple')+'…';
  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:back()}});if(error)$('sim').textContent='Couldn’t start sign-in: '+error.message});
 $('siform').onsubmit=async e=>{e.preventDefault();if(!sb)return;const email=$('siem').value.trim();$('sim').textContent='Sending…';
  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}});
- $('sim').textContent=error?'Couldn’t send the link: '+error.message:'Check '+email+' for a sign-in link. Open it in this browser.'};
+ $('sim').textContent=error?'Couldn’t send the link: '+error.message:'Check '+email+' for a sign-in link. Use the newest email: each link works once.'};
 $('six').onclick=()=>$('signin').close();$('signin').onclick=e=>{if(e.target===$('signin'))$('signin').close()};
 $('acct').onclick=()=>{try{localStorage.removeItem('lr:pend')}catch(e){}$('sit').textContent='Sign in to send routes to your watch and keep your saved routes on all your devices.';openAcct()};/* sign in any time from the header */
 $('sigout').onclick=async()=>{await sb.auth.signOut();SV.put(SV.all().filter(x=>!x.up));savedList();detail();$('signin').close();toast('Signed out. Your saved routes stay in your account.')};
@@ -955,10 +955,11 @@ function acctBtn(){const b=$('acct');b.hidden=!authOn;b.textContent=user?(user.e
 async function authInit(){if(!authOn||sb)return authOk();acctBtn();
  if(!window.supabase)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=s.onerror=r;document.head.append(s)});
  if(!window.supabase){authOk();return}
- sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+ sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
  sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(user&&!was){syncSaved();if($('signin').open&&!PND)$('signin').close()}});
  try{const {data}=await sb.auth.getSession();user=data.session&&data.session.user||null}catch(e){}
- if(/[?&]code=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);acctBtn();if(user)syncSaved();authOk()}
+ if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user)syncSaved();authOk();
+ if(FROMAUTH){if(user){if(!PND)toast('You’re signed in.')}else{openAcct();$('sim').textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.'}}}
 /* what they were doing when asked to sign in */
 async function afterSignIn(act,r){await authReady;/* the session can arrive a moment after the page loads */
  for(let i=0;i<30&&!user;i++)await new Promise(r=>setTimeout(r,200));if(!user){say('Sign-in didn’t finish, so you’re not signed in. Tap the button again to retry.');return}
