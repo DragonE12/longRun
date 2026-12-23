@@ -369,9 +369,12 @@ function fromTiles(tl){const L=[],N=[],A=new Map();
  const nk=(x,y)=>{const k=K(x,y);return al.has(k)?al.get(k):k};
  /* spatial grids of segments [ax,ay,bx,by,payload] */
  const GS=64,gadd=(m,a,v)=>{for(let i=Math.floor(Math.min(a[0],a[2])/GS);i<=Math.floor(Math.max(a[0],a[2])/GS);i++)for(let j=Math.floor(Math.min(a[1],a[3])/GS);j<=Math.floor(Math.max(a[1],a[3])/GS);j++){const k=i*1e7+j;(m.get(k)||m.set(k,[]).get(k)).push(v)}};
- const near=(m,x,y,dx,dy,maxd,ang,skip,lim)=>{let best=null,bd=maxd;const i0=Math.floor(x/GS),j0=Math.floor(y/GS),rr=Math.ceil(maxd/GS),l1=Math.hypot(dx,dy)||1,ca=Math.cos(ang*rd);
-  for(let i=i0-rr;i<=i0+rr;i++)for(let j=j0-rr;j<=j0+rr;j++)for(const s of m.get(i*1e7+j)||[]){if(skip&&skip(s))continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1;let t=((x-s[0])*ex+(y-s[1])*ey)/l2;t=t<0?0:t>1?1:t;
-   const d=Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y);if(d>=bd||lim&&d>lim(s))continue;if(ang&&Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;bd=d;best=s}return best};
+ /* only the grid cells the search circle touches (usually one to four), and segments whose box is already too far are skipped early */
+ const near=(m,x,y,dx,dy,maxd,ang,skip,lim)=>{let best=null,bd=maxd;const l1=Math.hypot(dx,dy)||1,ca=Math.cos(ang*rd),i1=Math.floor((x+maxd)/GS),j0=Math.floor((y-maxd)/GS),j1=Math.floor((y+maxd)/GS);
+  for(let i=Math.floor((x-maxd)/GS);i<=i1;i++)for(let j=j0;j<=j1;j++){const c=m.get(i*1e7+j);if(c)for(const s of c){
+   if((s[0]<s[2]?s[0]:s[2])-x>=bd||x-(s[0]>s[2]?s[0]:s[2])>=bd||(s[1]<s[3]?s[1]:s[3])-y>=bd||y-(s[1]>s[3]?s[1]:s[3])>=bd)continue;
+   if(skip&&skip(s))continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1;let t=((x-s[0])*ex+(y-s[1])*ey)/l2;t=t<0?0:t>1?1:t;
+   const d=Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y);if(d>=bd||lim&&d>lim(s))continue;if(ang&&Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;bd=d;best=s}}return best};
  const NG=new Map(),RG=new Map();
  for(const [name,p,pn] of N)for(let i=2;i<p.length;i+=2)gadd(NG,[p[i-2],p[i-1],p[i],p[i+1]],[p[i-2],p[i-1],p[i],p[i+1],name,pn]);
  for(const l of L)if(l[0]==='s'||l[0]==='r'){const p=l[2];for(let i=2;i<p.length;i+=2)gadd(RG,[p[i-2],p[i-1],p[i],p[i+1]],[p[i-2],p[i-1],p[i],p[i+1],l[1],(l[3]||20)*upm])}
@@ -387,9 +390,11 @@ function fromTiles(tl){const L=[],N=[],A=new Map();
  const EG=new Map();runs.forEach((w,ri)=>{for(let i=1;i<w.x.length;i++)gadd(EG,[w.x[i-1],w.y[i-1],w.x[i],w.y[i]],[w.x[i-1],w.y[i-1],w.x[i],w.y[i],ri,i])});
  const ins=new Map();
  runs.forEach((w,ri)=>{for(let i=0;i<w.x.length;i++){const x=w.x[i],y=w.y[i];
-  const s=near(EG,x,y,0,0,3,0,s=>s[4]===ri&&(s[5]===i||s[5]===i+1));/* not its own neighbouring segments */
-  if(!s)continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1,t=((x-s[0])*ex+(y-s[1])*ey)/l2;
-  if(t<=1e-6||t>=1-1e-6||runs[s[4]].lay!==w.lay)continue;const k=s[4]+':'+s[5];(ins.get(k)||ins.set(k,[]).get(k)).push([t,x,y])}});
+  /* only segments it could join: not its own neighbours, same bridge or tunnel level, and the point falls inside the segment
+     (checked before choosing, so a tie with a segment it can't join never hides one it can) */
+  const ok=s=>{if(s[4]===ri&&(s[5]===i||s[5]===i+1)||runs[s[4]].lay!==w.lay)return false;const ex=s[2]-s[0],ey=s[3]-s[1],t=((x-s[0])*ex+(y-s[1])*ey)/(ex*ex+ey*ey||1);return t>1e-6&&t<1-1e-6};
+  const s=near(EG,x,y,0,0,3,0,s=>!ok(s));if(!s)continue;
+  const ex=s[2]-s[0],ey=s[3]-s[1],t=((x-s[0])*ex+(y-s[1])*ey)/(ex*ex+ey*ey||1),k=s[4]+':'+s[5];(ins.get(k)||ins.set(k,[]).get(k)).push([t,x,y])}});
  runs.forEach((w,ri)=>{const n=[nk(w.x[0],w.y[0])];
   for(let i=1;i<w.x.length;i++){const add=ins.get(ri+':'+i);if(add)add.sort((a,b)=>a[0]-b[0]).forEach(a=>n.push(nk(a[1],a[2])));n.push(nk(w.x[i],w.y[i]))}
   w.n=n.filter((k,i)=>i===0||k!==n[i-1])});
@@ -526,10 +531,11 @@ function splitAt(p,segs,minLen=0,exact=false){const h=nearestOn(p,segs||G.segs,m
  G.adj[k]=[[s.a,s1,0],[s.bn,s2,1]].sort(ord);return k}
 
 /* ---------- Route search: loops (time-boxed so the page never freezes) and out-and-backs ---------- */
-function dijk(s){const ds={[s]:0},prev={},h=[[0,s]];
+/* shortest distances from s; with lim, nodes further than lim are left out (the ones kept are still exact) */
+function dijk(s,lim=Infinity){const ds={[s]:0},prev={},h=[[0,s]];
  const push=x=>{h.push(x);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}};
  const pop=()=>{const t=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<h.length&&h[a][0]<h[m][0])m=a;if(b<h.length&&h[b][0]<h[m][0])m=b;if(m==i)break;[h[m],h[i]]=[h[i],h[m]];i=m}}return t};
- while(h.length){const [d,u]=pop();if(d>ds[u])continue;for(const [v,sg,f] of G.adj[u]){const nd=d+sg.len;if(ds[v]===undefined||nd<ds[v]){ds[v]=nd;prev[v]=[u,sg,f];push([nd,v])}}}
+ while(h.length){const [d,u]=pop();if(d>ds[u])continue;for(const [v,sg,f] of G.adj[u]){const nd=d+sg.len;if(nd>lim)continue;if(ds[v]===undefined||nd<ds[v]){ds[v]=nd;prev[v]=[u,sg,f];push([nd,v])}}}
  return {ds,prev}}
 /* Seeded randomness: the same place and settings always give the same routes (Shuffle changes the seed) */
 const hash=s=>{let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))|0;return h>>>0};
@@ -608,14 +614,15 @@ function hopLoops(target,ds){const out=[],t0=performance.now(),sp=G.P[start],cl=
  return out}
 const pathTo=(prev,n,root)=>{const o=[];let u=n;while(u!=root){const p=prev[u];if(!p)return null;o.unshift([p[1],p[2]]);u=p[0]}return o};
 const rev=p=>p.slice().reverse().map(([s,f])=>[s,f?0:1]);
-function wayLoops(target,ds,prev,tries=8){const t0=performance.now(),out=[],sp=G.P[start],side=target/3.3;
+function wayLoops(target,ds,prev,tries=8){const t0=performance.now(),out=[],sp=G.P[start],side=target/3.3,tol=Math.max(.3,target*.1);
  const nodes=[];for(const n in ds)if(Math.abs(ds[n]-side)<side*.2)nodes.push(+n);if(nodes.length<2)return out;
  const base=rng()*360;
  for(let k=0;k<tries&&performance.now()-t0<1500;k++){const th=base+(tries>8?k>>1:k)*45,turn=k%2?75:-75;/* 16 tries: every bearing, turning both ways */
   let A=null,bd=1e9;for(const n of nodes){const d=adiff(bear(sp,G.P[n]),th);if(d<bd){bd=d;A=n}}if(A===null||bd>25)continue;
-  const {ds:dA,prev:pA}=dijk(A);let B=null,be=1e9;
+  /* a corner B further than this from A makes the loop too long whatever B is (every B is at least .8 side from the start) */
+  const {ds:dA,prev:pA}=dijk(A,target+tol-ds[A]-side*.8);let B=null,be=1e9;
   for(const n of nodes){if(dA[n]===undefined||adiff(bear(sp,G.P[n]),th+turn)>40)continue;const e=Math.abs(ds[A]+dA[n]+ds[n]-target);if(e<be){be=e;B=n}}
-  if(B===null||be>Math.max(.3,target*.1))continue;
+  if(B===null||be>tol)continue;
   const p1=pathTo(prev,A,start),p2=pathTo(pA,B,A),p3=pathTo(prev,B,start);if(!p1||!p2||!p3)continue;
   const r=measure([...p1,...p2,...rev(p3)],'loop'),seen=new Set();let rep=0;for(const [sg] of r.path){if(seen.has(sg))rep+=sg.len;seen.add(sg)}
   r.rep=rep/r.dist;if(r.rep<=.25)out.push(r)}
@@ -911,7 +918,7 @@ async function share(r){const url=location.origin+location.pathname+'#'+routeHas
 /* ---------- Map: pan, zoom, tiles, trails (plain canvas, no libraries) ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM=matchMedia('(prefers-color-scheme: dark)');let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
 const ESRI=(svc,z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/${z}/${y}/${x}`,GRAY=()=>DM.matches?'Dark':'Light';
-const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, OpenStreetMap contributors',dk:1,mz:16,url:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
+const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS, OpenStreetMap contributors',dk:1,mz:19,url:(z,x,y)=>ESRI(z>16?'World_Street_Map':`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
  {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',mz:19,url:(z,x,y)=>ESRI('World_Imagery',z,x,y)},
  {n:'Plain',a:'',url:null},
  {n:'Topo',a:'Tiles © Esri, HERE, Garmin, USGS',mz:19,url:(z,x,y)=>ESRI('World_Topo_Map',z,x,y)}];
@@ -926,17 +933,23 @@ const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
 const tkey=(z,x,y,L='url')=>S.bg+L+(STY[S.bg].dk&&DM.matches?'d':'')+'/'+z+'/'+x+'/'+y;
 function tile(z,x,y,L='url'){const k=tkey(z,x,y,L);let t=tiles.get(k);
  if(!t){t={img:new Image(),ok:false};t.img.onload=()=>{t.ok=true;redraw()};t.img.onerror=()=>{t.bad=true};t.img.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}return t}
-function drawTiles(){const st=STY[S.bg];ctx.filter=S.bg===3?(DM.matches?'invert(1) hue-rotate(180deg) brightness(.78) contrast(.85) saturate(.5)':'saturate(.75) brightness(1.03)'):'none';
- /* Base tiles come half a zoom level finer on sharp (retina) screens, so they aren't blurry (a whole level would mean 4x the tiles), but never past the style's last real
-    zoom: past it Esri sends "Map data not yet available" pictures, so the last real tile is stretched instead.
-    Labels stay at the screen's zoom (finer ones would be too small to read) and stop at 16, where Esri's end. */
- for(const L of st.ref?['url','ref']:['url']){const lab=L==='ref';if(lab&&V.z>17.5)break;
+function drawTiles(){const st=STY[S.bg],dk=DM.matches;let hi=false;
+ /* Base tiles come half a zoom level finer on sharp (retina) screens, so they aren't blurry (a whole level would mean 4x the tiles),
+    but never past the style's last real zoom: past it Esri sends "Map data not yet available" pictures.
+    The gray map ends at 16, so closer in it becomes Esri's street map, grayed to match (it has its own labels).
+    Labels stay at the screen's zoom (finer ones would be too small to read). */
+ const topo=dk?'invert(1) hue-rotate(180deg) brightness(.78) contrast(.85) saturate(.5)':'saturate(.75) brightness(1.03)',
+  gray=dk?'grayscale(1) invert(1) contrast(.8) brightness(1.9)':'grayscale(1) contrast(.85) brightness(1.07)';
+ for(const L of st.ref?['url','ref']:['url']){const lab=L==='ref';
  const zt=Math.max(2,Math.min(lab?16:st.mz||19,Math.round(V.z+(!lab&&dpr>=1.5?.5:0)))),n=2**zt,ts=256*2**(V.z-zt),l=V.x*n-W/2/ts,t=V.y*n-H/2/ts;
+ if(lab&&(hi||V.z>17.5))break;if(!lab)hi=S.bg===0&&zt>16;
+ const flt=S.bg===3?topo:hi?gray:'none';ctx.filter=flt;
  for(let ty=Math.floor(t);ty<=Math.floor(t+H/ts);ty++)for(let tx=Math.floor(l);tx<=Math.floor(l+W/ts);tx++){if(ty<0||ty>=n)continue;
   const x=((tx%n)+n)%n,q=tile(zt,x,ty,L),dx=(tx-V.x*n)*ts+W/2,dy=(ty-V.y*n)*ts+H/2;
   if(q.ok){ctx.drawImage(q.img,dx,dy,ts+.5,ts+.5);continue}
-  if(L==='ref')continue;/* labels: wait for the right zoom rather than stretch blurry text */
-  for(let k=1;k<=5&&zt-k>=0;k++){const a=tiles.get(tkey(zt-k,x>>k,ty>>k,L));if(a&&a.ok){const sz=a.img.naturalWidth/2**k;ctx.drawImage(a.img,(x-((x>>k)<<k))*sz,(ty-((ty>>k)<<k))*sz,sz,sz,dx,dy,ts+.5,ts+.5);break}}}}ctx.filter='none'}
+  if(lab)continue;/* labels: wait for the right zoom rather than stretch blurry text */
+  for(let k=1;k<=5&&zt-k>=0;k++){const a=tiles.get(tkey(zt-k,x>>k,ty>>k,L));if(a&&a.ok){const sz=a.img.naturalWidth/2**k,own=hi&&zt-k<=16;/* a gray tile standing in: no filter */
+   if(own)ctx.filter='none';ctx.drawImage(a.img,(x-((x>>k)<<k))*sz,(ty-((ty>>k)<<k))*sz,sz,sz,dx,dy,ts+.5,ts+.5);if(own)ctx.filter=flt;break}}}}ctx.filter='none'}
 function ensureXY(r){if(r.X)return;r.X=r.pts.map(p=>mx(p[1]));r.Y=r.pts.map(p=>my(p[0]));r.bb=[mn(r.X),mn(r.Y),mxv(r.X),mxv(r.Y)];r.pd=[0];for(let i=1;i<r.pts.length;i++)r.pd.push(r.pd[i-1]+hav(r.pts[i-1],r.pts[i]))}
 /* a rounded label above a point, like "Start" */
 function label(x,y,t,bg,fg){ctx.font='700 11px system-ui,sans-serif';const w=ctx.measureText(t).width+14,h=19,lx=x-w/2,ly=y-h;ctx.beginPath();ctx.roundRect?ctx.roundRect(lx,ly,w,h,9):ctx.rect(lx,ly,w,h);
@@ -1075,12 +1088,15 @@ async function runArea(b,fit,stay){
  busy(false);stat('');
  if(!g.segs.length){if(failed.length)useDemo(lastErr||'no response');else{G=null;refresh();say('No trails found there. Turn on “Include streets” under More options, or try another place.')}return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
+ let lost=null;/* a saved or shared route whose paths changed in the map data since: say so, rather than quietly showing others */
  if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
-  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say(sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.');return}}
+  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say(sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.');return}
+  if(sh.r)lost=sh.label||''}
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
  const secs=((performance.now()-t0)/1000).toFixed(1);
  say('Showing '+C.label+(+secs>.5?' · loaded in '+secs+' s':'')+'. Tap a trail or an empty spot on the map to start somewhere else.'+(failed.length?' '+plural(failed.length,'map area')+' didn’t load ('+lastErr.slice(0,70)+').':''));
+ if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
  if(failed.length){const sa=$('sa');sa.textContent='Retry missing areas';sa.dataset.retry=1;sa.hidden=false;sa.disabled=false;return}
  /* quietly fetch the closest neighbouring cells so the next pan is instant */
  const ring=new Map();for(const c of cells)for(let di=-1;di<2;di++)for(let dj=-1;dj<2;dj++){const n=[c[0]+di,c[1]+dj];if(!ACTIVE.has(keyOf2(n)))ring.set(keyOf2(n),n)}
