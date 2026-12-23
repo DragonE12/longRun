@@ -18,9 +18,10 @@ Plan a run by time or distance. Longrun finds loops and out-and-backs from your 
 - **Start somewhere else:** click a trail and press "Start routes here", or click any empty spot on the map and press "Start here".
 - **Route details:** an elevation chart (hover or use the arrow keys, and a dot follows along on the map), plus an "Along the way" list showing when you reach each trail, water stop, bathroom and turnaround.
 - **Take it with you:** "Send to watch (GPX)" downloads the route with water and bathroom waypoints (works with Garmin, Coros, Strava, Apple Watch apps, etc.). "Share" copies a link that opens the exact same route.
+- **Saved routes:** "Save" on a route keeps it under **Saved routes** in the side panel; tapping it later reopens the exact same route with the same settings. Saved routes live in this browser (no account), like photos and reviews. "Open them on another device" makes one link holding all of them; opening it on your phone adds them there.
 - **Long runs:** the map loads the whole area your distance needs (up to about 6 km around the start) before showing any routes, so the list doesn't change after it appears. Long loops are planned to hop from fountain to fountain spread around the whole loop (and past a bathroom if you ask for one), not just near the start. Trails alone are often split by roads, so if a long run finds nothing or only laps, tick "Include streets" (under More options, or the button in the list). Streets, including main roads, are drawn as thin grey lines.
 - **Nothing found?** The list suggests the biggest named trails around where you searched.
-- **Map:** drag, scroll or pinch to zoom, or use the arrow keys and +/-. The layers button switches between Map, Satellite and Plain. Press `/` to jump to the search box.
+- **Map:** drag, scroll or pinch to zoom, or use the arrow keys and +/-. The layers button switches between Map (a quiet gray map, dark in dark mode, so trails stand out), Topo (hills and parks), Satellite and Plain. Map tiles load a little finer on retina screens so they stay sharp. Press `/` to jump to the search box.
 
 ## Where the map data comes from
 Trails, water and bathrooms come from OpenStreetMap, through **OpenFreeMap's vector tiles** (free, no key, no rate limits). The page reads them directly (zoom 14, about 2 km per tile, about 100 KB each) and rebuilds a routable path network:
@@ -40,8 +41,8 @@ Overpass is still the **backup**: if the tile server can't be reached, each miss
 - **Sidewalk detection** is a rule of thumb (see above): an unnamed path right next to a road can be dropped, and a sidewalk far from its road can stay.
 - **Routes** come from a randomized search plus two waypoint methods for long loops (one through trail ends, one hopping between fountains). Gaps under 35 m between path ends (usually road crossings) are joined automatically, so check crossings when you run. Scoring weights are in `findRoutes()`.
 - **Elevation** comes from the free Open-Meteo service, which charges each point against a limit per network (600 a minute, 10,000 a day). The page snaps points to its ~90 m grid so routes share them, remembers them in the browser, waits until loading finishes, and when the service refuses it fills in the climb by itself once the wait is over. It never guesses.
-- **Photos and reviews** are stored in this browser only. Sharing them between people needs a backend (Supabase or Firebase are easy options).
-- **Map tiles:** Esri (map and satellite) are free for light, non-commercial use. OpenFreeMap asks for attribution, which is shown on the map.
+- **Photos, reviews and saved routes** are stored in this browser only. Sharing them between people needs a backend (Supabase or Firebase are easy options).
+- **Map tiles:** Esri (map, topo and satellite) are free for light, non-commercial use. OpenFreeMap asks for attribution, which is shown on the map.
 - Overpass is a shared free service, used only as a backup. Be gentle with reloads; caching does most of the work.
 
 ## Settings for server.py (optional environment variables)

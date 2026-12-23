@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
 <title>Longrun · run routes with water and bathrooms</title>
-<link rel="preconnect" href="https://server.arcgisonline.com">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://server.arcgisonline.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%230e3b34%22/%3E%3Cpath d=%22M7 22c4-11 8 3 12-5s6-6 6-6%22 stroke=%22%23ff5a36%22 stroke-width=%223.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%227%22 cy=%2222%22 r=%223%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f3f1eb;--surface:#fcfbf8;--surface2:#f0ede6;--ink:#1c211e;--muted:#646962;--line:#e0dcd2;--soft:#e9e6de;
@@ -107,6 +107,9 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .btn:hover{filter:brightness(1.1)}.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn.sec:hover{filter:none;background:var(--surface2)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .tr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:10px 0}
+.sv{display:flex;align-items:center;border-top:1px solid var(--line)}.sv:first-of-type{border-top:0}.sv .tr{border-top:0;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}.sv .tr b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svm{margin:10px 0 0;font-size:.8rem;color:var(--muted)}.lnk{border:0;background:none;padding:0;font:inherit;color:var(--green);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.svx{border:0;background:none;color:var(--muted);font-size:1.25rem;line-height:1;padding:4px 2px 4px 12px}.svx:hover{color:var(--ink)}
 .tr:first-of-type{border-top:0}.tr span{color:var(--muted);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}.tr b{font-weight:600}.tr:hover b{color:var(--green)}
 /* detail */
 .dh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -187,6 +190,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
    </details>
   </section>
   <section id="list" aria-live="polite"></section>
+  <section class="card" id="saved" aria-label="Saved routes" hidden></section>
   <section class="card" id="detail"></section>
   <section class="card" id="tl" hidden></section>
  </aside>
@@ -225,6 +229,8 @@ const IC={drop:I('<path d="M8 1.5S3.2 6.8 3.2 9.9a4.8 4.8 0 0 0 9.6 0C12.8 6.8 8
  ok:I('<circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
  flag:I('<path d="M3.5 14.5V2m0 .5h8l-1.6 3 1.6 3h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'),
  turn:I('<path d="M5 14V6.5a3 3 0 0 1 6 0V10m-2.5-2.2L11 10.5l2.5-2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'),
+ star:I('<path d="m8 1.8 1.9 4 4.3.5-3.2 3 .9 4.3L8 11.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'),
+ starF:I('<path d="m8 1.8 1.9 4 4.3.5-3.2 3 .9 4.3L8 11.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'),
  go:I('<path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')};
 
 /* ---------- Settings (saved in this browser) ---------- */
@@ -244,13 +250,13 @@ let G=null,start=null,startAuto=true,routes=[],sel=0,mem={},showing='loop',selT=
 let startPt=null,userPicked=false,preview=-1,hoverPt=null,pin=null,why='',AVOID=new Set();
 let C={lat:37.252,lon:-121.8,label:'south San Jose'};
 if(S.last)C=S.last;
-/* A shared link carries the place, settings and the exact route */
-(function readHash(){if(!location.hash.includes('ll='))return;const h=new URLSearchParams(location.hash.slice(1)),ll=(h.get('ll')||'').split(',').map(Number);
- if(ll.length!==2||ll.some(isNaN))return;C={lat:ll[0],lon:ll[1],label:'a shared route'};
+/* A shared link (or a saved route) carries the place, settings and the exact route */
+function readHash(str,label){if(!str||!str.includes('ll='))return false;const h=new URLSearchParams(str),ll=(h.get('ll')||'').split(',').map(Number);
+ if(ll.length!==2||ll.some(isNaN))return false;C={lat:ll[0],lon:ll[1],label:label||'a shared route'};
  if(['time','dist'].includes(h.get('m')))S.mode=h.get('m');if(['mi','km'].includes(h.get('u')))S.units=h.get('u');S.streets=h.get('st')==='1';
  for(const [k,p] of [['t','min'],['d','dist'],['p','pace']])if(+h.get(k))S[p]=+h.get(k);
- const st=(h.get('s')||'').split(',').map(Number);SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r')};
- history.replaceState(null,'',location.pathname+location.search)})();
+ const st=(h.get('s')||'').split(',').map(Number);SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r'),label};return true}
+if(readHash(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
 
 /* ---------- Map data from OpenStreetMap ---------- */
 /* Public Overpass servers spend most of their time queueing, not sending data: a 3 km cell takes as long as a 1 km one.
@@ -674,7 +680,7 @@ function findRoutes(o={}){
  if(!selT&&showing!=='pin')showing='loop';refresh();schedElev();if(!active&&!o.quick)schedEnsure();
 }
 let frT=0;const schedRoutes=()=>{clearTimeout(frT);frT=setTimeout(()=>{AVOID.clear();SH=0;userPicked=false;findRoutes()},150)};
-const refresh=()=>{list();trails();popup();detail();redraw()};
+const refresh=()=>{list();savedList();trails();popup();detail();redraw()};
 
 /* ---------- Side panel ---------- */
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -792,10 +798,10 @@ function detail(){
  const fitTxt=S.mode==='time'?(est>min+5?`A bit over your ${fmt(min)}`:est<min-5?`A little shorter than your ${fmt(min)}`:`Right on your ${fmt(min)}`):`At ${fpace()}`;
  el.innerHTML=`<div class="dh"><div><h2>Route ${sel+1} · ${r.kind==='ob'?'Out and back':r.laps>1?r.laps+' laps of a loop':'Loop'}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water</span><b style="color:var(--water)">${r.nw}</b></div></div>
- <div class="actions"><button class="btn" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch (GPX)</button><button class="btn sec" id="shr">${IC.share}Share</button></div>
+ <div class="actions"><button class="btn" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch (GPX)</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both on this route.'}</span></div>
  <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}`+social(K);
- bindSocial(K);$('gpx').onclick=()=>gpx(r);$('shr').onclick=()=>share(r);drawElev(r);
+ bindSocial(K);$('gpx').onclick=()=>gpx(r);$('shr').onclick=()=>share(r);$('sv').onclick=()=>toggleSave(r);drawElev(r);
 }
 function sample(pts){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.length;i++){c+=hav(pts[i-1],pts[i]);if(c-l>=.05){o.push(pts[i]);d.push(c);l=c}}
  if(o.length>100){const k=Math.ceil(o.length/100);return [o.filter((_,i)=>i%k==0),d.filter((_,i)=>i%k==0)]}return [o,d]}
@@ -861,29 +867,76 @@ function gpx(r){const nm=`Longrun ${r.kind==='ob'?'out and back':'loop'} ${fd(r.
  const w=r.stops.filter(s=>{const k=s.k+s.p.join();if(seen.has(k))return false;seen.add(k);return true}).map(s=>`<wpt lat="${s.p[0].toFixed(6)}" lon="${s.p[1].toFixed(6)}"><name>${s.k==='w'?'Water':'Bathroom'}</name><sym>${s.k==='w'?'Drinking Water':'Restroom'}</sym></wpt>`).join('\n');
  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Longrun" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(nm)}</name></metadata>\n${w}\n<trk><name>${esc(nm)}</name><type>running</type><trkseg>\n${r.pts.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('GPX downloaded. Import it into your watch app.')}
-async function share(r){const h=new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:encPath(r)});
- const url=location.origin+location.pathname+'#'+h.toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
+/* Saved routes: kept in this browser (no account needed). Each one stores the same data as a share link, so it opens exactly. */
+const SV={all(){try{return JSON.parse(localStorage.getItem('lr:saved'))||[]}catch(e){return []}},
+ put(a){try{localStorage.setItem('lr:saved',JSON.stringify(a));return true}catch(e){toast('Browser storage is full or blocked, so this couldn’t be saved.');return false}}};
+const routeName=r=>{const l=r.legs.filter(x=>x.name).sort((a,b)=>b.len-a.len)[0];return kindTxt(r)+(l?' on '+l.name:' near '+C.label)};
+function savedOf(r){if(!G||start===null||!G.P[start])return null;const h=routeHash(r);return SV.all().find(x=>x.h===h)||null}
+function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>x.h===h);
+ if(i>=0){all.splice(i,1);if(SV.put(all))toast('Removed from saved routes')}
+ else{all.unshift({h,name:routeName(r),place:C.label,dist:r.dist,kind:r.kind,laps:r.laps,nw:r.nw,nt:r.nt,at:Date.now()});if(SV.put(all.slice(0,50)))toast('Saved. Find it under Saved routes.')}
+ detail();savedList()}
+function savedList(){const el=$('saved'),all=SV.all();el.hidden=!all.length;if(!all.length){el.innerHTML='';return}
+ el.innerHTML='<h2 style="margin-bottom:4px">Saved routes</h2>'+all.map((x,i)=>`<div class="sv"><button class="tr" data-i="${i}"><b>${esc(x.name)}</b><span>${fd(x.dist)} · ${fmt(x.dist*S.pace)}${x.nw?' · '+plural(x.nw,'water stop'):''}</span></button><button class="svx" data-x="${i}" aria-label="Remove ${esc(x.name)}" title="Remove">×</button></div>`).join('')+
+  '<p class="svm">Saved in this browser. <button class="lnk" id="svsend">Open them on another device</button></p>';
+ $('svsend').onclick=sendSaved;
+ el.querySelectorAll('.tr').forEach(b=>b.onclick=()=>openSaved(all[+b.dataset.i]));
+ el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>{const a=SV.all();a.splice(+b.dataset.x,1);SV.put(a);savedList();detail()})}
+function openSaved(x){if(!readHash(x.h,x.name))return;C.label=x.place||C.label;S.last=C;saveS();renderInputs();lgst();$('alts').hidden=true;
+ say('Opening “'+x.name+'”…');loadArea(bbox(C,radiusFor(targetMi())),true);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}
+/* Moving saved routes to another device without an account: all of them go into one link (compressed where the browser can),
+   and opening that link adds them to the list there. The part after # never reaches a server. */
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+ unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
+ pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new TextEncoder().encode(JSON.stringify(all)),z='j';
+ if(window.CompressionStream)try{u=await pipe(u,CompressionStream);z='z'}catch(e){}
+ const url=location.origin+location.pathname+'#saved='+z+b64(u),text=`${plural(all.length,'saved route')} from Longrun`;
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun saved routes',text,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied. Open it on your other device.')}catch(e){prompt('Open this link on your other device:',url)}}
+async function takeSaved(t){try{let u=unb64(t.slice(1));if(t[0]==='z')u=await pipe(u,DecompressionStream);
+  const got=JSON.parse(new TextDecoder().decode(u)).filter(x=>x&&typeof x.h==='string'&&x.h.includes('ll=')&&typeof x.name==='string'),all=SV.all(),have=new Set(all.map(x=>x.h));
+  const add=got.filter(x=>!have.has(x.h)).map(x=>({h:x.h,name:x.name.slice(0,120),place:String(x.place||'').slice(0,120),dist:+x.dist||0,kind:x.kind,laps:+x.laps||1,nw:+x.nw||0,nt:+x.nt||0,at:+x.at||Date.now()}));
+  if(add.length&&!SV.put(add.concat(all).slice(0,50)))return;savedList();detail();
+  toast(add.length?`Added ${plural(add.length,'saved route')}.`:'You already have these routes saved.');if(add.length&&innerWidth<=900)$('saved').scrollIntoView({behavior:'smooth'})}
+ catch(e){toast('That saved-routes link looks damaged, so nothing was added.')}}
+function hashSaved(){const m=location.hash.match(/^#saved=([jz][\w-]+)$/);if(!m)return;history.replaceState(null,'',location.pathname+location.search);takeSaved(m[1])}
+addEventListener('hashchange',hashSaved);
+/* everything needed to rebuild this exact route: place, settings, start point and its path pieces */
+const routeHash=r=>new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:encPath(r)}).toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
+async function share(r){const url=location.origin+location.pathname+'#'+routeHash(r);
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun route',text:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 
 /* ---------- Map: pan, zoom, tiles, trails (plain canvas, no libraries) ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM=matchMedia('(prefers-color-scheme: dark)');let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
-const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${z}/${y}/${x}`},
- {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`},
- {n:'Plain',a:'',url:null}];
+const ESRI=(svc,z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/${z}/${y}/${x}`,GRAY=()=>DM.matches?'Dark':'Light';
+const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, OpenStreetMap contributors',dk:1,mz:16,url:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
+ {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',mz:19,url:(z,x,y)=>ESRI('World_Imagery',z,x,y)},
+ {n:'Plain',a:'',url:null},
+ {n:'Topo',a:'Tiles © Esri, HERE, Garmin, USGS',mz:19,url:(z,x,y)=>ESRI('World_Topo_Map',z,x,y)}];
+/* Map: Esri's quiet gray canvas (a real dark version in dark mode), so trails and routes stand out; its labels are a separate layer
+   drawn on top. Topo keeps the hillshade map. Indexes stay fixed because the choice is saved; ORD is the button's order. */
+const ORD=[0,3,1,2],nextBg=()=>ORD[(ORD.indexOf(S.bg)+1)%ORD.length];
+if(!STY[S.bg])S.bg=0;
 const TRA='Trails © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors';
 const sc=()=>256*2**V.z;
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
-const tkey=(z,x,y)=>S.bg+'/'+z+'/'+x+'/'+y;
-function tile(z,x,y){const k=tkey(z,x,y);let t=tiles.get(k);
- if(!t){t={img:new Image(),ok:false};t.img.onload=()=>{t.ok=true;redraw()};t.img.src=STY[S.bg].url(z,x,y);tiles.set(k,t);if(tiles.size>400)tiles.delete(tiles.keys().next().value)}return t}
-function drawTiles(){ctx.filter=S.bg===0?(DM.matches?'invert(1) hue-rotate(180deg) brightness(.78) contrast(.85) saturate(.5)':'saturate(.75) brightness(1.03)'):'none';
- const zt=Math.min(19,Math.max(2,Math.round(V.z))),n=2**zt,ts=256*2**(V.z-zt),l=V.x*n-W/2/ts,t=V.y*n-H/2/ts;
+const tkey=(z,x,y,L='url')=>S.bg+L+(STY[S.bg].dk&&DM.matches?'d':'')+'/'+z+'/'+x+'/'+y;
+function tile(z,x,y,L='url'){const k=tkey(z,x,y,L);let t=tiles.get(k);
+ if(!t){t={img:new Image(),ok:false};t.img.onload=()=>{t.ok=true;redraw()};t.img.onerror=()=>{t.bad=true};t.img.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}return t}
+function drawTiles(){const st=STY[S.bg];ctx.filter=S.bg===3?(DM.matches?'invert(1) hue-rotate(180deg) brightness(.78) contrast(.85) saturate(.5)':'saturate(.75) brightness(1.03)'):'none';
+ /* Base tiles come half a zoom level finer on sharp (retina) screens, so they aren't blurry (a whole level would mean 4x the tiles), but never past the style's last real
+    zoom: past it Esri sends "Map data not yet available" pictures, so the last real tile is stretched instead.
+    Labels stay at the screen's zoom (finer ones would be too small to read) and stop at 16, where Esri's end. */
+ for(const L of st.ref?['url','ref']:['url']){const lab=L==='ref';if(lab&&V.z>17.5)break;
+ const zt=Math.max(2,Math.min(lab?16:st.mz||19,Math.round(V.z+(!lab&&dpr>=1.5?.5:0)))),n=2**zt,ts=256*2**(V.z-zt),l=V.x*n-W/2/ts,t=V.y*n-H/2/ts;
  for(let ty=Math.floor(t);ty<=Math.floor(t+H/ts);ty++)for(let tx=Math.floor(l);tx<=Math.floor(l+W/ts);tx++){if(ty<0||ty>=n)continue;
-  const x=((tx%n)+n)%n,q=tile(zt,x,ty),dx=(tx-V.x*n)*ts+W/2,dy=(ty-V.y*n)*ts+H/2;
+  const x=((tx%n)+n)%n,q=tile(zt,x,ty,L),dx=(tx-V.x*n)*ts+W/2,dy=(ty-V.y*n)*ts+H/2;
   if(q.ok){ctx.drawImage(q.img,dx,dy,ts+.5,ts+.5);continue}
-  for(let k=1;k<=5&&zt-k>=0;k++){const a=tiles.get(tkey(zt-k,x>>k,ty>>k));if(a&&a.ok){const sz=a.img.naturalWidth/2**k;ctx.drawImage(a.img,(x-((x>>k)<<k))*sz,(ty-((ty>>k)<<k))*sz,sz,sz,dx,dy,ts+.5,ts+.5);break}}}ctx.filter='none'}
+  if(L==='ref')continue;/* labels: wait for the right zoom rather than stretch blurry text */
+  for(let k=1;k<=5&&zt-k>=0;k++){const a=tiles.get(tkey(zt-k,x>>k,ty>>k,L));if(a&&a.ok){const sz=a.img.naturalWidth/2**k;ctx.drawImage(a.img,(x-((x>>k)<<k))*sz,(ty-((ty>>k)<<k))*sz,sz,sz,dx,dy,ts+.5,ts+.5);break}}}}ctx.filter='none'}
 function ensureXY(r){if(r.X)return;r.X=r.pts.map(p=>mx(p[1]));r.Y=r.pts.map(p=>my(p[0]));r.bb=[mn(r.X),mn(r.Y),mxv(r.X),mxv(r.Y)];r.pd=[0];for(let i=1;i<r.pts.length;i++)r.pd.push(r.pd[i-1]+hav(r.pts[i-1],r.pts[i]))}
 /* a rounded label above a point, like "Start" */
 function label(x,y,t,bg,fg){ctx.font='700 11px system-ui,sans-serif';const w=ctx.measureText(t).width+14,h=19,lx=x-w/2,ly=y-h;ctx.beginPath();ctx.roundRect?ctx.roundRect(lx,ly,w,h,9):ctx.rect(lx,ly,w,h);
@@ -926,7 +979,9 @@ function paint(){
  if(start!==null&&G.P[start]){const x=SX(mx(G.P[start][1])),y=SY(my(G.P[start][0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='#1f4a3a';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.beginPath();ctx.moveTo(x-3,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x-3,y+5);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();label(x,y-15,'Start','#1f4a3a','#fff')}
  /* the turnaround goes on top of water and bathroom markers, which often sit right at it */
- if(r&&r.kind==='ob'&&r.turn){const x=SX(mx(r.turn[1])),y=SY(my(r.turn[0]));ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();label(x,y-12,'Turn around','#e9572d','#fff')}
+ if(r&&r.kind==='ob'&&r.turn){const ws=r.stops.find(q=>q.k==='w'&&Math.abs(q.at-r.dist/2)<.03),tp=ws?ws.p:r.turn,x=SX(mx(tp[1])),y=SY(my(tp[0]));
+  if(ws){mark(x,y,'w',true);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.lineWidth=3.5;ctx.strokeStyle='#e9572d';ctx.stroke();label(x,y-17,'Turn around · water','#e9572d','#fff')}/* the turnaround is at a fountain: keep the fountain visible inside a ring */
+  else{ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();label(x,y-12,'Turn around','#e9572d','#fff')}}
  /* the spot on a selected trail where "Start routes here" would begin */
  if(showing==='trail'&&selT&&lastClick){const x=SX(mx(lastClick[1])),y=SY(my(lastClick[0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#fff';ctx.fill();label(x,y-13,'Start here?','#e9572d','#fff')}
@@ -969,8 +1024,8 @@ cv.addEventListener('keydown',e=>{const k=e.key,d=80/sc();if(k==='+'||k==='=')zo
 $('zi').onclick=()=>zoomAt(W/2,H/2,V.z+1);$('zo').onclick=()=>zoomAt(W/2,H/2,V.z-1);
 $('fit').onclick=()=>{const r=routes[sel];if(r&&showing!=='trail'){ensureXY(r);fitBox(r.bb,.8)}else if(G)fitBox(G.box)};
 function lgst(){$('lgst').hidden=!S.streets}
-function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[(S.bg+1)%3].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=[STY[S.bg].a,TRA].filter(Boolean).join(' · ');redraw()}
-$('bg').onclick=()=>{S.bg=(S.bg+1)%3;saveS();setBg();toast('Map style: '+STY[S.bg].n)};
+function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[nextBg()].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=[STY[S.bg].a,TRA].filter(Boolean).join(' · ');redraw()}
+$('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();toast('Map style: '+STY[S.bg].n)};
 DM.addEventListener('change',redraw);new ResizeObserver(resize).observe(cv);
 
 /* ---------- Search and load ---------- */
@@ -1006,7 +1061,8 @@ async function runArea(b,fit,stay){
  const all=[...ACTIVE].map(k=>k.split(',').map(Number)).sort((a,c)=>dist(a)-dist(c));
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
  busy(true);lastErr='';const t0=performance.now();list();
- const upd=(n,t)=>{stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
+ /* a partial map is built while loading only when loading is slow: on a quick load each extra build just delays the finished one */
+ const upd=(n,t)=>{stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(performance.now()-t0<1200)return;later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
  upd(0,all.length);
  const slow=setTimeout(()=>{if(gen===LG&&!G)stat('The free map servers are busy. Still trying…')},12000);
  const failed=await pull(all,gen,upd);if(gen!==LG)return;
@@ -1020,7 +1076,7 @@ async function runArea(b,fit,stay){
  if(!g.segs.length){if(failed.length)useDemo(lastErr||'no response');else{G=null;refresh();say('No trails found there. Turn on “Include streets” under More options, or try another place.')}return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
  if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
-  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say('Showing a shared route. Change anything to plan your own.');return}}
+  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();say(sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.');return}}
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
  const secs=((performance.now()-t0)/1000).toFixed(1);
@@ -1102,7 +1158,8 @@ $('needwc').addEventListener('input',()=>{S.needwc=$('needwc').checked;saveS();s
 $('pref').addEventListener('input',()=>{S.pref=$('pref').value;saveS();schedRoutes()});
 $('streets').addEventListener('input',()=>{S.streets=$('streets').checked;saveS();lgst();userPicked=false;loadArea(bbox(C,radiusFor(targetMi())),false)});
 
-renderInputs();setBg();resize();refresh();loadArea(bbox(C,radiusFor(targetMi())),true);
+tileTpl().catch(()=>{});/* look up the tile address while the page sets up */
+renderInputs();setBg();resize();refresh();loadArea(bbox(C,radiusFor(targetMi())),true);hashSaved();
 </script>
 </body>
 </html>
