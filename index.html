@@ -144,6 +144,11 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .tl .k-s .dot,.tl .k-e .dot{background:var(--brand);border-color:var(--brand);color:#fff}.tl .k-u .dot{background:var(--accent);border-color:var(--accent);color:#fff}
 .tl small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.78rem;text-align:right;white-space:nowrap;line-height:1.35}
 .tl summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:6px 0 6px 38px}
+.comm{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.comm h3{margin:0 0 4px}.comm .avg{font-size:.9rem;color:var(--muted);margin:0 0 10px}.comm .avg b{color:var(--ink)}.str{color:var(--accent);letter-spacing:1px}
+.pg{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.pg figure{margin:0;flex:none;width:132px;position:relative}.pg img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pg figcaption{font-size:.75rem;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px}.pg figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{border-top:1px solid var(--line);padding:12px 0}.pr .h{display:flex;align-items:center;gap:8px;font-size:.88rem}.pr .h time{margin-left:auto;color:var(--muted);font-size:.8rem}.pr p{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}.pr .t{font-size:.8rem;color:var(--muted)}.lnk.s{font-size:.78rem}
+.pf{display:grid;gap:8px;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pf label{font-size:.8rem;color:var(--muted);display:grid;gap:3px}.pf .bs{display:flex;gap:8px;flex-wrap:wrap}.pf p{margin:0;font-size:.8rem;color:var(--muted)}.pf .st1{color:var(--ink)}.pf .st1:empty{display:none}
+.acct.dot{position:relative}.acct.dot:after{content:'';position:absolute;top:2px;left:26px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}.mq{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.mq img{width:120px;height:90px;object-fit:cover;border-radius:8px;background:var(--soft)}.mq>div{flex:1;min-width:0;overflow-wrap:anywhere}.mq .bs{margin-top:8px}
 details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12px 20px}details.soc summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted)}details.soc[open]{padding-bottom:18px}
 .ph-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ph-grid img{width:96px;height:96px;object-fit:cover;border-radius:6px}
 .rev{border-top:1px solid var(--line);padding:8px 0}
@@ -245,6 +250,7 @@ dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top
   <div class="row"><span>Background color</span></div><div class="sws" id="sws" role="group" aria-label="Background color"></div></section>
  <section><h3>Running and map</h3><div class="row"><span>Units</span><div class="seg" role="group" aria-label="Units"><button data-u="mi">Miles</button><button data-u="km">Kilometers</button></div></div>
   <div class="row"><label for="setmap">Map style</label><select id="setmap"></select></div></section>
+ <section id="modsec" hidden><h3>Posts to check</h3><p id="modn"></p><div id="modl"></div></section>
  <section><h3>Account</h3><div class="bs"><button class="btn sec" id="sigout">Sign out</button><button class="btn sec" id="setdl">Download my data</button><button class="btn sec bad" id="setdel">Delete my data</button></div>
   <p>Your profile and look are saved to your account, so they follow you to every device. <a class="lnk" href="privacy.html">Privacy policy</a></p></section>
  <p class="m" id="setm" role="status"></p></dialog>
@@ -819,16 +825,65 @@ function showRoute(r){if(!r)return;ensureXY(r);const s=sc(),v=[V.x-W/2/s,V.y-H/2
 /* ---------- Details, elevation, timeline, sharing, photos, reviews ---------- */
 const store={get(k){try{return JSON.parse(localStorage.getItem('lr:'+k))||mem[k]||{photos:[],reviews:[]}}catch(e){return mem[k]||{photos:[],reviews:[]}}},
  set(k,v){mem[k]=v;try{localStorage.setItem('lr:'+k,JSON.stringify(v))}catch(e){say('Browser storage is full or blocked, so this is kept for this visit only.')}}};
-function social(K){const D=store.get(K);
- return `<details class="soc"><summary>Photos and reviews (${D.photos.length+D.reviews.length})</summary><div class="ph-grid">${D.photos.map(p=>`<img src="${p}" alt="Photo from a runner">`).join('')||'<span class="muted">No photos yet.</span>'}</div>
- <label for="up" class="muted">Add a photo</label><input type="file" id="up" accept="image/*">
- ${D.reviews.map(v=>`<div class="rev"><b>${'★'.repeat(v.r)}${'☆'.repeat(5-v.r)}</b> ${esc(v.n||'Runner')}<br>${esc(v.t)}</div>`).join('')||'<p class="muted">No reviews yet.</p>'}
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="rn" type="text" placeholder="Your name (optional)" aria-label="Your name"><select id="rr" aria-label="Rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
- <textarea id="rt" rows="2" placeholder="How was the surface, water, crowds?" aria-label="Review" style="margin:8px 0"></textarea><button class="btn" id="rs">Post review</button>
- <p class="muted">Photos and reviews are saved only in this browser.</p></details>`}
-function bindSocial(K){const D=store.get(K);
- $('rs').onclick=()=>{const t=$('rt').value.trim();if(!t)return;D.reviews.unshift({r:+$('rr').value,t,n:$('rn').value.trim()});store.set(K,D);detail();$('detail').querySelector('details.soc').open=true};
- $('up').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.photos.push(c.toDataURL('image/jpeg',.7));store.set(K,D);detail();$('detail').querySelector('details.soc').open=true};im.src=URL.createObjectURL(f)};}
+/* photos and reviews from before they were public: still here, on this device only */
+function social(K){const D=store.get(K);if(!D.photos.length&&!D.reviews.length)return '';
+ return `<details class="soc"><summary>Only on this device (${D.photos.length+D.reviews.length})</summary><p class="muted">Photos and reviews you added before they became public. Nobody else can see them.</p><div class="ph-grid">${D.photos.map(p=>`<img src="${esc(p)}" alt="Your photo">`).join('')}</div>
+ ${D.reviews.map(v=>`<div class="rev"><b>${stars(v.r)}</b> ${esc(v.n||'You')}<br>${esc(v.t)}</div>`).join('')}<button class="lnk" id="socx">Remove from this device</button></details>`}
+function bindSocial(K){const b=$('socx');if(b)b.onclick=()=>{if(!confirm('Remove these photos and reviews from this device? This can’t be undone.'))return;delete mem[K];try{localStorage.removeItem('lr:'+K)}catch(e){}detail()}}
+
+/* ---------- Public trail reviews and photos (supabase/reviews.sql): anyone can read them, signed-in people can post.
+   Reviews show right away; photos wait for an admin. A post belongs to a trail's name and place, not to one generated route. ---------- */
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n),BUCKET='trail-photos',POSTS=new Map();let draft={k:'',s:5,t:''},queue=null;
+const trailAt=g=>({p_trail:g.name.slice(0,150),p_lat:+ilat((g.box[1]+g.box[3])/2).toFixed(5),p_lon:+ilon((g.box[0]+g.box[2])/2).toFixed(5)}),postKey=g=>{const a=trailAt(g);return [a.p_trail.toLowerCase(),a.p_lat.toFixed(1),a.p_lon.toFixed(1),user?user.id:''].join('|')};
+/* call a database function; messages written for people come through, anything else becomes a plain sentence */
+async function rpc(f,a){await authReady;if(!sb)throw new Error('Reviews couldn’t load. Check your connection.');let r;try{r=await sb.rpc(f,a||{})}catch(e){r={error:e}}
+ if(r.error)throw new Error(r.error.code==='P0001'?r.error.message:'That didn’t work. Check your connection and try again.');return r.data}
+async function photoUrls(l){if(!l.length)return;try{const {data}=await sb.storage.from(BUCKET).createSignedUrls(l.map(p=>p.path),3600),m=new Map((data||[]).map(d=>[d.path,d.signedUrl]));l.forEach(p=>p.url=m.get(p.path)||'')}catch(e){}}
+const comm=g=>authOn&&g.name&&!g.st?'<section class="comm" id="comm" aria-label="Reviews and photos"></section>':'';
+async function loadPosts(g,force){const k=postKey(g),c=POSTS.get(k);if(!force&&c&&Date.now()-c.t<12e4)return drawPosts(g);drawPosts(g);let n;
+ try{const d=await rpc('trail_posts',trailAt(g));await photoUrls(d.photos);n={t:Date.now(),d}}catch(e){n={t:0,err:e.message,d:c&&c.d}}
+ POSTS.set(k,n);if(showing==='trail'&&selT&&postKey(selT)===k)drawPosts(selT)}
+const ago=t=>{const d=Math.floor((Date.now()-new Date(t))/864e5);return d<1?'Today':d<2?'Yesterday':d<30?d+' days ago':new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'})};
+function drawPosts(g){const el=$('comm');if(!el)return;const k=postKey(g),c=POSTS.get(k),d=c&&c.d,mine=d&&d.reviews.find(r=>r.mine),tk=g.name;
+ if(draft.k!==tk)draft={k:tk,s:mine?mine.stars:5,t:mine?mine.body:'',own:!!mine};else if(mine&&!draft.own&&!draft.t)draft={k:tk,s:mine.stars,t:mine.body,own:true};
+ if(!d){el.innerHTML='<h3>Reviews and photos</h3><p class="avg">'+esc(c&&c.err||'Loading…')+'</p>'+(c&&c.err?'<button class="btn sec" id="cretry">Try again</button>':'');if($('cretry'))$('cretry').onclick=()=>{POSTS.delete(k);loadPosts(g,true)};return}
+ const name=draft.n??P.name??'',ph=d.photos.filter(p=>p.url);
+ el.innerHTML=`<h3>Reviews and photos</h3><p class="avg">${d.count?`<span class="str" aria-hidden="true">★</span> <b>${(+d.avg).toFixed(1)}</b> from ${plural(d.count,'review')}`:'No reviews yet. Be the first.'}</p>
+ ${ph.length?`<div class="pg">${ph.map(p=>`<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" loading="lazy" alt="Photo of ${esc(g.name)} by ${esc(p.author)}"></a><figcaption><span>${p.mine&&!p.approved?'Waiting for approval':esc(p.author)}</span><button class="lnk s" data-${p.mine?'del':'rep'}="photo" data-id="${esc(p.id)}">${p.mine?'Delete':'Report'}</button></figcaption></figure>`).join('')}</div>`:''}
+ ${d.reviews.map((r,i)=>`<article class="pr"><div class="h"><span class="av" data-av="${i}"></span><b>${esc(r.author)}</b><time>${ago(r.at)}</time></div><div class="str" role="img" aria-label="${r.stars} out of 5 stars">${stars(r.stars)}</div><p>${esc(r.body)}</p><div class="t">${r.mine?(r.hidden?'Hidden from others after reports. ':'Your review. '):''}<button class="lnk s" data-${r.mine?'del':'rep'}="review" data-id="${esc(r.id)}">${r.mine?'Delete':'Report'}</button></div></article>`).join('')}
+ <form class="pf" id="cform"><b>${mine?'Change your review':'Write a review'}</b><div class="two"><label>Public name<input type="text" id="cname" maxlength="30" placeholder="Shown with your post" autocomplete="nickname"></label>
+ <label>Rating<select id="cst">${[5,4,3,2,1].map(n=>`<option value="${n}">${plural(n,'star')}</option>`).join('')}</select></label></div><textarea id="ctx" rows="3" maxlength="1000" placeholder="How was the surface, water, crowds?" aria-label="Your review"></textarea>
+ <div class="bs"><button class="btn" type="submit">${mine?'Update review':'Post review'}</button><button class="btn sec" type="button" id="cph">Add a photo</button><input type="file" id="cpf" accept="image/*" hidden></div>
+ <p class="st1" id="cmsg" role="status"></p><p>Reviews are public right away. Photos are checked first. <a class="lnk s" href="privacy.html#posting">Posting rules</a></p></form>`;
+ $('cname').value=name;$('cname').oninput=()=>draft.n=$('cname').value;$('cst').value=draft.s;$('ctx').value=draft.t;$('ctx').oninput=()=>draft.t=$('ctx').value;$('cst').onchange=()=>draft.s=+$('cst').value;
+ el.querySelectorAll('[data-av]').forEach(a=>{const r=d.reviews[+a.dataset.av],ini=()=>{a.textContent=[...r.author][0].toUpperCase()};if(!/^https:\/\/lh3\.googleusercontent\.com\//.test(r.avatar||''))return ini();const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=ini;i.src=r.avatar;a.append(i)});
+ $('cform').onsubmit=e=>{e.preventDefault();const t=draft.t.trim();if(!t)return cmsg('Write a few words first.');post(g,'to post your review',n=>rpc('trail_review',{...trailAt(g),p_stars:draft.s,p_body:t,p_author:n,p_avatar:gpic()||null}),mine?'Review updated.':'Posted. Thanks for helping other runners.')};
+ $('cph').onclick=()=>{if(canPost('to add a photo'))$('cpf').click()};
+ $('cpf').onchange=()=>{const f=$('cpf').files[0];$('cpf').value='';if(f)post(g,'to add a photo',n=>sendPhoto(g,f,n),'Photo sent. It shows here once it’s been checked.')};
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.del,id=b.dataset.id;if(!confirm('Delete your '+kind+'?'))return;
+  try{const x=kind==='photo'&&d.photos.find(p=>p.id===id);if(x)await sb.storage.from(BUCKET).remove([x.path]);await rpc('trail_delete',{p_kind:kind,p_id:id});if(kind==='review')draft={k:'',s:5,t:''};await loadPosts(g,true);cmsg('Deleted.')}catch(e){cmsg(e.message)}});
+ el.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.rep;if(!signFirst('to report a post')||!confirm('Report this '+kind+' as against the posting rules?'))return;try{await rpc('trail_report',{p_kind:kind,p_id:b.dataset.id});await loadPosts(g,true);cmsg('Thanks. We’ll take a look.')}catch(e){cmsg(e.message)}})}
+const cmsg=t=>{const m=$('cmsg');if(m)m.textContent=t};
+function signFirst(why){if(user)return true;$('acct').onclick();$('sit').textContent='Sign in '+why+'.';return false}
+function canPost(why){if(!signFirst(why))return false;if($('cname').value.trim())return true;cmsg('Choose a public name first. It’s shown with your post.');$('cname').focus();return false}
+async function post(g,why,f,done){if(!canPost(why))return;const n=$('cname').value.trim().replace(/\s+/g,' ').slice(0,30),bs=document.querySelectorAll('#cform button');bs.forEach(b=>b.disabled=true);cmsg('Sending…');
+ try{await f(n);if(!P.name&&profOk)edit(()=>{P.name=n});draft.own=true;await loadPosts(g,true);cmsg(done);loadQueue()}catch(e){cmsg(e.message)}finally{bs.forEach(b=>b.disabled=false)}}
+/* redrawn smaller before it's sent, which also drops the hidden location and camera details in the file */
+async function sendPhoto(g,f,n){const u=URL.createObjectURL(f);let blob;
+ try{const i=new Image();i.src=u;await i.decode();for(const [max,ql] of [[1280,.82],[1100,.7],[800,.6]]){const z=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*z));c.height=Math.max(1,Math.round(i.naturalHeight*z));
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',ql));if(blob&&blob.size<1e6)break}}
+ catch(e){throw new Error('That photo couldn’t be opened. Try a JPG or PNG.')}finally{URL.revokeObjectURL(u)}
+ if(!blob)throw new Error('That photo couldn’t be opened. Try a JPG or PNG.');const path=user.id+'/'+crypto.randomUUID()+'.jpg',b=sb.storage.from(BUCKET),{error}=await b.upload(path,blob,{contentType:'image/jpeg'});
+ if(error)throw new Error('The photo couldn’t be sent. You can add up to 10 a day.');try{await rpc('trail_photo',{...trailAt(g),p_author:n,p_path:path})}catch(e){b.remove([path]);throw e}}
+/* admins only: photos waiting and reported posts, in Settings (the database gives everyone else nothing) */
+async function loadQueue(){if(!user)return;let q=null;try{q=await rpc('trail_queue');if(q)await photoUrls(q.photos)}catch(e){}queue=q;const n=q?q.photos.length+q.reviews.length:0;$('acct').classList.toggle('dot',n>0);
+ $('modsec').hidden=!q;if(!q)return;$('modn').textContent=n?n+' to check':'Nothing to check right now.';const row=(kind,x)=>`<div class="mq">${kind==='photo'?`<a href="${esc(x.url||'')}" target="_blank" rel="noopener"><img src="${esc(x.url||'')}" alt="Photo to check"></a>`:''}<div><b>${esc(x.trail_name)}</b><br>${kind==='review'?stars(x.stars)+' '+esc(x.body)+'<br>':''}<span class="muted">${kind==='photo'?'Photo':'Review'} by ${esc(x.author)}${x.reports>0?' · reported':''}</span>
+  <div class="bs"><button class="btn sec" data-ok="1" data-k="${kind}" data-id="${esc(x.id)}">${kind==='photo'?'Approve':'Keep'}</button><button class="btn sec bad" data-k="${kind}" data-id="${esc(x.id)}">${kind==='photo'?'Reject':'Remove'}</button></div></div></div>`;
+ $('modl').innerHTML=q.photos.map(x=>row('photo',x)).join('')+q.reviews.map(x=>row('review',x)).join('');
+ $('modl').querySelectorAll('button').forEach(b=>b.onclick=async()=>{const {k,id}=b.dataset,ok=!!b.dataset.ok;b.disabled=true;try{const x=k==='photo'&&!ok&&q.photos.find(p=>p.id===id);if(x)await sb.storage.from(BUCKET).remove([x.path]);
+  await rpc('trail_moderate',{p_kind:k,p_id:id,p_ok:ok});POSTS.clear();if(showing==='trail'&&selT)loadPosts(selT,true);await loadQueue();$('setm').textContent=ok?'Approved.':'Removed.'}catch(e){b.disabled=false;$('setm').textContent=e.message}})}
+/* on a route: links to the trails it uses, where their reviews are */
+const routeTrails=r=>{const m=new Map();for(const l of r.legs)if(l.name)m.set(l.name,(m.get(l.name)||0)+l.len);return [...m].sort((a,b)=>b[1]-a[1]).map(([n])=>G.groups.find(g=>g.name===n&&!g.st)).filter(Boolean).slice(0,4)};
 /* "Along the way": when you reach each trail, water stop, bathroom and the turnaround */
 function cues(r){const p=S.pace,ev=[];let last=null;
  r.legs.forEach((l,i)=>{if(i===0){ev.push({at:0,k:'s',d:IC.go,h:`Start on <b>${esc(l.name||'the path')}</b>`});last=l.name;return}
@@ -844,23 +899,23 @@ function detail(){
  if(showing==='trail'&&selT){const g=selT,K='trail:'+(g.name||g.segs[0].id);
   el.innerHTML=`<div class="dh"><div><h2>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</h2><div class="muted">${verdict(g)}</div></div></div>
   <div class="stats"><div><span>One way</span><b>${fmt(g.len*S.pace)}</b></div><div><span>Mapped</span><b>${fd(g.len)}</b></div><div><span>Water</span><b style="color:var(--water)">${g.nw}</b></div><div><span>Bathrooms</span><b style="color:var(--wc)">${g.nt}</b></div></div>
-  <div class="actions"><button class="btn" id="dsh">${IC.flag}Start routes here</button></div>`+social(K);
-  $('dsh').onclick=()=>startHere(g);bindSocial(K);return}
+  <div class="actions"><button class="btn" id="dsh">${IC.flag}Start routes here</button></div>`+comm(g)+social(K);
+  $('dsh').onclick=()=>startHere(g);bindSocial(K);if($('comm'))loadPosts(g);return}
  const r=routes[sel];
  if(!r){const gs=G?G.groups.filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,3):[];/* the longest named trails in the area shown */
   el.className='card welcome';el.innerHTML=`<h2>Plan a run that never leaves you thirsty</h2><p class="muted" style="margin:0">Longrun finds loops and out-and-backs that pass drinking fountains and bathrooms from OpenStreetMap.</p>
   <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see hills, water stops and directions, then send it to your watch.</span></li></ol>
 `+(gs.length?`<p class="muted" style="margin:14px 0 8px">Trails here</p><div class="chips">${gs.map((g,i)=>`<button class="chip" data-t="${i}">${esc(g.name)}</button>`).join('')}</div>`:'');
   el.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.t],null,true));return}
- const K=keyOf(r),est=r.dist*S.pace,min=targetMin(),notes=[];
+ const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[];
  if(r.anyW&&r.maxW>1.5)notes.push(`The longest stretch without water is ${fd(r.maxW)}, so carry some.`);if(!r.anyW)notes.push('There’s no mapped water on this route, so bring your own.');if(!r.nt)notes.push('There’s no mapped bathroom on this route.');
  const fitTxt=S.mode==='time'?(est>min+5?`A bit over your ${fmt(min)}`:est<min-5?`A little shorter than your ${fmt(min)}`:`Right on your ${fmt(min)}`):`At ${fpace()}`;
  el.innerHTML=`<div class="dh"><div><h2>Route ${sel+1} · ${r.kind==='ob'?'Out and back':r.laps>1?r.laps+' laps of a loop':'Loop'}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water</span><b style="color:var(--water)">${r.nw}</b></div></div>
  <div class="actions"><button class="btn" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch (GPX)</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both on this route.'}</span></div>
- <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}`+social(K);
- bindSocial(K);$('gpx').onclick=()=>{if(!needSignIn('gpx',r))gpx(r)};$('shr').onclick=()=>share(r);$('sv').onclick=()=>{if(!needSignIn('save',r))toggleSave(r)};drawElev(r);
+ <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
+ el.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>pick(rt[+b.dataset.rt],null,true));bindSocial(K);$('gpx').onclick=()=>{if(!needSignIn('gpx',r))gpx(r)};$('shr').onclick=()=>share(r);$('sv').onclick=()=>{if(!needSignIn('save',r))toggleSave(r)};drawElev(r);
 }
 function sample(pts){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.length;i++){c+=hav(pts[i-1],pts[i]);if(c-l>=.05){o.push(pts[i]);d.push(c);l=c}}
  if(o.length>100){const k=Math.ceil(o.length/100);return [o.filter((_,i)=>i%k==0),d.filter((_,i)=>i%k==0)]}return [o,d]}
@@ -1016,7 +1071,7 @@ function acctBtn(){const b=$('acct');b.hidden=!authOn;b.classList.toggle('in',!!
 const keepProf=()=>{try{localStorage.setItem('lr:prof',JSON.stringify(P))}catch(e){}};
 function applyLook(){look(P);redraw()}
 SYSDARK.addEventListener('change',applyLook);
-function dropProf(){P={};profOk=false;clearTimeout(profT);try{localStorage.removeItem('lr:prof')}catch(e){}applyLook();acctBtn()}
+function dropProf(){P={};profOk=false;clearTimeout(profT);try{localStorage.removeItem('lr:prof')}catch(e){}queue=null;POSTS.clear();draft={k:'',s:5,t:''};$('modsec').hidden=true;$('modl').innerHTML='';$('acct').classList.remove('dot');applyLook();acctBtn()}
 /* what the account has (null: nothing yet) */
 function takeProf(d){if(d&&typeof d==='object')P=d;profOk=true;keepProf();applyLook();acctBtn();
  if(d){if(['mi','km'].includes(d.units))S.units=d.units;if(STY[d.map])S.bg=d.map;saveS();renderInputs();refresh();setBg()}if($('settings').open)drawSet()}
@@ -1031,7 +1086,7 @@ function drawSet(){if(!$('setmap').length)$('setmap').innerHTML=ORD.map(i=>`<opt
  document.querySelectorAll('#setmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(P.mode||'')));
  const own=P.col&&!COLS.some(c=>c[0]===P.col);document.querySelectorAll('#sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(P.col||'')));
  const c=document.querySelector('#sws label');c.setAttribute('aria-pressed',!!own);c.firstChild.style.background=own?P.col:'conic-gradient(#f0a3b8,#f2b184,#e9d98a,#9fd0ae,#8fc3ee,#b9a5ee,#f0a3b8)'}
-function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();if(!profOk)syncSaved()}
+function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();if(!profOk)syncSaved();loadQueue()}
 $('sws').innerHTML=COLS.map(c=>`<button class="sw" data-c="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')+'<label class="sw"><i></i>Custom<input type="color" id="swc" value="#8fc3ee" aria-label="Custom background color"></label>';
 $('sws').querySelectorAll('button').forEach(b=>b.onclick=()=>edit(()=>{P.col=b.dataset.c}));
 $('swc').oninput=()=>edit(()=>{P.col=$('swc').value},'Saved. The color is softened so text stays easy to read.');
@@ -1044,19 +1099,19 @@ $('picf').onchange=async()=>{const f=$('picf').files[0];$('picf').value='';if(!f
  try{const i=new Image();i.src=u;await i.decode();const n=160,c=document.createElement('canvas'),z=Math.min(i.naturalWidth,i.naturalHeight);c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);
   x.imageSmoothingQuality='high';x.drawImage(i,(i.naturalWidth-z)/2,(i.naturalHeight-z)/2,z,z,0,0,n,n);const d=c.toDataURL('image/jpeg',.86);edit(()=>{P.pic=d},'Picture saved.')}
  catch(e){$('setm').textContent='That picture couldn’t be opened. Try a JPG or PNG.'}finally{URL.revokeObjectURL(u)}};
-$('setdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({email:user.email,username:uname(),profile:P,savedRoutes:SV.all().map(({up,...x})=>({...x,link:location.origin+location.pathname+'#'+x.h}))},null,1)],{type:'application/json'}));
+$('setdl').onclick=async()=>{let posts=null;try{posts=await rpc('trail_mine')}catch(e){$('setm').textContent=e.message;return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({email:user.email,username:uname(),profile:P,posts,savedRoutes:SV.all().map(({up,...x})=>({...x,link:location.origin+location.pathname+'#'+x.h}))},null,1)],{type:'application/json'}));
  a.download='longrun-my-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('setm').textContent='Downloaded.'};
-$('setdel').onclick=async()=>{if(!confirm('Delete all your saved routes, your username, picture and settings? This can’t be undone.'))return;clearTimeout(profT);let bad;try{bad=(await sb.from('routes').delete().eq('user_id',user.id)).error}catch(e){bad=e}
- if(bad){$('setm').textContent='That didn’t work, so nothing was deleted. Check your connection and try again.';return}
+$('setdel').onclick=async()=>{if(!confirm('Delete all your saved routes, trail reviews and photos, username, picture and settings? This can’t be undone.'))return;clearTimeout(profT);let bad;try{const m=await rpc('trail_mine');if(m.photos.length){const {error}=await sb.storage.from(BUCKET).remove(m.photos.map(p=>p.path));if(error)throw error}await rpc('trail_delete_mine');bad=(await sb.from('routes').delete().eq('user_id',user.id)).error}catch(e){bad=e}
+ if(bad){$('setm').textContent='Not everything could be deleted. Check your connection and try again.';return}
  SV.put([]);dropProf();profOk=true;savedList();detail();drawSet();$('setm').textContent='Deleted. Your sign-in still exists; to remove that too, see the privacy policy.'};
 $('setx').onclick=()=>$('settings').close();$('settings').onclick=e=>{if(e.target===$('settings'))$('settings').close()};
 async function authInit(){if(!authOn||sb)return authOk();acctBtn();
  if(!window.supabase)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=s.onerror=r;document.head.append(s)});
  if(!window.supabase){authOk();return}
  sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
- sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(was&&!user)dropProf();if(user&&!was){setTimeout(syncSaved);if($('signin').open&&!PND)$('signin').close()}});
+ sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(was&&!user)dropProf();if(user&&!was){setTimeout(syncSaved);setTimeout(loadQueue);if($('signin').open&&!PND)$('signin').close()}});
  try{const {data}=await sb.auth.getSession();user=data.session&&data.session.user||null}catch(e){}
- if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user)syncSaved();else dropProf();authOk();
+ if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user){syncSaved();setTimeout(loadQueue)}else dropProf();authOk();
  if(FROMAUTH){if(user){if(!PND)toast('You’re signed in.')}else{openAcct();$('sim').textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.'}}}
 /* what they were doing when asked to sign in */
 async function afterSignIn(act,r){await authReady;/* the session can arrive a moment after the page loads */

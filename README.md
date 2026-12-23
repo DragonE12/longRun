@@ -41,7 +41,7 @@ Overpass is still the **backup**: if the tile server can't be reached, each miss
 - **Sidewalk detection** is a rule of thumb (see above): an unnamed path right next to a road can be dropped, and a sidewalk far from its road can stay.
 - **Routes** come from a randomized search plus two waypoint methods for long loops (one through trail ends, one hopping between fountains). Gaps under 35 m between path ends (usually road crossings) are joined automatically, so check crossings when you run. Scoring weights are in `findRoutes()`.
 - **Elevation** comes from the free Open-Meteo service, which charges each point against a limit per network (600 a minute, 10,000 a day). The page snaps points to its ~90 m grid so routes share them, remembers them in the browser, waits until loading finishes, and when the service refuses it fills in the climb by itself once the wait is over. It never guesses.
-- **Photos, reviews and saved routes** are stored in this browser only. Sharing them between people needs a backend (Supabase or Firebase are easy options).
+- **Reviews and photos** on a named trail are public once `supabase/reviews.sql` has been run (see Accounts). Without sign-in set up, saved routes stay in this browser.
 - **Map tiles:** Esri (map, topo and satellite) are free for light, non-commercial use. OpenFreeMap asks for attribution, which is shown on the map.
 - Overpass is a shared free service, used only as a backup. Be gentle with reloads; caching does most of the work.
 
@@ -67,3 +67,14 @@ create table routes (
 alter table routes enable row level security;
 create policy "own routes" on routes for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 ```
+
+### Public trail reviews and photos
+
+1. Paste all of `supabase/reviews.sql` into the **SQL Editor** and run it (safe to run again).
+2. Make yourself an admin (sign in to the app once first), using the email you sign in with:
+
+```sql
+insert into trail_admins select id from auth.users where email = 'you@example.com' on conflict do nothing;
+```
+
+Anyone can read posts; signed-in people can post. Reviews show right away, and one is hidden once three people report it. Photos wait until an admin approves them in **Settings → Posts to check**; a dot on your picture means something is waiting. Limits per person per day: 10 reviews, 10 photos, 30 reports.
