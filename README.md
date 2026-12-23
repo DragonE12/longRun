@@ -78,3 +78,5 @@ insert into trail_admins select id from auth.users where email = 'you@example.co
 ```
 
 Anyone can read posts; signed-in people can post. Reviews show right away, and one is hidden once three people report it. Photos wait until an admin approves them in **Settings → Posts to check**; a dot on your picture means something is waiting. Limits per person per day: 10 reviews, 10 photos, 30 reports.
+
+**Email alerts (optional).** `supabase/alerts.sql` emails you when photos are waiting or a post was hidden after reports: one summary, checked every 15 minutes. It sends through [Resend](https://resend.com) (free; without your own domain it can only email the address of your Resend account). In Supabase **Integrations → Vault**, add the secrets `resend_key` and `alert_email`, then run the file in the SQL Editor. To stop the alerts, run `select cron.unschedule('trail-alerts');`.
