@@ -162,7 +162,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .attr{position:absolute;right:4px;bottom:3px;font-size:10px;color:#333;background:rgba(255,255,255,.75);padding:0 5px;border-radius:3px;z-index:2;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){.legend{font-size:.68rem;gap:2px 9px;padding:4px 8px;bottom:22px;left:8px}.legend i{width:8px;height:8px}.legend i.ln{width:12px}}
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
-dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.si [hidden]{display:none}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-size:1.2rem}.si p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
 .si .btn{width:100%;margin-top:8px}.si .ap{background:#000;color:#fff}@media(prefers-color-scheme:dark){.si .ap{background:#fff;color:#000}}
 .si .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:14px 0 8px}.si .or:before,.si .or:after{content:'';flex:1;border-top:1px solid var(--line)}
@@ -929,7 +929,11 @@ addEventListener('hashchange',hashSaved);
 /* ---------- Accounts: sign in with Google, Apple or an email link (Supabase) to send routes to a watch and to save them;
    saved routes then follow the account to every device. Off until AUTH is filled in (README: "Accounts"); until then
    nothing asks anyone to sign in and saved routes stay in the browser as before. ---------- */
-const AUTH={url:'',key:''},authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady=new Promise(r=>authOk=r);
+/* >>> SIGN-IN SETTINGS: paste your Supabase Project URL and anon public key between the quotes below <<< */
+const AUTH={url:'https://iqkwehjfncvaekoezwtp.supabase.co',key:'sb_publishable_El9pRunNGJ3BTr9pJG-qnw_B-aykuOr'};
+/* sign-in buttons to show besides email: add 'google' and/or 'apple' once each is turned on in Supabase, e.g. ['google'] */
+const PROVIDERS=[];
+const authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady=new Promise(r=>authOk=r);
 function takePend(){try{const p=JSON.parse(localStorage.getItem('lr:pend'));localStorage.removeItem('lr:pend');return p&&Date.now()-p.t<36e5?p:null}catch(e){return null}}
 function needSignIn(act,r){if(!authOn||user)return false;
  try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r),place:C.label,t:Date.now()}))}catch(e){}
@@ -938,6 +942,7 @@ function needSignIn(act,r){if(!authOn||user)return false;
 function openAcct(){const d=$('signin');$('siin').hidden=!!user;$('siout').hidden=!user;$('sim').textContent='';if(user)$('siwho').textContent='Signed in as '+(user.email||'your account')+'.';
  if(!sb){$('sim').textContent='Sign-in is still loading. Try again in a moment.';authInit()}d.showModal()}
 const back=()=>location.origin+location.pathname;
+document.querySelectorAll('#signin [data-p]').forEach(b=>b.hidden=!PROVIDERS.includes(b.dataset.p));document.querySelector('#signin .or').hidden=!PROVIDERS.length;
 document.querySelectorAll('#signin [data-p]').forEach(b=>b.onclick=async()=>{if(!sb)return;$('sim').textContent='Opening '+(b.dataset.p==='google'?'Google':'Apple')+'…';
  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:back()}});if(error)$('sim').textContent='Couldn’t start sign-in: '+error.message});
 $('siform').onsubmit=async e=>{e.preventDefault();if(!sb)return;const email=$('siem').value.trim();$('sim').textContent='Sending…';
