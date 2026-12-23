@@ -56,7 +56,7 @@ Sign-in is off until it's set up, and until then the site works as before. Once 
 
 1. Create a free project at [supabase.com](https://supabase.com). Copy the Project URL (**Connect**) and the publishable key (**Project Settings → API Keys**; never the secret key) into `const AUTH={url:'',key:''}` in `index.html`.
 2. In **Authentication → URL Configuration**, set the Site URL to your site's address, and add it under Redirect URLs.
-3. In **Authentication → Providers**, turn on Google (needs an OAuth client from Google Cloud Console) and Apple (needs an Apple Developer account). Email sign-in links work with no setup. The Google and Apple buttons appear by themselves once each is turned on.
+3. In **Authentication → Providers**, turn on Google (needs an OAuth client from Google Cloud Console: list each site address under Authorized JavaScript origins, and put its client ID in `const GOOGLE` in `index.html`) and Apple (needs an Apple Developer account). Email sign-in links work with no setup. The Google and Apple buttons appear by themselves once each is turned on.
 4. In the **SQL editor**, run:
 
 ```sql

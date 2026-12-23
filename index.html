@@ -162,7 +162,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .attr{position:absolute;right:4px;bottom:3px;font-size:10px;color:#333;background:rgba(255,255,255,.75);padding:0 5px;border-radius:3px;z-index:2;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:560px){.legend{font-size:.68rem;gap:2px 9px;padding:4px 8px;bottom:22px;left:8px}.legend i{width:8px;height:8px}.legend i.ln{width:12px}}
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
-dialog.si [hidden]{display:none}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.si [hidden]{display:none}#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:8px;color-scheme:light}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-size:1.2rem}.si p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
 .si .btn{width:100%;margin-top:8px}.si .ap{background:#000;color:#fff}@media(prefers-color-scheme:dark){.si .ap{background:#fff;color:#000}}
 .si .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:14px 0 8px}.si .or:before,.si .or:after{content:'';flex:1;border-top:1px solid var(--line)}
@@ -216,6 +216,7 @@ dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-siz
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="si" id="signin" aria-labelledby="sih"><button class="x" id="six" aria-label="Close">×</button>
  <div id="siin"><h2 id="sih">Sign in to Longrun</h2><p id="sit">Sign in to send routes to your watch and keep your saved routes on all your devices.</p>
+  <div id="gbtn" hidden></div>
   <button class="btn sec" data-p="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
   <button class="btn ap" data-p="apple"><svg width="16" height="18" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Continue with Apple</button>
   <div class="or">or</div><form id="siform"><input id="siem" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Email me a sign-in link</button></form></div>
@@ -932,17 +933,32 @@ addEventListener('hashchange',hashSaved);
    nothing asks anyone to sign in and saved routes stay in the browser as before. ---------- */
 /* >>> SIGN-IN SETTINGS: paste your Supabase Project URL and anon public key between the quotes below <<< */
 const AUTH={url:'https://iqkwehjfncvaekoezwtp.supabase.co',key:'sb_publishable_El9pRunNGJ3BTr9pJG-qnw_B-aykuOr'};
+/* Google client ID (public; the client secret belongs only in Supabase) */
+const GOOGLE='730394470054-gfbeg3v14qsvr452vor1hh72fato242a.apps.googleusercontent.com';
 const authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady=new Promise(r=>authOk=r);
 function takePend(){try{const p=JSON.parse(localStorage.getItem('lr:pend'));localStorage.removeItem('lr:pend');return p&&Date.now()-p.t<36e5?p:null}catch(e){return null}}
-function needSignIn(act,r){if(!authOn||user)return false;
+function needSignIn(act,r){if(!authOn||user)return false;doing={act,r};
  try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r),place:C.label,t:Date.now()}))}catch(e){}
  $('sit').textContent=act==='gpx'?'Sign in to send this route to your watch. Your saved routes will be on all your devices too.':'Sign in to save routes. They’ll be on all your devices.';
  openAcct();return true}
 function openAcct(){const d=$('signin');$('siin').hidden=!!user;$('siout').hidden=!user;$('sim').textContent='';if(user)$('siwho').textContent='Signed in as '+(user.email||'your account')+'.';
- if(!sb){$('sim').textContent='Sign-in is still loading. Try again in a moment.';authInit()}d.showModal()}
+ if(!sb){$('sim').textContent='Sign-in is still loading. Try again in a moment.';authInit()}d.showModal();if(!user)gsi()}
 const back=()=>location.origin+location.pathname;
+/* Google's own button: sign-in happens on this page, so Google shows this site's address and nobody is sent away and back.
+   If its script can't load, the plain button (which goes through Supabase) stays. */
+let gsiP=null,gOn=false,doing=null;
+function gsi(){if(!gOn||!GOOGLE||!window.crypto||!crypto.subtle)return;return gsiP=gsiP||(async()=>{
+ await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=no;document.head.append(s)});
+ const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),nonce=hex(crypto.getRandomValues(new Uint8Array(16))),
+  hashed=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce))));
+ google.accounts.id.initialize({client_id:GOOGLE,nonce:hashed,callback:async c=>{if(!sb)return;$('sim').textContent='Signing in…';
+  const {data,error}=await sb.auth.signInWithIdToken({provider:'google',token:c.credential,nonce});
+  if(error||!data.user){$('sim').textContent='Couldn’t sign in: '+(error?error.message:'please try again');return}
+  user=data.user;acctBtn();$('signin').close();toast('You’re signed in.');const d=doing;doing=null;takePend();if(d)afterSignIn(d.act,d.r)}});
+ google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'continue_with',logo_alignment:'center',width:Math.min(316,innerWidth-76)});
+ $('gbtn').hidden=false;document.querySelector('#signin [data-p=google]').hidden=true})().catch(()=>{gsiP=null})}
 /* the Google and Apple buttons show once each is turned on in Supabase, with no change needed here */
-function showProviders(on){let any=false;document.querySelectorAll('#signin [data-p]').forEach(b=>{b.hidden=!on[b.dataset.p];any=any||!b.hidden});document.querySelector('#signin .or').hidden=!any}
+function showProviders(on){let any=false;document.querySelectorAll('#signin [data-p]').forEach(b=>{b.hidden=!on[b.dataset.p];any=any||!b.hidden});document.querySelector('#signin .or').hidden=!any;gOn=!!on.google;if($('signin').open&&!user)gsi()}
 showProviders({});if(authOn)fetch(AUTH.url+'/auth/v1/settings',{headers:{apikey:AUTH.key}}).then(r=>r.json()).then(d=>showProviders(d.external||{})).catch(()=>{});
 document.querySelectorAll('#signin [data-p]').forEach(b=>b.onclick=async()=>{if(!sb)return;$('sim').textContent='Opening '+(b.dataset.p==='google'?'Google':'Apple')+'…';
  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:back()}});if(error)$('sim').textContent='Couldn’t start sign-in: '+error.message});
@@ -950,14 +966,14 @@ $('siform').onsubmit=async e=>{e.preventDefault();if(!sb)return;const email=$('s
  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}});
  $('sim').textContent=error?'Couldn’t send the link: '+error.message:'Check '+email+' for a sign-in link. Use the newest email: each link works once.'};
 $('six').onclick=()=>$('signin').close();$('signin').onclick=e=>{if(e.target===$('signin'))$('signin').close()};
-$('acct').onclick=()=>{try{localStorage.removeItem('lr:pend')}catch(e){}$('sit').textContent='Sign in to send routes to your watch and keep your saved routes on all your devices.';openAcct()};/* sign in any time from the header */
+$('acct').onclick=()=>{doing=null;try{localStorage.removeItem('lr:pend')}catch(e){}$('sit').textContent='Sign in to send routes to your watch and keep your saved routes on all your devices.';openAcct()};/* sign in any time from the header */
 $('sigout').onclick=async()=>{await sb.auth.signOut();SV.put(SV.all().filter(x=>!x.up));savedList();detail();$('signin').close();toast('Signed out. Your saved routes stay in your account.')};
 function acctBtn(){const b=$('acct');b.hidden=!authOn;b.textContent=user?(user.email||'Account').split('@')[0].slice(0,14):'Sign in';b.title=user?'Your account':'Sign in'}
 async function authInit(){if(!authOn||sb)return authOk();acctBtn();
  if(!window.supabase)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=s.onerror=r;document.head.append(s)});
  if(!window.supabase){authOk();return}
  sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
- sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(user&&!was){syncSaved();if($('signin').open&&!PND)$('signin').close()}});
+ sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(user&&!was){setTimeout(syncSaved);if($('signin').open&&!PND)$('signin').close()}});
  try{const {data}=await sb.auth.getSession();user=data.session&&data.session.user||null}catch(e){}
  if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user)syncSaved();authOk();
  if(FROMAUTH){if(user){if(!PND)toast('You’re signed in.')}else{openAcct();$('sim').textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.'}}}
