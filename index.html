@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="BOlppVJIfZ_F3HW1CFW_zjHPPnqBVH1LcwOYZJY_OIU" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfbf8">
+<script>
+/* The look (light or dark, background color) goes on before the first paint. Any picked color becomes soft shades of the same
+   hue at fixed lightness, so text stays readable whatever someone picks. */
+const SYSDARK=matchMedia('(prefers-color-scheme: dark)');
+function look(p){const d=document.documentElement,dark=p.mode==='dark'||(p.mode!=='light'&&SYSDARK.matches);d.toggleAttribute('data-dark',dark);
+ const K=['--surface','--bg','--surface2','--line','--soft'];K.concat('--muted','--green').forEach(k=>d.style.removeProperty(k));
+ if(/^#[0-9a-f]{6}$/i.test(p.col||'')){const [r,g,b]=[1,3,5].map(i=>parseInt(p.col.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),c=M-m,l=(M+m)/2,
+   h=c?60*(M===r?((g-b)/c+6)%6:M===g?(b-r)/c+2:(r-g)/c+4):0,s=c<.02?0:Math.min(dark?26:62,100*c/(1-Math.abs(2*l-1))),
+   L=dark?[10.5,7.5,13.5,19,16.5]:s?[95,91,91.5,83,90]:[100,96,95.5,87,92.5];
+  K.forEach((k,i)=>d.style.setProperty(k,`hsl(${h.toFixed(0)} ${(s*(i>2?.7:1)).toFixed(0)}% ${L[i]}%)`));d.style.setProperty('--muted',dark?'#a3a8a1':'#555b55');if(!dark)d.style.setProperty('--green','#246b45')}
+ const t=document.querySelector('meta[name=theme-color]');if(t)t.content=getComputedStyle(d).getPropertyValue('--surface').trim()||(dark?'#171a18':'#fcfbf8')}
+try{look(JSON.parse(localStorage.getItem('lr:prof'))||{})}catch(e){look({})}
+</script>
 <title>Longrun · run routes with water and bathrooms</title>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://server.arcgisonline.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%230e3b34%22/%3E%3Cpath d=%22M7 22c4-11 8 3 12-5s6-6 6-6%22 stroke=%22%23ff5a36%22 stroke-width=%223.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%227%22 cy=%2222%22 r=%223%22 fill=%22%23fff%22/%3E%3C/svg%3E">
@@ -12,8 +25,8 @@
 :root{--bg:#f3f1eb;--surface:#fcfbf8;--surface2:#f0ede6;--ink:#1c211e;--muted:#646962;--line:#e0dcd2;--soft:#e9e6de;
 --brand:#1f4a3a;--btn:#1f4a3a;--btn-ink:#fff;--green:#2a7a4f;--accent:#e9572d;--water:#1f6fd1;--wc:#6d4fc9;--warn-bg:#fbf0dc;--warn:#774606;
 --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111412;--surface:#171a18;--surface2:#1d211e;--ink:#e6e8e3;--muted:#979c94;--line:#2a2f2b;--soft:#242925;
- --brand:#3a7d5c;--btn:#5fb98a;--btn-ink:#0c1510;--green:#5fb98a;--accent:#f06a40;--water:#5fa0ef;--wc:#a58ef0;--warn-bg:#2a2113;--warn:#efc27f;color-scheme:dark}}
+:root[data-dark]{--bg:#111412;--surface:#171a18;--surface2:#1d211e;--ink:#e6e8e3;--muted:#979c94;--line:#2a2f2b;--soft:#242925;
+ --brand:#3a7d5c;--btn:#5fb98a;--btn-ink:#0c1510;--green:#5fb98a;--accent:#f06a40;--water:#5fa0ef;--wc:#a58ef0;--warn-bg:#2a2113;--warn:#efc27f;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--display);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
@@ -164,7 +177,18 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
 dialog.si [hidden]{display:none}#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:8px;color-scheme:light}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-size:1.2rem}.si p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
-.si .btn{width:100%;margin-top:8px}.si .ap{background:#000;color:#fff}@media(prefers-color-scheme:dark){.si .ap{background:#fff;color:#000}}
+.si .btn{width:100%;margin-top:8px}.si .ap{background:#000;color:#fff}:root[data-dark] .si .ap{background:#fff;color:#000}
+.av{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem}.av img{width:100%;height:100%;object-fit:cover}
+.acct.in{padding:4px 12px 4px 5px;border-radius:99px}.acct .nm{max-width:130px;overflow:hidden;text-overflow:ellipsis}@media(max-width:900px){.top .acct.in{padding:4px}.acct .nm{display:none}}
+dialog.st{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:auto}
+dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.st h2{margin:0;font-size:1.2rem}.st header button{border:0;background:none;font-size:1.5rem;line-height:1;color:var(--muted);padding:4px}.st section{padding:16px 22px;border-bottom:1px solid var(--line)}.st section:last-of-type{border:0}
+.st h3{margin:0 0 12px;font-size:.95rem}.st p{margin:6px 0 0;font-size:.84rem;color:var(--muted)}.st .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}.st h3+.row{margin-top:0}.st .row>span,.st .row>label{font-size:.92rem}
+.st .me{display:flex;gap:16px;align-items:center}.st .me .av{width:72px;height:72px;font-size:1.8rem}.st .bs{display:flex;gap:8px;flex-wrap:wrap}.st .btn{padding:7px 12px}
+.st input[type=text]{flex:1;min-width:150px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}.st .row select{width:auto;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.sws{display:flex;flex-wrap:wrap;gap:8px 4px;margin-top:10px}.sw{border:0;background:none;padding:2px 0;width:55px;font-size:.76rem;color:var(--muted);text-align:center;cursor:pointer}.sw i{display:block;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;border:1px solid rgba(120,125,118,.45)}
+.sw[aria-pressed=true]{color:var(--ink);font-weight:600}.sw[aria-pressed=true] i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw:focus-within i{outline:2px solid var(--water);outline-offset:3px}.st .bad{color:#b3372a;border-color:currentColor}:root[data-dark] .st .bad{color:#f08a7a}
+.st .m{position:sticky;bottom:0;margin:0;padding:10px 22px;background:var(--surface2);border-top:1px solid var(--line);color:var(--ink)}.st .m:empty{display:none}
 .si .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.8rem;margin:14px 0 8px}.si .or:before,.si .or:after{content:'';flex:1;border-top:1px solid var(--line)}
 .si input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;background:var(--bg);color:var(--ink)}
 .si .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px}.si .m{min-height:1.2em;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
@@ -214,13 +238,22 @@ dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-siz
  </section>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog class="st" id="settings" aria-labelledby="seth"><header><h2 id="seth">Settings</h2><button id="setx" aria-label="Close">×</button></header>
+ <section><h3>Profile</h3><div class="me"><span class="av" id="setav"></span><div><div class="bs"><button class="btn sec" id="picup">Change picture</button><button class="btn sec" id="picno" hidden>Remove</button></div><p id="siwho"></p></div></div>
+  <input type="file" id="picf" accept="image/*" hidden><form class="row" id="nameform"><label for="uname">Username</label><input type="text" id="uname" maxlength="30" autocomplete="nickname"><button class="btn" type="submit">Save</button></form></section>
+ <section><h3>Look</h3><div class="row"><span>Appearance</span><div class="seg" id="setmode" role="group" aria-label="Appearance"><button data-v="">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+  <div class="row"><span>Background color</span></div><div class="sws" id="sws" role="group" aria-label="Background color"></div></section>
+ <section><h3>Running and map</h3><div class="row"><span>Units</span><div class="seg" role="group" aria-label="Units"><button data-u="mi">Miles</button><button data-u="km">Kilometers</button></div></div>
+  <div class="row"><label for="setmap">Map style</label><select id="setmap"></select></div></section>
+ <section><h3>Account</h3><div class="bs"><button class="btn sec" id="sigout">Sign out</button><button class="btn sec" id="setdl">Download my data</button><button class="btn sec bad" id="setdel">Delete my data</button></div>
+  <p>Your profile and look are saved to your account, so they follow you to every device. <a class="lnk" href="privacy.html">Privacy policy</a></p></section>
+ <p class="m" id="setm" role="status"></p></dialog>
 <dialog class="si" id="signin" aria-labelledby="sih"><button class="x" id="six" aria-label="Close">×</button>
  <div id="siin"><h2 id="sih">Sign in to Longrun</h2><p id="sit">Sign in to send routes to your watch and keep your saved routes on all your devices.</p>
   <div id="gbtn" hidden></div>
   <button class="btn sec" data-p="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
   <button class="btn ap" data-p="apple"><svg width="16" height="18" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Continue with Apple</button>
   <div class="or">or</div><form id="siform"><input id="siem" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Email me a sign-in link</button></form></div>
- <div id="siout" hidden><h2>Your account</h2><p id="siwho"></p><button class="btn sec" id="sigout">Sign out</button></div>
  <p class="m" id="sim" role="status"></p><p class="svm"><a class="lnk" href="privacy.html">Privacy policy</a></p></dialog>
 <script>
 const $=id=>document.getElementById(id),R=3958.8,rd=Math.PI/180,KM=1.609344;
@@ -941,7 +974,7 @@ function needSignIn(act,r){if(!authOn||user)return false;doing={act,r};
  try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r),place:C.label,t:Date.now()}))}catch(e){}
  $('sit').textContent=act==='gpx'?'Sign in to send this route to your watch. Your saved routes will be on all your devices too.':'Sign in to save routes. They’ll be on all your devices.';
  openAcct();return true}
-function openAcct(){const d=$('signin');$('siin').hidden=!!user;$('siout').hidden=!user;$('sim').textContent='';if(user)$('siwho').textContent='Signed in as '+(user.email||'your account')+'.';
+function openAcct(){if(user)return openSet();const d=$('signin');$('sim').textContent='';
  if(!sb){$('sim').textContent='Sign-in is still loading. Try again in a moment.';authInit()}d.showModal();if(!user)gsi()}
 const back=()=>location.origin+location.pathname;
 /* Google's own button: sign-in happens on this page, so Google shows this site's address and nobody is sent away and back.
@@ -967,15 +1000,63 @@ $('siform').onsubmit=async e=>{e.preventDefault();if(!sb)return;const email=$('s
  $('sim').textContent=error?'Couldn’t send the link: '+error.message:'Check '+email+' for a sign-in link. Use the newest email: each link works once.'};
 $('six').onclick=()=>$('signin').close();$('signin').onclick=e=>{if(e.target===$('signin'))$('signin').close()};
 $('acct').onclick=()=>{doing=null;try{localStorage.removeItem('lr:pend')}catch(e){}$('sit').textContent='Sign in to send routes to your watch and keep your saved routes on all your devices.';openAcct()};/* sign in any time from the header */
-$('sigout').onclick=async()=>{await sb.auth.signOut();SV.put(SV.all().filter(x=>!x.up));savedList();detail();$('signin').close();toast('Signed out. Your saved routes stay in your account.')};
-function acctBtn(){const b=$('acct');b.hidden=!authOn;b.textContent=user?(user.email||'Account').split('@')[0].slice(0,14):'Sign in';b.title=user?'Your account':'Sign in'}
+$('sigout').onclick=async()=>{await sb.auth.signOut();SV.put(SV.all().filter(x=>!x.up));dropProf();savedList();detail();$('settings').close();toast('Signed out. Your saved routes stay in your account.')};
+/* ---------- Profile and settings: username, picture, look, units and map style. Kept in the account as one row of the "routes"
+   table (h = PROF) and remembered here, so the look is right from the first paint. ---------- */
+const PROF='~profile',COLS=[['','Sand','#f3f1eb'],['#ffffff','White','#ffffff'],['#9fd0ae','Sage','#dcefe1'],['#8fc3ee','Sky','#d8eafa'],['#b9a5ee','Lavender','#e6defa'],['#f0a3b8','Rose','#fadfe6'],['#f2b184','Peach','#fbe5d6']];
+let P={},profOk=false,profT=0;try{P=JSON.parse(localStorage.getItem('lr:prof'))||{}}catch(e){}
+const gpic=()=>{const m=user&&user.user_metadata||{},u=m.avatar_url||m.picture||'';return /^https:\/\//.test(u)?u:''},
+ uname=()=>P.name||(user&&((user.user_metadata||{}).full_name||(user.email||'').split('@')[0]))||'Runner';
+/* their own picture, else their Google one, else the first letter of their name */
+function avatar(el){const src=/^data:image\/jpeg;base64,/.test(P.pic||'')?P.pic:gpic(),ini=()=>{el.textContent=[...uname()][0].toUpperCase()};el.textContent='';if(!src)return ini();
+ const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=ini;i.src=src;el.append(i)}
+function acctBtn(){const b=$('acct');b.hidden=!authOn;b.classList.toggle('in',!!user);b.title=user?'Settings':'Sign in';
+ if(!user){b.textContent='Sign in';b.removeAttribute('aria-label');return}
+ b.setAttribute('aria-label','Settings for '+uname());b.innerHTML='<span class="av"></span><span class="nm"></span>';avatar(b.firstChild);b.lastChild.textContent=uname()}
+const keepProf=()=>{try{localStorage.setItem('lr:prof',JSON.stringify(P))}catch(e){}};
+function applyLook(){look(P);redraw()}
+SYSDARK.addEventListener('change',applyLook);
+function dropProf(){P={};profOk=false;clearTimeout(profT);try{localStorage.removeItem('lr:prof')}catch(e){}applyLook();acctBtn()}
+/* what the account has (null: nothing yet) */
+function takeProf(d){if(d&&typeof d==='object')P=d;profOk=true;keepProf();applyLook();acctBtn();
+ if(d){if(['mi','km'].includes(d.units))S.units=d.units;if(STY[d.map])S.bg=d.map;saveS();renderInputs();refresh();setBg()}if($('settings').open)drawSet()}
+function pushProf(msg){if(!user||!sb)return;const m=t=>{if($('settings').open)$('setm').textContent=t};
+ if(!profOk){m('Your account is still loading. Try again in a moment.');return}
+ P.units=S.units;P.map=S.bg;keepProf();if($('settings').open)drawSet();clearTimeout(profT);
+ profT=setTimeout(async()=>{let bad;try{bad=(await sb.from('routes').upsert({user_id:user.id,h:PROF,data:P})).error}catch(e){bad=e}m(bad?'Saved on this device, but it couldn’t reach your account. Check your connection and try again.':msg||'Saved.')},400)}
+const edit=(f,msg)=>{if(!profOk)return pushProf();f();applyLook();acctBtn();pushProf(msg)};
+function drawSet(){if(!$('setmap').length)$('setmap').innerHTML=ORD.map(i=>`<option value="${i}">${STY[i].n}</option>`).join('');
+ avatar($('setav'));$('siwho').textContent='Signed in as '+(user.email||'your account')+'.';$('picno').hidden=!P.pic;$('picno').textContent=gpic()?'Use Google picture':'Remove picture';
+ if(document.activeElement!==$('uname'))$('uname').value=uname();$('setmap').value=S.bg;
+ document.querySelectorAll('#setmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(P.mode||'')));
+ const own=P.col&&!COLS.some(c=>c[0]===P.col);document.querySelectorAll('#sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(P.col||'')));
+ const c=document.querySelector('#sws label');c.setAttribute('aria-pressed',!!own);c.firstChild.style.background=own?P.col:'conic-gradient(#f0a3b8,#f2b184,#e9d98a,#9fd0ae,#8fc3ee,#b9a5ee,#f0a3b8)'}
+function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();if(!profOk)syncSaved()}
+$('sws').innerHTML=COLS.map(c=>`<button class="sw" data-c="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')+'<label class="sw"><i></i>Custom<input type="color" id="swc" value="#8fc3ee" aria-label="Custom background color"></label>';
+$('sws').querySelectorAll('button').forEach(b=>b.onclick=()=>edit(()=>{P.col=b.dataset.c}));
+$('swc').oninput=()=>edit(()=>{P.col=$('swc').value},'Saved. The color is softened so text stays easy to read.');
+document.querySelectorAll('#setmode button').forEach(b=>b.onclick=()=>edit(()=>{P.mode=b.dataset.v}));
+$('setmap').onchange=()=>{S.bg=+$('setmap').value;saveS();setBg();pushProf()};
+$('nameform').onsubmit=e=>{e.preventDefault();const v=$('uname').value.trim().replace(/\s+/g,' ').slice(0,30);$('uname').blur();if(!v){$('uname').value=uname();$('setm').textContent='Type a username first.';return}edit(()=>{P.name=v},'Username saved.')};
+$('picup').onclick=()=>$('picf').click();$('picno').onclick=()=>edit(()=>{delete P.pic},'Picture removed.');
+/* cropped to a small square here, so only that small copy is uploaded */
+$('picf').onchange=async()=>{const f=$('picf').files[0];$('picf').value='';if(!f)return;const u=URL.createObjectURL(f);
+ try{const i=new Image();i.src=u;await i.decode();const n=160,c=document.createElement('canvas'),z=Math.min(i.naturalWidth,i.naturalHeight);c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);
+  x.imageSmoothingQuality='high';x.drawImage(i,(i.naturalWidth-z)/2,(i.naturalHeight-z)/2,z,z,0,0,n,n);const d=c.toDataURL('image/jpeg',.86);edit(()=>{P.pic=d},'Picture saved.')}
+ catch(e){$('setm').textContent='That picture couldn’t be opened. Try a JPG or PNG.'}finally{URL.revokeObjectURL(u)}};
+$('setdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({email:user.email,username:uname(),profile:P,savedRoutes:SV.all().map(({up,...x})=>({...x,link:location.origin+location.pathname+'#'+x.h}))},null,1)],{type:'application/json'}));
+ a.download='longrun-my-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('setm').textContent='Downloaded.'};
+$('setdel').onclick=async()=>{if(!confirm('Delete all your saved routes, your username, picture and settings? This can’t be undone.'))return;clearTimeout(profT);let bad;try{bad=(await sb.from('routes').delete().eq('user_id',user.id)).error}catch(e){bad=e}
+ if(bad){$('setm').textContent='That didn’t work, so nothing was deleted. Check your connection and try again.';return}
+ SV.put([]);dropProf();profOk=true;savedList();detail();drawSet();$('setm').textContent='Deleted. Your sign-in still exists; to remove that too, see the privacy policy.'};
+$('setx').onclick=()=>$('settings').close();$('settings').onclick=e=>{if(e.target===$('settings'))$('settings').close()};
 async function authInit(){if(!authOn||sb)return authOk();acctBtn();
  if(!window.supabase)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=s.onerror=r;document.head.append(s)});
  if(!window.supabase){authOk();return}
  sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
- sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(user&&!was){setTimeout(syncSaved);if($('signin').open&&!PND)$('signin').close()}});
+ sb.auth.onAuthStateChange((ev,se)=>{const was=user;user=se&&se.user||null;acctBtn();if(was&&!user)dropProf();if(user&&!was){setTimeout(syncSaved);if($('signin').open&&!PND)$('signin').close()}});
  try{const {data}=await sb.auth.getSession();user=data.session&&data.session.user||null}catch(e){}
- if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user)syncSaved();authOk();
+ if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user)syncSaved();else dropProf();authOk();
  if(FROMAUTH){if(user){if(!PND)toast('You’re signed in.')}else{openAcct();$('sim').textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.'}}}
 /* what they were doing when asked to sign in */
 async function afterSignIn(act,r){await authReady;/* the session can arrive a moment after the page loads */
@@ -987,8 +1068,9 @@ async function afterSignIn(act,r){await authReady;/* the session can arrive a mo
 async function cloud(op,x){if(!sb||!user||!x)return;try{
  if(op==='put'){const {up,...data}=x,{error}=await sb.from('routes').upsert({user_id:user.id,h:x.h,data});if(!error){const a=SV.all(),y=a.find(v=>v.h===x.h);if(y){y.up=1;SV.put(a)}}}
  else await sb.from('routes').delete().eq('h',x.h)}catch(e){}}
-async function syncSaved(){if(!sb||!user)return;const {data,error}=await sb.from('routes').select('h,data').order('created_at',{ascending:false});if(error)return;
- const remote=new Map(data.map(r=>[r.h,r.data])),local=SV.all(),out=[],seen=new Set();
+async function syncSaved(){if(!sb||!user)return;const {data,error}=await sb.from('routes').select('h,data').order('created_at',{ascending:false});if(error||!user)return;
+ if(!profOk){const p=data.find(r=>r.h===PROF);takeProf(p?p.data:null)}
+ const remote=new Map(data.filter(r=>r.h[0]!=='~').map(r=>[r.h,r.data])),local=SV.all().filter(x=>x.h[0]!=='~'),out=[],seen=new Set();
  for(const x of local){if(remote.has(x.h)){out.push({...x,up:1});seen.add(x.h)}else if(!x.up){out.push(x);seen.add(x.h);cloud('put',x)}}
  for(const [h,d] of remote)if(!seen.has(h))out.push({...d,h,up:1});
  out.sort((a,b)=>(b.at||0)-(a.at||0));SV.put(out.slice(0,50));savedList();detail()}
@@ -999,7 +1081,7 @@ async function share(r){const url=location.origin+location.pathname+'#'+routeHas
  try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
 
 /* ---------- Map: pan, zoom, tiles, trails (plain canvas, no libraries) ---------- */
-const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM=matchMedia('(prefers-color-scheme: dark)');let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
+const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM={get matches(){return document.documentElement.hasAttribute('data-dark')}};let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
 const ESRI=(svc,z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/${z}/${y}/${x}`,GRAY=()=>DM.matches?'Dark':'Light';
 const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS, OpenStreetMap contributors',dk:1,mz:19,url:(z,x,y)=>ESRI(z>16?'World_Street_Map':`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
  {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',mz:19,url:(z,x,y)=>ESRI('World_Imagery',z,x,y)},
@@ -1121,8 +1203,8 @@ $('zi').onclick=()=>zoomAt(W/2,H/2,V.z+1);$('zo').onclick=()=>zoomAt(W/2,H/2,V.z
 $('fit').onclick=()=>{const r=routes[sel];if(r&&showing!=='trail'){ensureXY(r);fitBox(r.bb,.8)}else if(G)fitBox(G.box)};
 function lgst(){$('lgst').hidden=!S.streets}
 function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[nextBg()].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=[STY[S.bg].a,TRA].filter(Boolean).join(' · ');redraw()}
-$('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();toast('Map style: '+STY[S.bg].n)};
-DM.addEventListener('change',redraw);new ResizeObserver(resize).observe(cv);
+$('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();pushProf();toast('Map style: '+STY[S.bg].n)};
+new ResizeObserver(resize).observe(cv);
 
 /* ---------- Search and load ---------- */
 function busy(on){$('mw').classList.toggle('busy',on)}
@@ -1247,7 +1329,7 @@ function renderTarget(){$('tv').textContent=S.mode==='time'?fmt(S.min):fd(S.dist
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.mode)return;
  if(b.dataset.mode==='dist')S.dist=Math.max(.5,Math.round(du(targetMi())*2)/2/(isKm()?KM:1));else S.min=Math.max(15,Math.round(targetMin()/5)*5);
  S.mode=b.dataset.mode;saveS();renderInputs();schedRoutes()});
-document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{S.units=b.dataset.u;saveS();renderInputs();refresh()});
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{S.units=b.dataset.u;saveS();renderInputs();refresh();pushProf()});
 $('tgt').addEventListener('input',()=>{const v=+$('tgt').value;if(S.mode==='time')S.min=v;else S.dist=v/(isKm()?KM:1);renderTarget();saveS();schedRoutes()});
 const readPace=()=>{const m=+$('pm').value||0,s=+$('ps').value||0,v=(m+Math.min(59,s)/60)*(isKm()?KM:1);if(v>=3&&v<=45){S.pace=v;saveS();renderTarget();document.querySelectorAll('.chip[data-p]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.p-S.pace)<.01));schedRoutes()}};
 ['pm','ps'].forEach(id=>{$(id).addEventListener('input',readPace);$(id).addEventListener('change',renderInputs)});

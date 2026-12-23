@@ -52,7 +52,7 @@ Overpass is still the **backup**: if the tile server can't be reached, each miss
 
 ## Accounts (sign in with Google, Apple or email)
 
-Sign-in is off until it's set up, and until then the site works as before. Once it's on, people must sign in to use **Send to watch** and **Save**. They can also sign in any time from the header, and their saved routes then sync to every device.
+Sign-in is off until it's set up, and until then the site works as before. Once it's on, people must sign in to use **Send to watch** and **Save**. They can also sign in any time from the header, and their saved routes then sync to every device. Clicking their picture in the header opens **Settings**: username, picture (their Google one by default), light or dark, background color, units, map style, and downloading or deleting their data. These are kept in the same `routes` table, in one row per person.
 
 1. Create a free project at [supabase.com](https://supabase.com). Copy the Project URL (**Connect**) and the publishable key (**Project Settings → API Keys**; never the secret key) into `const AUTH={url:'',key:''}` in `index.html`.
 2. In **Authentication → URL Configuration**, set the Site URL to your site's address, and add it under Redirect URLs.
