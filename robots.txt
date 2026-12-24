@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://longrun.ethanwong12.workers.dev/sitemap.xml
