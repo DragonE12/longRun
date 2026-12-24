@@ -211,7 +211,7 @@ dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top
 /* run mode: the map fills the screen, with the next turn on top and the numbers below */
 #run{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px max(14px,env(safe-area-inset-bottom))}
 #rcue{position:fixed;left:10px;right:58px;top:max(10px,env(safe-area-inset-top));z-index:30;background:var(--btn);color:var(--btn-ink);border-radius:12px;padding:11px 14px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;font-size:1.05rem;line-height:1.3}
-#rcue .i{font-size:1.5rem}#rcue small{display:block;font-size:.85rem;opacity:.85}#rcue.off{background:#a8321c;color:#fff}
+#rcue .i{font-size:1.5rem}#rcue small{display:block;font-size:.85rem;opacity:.85}#rcue.off{background:#a8321c;color:#fff}#rcue.off .i path[stroke]{stroke:#a8321c}#rcue.off .i circle{fill:#a8321c}#rcue a{color:inherit;font-weight:600;padding:6px 0}
 .rn{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:12px}.rn span{display:block;font-size:.76rem;color:var(--muted)}.rn b{font:700 1.7rem/1.2 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .rb{display:flex;gap:8px}.rb .btn{flex:1;padding:12px 8px}#rnote{margin:8px 0 0;text-align:center;font-size:.78rem;color:var(--muted)}
 body.run{overflow:hidden}body.run .top,body.run .side,body.run .legend,body.run #pop,body.run #sa,body.run #st,body.run #tip{display:none!important}
@@ -268,7 +268,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <div id="rcue" role="status" hidden></div>
 <section id="run" aria-label="Your run" hidden><div class="rn"><div><span>Left</span><b id="rleft"></b></div><div><span>Time</span><b id="rtime"></b></div><div><span id="rpl">Pace</span><b id="rpace"></b></div></div>
  <div class="rb"><button class="btn sec" id="rpause">Pause</button><button class="btn sec" id="rmute"></button><button class="btn sec" id="rfol" hidden>Re-center</button><button class="btn" id="rend">End run</button></div>
- <p id="rnote">Keep this screen on. Phones stop sharing your location with websites when they lock.</p></section>
+ <p id="rnote">Keep this screen on for turn alerts. If your phone locks, unlock it and Longrun finds your place again.</p></section>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="st" id="settings" aria-labelledby="seth"><header><h2 id="seth">Settings</h2><button id="setx" aria-label="Close">×</button></header>
  <section><h3>Profile</h3><div class="me"><span class="av" id="setav"></span><div><div class="bs"><button class="btn sec" id="picup">Change picture</button><button class="btn sec" id="picno" hidden>Remove</button></div><p id="siwho"></p></div></div>
@@ -1145,29 +1145,46 @@ const rpace=(sec,mi)=>{if(mi<.05)return '–';const q=sec/du(mi),m=Math.floor(q/
 const near2=mi=>isKm()?(mi*KM<.95?Math.max(10,Math.round(mi*KM*100)*10)+' m':(mi*KM).toFixed(1)+' km'):mi<.19?Math.max(50,Math.round(mi*5280/50)*50)+' ft':mi.toFixed(1)+' mi';
 const speakable=t=>t.replace(/(\d) mi\b/g,'$1 miles').replace(/(\d) ft\b/g,'$1 feet').replace(/(\d) km\b/g,'$1 kilometers').replace(/(\d) m\b/g,'$1 meters');
 function speak(t){if(S.mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(speakable(t)))}catch(e){}}
-function along(r,p,at,lim){const x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,md=1e9;
+/* Where on the route is this position? A route can pass the same spot twice (out and back, crossings), so of the places close by,
+   take the one that fits the run so far: hw is the furthest point reached, ex where the runner should be by now, lim how far they could have got. */
+function along(r,p,hw,ex,lim){const x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,bd=1e9,md=1e9;
  for(let i=1;i<r.X.length;i++){const ax=r.X[i-1],ay=r.Y[i-1],dx=r.X[i]-ax,dy=r.Y[i]-ay,l=dx*dx+dy*dy;let t=l?((x-ax)*dx+(y-ay)*dy)/l:0;t=t<0?0:t>1?1:t;
-  const d=Math.hypot(ax+dx*t-x,ay+dy*t-y)*u,s=r.pd[i-1]+(r.pd[i]-r.pd[i-1])*t;if(d<md)md=d;if(s>lim)continue;const c=d+(s>=at?.02*(s-at):.1*(at-s));if(c<bc){bc=c;best=s}}
- return {s:best===null?at:best,d:md}}
+  const d=Math.hypot(ax+dx*t-x,ay+dy*t-y)*u,s=r.pd[i-1]+(r.pd[i]-r.pd[i-1])*t;if(d<md)md=d;if(s>lim)continue;const c=d+(s<hw?.1*(hw-s)+.02*(ex-hw):.02*Math.abs(s-ex));if(c<bc){bc=c;best=s;bd=d}}
+ return {s:best,on:bd,d:md}}
 const runSec=()=>RUN.sec+(RUN.t?(Date.now()-RUN.t)/1000:0);
 async function wake(){if(!RUN||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const l=await navigator.wakeLock.request('screen');if(RUN)RUN.lock=l;else l.release()}catch(e){}}
-document.addEventListener('visibilitychange',wake);
+const runWatch=()=>{navigator.geolocation.clearWatch(RUN.w);RUN.w=navigator.geolocation.watchPosition(runFix,runErr,{enableHighAccuracy:true,maximumAge:2000,timeout:30000})};
+/* back after the phone was locked: some phones quietly stop sending positions, so ask again */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&RUN){wake();runWatch();runDraw()}});
 function runStart(r){if(RUN)return;ensureXY(r);const tmp=document.createElement('div');
  const ev=cueList(r,true).map(e=>{tmp.innerHTML=e.h;return {...e,tx:tmp.textContent}});
- RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[]};
+ RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0};
  if(location.hash!=='#run')history.pushState(null,'','#run');/* the phone's Back button leaves run mode instead of the page */
  document.body.classList.add('run');$('run').hidden=$('rcue').hidden=false;document.documentElement.style.setProperty('--rh',$('run').offsetHeight+'px');resize();V.z=16.3;V.x=r.X[0];V.y=r.Y[0];moved=true;
- RUN.w=navigator.geolocation.watchPosition(runFix,runErr,{enableHighAccuracy:true,maximumAge:2000,timeout:30000});RUN.iv=setInterval(runDraw,1000);wake();runDraw();redraw();speak('Run started. '+ev[0].tx)}
+ runWatch();RUN.iv=setInterval(runDraw,1000);wake();runDraw();redraw();speak('Run started. '+ev[0].tx)}
 function runErr(e){if(!RUN)return;RUN.err=e.code===1?'Location is turned off for this site. Allow it in your browser’s settings to follow the route.':'Looking for your location…';runDraw()}
 function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=RUN;q.err='';q.pos=p;q.acc=c.accuracy||0;q.head=c.speed>.6&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;
  if(q.fol){V.x=mx(p[1]);V.y=my(p[0])}
  if(q.t&&q.acc<=60){/* rough fixes only move the dot */
-  if(!q.last){q.last={p,t:g.timestamp};q.tr.push([[...p,g.timestamp]])}else{const d=hav(q.last.p,p),dt=(g.timestamp-q.last.t)/1000;if(d>.004&&d>q.acc/1609*.4){if(d/Math.max(dt,1)*3600<20){q.gd+=d;q.tr[q.tr.length-1].push([...p,g.timestamp])}/* faster than anyone runs: the phone's position jumped */q.last={p,t:g.timestamp}}}
-  const a=along(q.r,p,q.at,q.r.kind==='ob'?1e9:q.gd*1.3+.3);q.d=a.d;
-  if(a.d>Math.max(.028,q.acc/1609*1.3)){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(q.off===3){if(q.fix){speak('You’re off the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
-  else{if(q.off>=3&&q.fix)speak('Back on the route.');q.off=0;q.fix=1;q.at=a.s;
+  const ts=g.timestamp,far=t=>.02+(ts-t)/1000*.0056;/* nobody runs faster than 20 mph */
+  if(!q.last){q.last={p,t:ts};q.tr.push([[...p,ts]])}else{const d=hav(q.last.p,p);if(d>.004&&d>q.acc/1609*.4){if(d<far(q.last.t))q.tr[q.tr.length-1].push([...p,ts]);q.last={p,t:ts}}}
+  /* after a gap (the phone was locked), expect the runner to have kept their pace */
+  const dt=q.mt?(ts-q.mt)/1000:0,v=Math.min(.0056,q.cnt>.2&&q.mt?q.cnt/((ts-q.m0)/1000-dt||1):1/S.pace/60);let a=along(q.r,p,q.hw,dt>30&&q.ref!==null?Math.min(q.r.dist,q.at+v*dt):q.hw,q.fix?Math.max(q.hw,q.at+.15+dt*.0056):1e9);const thr=Math.max(.028,q.acc/1609*1.3);
+  if(a.on>thr&&a.d<=thr&&q.off>=2)a=along(q.r,p,0,q.at,1e9);/* on another part of the route: they took a shortcut */
+  /* out and back uses the same path twice: 400 ft the other way means they turned around */
+  let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075){a={...a,s:q.r.dist-a.s};flip=true}
+  q.d=a.d;const off=a.on>thr;
+  /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
+  const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts};let more=0;
+  if(!q.rp)mark(off?null:a.s);
+  else if(off){if(q.ref!==null||hav(q.rp,p)>Math.max(.01,q.acc/1609*1.5)){q.cnt+=line();mark(null)}}
+  else if(q.ref===null){q.cnt+=line();mark(a.s)}
+  else{const d=Math.abs(a.s-q.ref);if(d>.03){q.cnt+=d<far(q.rts)?d:line();mark(a.s)}else more=Math.max(0,a.s-q.ref)}
+  q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
+  if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(q.off===3){if(q.fix){speak('You’re off the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
+  else{if(q.off>=3&&q.fix)speak('Back on the route.');q.off=0;q.fix=1;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    const n=q.ev.find(e=>e.at>q.at+.006&&!e.said);if(n&&n.at-q.at<.045&&n.k!=='e'){n.said=1;speak(n.tx+(n.at-q.at>.02?' in '+near2(n.at-q.at):' now'))}
-   if(!q.done&&q.at>q.r.dist-.025&&q.gd>q.r.dist*.6){q.done=1;speak('You’re back at the start. Nice run.');navigator.vibrate&&navigator.vibrate(400)}}
+   if(!q.done&&q.at>q.r.dist-.025&&q.gd>(q.r.kind==='ob'?.25:q.r.dist*.6)){q.done=1;speak('You’re back at the start. Nice run.');navigator.vibrate&&navigator.vibrate(400)}}
   try{localStorage.setItem('lr:cur',JSON.stringify(runRec()))}catch(e){}}
  runDraw();redraw()}
 const runRec=()=>({t:RUN.began,d:+RUN.gd.toFixed(3),s:Math.round(runSec()),n:RUN.place});
@@ -1177,7 +1194,7 @@ function runDraw(){const q=RUN;if(!q)return;const s=runSec(),el=$('rcue');
  let ic=IC.go,a='',b='',off=false;const n=q.ev.find(e=>e.at>q.at+.006);
  if(q.err)a=q.err;else if(!q.pos)a='Finding your location…';else if(!q.t)a='Paused';
  else if(q.done){ic=IC.flag;a='You’re back at the start';b='Nice run!'}
- else if(q.off>=3){off=true;ic=IC.warn;a=q.fix?'You’re off the route':'Head to the start';b=`${q.fix?'The route':'It'} is ${near2(q.fix?q.d:hav(q.pos,q.r.pts[0]))} away`}
+ else if(q.off>=3){off=true;ic=IC.warn;a=q.fix?'You’re off the route':'Head to the start';b=`${q.fix?'The route':'It'} is ${near2(q.fix?q.d:hav(q.pos,q.r.pts[0]))} away`;if(!q.fix&&hav(q.pos,q.r.pts[0])>.2)b+=` · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q.r.pts[0].map(v=>v.toFixed(5)).join()}">Directions</a>`}
  else if(n){ic=n.d&&n.d!=='WC'?n.d:n.k==='t'?IC.wc:IC.go;a=n.h;b='in '+near2(n.at-q.at)}else a='Finish back at the start';
  const h=ic+`<span>${a}${b?`<small>${b}</small>`:''}</span>`;if(q.h!==h){q.h=h;el.innerHTML=h}el.classList.toggle('off',off)}
 function runEnd(ask){const q=RUN;if(!q)return;if(q.t){q.sec=runSec();q.t=0}const rec=runRec();
@@ -1188,7 +1205,7 @@ function runEnd(ask){const q=RUN;if(!q)return;if(q.t){q.sec=runSec();q.t=0}const
  if(rec.d>=.05){const ok=RL.put([rec,...RL.all()]);LASTTR={t:rec.t,s:q.tr};runList();syncRuns();toast(ok?`Run saved: ${fd(rec.d,2)} in ${clock(rec.s)}`:'Browser storage is full, so this run couldn’t be saved.');$('runs').scrollIntoView({behavior:'smooth',block:'center'})}return true}
 $('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute&&window.speechSynthesis)speechSynthesis.cancel();else speak('Voice on');runDraw()};
 $('rfol').onclick=()=>{RUN.fol=true;V.z=Math.max(V.z,16);if(RUN.pos){V.x=mx(RUN.pos[1]);V.y=my(RUN.pos[0])}runDraw();redraw()};
-$('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0}else{q.t=Date.now();q.last=null}runDraw()};
+$('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0}else{q.t=Date.now();q.last=q.rp=q.ref=null;q.cnt=q.gd}runDraw()};
 addEventListener('popstate',()=>{if(RUN&&location.hash!=='#run'&&runEnd(true)===false)history.pushState(null,'','#run')});
 /* Past runs, kept in this browser */
 function runList(){const el=$('runs'),all=RL.all();el.hidden=!all.length;if(!all.length){el.innerHTML='';return}
