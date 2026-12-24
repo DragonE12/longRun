@@ -112,7 +112,7 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .rtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .rtime{font:700 1.28rem/1.15 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .kind{font-size:.78rem;font-weight:500;color:var(--muted);white-space:nowrap}
-.rsub{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.rsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
 .facts{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
 .facts span{display:inline-flex;align-items:center;gap:4px}.facts .w{color:var(--water)}.facts .t{color:var(--wc)}.facts .e{color:var(--muted)}.facts .z{color:var(--muted);font-weight:500}
 .warnline{font-size:.8rem;color:var(--warn);margin-top:3px}
@@ -128,7 +128,7 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .btn:hover{filter:brightness(1.1)}.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn.sec:hover{filter:none;background:var(--surface2)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .tr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:10px 0}
-.sv{display:flex;align-items:center;border-top:1px solid var(--line)}.sv:first-of-type{border-top:0}.sv .tr{border-top:0;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}.sv .tr b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv{display:flex;align-items:center;border-top:1px solid var(--line)}.sv:first-of-type{border-top:0}.sv .tr{border-top:0;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}.spl{list-style:none;margin:4px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.86rem;font-variant-numeric:tabular-nums}.spl i{font-style:normal;color:var(--muted)}.sv .tr b,.sv .tr>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .svm{margin:10px 0 0;font-size:.8rem;color:var(--muted)}.lnk{border:0;background:none;padding:5px 0;font:inherit;color:var(--green);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .svx{border:0;background:none;color:var(--muted);font-size:1.25rem;line-height:1;padding:4px 2px 4px 12px}.svx:hover{color:var(--ink)}
 .tr:first-of-type{border-top:0}.tr span{color:var(--muted);font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}.tr b{font-weight:600}.tr:hover b{color:var(--green)}
@@ -249,7 +249,7 @@ input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:
 /* phones held sideways: everything on the first screen fits between the search bar and the main button */
 @media(max-width:900px) and (max-height:500px) and (min-width:560px){.top .combo{order:0;flex:1 1 200px}.top .tbtn{margin-left:0}.mapcol{height:calc(100vh - 124px);min-height:200px}.legend{display:none}}
 @media(max-width:360px){.legend{font-size:.64rem;gap:2px 7px;padding:4px 7px}.legend i{margin-right:3px}.top{column-gap:6px}.top .tbtn{padding:6px 8px;font-size:.82rem;gap:5px}}
-body.run #go{display:none!important}body:has(input[type=text]:focus,input[type=email]:focus,textarea:focus) #go{display:none!important}@media(max-width:560px){#detail .gx{display:none}#detail .actions .btn{padding:9px 11px}}.toast button{margin-left:12px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
+body.run #go{display:none!important}body:has(input[type=text]:focus,input[type=email]:focus,textarea:focus) #go{display:none!important}@media(max-width:560px){#detail .actions .btn{padding:9px 11px}}.toast button{margin-left:12px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
 body.run{overflow:hidden}body.run .top,body.run .side,body.run .legend,body.run #pop,body.run #sa,body.run #st,body.run #tip{display:none!important}
 body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-height:0}body.run .ctl{top:max(12px,env(safe-area-inset-top))}
 .toast:not([hidden]){display:flex;align-items:center;width:max-content;max-width:calc(100vw - 32px)}.toast{position:fixed;left:50%;bottom:calc(28px + var(--rh,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;font-size:.9rem}
@@ -430,7 +430,7 @@ const BACK=location.search+location.hash,FROMAUTH=/[?&#](code|access_token|error
 const MAXC=100,KEEP=150,HEDGE=8000;
 const MS=[['https://maps.mail.ru/osm/tools/overpass/api/interpreter',6000],['https://overpass-api.de/api/interpreter',15000],['https://overpass.kumi.systems/api/interpreter',25000],['https://overpass.private.coffee/api/interpreter',25000]].map(([u,ms])=>({u,ms,busy:0,fail:0,until:0}));
 let proxy=location.protocol.startsWith('http')&&!/\.(workers\.dev|github\.io)$/.test(location.hostname),/* server.py's helper, not there on the public sites */LG=0,lastErr='',lastB=null,rt=0,active=0;
-const cstore=new Map(),ACTIVE=new Set(),FAILED=new Set();
+const cstore=new Map(),ACTIVE=new Set(),FAILED=new Set(),PEEK=new Map();
 const bbox=(c,m)=>{const d=m/111320;return [c.lat-d,c.lon-d/Math.cos(c.lat*rd),c.lat+d,c.lon+d/Math.cos(c.lat*rd)]};
 /* the area to load around a place. Map tiles get narrower towards the poles, so there it's trimmed to what one load can hold */
 const areaFor=(c,m=radiusFor(targetMi()))=>{let b;do{b=bbox(c,m);m*=.92}while(cellsIn(b).length>MAXC);return b};
@@ -601,15 +601,20 @@ const idbPut=(k,d)=>{if(!idb)return;try{idb.transaction('c','readwrite').objectS
 setTimeout(async()=>{try{if(Date.now()-(+localStorage.getItem('lr:swept')||0)<2592e5)return;await idbReady;if(!idb||RUN)return;localStorage.setItem('lr:swept',Date.now());
  const q=idb.transaction('c','readwrite').objectStore('c').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!(Date.now()-c.value.t<12096e5))c.delete();c.continue()}}catch(e){}},20000);
 const ckey=c=>'t'+keyOf2(c);
+/* keep a map piece in memory; when there are too many, the oldest one that isn't part of the map on screen goes */
+function hold(k,d){cstore.set(k,d);if(cstore.size>260)for(const x of cstore.keys())if(x!==k&&!ACTIVE.has(x.slice(1))){cstore.delete(x);break}}
+/* one map piece from the tile server; two askers share one download */
+const COMING=new Map();
+function getTile(c){const k=ckey(c);if(!COMING.has(k))COMING.set(k,fetchTile(c).then(d=>{if(!d.z)idbPut('mt3:'+keyOf2(c),d);return d}).finally(()=>COMING.delete(k)));return COMING.get(k)}
 /* Fetch tiles (memory, then browser cache, then network), several at a time; failures are retried once. Returns the tiles still missing. */
 async function pull(cells,gen,each){await idbReady;let todo=cells,done=0;
  for(let pass=0;pass<(navigator.onLine===false?1:2)&&todo.length&&gen===LG;pass++){let k=0;const bad=[],list=todo;
   const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='mt3:'+keyOf2(c);
-   if(!cstore.has(key)){const hit=await idbGet(ik);if(hit)cstore.set(key,hit)}
+   if(!cstore.has(key)){const hit=await idbGet(ik);if(hit)hold(key,hit)}
    if(cstore.has(key)){done++;each(done,cells.length);continue}
-   try{let data;try{data=await fetchTile(c);if(!data.z)idbPut(ik,data)}
+   try{let data;try{data=await getTile(c)}
     catch(e){if(navigator.onLine===false)throw e;/* tile server unreachable: ask Overpass for this tile (slower, not saved) */lastErr=e.message;data=split((await overpass(qCell(bx(c[0],c[1])))).elements||[]);data.o=1}
-    cstore.set(key,data);if(cstore.size>220)cstore.delete(cstore.keys().next().value);done++;each(done,cells.length)}
+    hold(key,data);done++;each(done,cells.length)}
    catch(e){bad.push(c);lastErr=(e&&e.message)||String(e)}}};
   await Promise.all(Array.from({length:Math.min(list.length,6)},worker));todo=bad}
  return gen===LG?todo:[]}
@@ -918,12 +923,12 @@ function drawList(){
  const opt=[];if(S.gap<99)opt.push(`within ${fd(S.gap)} of water`);if(S.needwc)opt.push('past a bathroom');
  const lapsOnly=!S.streets&&routes.every(r=>r.laps>1);
  el.innerHTML=head+`<button class="iconbtn" id="more" title="Show different routes">${IC.shuf}Shuffle</button></div>`
-  +(active?'<p class="muted upd">Still loading trails, so these routes may change…</p>':'')
+  +(waiting()?'<p class="muted upd">Still loading trails, so these routes may change…</p>':'')
   +(near?`<div class="hint">${IC.warn}<span>No route here stays ${opt.join(' and ')}. These come closest. <button class="link" id="fx-f">Clear water options</button></span></div>`:'')
   +(lapsOnly&&!near?`<div class="hint">${IC.warn}<span>Too small for one ${fd(targetMi())} loop here, so these repeat a shorter one. <button class="link" id="fx-st">Include streets</button> for one long loop.</span></div>`:'')
   +routes.map((r,i)=>`<button class="route" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
   <span class="rmain"><span class="rtop"><span class="rtime">${fmt(r.dist*p)}</span><span class="kind">${r.best?'<span class="best">Best match</span>':''}${kindTxt(r)}</span></span>
-  <span class="rsub">${fd(r.dist)}${r.laps>1?' · '+fd(r.dist/r.laps)+' each':''}${S.streets?' · '+Math.round(r.trail*100)+'% on trails':''}</span>
+  <span class="rsub">${fd(r.dist)}${r.laps>1?' · '+fd(r.dist/r.laps)+' each':''}${S.streets?' · '+Math.round(r.trail*100)+'% on trails':''}${via(r)}</span>
   <span class="facts"><span class="w">${IC.drop}${r.nw}</span><span class="t">${IC.wc}${r.nt}</span><span class="e${r.el?'':' pend'}" data-k="${r.key}" title="${r.el?'Total climb':'Climb is loading'}">${IC.up}${r.el?elevU(r.el.gain):'…'}</span></span>
   ${!r.anyW?'<span class="warnline">No water on route, so bring your own</span>':r.maxW>1.5?`<span class="warnline">Carry water: ${fd(r.maxW)} without a fountain</span>`:''}</span></button>`).join('');
  el.querySelectorAll('.route').forEach(b=>{const i=+b.dataset.i;
@@ -934,6 +939,8 @@ function drawList(){
 }
 /* how much of a "loop" is run twice */
 const twice=r=>{if(r.tw===undefined){const n=new Map(),one=r.path.slice(0,r.path.length/r.laps);let a=0,t=0;for(const [s] of one){const k=s.id.split('@')[0],e=n.get(k)||[0,0];e[0]++;e[1]+=s.len;n.set(k,e);t+=s.len}for(const [c,l] of n.values())if(c>1)a+=l;r.tw=a/t}return r.tw};
+/* the one or two trails that make up most of a route */
+const via=r=>{if(r.via===undefined){const m=new Map();for(const l of r.legs)if(l.name)m.set(l.name,(m.get(l.name)||0)+l.len);const t=[...m].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>r.dist*.15).slice(0,2);r.via=t.length?' · '+esc(t.map(x=>x[0]).join(', ')):''}return r.via};
 const kindTxt=r=>r.laps>1?r.laps+' laps':r.kind==='ob'||twice(r)>.85?'Out & back':twice(r)>.5?'Out & back + loop':'Loop';
 function bindFx(){
  if($('fx-r'))$('fx-r').onclick=()=>{TPP=null;FAILED.clear();loadArea(areaFor(C),true)};
@@ -965,7 +972,7 @@ function unhide(p){if(unhide.p===p)return;unhide.p=p;const m=cv.getBoundingClien
 function goBar(){const r=routes[sel];let a=null;
  if(showing==='pin'&&pin)a=['Start your run here?','At the nearest path','Start here',()=>setStartAt(pin)];
  else if(showing==='trail'&&selT)a=[selT.name||(selT.st?'Unnamed street':'Unnamed path'),fd(selT.len)+' · '+fmt(selT.len*S.pace)+' one way','Start routes here',()=>startHere(selT)];
- else if(r&&G&&!active)a=[fmt(r.dist*S.pace)+' · '+fd(r.dist),`Route ${sel+1} · ${kindTxt(r)}`,canRun?'Start this run':'Send to watch',()=>canRun?runStart(r):$('gpx').onclick()];
+ else if(r&&G&&!waiting())a=[fmt(r.dist*S.pace)+' · '+fd(r.dist),`Route ${sel+1} · ${kindTxt(r)}`,canRun?'Start this run':'Send to watch',()=>canRun?runStart(r):$('gpx').onclick()];
  $('go').hidden=!a;document.body.classList.toggle('hasgo',!!a);if(a){$('gt').textContent=a[0];$('gs').textContent=a[1];$('gb').textContent=a[2];$('gb').onclick=a[3]}}
 /* on a phone the details are further down: go there, and remember the place in the list to come back to */
 let BKY=null;const phone=()=>innerWidth<=900,toDetail=()=>{if(phone())$('detail').scrollIntoView({behavior:'smooth',block:'start'})},
@@ -1110,7 +1117,7 @@ function detail(){
  const fitTxt=S.mode==='time'?(e=>e?`${fmt(Math.abs(e))} ${e>0?'over':'under'} your ${fmt(min)}`:`Exactly your ${fmt(min)}`)(Math.round(est)-Math.round(min)):`At ${fpace()}`;
  el.innerHTML=bk()+`<div class="dh"><div><h2>Route ${sel+1} · ${r.laps>1?r.laps+' laps of a loop':kindTxt(r).replace('&','and').replace('+ loop','with a loop')}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water</span><b style="color:var(--water)">${r.nw}</b></div></div>
- <div class="actions">${canRun?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun?' sec':''}" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch<span class="gx"> (GPX)</span></button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
+ <div class="actions">${canRun?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun?' sec':''}" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <p class="under"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pts[0][0].toFixed(5)},${r.pts[0][1].toFixed(5)}">Directions to the start</a>${r.kind==='loop'?' · <button class="lnk" id="flip">Run it the other way</button>':''}</p>
  <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both on this route.'}</span></div>
  <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
@@ -1252,12 +1259,12 @@ async function weather(){const p=start!==null&&G&&G.P[start]?G.P[start]:[C.lat,C
   if(!q.ok)throw 0;const j=await q.json();if(k===wxK){WX=j;drawWx()}}catch(e){if(k===wxK)wxT=Date.now()-11e5/* try again in under two minutes */}}
 function drawWx(){const el=$('wx');el.hidden=!WX;if(!WX)return;
  const c=WX.current,D=WX.daily,now=Date.now()/1000,end=now+targetMin()*60,deg=v=>Math.round(isKm()?v:v*1.8+32)+'°',tm=s=>new Date(s*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZone:WX.timezone});
- const day=D.sunset.findIndex(s=>s>now),up=D.sunrise.find(s=>s>now),di=Math.max(0,D.time.filter(t=>t<=now).length-1),pol=D.sunrise[di]>=D.sunset[di]?'night':D.sunset[di]-D.sunrise[di]>=86400?'day':'',/* the sun doesn't rise, or doesn't set */light=pol?pol==='day':day>=0&&D.sunrise[day]<=now,feel=c.apparent_temperature,bad=[];
+ const day=D.sunset.findIndex(s=>s>now),up=D.sunrise.find(s=>s>now),di=Math.max(0,D.time.filter(t=>t<=now).length-1),pol=D.sunrise[di]>=D.sunset[di]?'night':D.sunset[di]-D.sunrise[di]>=86400?'day':'',/* the sun doesn't rise, or doesn't set */light=pol?pol==='day':day>=0&&D.sunrise[day]<=now,feel=c.apparent_temperature,hr=(now+(WX.utc_offset_seconds||0))/3600%24,bad=[];
  if(pol==='night')bad.push('The sun doesn’t rise there today. Bring a light and wear something bright.');else if(!light)bad.push(`It’s dark there now${up?` until about ${tm(up)}`:''}. Bring a light and wear something bright.`);
- else if(!pol&&end>D.sunset[day])bad.push(`Leave now and you’d finish after sunset (${tm(D.sunset[day])}). Bring a light, or plan a shorter run.`);
+ else if(!pol&&end>D.sunset[day])bad.push(`That’s after sunset. Bring a light, or plan a shorter run.`);
  const wet=Math.max(0,...WX.hourly.time.map((h,i)=>h+3600>now&&h<end?WX.hourly.precipitation_probability[i]||0:0));if(wet>=50)bad.push(`${wet}% chance of rain or snow while you’re out.`);
  if(feel>=32)bad.push(`It feels like ${deg(feel)}. Take water and slow down.`);else if(feel<=-10)bad.push(`It feels like ${deg(feel)}. Cover your hands and ears.`);
- el.innerHTML=`<span><b>${deg(c.temperature_2m)}</b> and ${WC(c.weather_code)} at the start</span>${light&&!pol?`<span>Sunset <b>${tm(D.sunset[day])}</b></span>`:''}${bad.map(b=>`<span class="bad">${b}</span>`).join('')}`}
+ el.innerHTML=`<span><b>${deg(c.temperature_2m)}</b> and ${WC(c.weather_code)} at the start</span>${light&&!pol?`<span>Sunset <b>${tm(D.sunset[day])}</b></span>`:''}${hr>=4&&hr<22?`<span>Leave now, back by <b>${tm(end)}</b></span>`:''}${bad.map(b=>`<span class="bad">${b}</span>`).join('')}`}
 
 /* ---------- Run mode: follow the route live on a phone ----------
    The position stays on this device. A route can pass the same spot twice (out and back, laps), so the place along it is the
@@ -1270,8 +1277,15 @@ const RL={all(){try{return JSON.parse(localStorage.getItem('lr:runs'))||[]}catch
 const clock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 const rpace=(sec,mi)=>{if(mi<.05)return '–';const q=sec/du(mi),m=Math.floor(q/60);return m>59?'–':m+':'+String(Math.floor(q%60)).padStart(2,'0')};
 const near2=mi=>isKm()?(mi*KM<.95?Math.max(10,Math.round(mi*KM*100)*10)+' m':(mi*KM).toFixed(1)+' km'):mi<.19?Math.max(50,Math.round(mi*5280/50)*50)+' ft':mi.toFixed(1)+' mi';
+/* time for each mile (or km), from the distance and the running clock; a jump over several (the phone was locked) is spread evenly */
+function split(q){if(!q.sp)return;const s=runSec(),u=isKm()?1/KM:1,g=q.gd,[g0,s0]=q.sq||[0,0];let hit=0;
+ while((q.sp.length+1)*u<=g){const at=(q.sp.length+1)*u;q.sp.push(Math.round(g>g0?s0+(s-s0)*Math.max(0,at-g0)/(g-g0):s));hit=1}
+ if(g>=g0)q.sq=[g,s];if(!hit)return;
+ const n=q.sp.length,t=q.sp[n-1]-(q.sp[n-2]||0),w=isKm()?'Kilometer ':'Mile ',m=Math.floor(t/60);toast(w+n+': '+clock(t));speak(w+n+'. '+(m?plural(m,'minute')+' ':'')+(t%60?plural(t%60,'second'):''),true)}
+const spl=sp=>sp.map((x,i)=>clock(x-(sp[i-1]||0)));
 const speakable=t=>t.replace(/(\d) mi\b/g,'$1 miles').replace(/(\d) ft\b/g,'$1 feet').replace(/(\d) km\b/g,'$1 kilometers').replace(/(\d) m\b/g,'$1 meters');
-function speak(t){if(S.mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(speakable(t)))}catch(e){}}
+/* a turn cuts in on whatever is being said; a mile time waits its turn */
+function speak(t,wait){if(S.mute||!window.speechSynthesis)return;try{if(!wait)speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(speakable(t)))}catch(e){}}
 /* Where on the route is this position? A route can pass the same spot twice (out and back, crossings), so of the places close by,
    take the one that fits the run so far: hw is the furthest point reached, ex where the runner should be by now, lim how far they could have got. */
 function along(r,p,hw,ex,lim){const x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,bd=1e9,md=1e9;
@@ -1281,15 +1295,16 @@ function along(r,p,hw,ex,lim){const x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos
 const runSec=()=>RUN.sec+(RUN.t?(Date.now()-RUN.t)/1000:0);
 async function wake(){if(!RUN||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const l=await navigator.wakeLock.request('screen');if(RUN)RUN.lock=l;else l.release()}catch(e){}}
 const runWatch=()=>{navigator.geolocation.clearWatch(RUN.w);RUN.w=navigator.geolocation.watchPosition(runFix,runErr,{enableHighAccuracy:true,maximumAge:2000,timeout:30000})};
+setInterval(()=>{if(WX&&!RUN&&document.visibilityState==='visible')drawWx()},60000);/* keeps 'back by' right */
 /* the app was left open for a while: the weather and daylight shown would be old */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!RUN&&WX&&Date.now()-wxT>12e5)weather()});
 /* back after the phone was locked: some phones quietly stop sending positions, so ask again */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&RUN){wake();runWatch();runDraw()}});
 function runStart(r,c){if(RUN)return;ensureXY(r);const tmp=document.createElement('div');
  const ev=cueList(r,true).map(e=>{tmp.innerHTML=e.h;return {...e,tx:tmp.textContent}});
- RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0};
+ RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units};
  RUN.link=routeHash(r);RUN.pl=C.label;
- if(c)Object.assign(RUN,{sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track()});
+ if(c)Object.assign(RUN,{sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
  if(c&&!c.go)RUN.cnt=c.d;if(location.hash!=='#run')history.pushState(null,'','#run');/* the phone's Back button leaves run mode instead of the page */
  land();document.body.classList.add('run');$('run').hidden=$('rcue').hidden=false;document.documentElement.style.setProperty('--rh',$('run').offsetHeight+'px');resize();V.z=16.3;V.x=r.X[0];V.y=r.Y[0];moved=true;
  runWatch();RUN.iv=setInterval(()=>{runDraw();saveCur(1)},1000);wake();runDraw();redraw();speak(c?'Run continued.':'Run started. '+ev[0].tx)}
@@ -1315,7 +1330,7 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   else{if(q.off>=3&&q.fix)speak('Back on the route.');q.off=0;q.fix=1;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    const n=q.ev.find(e=>e.at>q.at+.006&&!e.said);if(n&&n.at-q.at<.045&&n.k!=='e'){n.said=1;speak(n.tx+(n.at-q.at>.02?' in '+near2(n.at-q.at):' now'))}
    if(!q.done&&q.at>q.r.dist-.025&&q.gd>(q.r.kind==='ob'?.25:q.r.dist*.6)){q.done=1;speak('You’re back at the start. Nice run.');navigator.vibrate&&navigator.vibrate(400)}}
-  saveCur(1)}
+  split(q);saveCur(1)}
  if(q.fol)runView();runDraw();redraw()}
 /* the map while following: centred on the runner; before they've reached the route, the runner and the start together, unless they zoom themselves */
 function runView(){const q=RUN,p=q.pos,x=mx(p[1]),y=my(p[0]),a=q.r.pts[0];land();
@@ -1323,7 +1338,7 @@ function runView(){const q=RUN,p=q.pos,x=mx(p[1]),y=my(p[0]),a=q.r.pts[0];land()
  else{if(q.wide===1)V.z=16.3;if(q.fix)q.wide=0;V.x=x;V.y=y}}
 const runRec=()=>({t:RUN.began,d:+RUN.gd.toFixed(3),s:Math.round(runSec()),n:RUN.place});
 /* Phones often close the page when it's in the background, so the run is noted as it goes and can be continued (see BACKRUN) */
-function saveCur(open){const q=RUN;if(!q)return;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,rd:q.r.dist,at:q.at,hw:q.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,ref:q.ref,rp:q.rp,rts:q.rts,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
+function saveCur(open){const q=RUN;if(!q)return;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,rd:q.r.dist,at:q.at,hw:q.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,ref:q.ref,rp:q.rp,rts:q.rts,sp:q.sp,su:q.su,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
  if(!open||Date.now()-(q.trT||0)>15000){q.trT=Date.now();localStorage.setItem('lr:tr',JSON.stringify(q.tr.map(g=>g.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6),Math.round(p[2])]))))}}catch(e){}}
 addEventListener('pagehide',()=>saveCur(0));
 function runDraw(){const q=RUN;if(!q)return;const s=runSec(),el=$('rcue');
@@ -1340,7 +1355,7 @@ function runEnd(ask){const q=RUN;if(!q)return;if(ask&&!q.done&&!confirm('End thi
  navigator.geolocation.clearWatch(q.w);clearInterval(q.iv);if(q.lock)q.lock.release().catch(()=>{});RUN=null;dropCur();if(window.speechSynthesis)speechSynthesis.cancel();
  if(location.hash==='#run')history.replaceState(null,'',location.pathname+location.search);
  document.body.classList.remove('run');$('run').hidden=$('rcue').hidden=true;document.documentElement.style.removeProperty('--rh');resize();fitRoute(q.r);
- if(rec.d>=.05){const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr};runList();syncRuns();toast(ok?`Run saved: ${fd(rec.d,2)} in ${clock(rec.s)}`:'Browser storage is full, so this run couldn’t be saved.',null,ok);$('runs').scrollIntoView({behavior:'smooth',block:'center'})}else toast('That run was too short to keep.');return true}
+ if(rec.d>=.05){const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr,sp:q.sp,su:q.su};runList();syncRuns();toast(ok?`Run saved: ${fd(rec.d,2)} in ${clock(rec.s)}`:'Browser storage is full, so this run couldn’t be saved.',null,ok);$('runs').scrollIntoView({behavior:'smooth',block:'center'})}else toast('That run was too short to keep.');return true}
 $('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute&&window.speechSynthesis)speechSynthesis.cancel();else speak('Voice on');runDraw()};
 $('rfol').onclick=()=>{land();RUN.fol=true;if(RUN.wide)RUN.wide=1;else V.z=Math.max(V.z,16);if(RUN.pos)runView();runDraw();redraw()};
 $('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0}else{q.t=Date.now();q.last=q.rp=q.ref=null;q.cnt=q.gd}runDraw();saveCur(1)};
@@ -1348,7 +1363,7 @@ addEventListener('popstate',()=>{if(RUN&&location.hash!=='#run'&&runEnd(true)===
 /* Past runs, kept in this browser */
 function runList(){const el=$('runs'),all=RL.all();el.hidden=!all.length;if(!all.length){el.innerHTML='';return}
  const wk=new Date();wk.setHours(0,0,0,0);wk.setDate(wk.getDate()-(wk.getDay()+6)%7);const w=all.filter(x=>x.t>=+wk).reduce((a,x)=>a+x.d,0),more=runList.all;
- el.innerHTML=`<div class="ph" style="margin-bottom:4px"><h2>Your runs</h2><span class="muted">${fd(w)} this week</span></div>`+(more?all:all.slice(0,5)).map((x,i)=>`<div class="sv"><div class="tr"><b>${esc(new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} · ${fd(x.d,2)}</b><span>${clock(x.s)} · ${rpace(x.s,x.d)} /${S.units} · ${esc(x.n||'')}</span>${LASTTR&&LASTTR.t===x.t?'<button class="lnk" id="rgpx">Download this run for Strava (GPX)</button>':''}</div><button class="svx" data-x="${i}" aria-label="Delete this run" title="Delete">×</button></div>`).join('')+
+ el.innerHTML=`<div class="ph" style="margin-bottom:4px"><h2>Your runs</h2><span class="muted">${fd(w)} this week</span></div>`+(more?all:all.slice(0,5)).map((x,i)=>`<div class="sv"><div class="tr"><b>${esc(new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} · ${fd(x.d,2)}</b><span>${clock(x.s)} · ${rpace(x.s,x.d)} /${S.units} · ${esc(x.n||'')}</span>${LASTTR&&LASTTR.t===x.t?(LASTTR.sp&&LASTTR.sp.length?`<ol class="spl" aria-label="Time for each ${LASTTR.su==='km'?'kilometer':'mile'}">${spl(LASTTR.sp).map((v,i)=>`<li><i>${i+1} ${LASTTR.su}</i> ${v}</li>`).join('')}</ol>`:'')+'<button class="lnk" id="rgpx">Download this run for Strava (GPX)</button>':''}</div><button class="svx" data-x="${i}" aria-label="Delete this run" title="Delete">×</button></div>`).join('')+
   `<p class="svm">${runsOn()?'Kept in your account.':'Kept in this browser only.'}${authOn&&!runsOn()?' <button class="lnk" id="rkeep">Keep them in my account</button>':''}${all.length>5&&!more?' <button class="lnk" id="rmore">Show all '+all.length+'</button>':''}</p>`;
  if($('rmore'))$('rmore').onclick=()=>{runList.all=true;runList()};
  if($('rkeep'))$('rkeep').onclick=()=>{if(!user)return openAcct();keepRuns(true)};
@@ -1356,7 +1371,7 @@ function runList(){const el=$('runs'),all=RL.all();el.hidden=!all.length;if(!all
  el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>{if(!confirm('Delete this run?'))return;fold(b.parentNode,()=>{const x=all[+b.dataset.x],a=RL.all().filter(v=>v.t!==x.t);if(x.up)RL.gone([...RL.gone(),x.t]);RL.put(a);runList();syncRuns()})});swipe(el)}
 /* the page closed in the middle of a run: offer to carry on, or keep what was recorded */
 function dropCur(){try{localStorage.removeItem('lr:cur');localStorage.removeItem('lr:tr')}catch(e){}}
-function keepCur(x,msg){LASTTR={t:x.t,s:RL.track()};dropCur();if(x.d>=.05&&RL.add({t:x.t,d:x.d,s:x.s,n:x.n}))setTimeout(()=>toast(msg||'Your last run was saved.'),msg?0:1500)}
+function keepCur(x,msg){LASTTR={t:x.t,s:RL.track(),sp:x.sp,su:x.su};dropCur();if(x.d>=.05&&RL.add({t:x.t,d:x.d,s:x.s,n:x.n}))setTimeout(()=>toast(msg||'Your last run was saved.'),msg?0:1500)}
 let BACKRUN=null,RSR=null,RSW=false;/* the run, its route once the map has loaded, and whether they already tapped Continue */
 try{const x=JSON.parse(localStorage.getItem('lr:cur'));if(x&&x.open&&Date.now()-x.now<5000)/* going on in another tab, unless nothing more is heard from it */
   setTimeout(()=>{try{const y=JSON.parse(localStorage.getItem('lr:cur'));if(y&&y.t===x.t&&y.now===x.now&&!RUN){keepCur(y);runList();syncRuns()}}catch(e){}},6000);
@@ -1588,14 +1603,15 @@ function paint(){
  const s=sc(),SX=x=>(x-V.x)*s+W/2,SY=y=>(y-V.y)*s+H/2;
  if(pin){const x=SX(mx(pin[1])),y=SY(my(pin[0]));ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-11,y-15,x-11,y-28,x,y-28);ctx.bezierCurveTo(x+11,y-28,x+11,y-15,x,y);ctx.fillStyle='#e9572d';ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.arc(x,y-19,4,0,7);ctx.fillStyle='#fff';ctx.fill()}
  if(tapAt){ctx.beginPath();ctx.arc(tapAt[0],tapAt[1],15,0,7);ctx.fillStyle='rgba(233,87,45,.28)';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#e9572d';ctx.stroke()}
- if(!G)return;
+ const pk=[...PEEK.values()].filter(Boolean);if(!G&&!pk.length)return;
  const w=Math.max(2,Math.min(6.5,1.5+(V.z-12)*.85)),st=Math.max(1,Math.round(2**(15-V.z))),x0=V.x-W/2/s,x1=V.x+W/2/s,y0=V.y-H/2/s,y1=V.y+H/2/s;
  const path=(list,sty,lw,dash)=>{ctx.beginPath();for(const g of list){const e=g.X.length-1;for(let i=0;i<=e;i+=st)(i?ctx.lineTo:ctx.moveTo).call(ctx,SX(g.X[i]),SY(g.Y[i]));if(e%st)ctx.lineTo(SX(g.X[e]),SY(g.Y[e]))}ctx.strokeStyle=sty;ctx.lineWidth=lw;ctx.lineCap=ctx.lineJoin='round';ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])};
- const vis=G.segs.filter(g=>!(g.b[2]<x0||g.b[0]>x1||g.b[3]<y0||g.b[1]>y1)),tv=vis.filter(g=>!g.st);
+ const seen1=g=>!(g.b[2]<x0||g.b[0]>x1||g.b[3]<y0||g.b[1]>y1),vis=G?G.segs.filter(seen1):[];for(const e of pk)for(const g of e.L)if(seen1(g))vis.push(g);const tv=vis.filter(g=>!g.st);
  if(S.streets)path(vis.filter(g=>g.st),dark?'#6d8186':'#8f9d9b',Math.max(1,w*.45));/* streets: thin grey, so trails stand out */
   const mi=tv.filter(g=>g.minor),mj=tv.filter(g=>!g.minor),un=mj.filter(g=>!g.name),nd=mj.filter(g=>g.name);
  if(mi.length)path(mi,dark?'#33704f':S.bg===1?'#a9d8bd':'#8fc0a6',Math.max(1.2,w*.4));
  path(mj,dark?'rgba(11,20,18,.85)':'rgba(255,255,255,.95)',w+3);if(un.length)path(un,dark?'#3cc07c':'#23935b',Math.max(1.6,w*.72));if(nd.length)path(nd,dark?'#3cc07c':'#23935b',w);
+ if(!G){if(V.z>=10.5)for(const e of pk)for(const m of e.A){const x=SX(m.x),y=SY(m.y);if(x>-6&&y>-6&&x<W+6&&y<H+6){ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=m.k==='w'?'#1b7be0':'#7655d6';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke()}}return}
  const r=showing!=='trail'?routes[sel]:null,box=(p,n)=>{const x=SX(mx(p[1])),y=SY(my(p[0]));LB.push([x-n,y-n,x+n,y+n])};LB=OB.slice();if(start!==null&&G.P[start])box(G.P[start],12);if(r&&r.turn)box(r.turn,11);
  const hi=showing==='trail'&&selT?selT.segs:r?r.path.map(x=>x[0]):[];
  if(preview>=0&&routes[preview]&&preview!==sel){const pv=routes[preview].path.map(x=>x[0]);path(pv,'#fff',w+5);path(pv,dark?'#ffb199':'#1f4a3a',Math.max(2.5,w),[8,7])}
@@ -1611,14 +1627,14 @@ function paint(){
    ctx.textBaseline='alphabetic'}
 }
  /* Water and bathrooms: small dots when zoomed out, full markers up close and on the selected route */
- const big=V.z>=14.5,mark=(x,y,k,full)=>{if(x<-12||y<-12||x>W+12||y>H+12)return;
+ const big=V.z>=(r?15.5:14.5),mark=(x,y,k,full)=>{if(x<-12||y<-12||x>W+12||y>H+12)return;
   if(!full){ctx.beginPath();ctx.arc(x,y,V.z>=13?4.5:3.5,0,7);ctx.fillStyle=k==='w'?'#1b7be0':'#7655d6';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();return}
   ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=4;
   if(k==='w'){ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#1b7be0';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
    ctx.beginPath();ctx.moveTo(x,y-5);ctx.bezierCurveTo(x+4.2,y,x+4.2,y+4.2,x,y+4.2);ctx.bezierCurveTo(x-4.2,y+4.2,x-4.2,y,x,y-5);ctx.fillStyle='#fff';ctx.fill()}
   else{ctx.beginPath();ctx.roundRect?ctx.roundRect(x-10,y-8,20,16,5):ctx.rect(x-10,y-8,20,16);ctx.fillStyle='#7655d6';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
    ctx.font='800 8px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText('WC',x,y+.5);ctx.textBaseline='alphabetic'}ctx.shadowBlur=0};
- if(V.z>=10.5)for(const m of G.ams)mark(SX(m.x),SY(m.y),m.k,big);
+ if(V.z>=10.5){for(const m of G.ams)mark(SX(m.x),SY(m.y),m.k,big);for(const e of pk)for(const m of e.A)mark(SX(m.x),SY(m.y),m.k,big)}
  if(r&&!big&&V.z>=13.5){const seen=new Set();for(const st of r.stops){const id=st.p.join();if(seen.has(id))continue;seen.add(id);mark(SX(mx(st.p[1])),SY(my(st.p[0])),st.k,true)}}
  if(start!==null&&G.P[start]){const x=SX(mx(G.P[start][1])),y=SY(my(G.P[start][0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='#1f4a3a';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.beginPath();ctx.moveTo(x-3,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x-3,y+5);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();
@@ -1705,26 +1721,51 @@ new ResizeObserver(resize).observe(cv);
 /* ---------- Search and load ---------- */
 function busy(on){$('mw').classList.toggle('busy',on)}
 function stat(t){const e=$('st');e.textContent=t;e.hidden=!t}
-function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;
+function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;for(const k of PEEK.keys())if(ACTIVE.has(k)&&cstore.has('t'+k))PEEK.delete(k);
  if(!startAuto&&startPt){const k=splitAt(startPt,null,0,true);if(k!==null)start=k}/* a start the person chose stays put as more map loads */
  if(start===null||!G.adj[start]||(final&&startAuto&&!userPicked)){const c=[C.lat,C.lon],n=nearestNode(c,Math.min(1,targetMi()*.5)),m=nearestNode(c,targetMi()*.6);
   start=m!==null&&G.clen[G.comp[m]]>=targetMi()*.6&&hav(G.P[m],c)<hav(G.P[n],c)+.4?m:n}/* a big network a little further away beats a cut-off path right here */
  selT=key?(G.groups.find(x=>(x.name||x.segs[0].id)===key)||null):null;if(!selT&&showing==='trail')showing='loop';trails();popup();redraw()}
 const viewBounds=()=>{const s=sc();return [ilat(V.y+H/2/s),ilon(V.x-W/2/s),ilat(V.y-H/2/s),ilon(V.x+W/2/s)]};
-async function loadArea(b,fit,stay){active++;clearInterval(pgT);pgT=setInterval(drawLp,400);try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');say('Something went wrong while loading ('+((e&&e.message)||e)+'). Search again to retry.')}finally{active--;if(!active){clearInterval(pgT);PG=null}showSA();list();popup();if(!active){schedEnsure();backTo()}}}
+let calm=false,MISS=false;const waiting=()=>active>0&&!calm;/* calm: only more map is loading, the routes stay */
+async function loadArea(b,fit,stay){calm=!!stay&&(!active||calm);active++;clearInterval(pgT);pgT=setInterval(drawLp,400);try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');say('Something went wrong while loading ('+((e&&e.message)||e)+'). Search again to retry.')}finally{active--;if(!active){clearInterval(pgT);PG=null}showSA();list();popup();if(!active){schedEnsure();backTo()}}}
 /* Move the map past the loaded area and its trails load by themselves; the start and routes stay as they are. The pill only
    says to zoom in (too much map for one load) or offers another try when some of the map in view failed to load. */
+/* Trails appear while the map is still moving: every map piece in view, and the next ones in the direction it's going, is fetched at once and
+   drawn on its own (PEEK). Joining them into one network for planning routes takes much longer, so that waits until the map rests. */
+let pkS=S.streets,pkT=0,pkI=0,pkV=null,pkW=[],pkN=0,pkQ=[],pkR=0;
+function peek(){clearTimeout(pkI);const n=performance.now(),dt=n-pkT;if(dt<100){pkI=setTimeout(peek,100-dt);return}pkT=n;
+ const s=sc(),v=pkV&&dt<400?[(V.x-pkV[0])/dt,(V.y-pkV[1])/dt]:[0,0],hw=W/2/s,hh=H/2/s,go=(q,h)=>Math.max(-2*h,Math.min(2*h,q*500)),dx=go(v[0],hw),dy=go(v[1],hh);pkV=[V.x,V.y];
+ const box=(m,ax,ay)=>[ilat(V.y+hh*m+Math.max(0,ay)),ilon(V.x-hw*m+Math.min(0,ax)),ilat(V.y-hh*m+Math.min(0,ay)),ilon(V.x+hw*m+Math.max(0,ax))],
+  now=cellsIn(box(1,0,0)),todo=c=>{const k=keyOf2(c);return !ACTIVE.has(k)&&!PEEK.has(k)&&!FAILED.has(k)};if(now.length>MAXC)return;
+ const next=cellsIn(box(1.3,dx,dy));pkW=now.filter(todo);if(next.length<=MAXC){const own=new Set(now.map(keyOf2));pkW.push(...next.filter(c=>!own.has(keyOf2(c))&&todo(c)))}/* what's on screen first */
+ while(pkN<6&&pkW.length)peekOne()}
+async function peekOne(){pkN++;const c=pkW.shift(),k=ckey(c);PEEK.set(keyOf2(c),null);let d=cstore.get(k);
+ try{if(!d){await idbReady;d=await idbGet('mt3:'+keyOf2(c))||await getTile(c)}if(!cstore.has(k))hold(k,d);
+  pkQ.push([keyOf2(c),d]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}
+ catch(e){PEEK.delete(keyOf2(c))}/* the full load asks again, and has a backup */
+ finally{pkN--;if(pkW.length)peekOne()}}
+/* one piece per frame, so the map keeps moving smoothly */
+function peekDraw(){pkR=0;const q=pkQ.shift();if(!q)return;if(PEEK.has(q[0])&&!q[1].o){PEEK.set(q[0],peekLines(q[1]));for(const k of PEEK.keys()){if(PEEK.size<=130)break;PEEK.delete(k)}redraw()}if(pkQ.length)pkR=requestAnimationFrame(peekDraw)}
+function peekLines(t){const D=fromTiles([t]),par=new Map(),root=k=>{while(par.get(k)!==k)k=par.get(k);return k},m=new Map(),L=[];
+ for(const [,ns] of D.ways){for(const n of ns)if(!par.has(n))par.set(n,n);const a=root(ns[0]);for(const n of ns){const b=root(n);if(b!==a)par.set(b,a)}}
+ for(const [,ns,name,st] of D.ways){const X=ns.map(k=>Math.floor(k/QQ)/QQ),Y=ns.map((k,i)=>(k-Math.floor(k/QQ)*QQ)/QQ),s={X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],name,st,c:root(ns[0])};let len=0;for(let i=1;i<X.length;i++)len+=Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]);
+  const u=2*Math.PI*R*Math.cos(ilat(Y[0])*rd),e=m.get(s.c)||{l:0,n:0,nm:0,edge:0};e.l+=len*u;e.n++;if(name||st)e.nm=1;if([ns[0],ns[ns.length-1]].some(k=>{const x=Math.floor(k/QQ);return x%Q===0||(k-x*QQ)%Q===0}))e.edge=1;m.set(s.c,e);L.push(s)}
+ /* the same faint look for scraps as in build(); one that runs on into the next piece could be long, so it isn't judged yet */
+ for(const s of L){const e=m.get(s.c);s.minor=!e.edge&&(e.l<.3||!e.nm&&(e.l<1.2||e.l/e.n<.022))}
+ return {L,A:D.ams.map(a=>({k:a[0],x:mx(a[2]),y:my(a[1])}))}}
 let idle=0;
-function showSA(){clearTimeout(idle);if(RUN)return;
- idle=setTimeout(()=>{if(active)return;const sa=$('sa'),b=viewBounds(),cells=cellsIn(b),big=cells.length>MAXC,miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
+function showSA(){clearTimeout(idle);if(RUN)return;peek();
+ idle=setTimeout(()=>{if(active)return;if(PT.size)return showSA();/* a finger is still on the map */const sa=$('sa'),b=viewBounds(),cells=cellsIn(b),big=cells.length>MAXC,miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
   if(!big&&miss.length){sa.hidden=true;if(!G)C={lat:(b[0]+b[2])/2,lon:(b[1]+b[3])/2,label:'this area'};loadArea(b,false,!!G);return}
-  const bad=cells.some(c=>FAILED.has(keyOf2(c)));sa.hidden=!(big&&miss.length)&&!bad;sa.textContent=big?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails here':'Retry missing areas'},450)}
+  const bad=cells.some(c=>FAILED.has(keyOf2(c)));sa.hidden=!(big&&miss.length)&&!bad;sa.textContent=big?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails here':'Retry missing areas'},300)}
 let ent=0;const schedEnsure=()=>{clearTimeout(ent);ent=setTimeout(ensureArea,900)};
 /* Longer runs need a bigger map: load the extra cells around the start automatically */
 const startBox=()=>areaFor(start!==null&&G&&G.P[start]?{lat:G.P[start][0],lon:G.P[start][1]}:C);
 const needCells=()=>{const cells=cellsIn(startBox());return cells.length>MAXC?[]:cells.filter(x=>!ACTIVE.has(keyOf2(x))&&!FAILED.has(keyOf2(x)))};
 function ensureArea(){if(!G||active)return;if(needCells().length)loadArea(startBox(),false)}
 async function runArea(b,fit,stay){
+ if(pkS!==S.streets){pkS=S.streets;PEEK.clear()}
  const gen=++LG,cells=cellsIn(b);lastB=b;
  if(cells.length>MAXC){say('That’s a big area. Zoom in a little, then search again.');return}
  if(fit){ACTIVE.clear();FAILED.clear();AVOID.clear();SH=0;start=null;startAuto=true;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;why='';refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
@@ -1734,10 +1775,10 @@ async function runArea(b,fit,stay){
  /* looking around: the area around the start comes first, so it is never dropped to make room */
  if(stay){const own=new Set(cellsIn(startBox()).map(keyOf2)),k=a=>own.has(a.join(','))?0:1;all.sort((a,c)=>k(a)-k(c)||dist(a)-dist(c))}
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
- busy(true);lastErr='';MS.forEach(m=>{if(m.fail>2){m.fail=0;m.until=0}});const t0=performance.now();
+ if(!stay)busy(true);lastErr='';MS.forEach(m=>{if(m.fail>2){m.fail=0;m.until=0}});const t0=performance.now();
  /* a partial map is built while loading only when loading is slow: on a quick load each extra build just delays the finished one */
  PG={n:0,t:all.length,t0};
- const upd=(n,t)=>{if(gen===LG)Object.assign(PG,{n,t});drawLp();stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(performance.now()-t0<1200)return;later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
+ const upd=(n,t)=>{if(gen===LG)Object.assign(PG,{n,t});drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(performance.now()-t0<1200)return;later(()=>{if(gen!==LG)return;const g=build(gather());if(g.segs.length)useGraph(g)})};
  upd(0,all.length);list();
  const slow=setTimeout(()=>{if(gen===LG&&!G)stat('The free map servers are busy. Still trying…')},12000);
  const failed=await pull(all,gen,upd);if(gen!==LG)return;
@@ -1757,7 +1798,7 @@ async function runArea(b,fit,stay){
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
  here1='Showing '+C.label+'. '+TAP+' a trail or an empty spot on the map to start somewhere else.';
- const bad=failed.length?' '+plural(failed.length,'map area')+' didn’t load. '+TAP+' “Retry missing areas” on the map to try again.':'';say($('first').hidden?here1+bad:bad.trim());/* the first-visit card already says where this is */
+ const bad=failed.length?' '+plural(failed.length,'map area')+' didn’t load. '+TAP+' “Retry missing areas” on the map to try again.':'';if(!stay||bad||MISS)say($('first').hidden?here1+bad:bad.trim());MISS=!!bad;/* the first-visit card already says where this is */
  if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
  if(failed.length)return;
  /* quietly fetch the closest neighbouring cells so the next pan is instant */
