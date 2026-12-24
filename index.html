@@ -186,7 +186,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 #mw:has(.pop:not([hidden])) .legend{display:none}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend i.ln{width:14px;height:3px;border-radius:2px;vertical-align:2px}
 .attr{position:absolute;right:4px;bottom:3px;font-size:10px;color:#333;background:rgba(255,255,255,.75);padding:0 5px;border-radius:3px;z-index:2;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:560px){.legend{font-size:.68rem;gap:2px 9px;padding:4px 8px;bottom:22px;left:8px}.legend i{width:8px;height:8px}.legend i.ln{width:12px}}
+@media(max-width:560px){.attr{white-space:normal;line-height:1.25;right:0;left:0;bottom:0;max-width:none;border-radius:0}.pop{left:8px;right:8px;width:auto;bottom:32px;padding:10px 12px}.pop .lng{display:none}.pop .actions{margin-top:8px}.legend{font-size:.68rem;gap:2px 9px;padding:4px 8px;bottom:32px;left:8px}.legend i{width:8px;height:8px}.legend i.ln{width:12px}}
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
 dialog.si [hidden]{display:none}#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:8px;color-scheme:light}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-size:1.2rem}.si p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
@@ -359,7 +359,7 @@ const BACK=location.search+location.hash,FROMAUTH=/[?&#](code|access_token|error
    So the map is split into few large cells (about 3 km), each fetched with ONE query (paths, water, bathrooms). */
 const MAXC=100,KEEP=150,HEDGE=8000;
 const MS=[['https://maps.mail.ru/osm/tools/overpass/api/interpreter',6000],['https://overpass-api.de/api/interpreter',15000],['https://overpass.kumi.systems/api/interpreter',25000],['https://overpass.private.coffee/api/interpreter',25000]].map(([u,ms])=>({u,ms,busy:0,fail:0,until:0}));
-let proxy=location.protocol.startsWith('http'),LG=0,lastErr='',lastB=null,rt=0,active=0;
+let proxy=location.protocol.startsWith('http')&&!/\.(workers\.dev|github\.io)$/.test(location.hostname),/* server.py's helper, not there on the public sites */LG=0,lastErr='',lastB=null,rt=0,active=0;
 const cstore=new Map(),ACTIVE=new Set(),FAILED=new Set();
 const bbox=(c,m)=>{const d=m/111320;return [c.lat-d,c.lon-d/Math.cos(c.lat*rd),c.lat+d,c.lon+d/Math.cos(c.lat*rd)]};
 async function post(u,body,ms,ext){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms),h=new URL(u,location.href).host,stop=()=>ctl.abort();
@@ -803,7 +803,7 @@ function findRoutes(o={}){
   if(!routes.length)why=G.clen[G.comp[start]]<target*.5?'small':'none';
  }
  rng=Math.random;
- if(!selT&&showing!=='pin')showing='loop';refresh();schedElev();if(!active&&!o.quick)schedEnsure();weather();
+ if(!selT&&showing!=='pin')showing='loop';refresh();if(!o.quick&&!moved&&!RUN&&showing==='loop')showRoute(routes[sel]);/* only until someone moves the map themselves */schedElev();if(!active&&!o.quick)schedEnsure();weather();
 }
 let frT=0;const schedRoutes=()=>{clearTimeout(frT);frT=setTimeout(()=>{AVOID.clear();SH=0;userPicked=false;findRoutes()},150)};
 const refresh=()=>{list();drawWx();savedList();trails();popup();detail();redraw()};
@@ -821,7 +821,7 @@ function list(){
   if(active){el.innerHTML=head+'</div>'+(G?'<p class="muted" style="margin:0 2px 10px">Finding routes as trails load…</p>':'')+'<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return}
   if(!G){el.innerHTML='';return}
   const comp=start!==null?G.clen[G.comp[start]]||0:0;
-  const txt=why==='small'?`The paths connected to this start only add up to ${fd(comp)}.${S.streets?' Click a bigger trail on the map to start there.':' <b>Include streets</b> to link more paths together, or click a bigger trail to start there.'}`
+  const txt=why==='small'?`The paths connected to this start only add up to ${fd(comp)}.${S.streets?` ${TAP} a bigger trail on the map to start there.`:' <b>Include streets</b> to link more paths together, or '+TAP.toLowerCase()+' a bigger trail to start there.'}`
    :S.streets?`No route of about ${fd(targetMi())} found from this start. Try another start point or a shorter run.`
    :`The paths here can’t make a ${fd(targetMi())} route from this start. <b>Include streets</b> to connect nearby trails and parks, or try a shorter run.`;
   el.innerHTML=`${head}</div><div class="empty"><p>${txt}</p><div class="actions">${S.streets?'':'<button class="btn" id="fx-st">Include streets</button>'}</div></div>`;
@@ -843,7 +843,9 @@ function list(){
  $('more').onclick=()=>{routes.forEach(r=>AVOID.add(r.key));SH++;userPicked=false;findRoutes();if(routes[0])showRoute(routes[0])};
  bindFx();
 }
-const kindTxt=r=>r.kind==='ob'?'Out & back':r.laps>1?r.laps+' laps':'Loop';
+/* how much of a "loop" is run twice */
+const twice=r=>{if(r.tw===undefined){const n=new Map(),one=r.path.slice(0,r.path.length/r.laps);let a=0,t=0;for(const [s] of one){const k=s.id.split('@')[0],e=n.get(k)||[0,0];e[0]++;e[1]+=s.len;n.set(k,e);t+=s.len}for(const [c,l] of n.values())if(c>1)a+=l;r.tw=a/t}return r.tw};
+const kindTxt=r=>r.laps>1?r.laps+' laps':r.kind==='ob'||twice(r)>.85?'Out & back':twice(r)>.5?'Out & back + loop':'Loop';
 function bindFx(){
  if($('fx-st'))$('fx-st').onclick=()=>{S.streets=true;$('streets').checked=true;saveS();lgst();userPicked=false;loadArea(bbox(C,radiusFor(targetMi())),false)};
  if($('fx-f'))$('fx-f').onclick=()=>{S.gap=99;S.needwc=false;saveS();renderInputs();findRoutes()}}
@@ -853,7 +855,7 @@ function trails(){
  el.hidden=!gs.length;el.innerHTML='<h2 style="margin-bottom:4px">Trails nearby</h2>'+gs.map((g,i)=>`<button class="tr" data-i="${i}"><b>${esc(g.name)}</b><span>${fd(g.len)} · ${fmt(g.len*p)}</span></button>`).join('');
  el.querySelectorAll('.tr').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.i],null,true));
 }
-function pick(g,pt,fit){selT=g;showing='trail';pin=null;
+function pick(g,pt,fit){firstOff();selT=g;showing='trail';pin=null;
  /* where the run would start: the clicked spot on the trail, or (picked from the list) the spot closest to the current start */
  const ref=pt||(start!==null&&G.P[start]?G.P[start]:[C.lat,C.lon]),h=nearestOn(ref,g.segs);lastClick=h?h.p:null;
  if(fit)fitBox(g.box,.65);refresh()}
@@ -864,27 +866,30 @@ function goodSpot(h){const need=targetMi()*.5;if(!h||G.clen[G.comp[h.s.a]]>=need
 const saidMove=h=>{if(h.moved)say('That piece of path isn’t linked to enough others for a run, so this one starts '+fd(h.moved)+' away on the closest bigger trail.')};
 function startHere(g){const h=goodSpot(nearestOn(lastClick||g.segs[0].pts[0],g.segs)),k=h?splitAt(h.p,[h.s]):null;if(k===null)return;
  start=k;startPt=G.P[k];startAuto=false;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h)}
+/* move the map if the pop-up covers the spot it's about */
+function unhide(p){if(unhide.p===p)return;unhide.p=p;const m=cv.getBoundingClientRect(),q=$('pop').getBoundingClientRect(),x=(mx(p[1])-V.x)*sc()+W/2,y=(my(p[0])-V.y)*sc()+H/2,top=q.top-m.top;
+ if(x>q.left-m.left-20&&x<q.right-m.left+20&&y>top-26){V.y+=(y-Math.max(50,top-40))/sc();redraw()}}
 function popup(){
  const el=$('pop');
  if(showing==='pin'&&pin){el.hidden=false;
   el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>Start your run here?</b><div class="muted">Routes will start and finish at the nearest path.</div><div class="actions"><button class="btn" id="lf">${IC.flag}Start here</button><button class="btn sec" id="pc">Cancel</button></div>`;
-  $('px').onclick=$('pc').onclick=()=>{pin=null;showing='loop';refresh()};$('lf').onclick=()=>setStartAt(pin);return}
+  $('px').onclick=$('pc').onclick=()=>{pin=null;showing='loop';refresh()};$('lf').onclick=()=>setStartAt(pin);unhide(pin);return}
  if(showing!=='trail'||!selT){el.hidden=true;return}
  const g=selT,p=S.pace;el.hidden=false;
  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</b>
- <div class="muted">${fd(g.len)} · ${fmt(g.len*p)} one way</div><div style="font-size:.9rem;margin-top:4px">${verdict(g)}</div>
- <div class="muted" style="margin-top:6px">Your run starts at the marker. Click anywhere else on the trail to move it.</div>
+ <div class="muted">${fd(g.len)} · ${fmt(g.len*p)} one way</div><div class="lng" style="font-size:.9rem;margin-top:4px">${verdict(g)}</div>
+ <div class="muted" style="margin-top:4px">Your run starts at the marker. ${TAP} the trail to move it.</div>
  <div class="actions"><button class="btn" id="lf">${IC.flag}Start routes here</button><button class="btn sec" id="pd">Details</button></div>`;
  $('px').onclick=()=>{selT=null;showing='loop';refresh()};$('pd').onclick=()=>$('detail').scrollIntoView({behavior:'smooth',block:'start'});
- $('lf').onclick=()=>startHere(g);
+ $('lf').onclick=()=>startHere(g);if(lastClick)unhide(lastClick);
 }
 /* Start wherever the person clicked: snap to the nearest path, or load that area first */
-function setStartAt(p){pin=null;showing='loop';selT=null;userPicked=false;AVOID.clear();SH=0;
+function setStartAt(p){firstOff();pin=null;showing='loop';selT=null;userPicked=false;AVOID.clear();SH=0;
  const h=G?goodSpot(nearestOn(p,G.segs,.3)):null;/* the closest point on a path, not just the closest junction */
  if(h&&(h.moved||h.d<.35)){const k=splitAt(h.p,[h.s]);if(k!==null){start=k;startPt=G.P[k];startAuto=false;findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h);return}}
  C={lat:p[0],lon:p[1],label:'your start point'};start=null;startPt=null;startAuto=true;refresh();loadArea(bbox(C,radiusFor(targetMi())),false)}
-function showRoute(r){if(!r)return;ensureXY(r);const s=sc(),v=[V.x-W/2/s,V.y-H/2/s,V.x+W/2/s,V.y+H/2/s];
- if(r.bb[0]<v[0]||r.bb[1]<v[1]||r.bb[2]>v[2]||r.bb[3]>v[3])fitBox(r.bb,.8)}
+function showRoute(r){if(!r)return;ensureXY(r);const s=sc(),[t,rt,bt,l]=INS(),v=[V.x-(W/2-l)/s,V.y-(H/2-t)/s,V.x+(W/2-rt)/s,V.y+(H/2-bt)/s];
+ if(r.bb[0]<v[0]||r.bb[1]<v[1]||r.bb[2]>v[2]||r.bb[3]>v[3])fitRoute(r)}
 
 /* ---------- Details, elevation, timeline, sharing, photos, reviews ---------- */
 const store={get(k){try{return JSON.parse(localStorage.getItem('lr:'+k))||mem[k]||{photos:[],reviews:[]}}catch(e){return mem[k]||{photos:[],reviews:[]}}},
@@ -993,7 +998,7 @@ function detail(){
  const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[];
  if(r.anyW&&r.maxW>1.5)notes.push(`The longest stretch without water is ${fd(r.maxW)}, so carry some.`);if(!r.anyW)notes.push('There’s no mapped water on this route, so bring your own.');if(!r.nt)notes.push('There’s no mapped bathroom on this route.');
  const fitTxt=S.mode==='time'?(est>min+5?`A bit over your ${fmt(min)}`:est<min-5?`A little shorter than your ${fmt(min)}`:`Right on your ${fmt(min)}`):`At ${fpace()}`;
- el.innerHTML=`<div class="dh"><div><h2>Route ${sel+1} · ${r.kind==='ob'?'Out and back':r.laps>1?r.laps+' laps of a loop':'Loop'}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
+ el.innerHTML=`<div class="dh"><div><h2>Route ${sel+1} · ${r.laps>1?r.laps+' laps of a loop':kindTxt(r).replace('&','and').replace('+ loop','with a loop')}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water</span><b style="color:var(--water)">${r.nw}</b></div></div>
  <div class="actions">${canRun?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun?' sec':''}" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch (GPX)</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <p class="under"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pts[0][0].toFixed(5)},${r.pts[0][1].toFixed(5)}">Directions to the start</a>${r.kind==='loop'?' · <button class="lnk" id="flip">Run it the other way</button>':''}</p>
@@ -1061,14 +1066,14 @@ function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
  const VW=Math.max(280,Math.round(box.clientWidth||600)),RX=VW-12;/* drawn at the panel's real width, so labels stay readable */
  const cv=v=>isKm()?v/3.281:v,uu=isKm()?'m':'ft',span=Math.max(e.hi-e.lo,60),lo=(e.hi+e.lo)/2-span/2,/* small hills are drawn small, centred */tot=e.d[e.d.length-1]||1;
  const X=i=>44+e.d[i]/tot*(RX-44),Y=v=>132-(v-lo)/span*104,pts=e.sm.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
- const ftmi=e.gain/r.dist,kind=ftmi<30?'mostly flat':ftmi<80?'rolling':'hilly';
- box.innerHTML=`<div class="ew"><svg id="es" viewBox="0 0 ${VW} 160" tabindex="0" role="img" aria-label="Elevation profile from ${Math.round(cv(e.lo))} to ${Math.round(cv(e.hi))} ${uu}. Use the arrow keys to read values along the route.">
+ const y0=Math.max(0,Y(e.hi)-28),/* a flat route needs less height */ftmi=e.gain/r.dist,kind=ftmi<30?'mostly flat':ftmi<80?'rolling':'hilly';
+ box.innerHTML=`<div class="ew"><svg id="es" viewBox="0 ${y0.toFixed(0)} ${VW} ${(160-y0).toFixed(0)}" tabindex="0" role="img" aria-label="Elevation profile from ${Math.round(cv(e.lo))} to ${Math.round(cv(e.hi))} ${uu}. Use the arrow keys to read values along the route.">
   <defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".28"/><stop offset="1" stop-color="var(--green)" stop-opacity=".03"/></linearGradient></defs>
   <line x1="44" x2="${RX}" y1="132" y2="132" stroke="var(--line)"/><line x1="44" x2="${RX}" y1="${Y(e.hi).toFixed(1)}" y2="${Y(e.hi).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/>
   <path d="M44,132L${pts.join('L')}L${RX},132Z" fill="url(#eg)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/>
   <text x="38" y="${(Y(e.hi)+4).toFixed(1)}" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${Math.round(cv(e.hi))} ${uu}</text><text x="38" y="${(Y(e.lo)+4).toFixed(1)}" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${Math.round(cv(e.lo))} ${uu}</text>
   <text x="44" y="152" font-size="11" font-family="inherit" fill="var(--muted)">0</text><text x="${RX}" y="152" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${fd(tot)}</text>
-  <g id="ex" visibility="hidden"><line id="exl" y1="24" y2="132" stroke="var(--muted)"/><circle id="exc" r="5" fill="var(--green)" stroke="var(--surface2)" stroke-width="2"/></g>
+  <g id="ex" visibility="hidden"><line id="exl" y1="${(y0+22).toFixed(0)}" y2="132" stroke="var(--muted)"/><circle id="exc" r="5" fill="var(--green)" stroke="var(--surface2)" stroke-width="2"/></g>
   <rect x="44" y="0" width="${RX-44}" height="160" fill="transparent"/></svg><div class="etip" id="etip" hidden></div></div>
   <p class="muted" style="margin:6px 2px 0">${elevU(e.gain)} of climbing · ${kind}${kind==='hilly'&&targetMin()>=60?', so pace yourself':''}</p>`;
  const svg=$('es'),tip=$('etip');let cur=-1;
@@ -1137,6 +1142,7 @@ function drawWx(){const el=$('wx');el.hidden=!WX;if(!WX)return;
 /* ---------- Run mode: follow the route live on a phone ----------
    The position stays on this device. A route can pass the same spot twice (out and back, laps), so the place along it is the
    closest point that also makes sense after where you just were. */
+const TAP=matchMedia('(pointer:coarse)').matches?'Tap':'Click';
 const canRun=!!navigator.geolocation&&matchMedia('(pointer:coarse)').matches;let RUN=null;
 const RL={all(){try{return JSON.parse(localStorage.getItem('lr:runs'))||[]}catch(e){return []}},put(a){try{localStorage.setItem('lr:runs',JSON.stringify(a.slice(0,1000)));return true}catch(e){return false}},
  gone(a){try{if(a)localStorage.setItem('lr:rdel',JSON.stringify(a));return a||JSON.parse(localStorage.getItem('lr:rdel'))||[]}catch(e){return []}}};let LASTTR=null;/* the track of the run just finished, only until the page closes */
@@ -1201,7 +1207,7 @@ function runEnd(ask){const q=RUN;if(!q)return;if(q.t){q.sec=runSec();q.t=0}const
  if(ask&&!q.done&&!confirm('End this run?')){q.t=Date.now();return false}
  navigator.geolocation.clearWatch(q.w);clearInterval(q.iv);if(q.lock)q.lock.release().catch(()=>{});RUN=null;try{localStorage.removeItem('lr:cur')}catch(e){}if(window.speechSynthesis)speechSynthesis.cancel();
  if(location.hash==='#run')history.replaceState(null,'',location.pathname+location.search);
- document.body.classList.remove('run');$('run').hidden=$('rcue').hidden=true;document.documentElement.style.removeProperty('--rh');resize();if(q.r.bb)fitBox(q.r.bb,.8);
+ document.body.classList.remove('run');$('run').hidden=$('rcue').hidden=true;document.documentElement.style.removeProperty('--rh');resize();fitRoute(q.r);
  if(rec.d>=.05){const ok=RL.put([rec,...RL.all()]);LASTTR={t:rec.t,s:q.tr};runList();syncRuns();toast(ok?`Run saved: ${fd(rec.d,2)} in ${clock(rec.s)}`:'Browser storage is full, so this run couldn’t be saved.');$('runs').scrollIntoView({behavior:'smooth',block:'center'})}return true}
 $('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute&&window.speechSynthesis)speechSynthesis.cancel();else speak('Voice on');runDraw()};
 $('rfol').onclick=()=>{RUN.fol=true;V.z=Math.max(V.z,16);if(RUN.pos){V.x=mx(RUN.pos[1]);V.y=my(RUN.pos[0])}runDraw();redraw()};
@@ -1361,7 +1367,7 @@ async function share(r){const url=location.origin+location.pathname+'#'+routeHas
 /* ---------- Map: pan, zoom, tiles, trails (plain canvas, no libraries) ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d'),tiles=new Map(),DM={get matches(){return document.documentElement.hasAttribute('data-dark')}};let W=1,H=1,dpr=1,V={x:mx(C.lon),y:my(C.lat),z:13},raf=0,LF=null;
 const ESRI=(svc,z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/${z}/${y}/${x}`,GRAY=()=>DM.matches?'Dark':'Light';
-const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS, OpenStreetMap contributors',dk:1,mz:19,url:(z,x,y)=>ESRI(z>16?'World_Street_Map':`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
+const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS',dk:1,mz:19,url:(z,x,y)=>ESRI(z>16?'World_Street_Map':`Canvas/World_${GRAY()}_Gray_Base`,z,x,y),ref:(z,x,y)=>ESRI(`Canvas/World_${GRAY()}_Gray_Reference`,z,x,y)},
  {n:'Satellite',a:'Imagery © Esri, Maxar, Earthstar Geographics',mz:19,url:(z,x,y)=>ESRI('World_Imagery',z,x,y)},
  {n:'Plain',a:'',url:null},
  {n:'Topo',a:'Tiles © Esri, HERE, Garmin, USGS',mz:19,url:(z,x,y)=>ESRI('World_Topo_Map',z,x,y)}];
@@ -1369,7 +1375,7 @@ const STY=[{n:'Map',a:'Tiles © Esri, HERE, Garmin, USGS, OpenStreetMap contribu
    drawn on top. Topo keeps the hillshade map. Indexes stay fixed because the choice is saved; ORD is the button's order. */
 const ORD=[0,3,1,2],nextBg=()=>ORD[(ORD.indexOf(S.bg)+1)%ORD.length];
 if(!STY[S.bg])S.bg=0;
-const TRA='Trails © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors';
+const TRA='Trails © OpenFreeMap, OpenMapTiles · © OpenStreetMap contributors';
 const sc=()=>256*2**V.z;
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
@@ -1433,7 +1439,8 @@ function paint(){
  if(V.z>=10.5)for(const m of G.ams)mark(SX(m.x),SY(m.y),m.k,big);
  if(r&&!big&&V.z>=13.5){const seen=new Set();for(const st of r.stops){const id=st.p.join();if(seen.has(id))continue;seen.add(id);mark(SX(mx(st.p[1])),SY(my(st.p[0])),st.k,true)}}
  if(start!==null&&G.P[start]){const x=SX(mx(G.P[start][1])),y=SY(my(G.P[start][0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='#1f4a3a';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x-3,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x-3,y+5);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();label(x,y-15,'Start','#1f4a3a','#fff')}
+  ctx.beginPath();ctx.moveTo(x-3,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x-3,y+5);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();
+  const o=showing==='trail'&&selT&&lastClick;if(!o||Math.abs(SX(mx(o[1]))-x)>65||Math.abs(SY(my(o[0]))-y)>40)label(x,y-15,'Start','#1f4a3a','#fff')}
  /* the turnaround goes on top of water and bathroom markers, which often sit right at it */
  if(r&&r.kind==='ob'&&r.turn){const ws=r.stops.find(q=>q.k==='w'&&Math.abs(q.at-r.dist/2)<.03),tp=ws?ws.p:r.turn,x=SX(mx(tp[1])),y=SY(my(tp[0]));
   if(ws){mark(x,y,'w',true);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.lineWidth=3.5;ctx.strokeStyle='#e9572d';ctx.stroke();label(x,y-17,'Turn around · water','#e9572d','#fff')}/* the turnaround is at a fountain: keep the fountain visible inside a ring */
@@ -1447,7 +1454,11 @@ function paint(){
  if(hoverPt){const x=SX(mx(hoverPt[1])),y=SY(my(hoverPt[0]));ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#23935b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}
 }
 function zoomAt(px,py,nz){nz=Math.max(5,Math.min(19,nz));const s0=sc(),wx=V.x+(px-W/2)/s0,wy=V.y+(py-H/2)/s0;V.z=nz;const s1=sc();V.x=wx-(px-W/2)/s1;V.y=wy-(py-H/2)/s1;moved=true;showSA();redraw()}
-function fitBox(b,pad=.8){LF=[b,pad];const dx=Math.max(b[2]-b[0],1e-6),dy=Math.max(b[3]-b[1],1e-6);V.z=Math.max(5,Math.min(17.5,Math.log2(Math.min(W*pad/dx,H*pad/dy)/256)));V.x=(b[0]+b[2])/2;V.y=(b[1]+b[3])/2;moved=false;showSA();redraw()}
+const INS=()=>W<560?[46,86,64,50]:[50,70,56,70];/* top, right, bottom, left: room for a route's labels, the buttons and the legend */
+function fitRoute(r){ensureXY(r);fitBox(r.bb,'route')}
+function fitBox(b,pad=.8){LF=[b,pad];const dx=Math.max(b[2]-b[0],1e-6),dy=Math.max(b[3]-b[1],1e-6);
+ if(pad==='route'){const [t,rt,bt,l]=INS();V.z=Math.max(5,Math.min(17.5,Math.log2(Math.min(Math.max(80,W-l-rt)/dx,Math.max(80,H-t-bt)/dy)/256)));const s=sc();V.x=(b[0]+b[2])/2+(rt-l)/2/s;V.y=(b[1]+b[3])/2+(bt-t)/2/s;moved=false;showSA();redraw();return}
+ V.z=Math.max(5,Math.min(17.5,Math.log2(Math.min(W*pad/dx,H*pad/dy)/256)));V.x=(b[0]+b[2])/2;V.y=(b[1]+b[3])/2;moved=false;showSA();redraw()}
 /* What is under the pointer: a water/bathroom marker first, then the nearest trail */
 function hit(px,py){const s=sc(),wx=V.x+(px-W/2)/s,wy=V.y+(py-H/2)/s;
  if(V.z>=10.5)for(const m of G.ams)if(Math.hypot((m.x-wx)*s,(m.y-wy)*s)<(V.z>=14.5?11:7))return {am:m};
@@ -1481,7 +1492,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,V.
 cv.addEventListener('dblclick',e=>{clearTimeout(clickT);zoomAt(e.offsetX,e.offsetY,V.z+1)});
 cv.addEventListener('keydown',e=>{const k=e.key,d=80/sc();if(k==='+'||k==='=')zoomAt(W/2,H/2,V.z+1);else if(k==='-')zoomAt(W/2,H/2,V.z-1);else if(k==='ArrowLeft')V.x-=d;else if(k==='ArrowRight')V.x+=d;else if(k==='ArrowUp')V.y-=d;else if(k==='ArrowDown')V.y+=d;else return;e.preventDefault();moved=true;showSA();redraw()});
 $('zi').onclick=()=>zoomAt(W/2,H/2,V.z+1);$('zo').onclick=()=>zoomAt(W/2,H/2,V.z-1);
-$('fit').onclick=()=>{const r=routes[sel];if(r&&showing!=='trail'){ensureXY(r);fitBox(r.bb,.8)}else if(G)fitBox(G.box)};
+$('fit').onclick=()=>{const r=routes[sel];if(r&&showing!=='trail')fitRoute(r);else if(G)fitBox(G.box)};
 function lgst(){$('lgst').hidden=!S.streets}
 function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[nextBg()].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').textContent=[STY[S.bg].a,TRA].filter(Boolean).join(' · ');redraw()}
 $('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();pushProf();toast('Map style: '+STY[S.bg].n)};
