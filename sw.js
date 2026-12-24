@@ -1,0 +1,29 @@
+/* Lets Longrun open without a signal. The network always comes first, so a new version shows up right away;
+   the saved copy is used only when the network fails or takes more than 4 seconds. Only the app's own files are
+   kept here. Trails you have looked at are kept by the page itself. */
+const CACHE = 'longrun-1';
+self.addEventListener('install', e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'privacy.html', 'manifest.webmanifest', 'icon-192.png'])));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('longrun-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  const own = u.origin === location.origin && !u.pathname.includes('/api/');
+  if (r.method !== 'GET' || !own) return;
+  /* addresses can carry a sign-in code, so the page is stored without its query */
+  const key = u.origin + u.pathname;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const net = fetch(r).then(res => { if (res.status === 200) c.put(key, res.clone()).catch(() => {}); return res; });
+    const late = new Promise(ok => setTimeout(ok, 4000));
+    let res;
+    try { res = await Promise.race([net, late]); } catch (err) { /* offline */ }
+    if (res) return res;
+    return (await c.match(key)) || (r.mode === 'navigate' && await c.match('./')) || net;
+  })());
+});
