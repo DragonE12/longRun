@@ -25,19 +25,19 @@ try{const c=JSON.parse(localStorage.getItem('lr:tj')||'null');if(!c||Date.now()-
 <meta name="description" content="Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.">
 <link rel="canonical" href="https://longrun.ethanwong12.workers.dev/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Longrun"><meta property="og:url" content="https://longrun.ethanwong12.workers.dev/">
-<meta property="og:title" content="Longrun: run routes that pass water and bathrooms"><meta property="og:description" content="Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.">
+<meta property="og:title" content="Longrun: Every mile, better planned"><meta property="og:description" content="Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.">
 <meta property="og:image" content="https://longrun.ethanwong12.workers.dev/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Longrun showing a loop route on a trail map">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Longrun","url":"https://longrun.ethanwong12.workers.dev/","description":"Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="application-name" content="Longrun"><meta name="apple-mobile-web-app-title" content="Longrun">
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://server.arcgisonline.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%230e3b34%22/%3E%3Cpath d=%22M7 22c4-11 8 3 12-5s6-6 6-6%22 stroke=%22%23ff5a36%22 stroke-width=%223.6%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%227%22 cy=%2222%22 r=%223%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231f4a3a%22/%3E%3Cpath d=%22M7 22c4-11 8 3 12-5s6-6 6-6%22 stroke=%22%23ff7a52%22 stroke-width=%223.2%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%227%22 cy=%2222%22 r=%222.8%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f3f1eb;--surface:#fcfbf8;--surface2:#f0ede6;--ink:#1c211e;--muted:#646962;--line:#e0dcd2;--soft:#e9e6de;
---brand:#1f4a3a;--btn:#1f4a3a;--btn-ink:#fff;--green:#2a7a4f;--accent:#e9572d;--water:#1f6fd1;--wc:#6d4fc9;--warn-bg:#fbf0dc;--warn:#774606;
+--brand:#1f4a3a;--btn:#1f4a3a;--btn-ink:#fff;--green:#2a7a4f;--accent:#e9572d;--water:#185db5;--wc:#664ac2;--on:#fff;--warn-bg:#fbf0dc;--warn:#774606;
 --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 :root[data-dark]{--bg:#111412;--surface:#171a18;--surface2:#1d211e;--ink:#e6e8e3;--muted:#979c94;--line:#2a2f2b;--soft:#242925;
- --brand:#3a7d5c;--btn:#5fb98a;--btn-ink:#0c1510;--green:#5fb98a;--accent:#f06a40;--water:#5fa0ef;--wc:#a58ef0;--warn-bg:#2a2113;--warn:#efc27f;color-scheme:dark}
+ --brand:#3a7d5c;--btn:#5fb98a;--btn-ink:#0c1510;--green:#5fb98a;--accent:#f06a40;--water:#5fa0ef;--wc:#a58ef0;--on:#10141a;--warn-bg:#2a2113;--warn:#efc27f;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--display);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
@@ -55,8 +55,8 @@ h3{font:600 .82rem/1 var(--display);color:var(--muted);margin:22px 0 10px}
 .combo{position:relative;flex:1;max-width:520px;margin-left:auto}
 .combo .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .top .combo input{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 36px;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);transition:border-color .12s,background .12s}
-.top .combo input:focus{outline:0;border-color:var(--brand);background:var(--surface)}
-.combo input::placeholder{color:var(--muted)}
+.top .combo input:focus{outline:0;border-color:var(--water);box-shadow:0 0 0 1px var(--water);background:var(--surface)}
+.combo input::placeholder,.si input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .tbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 13px;font-weight:600;font-size:.9rem;white-space:nowrap}
 .tbtn:hover{background:var(--surface2)}
 #sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;list-style:none;margin:0;padding:4px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.14)}
@@ -106,20 +106,27 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .sh{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
 .iconbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 10px;font-size:.82rem;font-weight:600}
 .iconbtn:hover{background:var(--surface2)}
-.route{position:relative;display:flex;gap:14px;width:calc(100% + 40px);margin:0 -20px;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:14px 20px}
+.route{position:relative;display:flex;flex-wrap:wrap;gap:6px 14px;width:calc(100% + 40px);margin:0 -20px;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:14px 20px}
 .route:hover{background:var(--bg)}
 .route[aria-pressed=true]{background:var(--surface2)}
 .route[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
 .thumb{width:56px;height:56px;flex:none;border-radius:6px;background:var(--soft)}
-.rmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.rtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.rtime{font:700 1.28rem/1.15 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kind{font-size:.78rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.rmain{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.rtime{font:700 1.28rem/1.15 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rt2{font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.kind{margin-left:auto;font-size:.78rem;font-weight:500;color:var(--muted);white-space:nowrap}.rline{display:flex;align-items:baseline;gap:10px}.rline .rsub{flex:1}
 .rsub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
-.facts{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
-.facts span{display:inline-flex;align-items:center;gap:4px}.facts .w{color:var(--water)}.facts .t{color:var(--wc)}.facts .e{color:var(--muted)}.facts .z{color:var(--muted);font-weight:500}
-.warnline{font-size:.8rem;color:var(--warn);margin-top:3px}
-.facts .e.pend{opacity:.55}
+/* every fact has the same width on every card, so the figures line up; the climb moves to a second line where three don't fit */
+.facts{display:flex;gap:3px 6px;flex-wrap:wrap;flex-basis:100%;font-size:.84rem;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}
+.facts>span{flex:1 1 6.7rem;display:flex;gap:4px}.facts .i{margin-top:.17em}.facts .w{color:var(--water)}.facts .t{color:var(--wc)}.facts .e{color:var(--muted)}.facts .z{color:var(--muted);font-weight:500}
+.warnline{flex-basis:100%;font-size:.8rem;line-height:1.4;color:var(--warn)}
+.facts .e.pend{opacity:.7}
+/* the same figures side by side, once someone asks for them */
+#list .sh{flex-wrap:wrap;gap:8px}#list .sh h2{flex:1 1 9rem;text-wrap:balance}.shb{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:430px){#more .i{display:none}}#cmpb{position:relative}#cmpb::after{content:"+";content:"+" / "";font-weight:500}#cmpb[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink)}#cmpb[aria-expanded=true]::after{content:"–";content:"–" / ""}
+#cmp{margin:0 -20px;padding:0 20px 14px;overflow-x:auto}#cmp table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.35;font-variant-numeric:tabular-nums}#cmp caption{text-align:left;color:var(--muted);font-size:.84rem;padding-bottom:8px}
+#cmp th,#cmp td{padding:7px 4px;border-top:1px solid var(--line);text-align:center;vertical-align:baseline;font-weight:600}#cmp thead th,#cmp thead td{border-top:0;padding:4px}#cmp tbody th{width:30%;padding-left:0;text-align:left;font-weight:500}#cmp th small{display:block;color:var(--muted);font-size:.76rem}#cmp .on{background:var(--surface2)}#cmp .no{color:var(--warn)}
+.cr{position:relative;width:100%;min-width:56px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.82rem;font-weight:600;white-space:nowrap}.cr:hover{background:var(--bg)}.cr .thumb{width:40px;height:40px}.cr[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.cr[aria-pressed=true]::after{content:"✓";content:"✓" / "";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font:700 11px/18px system-ui,sans-serif}
+.bt{display:block;font-size:.76rem;font-weight:700;color:color-mix(in srgb,var(--green) 85%,var(--ink))}.bt.n{color:var(--muted);font-weight:500}
 .hint{display:flex;gap:9px;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:9px 11px;font-size:.85rem;margin:0 0 12px}.hint .i{flex:none;margin-top:2px}
 .link{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:650;text-decoration:underline;cursor:pointer}
 .upd{margin:-4px 0 10px}
@@ -151,10 +158,17 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .tl:before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:2px;background:var(--line)}
 .tl li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;padding:5px 0;position:relative;font-size:.92rem}
 .tl .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);color:var(--muted);font-size:.66rem;font-weight:800}
-.tl .k-w .dot{background:var(--water);border-color:var(--water);color:#fff}.tl .k-t .dot{background:var(--wc);border-color:var(--wc);color:#fff}
-.tl .k-s .dot,.tl .k-e .dot{background:var(--brand);border-color:var(--brand);color:#fff}.tl .k-u .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.tl .k-w .dot{background:var(--water);border-color:var(--water);color:var(--on)}.tl .k-t .dot{background:var(--wc);border-color:var(--wc);color:var(--on)}svg.i text{fill:var(--on)}#rcue svg.i text{fill:var(--btn)}
+.tl .k-s .dot,.tl .k-e .dot{background:var(--brand);border-color:var(--brand);color:#fff}.tl .k-u .dot{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .tl small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.78rem;text-align:right;white-space:nowrap;line-height:1.35}
 .tlm summary{cursor:pointer;color:var(--muted);font-size:.85rem;padding:6px 0 6px 38px}
+/* how far it is from one water stop to the next, and the ways to report a stop */
+.wg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center;font-size:.88rem;font-variant-numeric:tabular-nums}.wg li{position:relative;display:flex;align-items:center;flex:1 1 auto;max-width:13em;white-space:nowrap}.wg li:first-child,.wg .z{flex:none}.wg li:not(:first-child):not(.z)::before,.wg .d::after{content:"";flex:1 1 8px;min-width:8px;height:2px;background:var(--line)}
+.wg .d{display:flex;align-items:center;flex:1 1 auto}.wg .d>span{padding:0 5px}.wg li:first-child{padding-right:5px}.wg .e{padding-left:5px}.wg .mx{font-weight:700}.wg .i{color:var(--water);font-size:1.15rem;margin:0 1px}
+.tl .nx{display:block;font-size:.8rem;color:var(--muted);line-height:1.5}.nx .lnk,.tip .lnk{padding:0;position:relative}.nx .lnk::after{content:"";position:absolute;inset:-5px -8px}.nx .i{color:var(--water)}
+.ofr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}.ofr small{display:block;color:var(--muted)}.ofr .iconbtn{flex:none}.ofl{margin-top:10px}.ofl summary{padding-left:0}
+#amd h3{margin:18px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#amd p{margin-bottom:10px}#amq{border-left:3px solid var(--line);padding-left:10px;user-select:all;-webkit-user-select:all}#amd #amq{color:var(--ink);margin:12px 0 0}#amd .seg{flex-wrap:wrap}#aml{text-decoration:none}#amc{display:block}
+@media(max-width:900px),(pointer:coarse){.nx .lnk::after{inset:-13px -10px}.ofl summary{padding:12px 0}.ofr .iconbtn,.tip .lnk,#amd .btn,#amd .seg button,#amc{min-height:44px}#amd .x{min-width:44px;min-height:44px;top:2px;right:2px}}
 .comm{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.comm h3{margin:0 0 4px}.comm .avg{font-size:.9rem;color:var(--muted);margin:0 0 10px}.comm .avg b{color:var(--ink)}.str{color:var(--accent);letter-spacing:1px}
 .pg{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.pg figure{margin:0;flex:none;width:132px;position:relative}.pg img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pg figcaption{font-size:.75rem;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px}.pg figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr{border-top:1px solid var(--line);padding:12px 0}.pr .h{display:flex;align-items:center;gap:8px;font-size:.88rem}.pr .h time{margin-left:auto;color:var(--muted);font-size:.8rem}.pr p{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}.pr .t{font-size:.8rem;color:var(--muted)}.lnk.s{font-size:.78rem}
@@ -163,7 +177,10 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12px 20px}details.soc summary{cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted)}details.soc[open]{padding-bottom:18px}
 .ph-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ph-grid img{width:96px;height:96px;object-fit:cover;border-radius:6px}
 .rev{border-top:1px solid var(--line);padding:8px 0}
-.welcome h2{font-size:1.12rem;margin-bottom:6px}.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
+/* first visit: what Longrun does. On a phone the map is shorter while this shows, so the message and both buttons fit under it */
+#first .ph{align-items:flex-start;margin-bottom:6px}#first h2{font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}#first p{margin:0 0 14px;font-size:.95rem;line-height:1.45}#first #ft{margin:12px 0 0;font-size:.84rem;text-wrap:pretty}
+@media(max-width:900px){.app:has(#first:not([hidden])) .mapcol{height:36vh;min-height:236px}}@media(max-width:360px){.app:has(#first:not([hidden])) #lgnr{display:none}#first h2{font-size:1.2rem}#first p{font-size:.9rem;margin-bottom:12px}#first .btn{padding:9px 11px}}
+.welcome h2{font-size:1.12rem}.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:.92rem}.steps b.n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:700}
 /* ---------- map ---------- */
 #mw{position:absolute;inset:0;overflow:hidden;background:#e9eeec}
@@ -181,7 +198,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 #sa{left:50%;top:12px;transform:translateX(-50%);border:0;padding:8px 16px;white-space:nowrap;background:var(--btn);color:var(--btn-ink)}
 #sa:disabled{background:var(--surface);color:var(--muted);cursor:default}
 @media(max-width:560px){#sa{top:56px}}
-.tip{position:absolute;z-index:3;background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 10px;font-size:.83rem;pointer-events:none;max-width:230px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.18)}
+.tip{position:absolute;z-index:3;background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 10px;font-size:.83rem;pointer-events:none;max-width:230px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.18)}.tip.on{pointer-events:auto}
 .pop{position:absolute;left:12px;bottom:28px;z-index:5;width:min(380px,calc(100% - 70px));background:var(--surface);color:var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.24)}
 .pop b{font-weight:650;font-size:1rem}.pop .x{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--muted);font-size:1.4rem;line-height:1}
 .pop .actions{margin-top:10px}
@@ -193,7 +210,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 /* map marks: the legend shows the same symbols as the map, and phones get buttons a thumb can hit */
 .legend span{display:inline-flex;align-items:center;white-space:nowrap}.legend i{flex:none}.legend i.ln{height:3px}.legend i.rt{height:5px;background:#e9572d;box-shadow:0 0 0 1px #6b1f0a}
 .legend .mk{width:15px;height:15px;background:#1b7be0;display:inline-grid;place-items:center}.legend .mk svg{width:9px;height:10px}.legend .wc{width:20px;height:14px;border-radius:4px;background:#7655d6;color:#fff;font:800 8px/1 system-ui,sans-serif}
-.legend .nr{width:9px;height:9px;margin-right:3px;background:#fff;box-shadow:inset 0 0 0 2px #1b7be0}.legend .nr.sq{border-radius:2px;box-shadow:inset 0 0 0 2px #7655d6;margin-right:5px}
+.legend .nr{width:9px;height:9px;margin-right:3px;background:#fff;box-shadow:inset 0 0 0 2px #1b7be0}.legend .nr.sq{border-radius:2px;box-shadow:inset 0 0 0 2px #7655d6;margin-right:5px}.legend .nr.no{box-shadow:inset 0 0 0 2px #66706b;background:linear-gradient(135deg,#fff 42%,#66706b 42% 58%,#fff 58%)}
 .pop .x{min-width:32px;min-height:32px}@media(max-width:900px),(pointer:coarse){.grp button{width:44px;height:44px}.pop .x{min-width:44px;min-height:44px;right:2px;top:0}}
 @media(max-width:560px){.legend{gap:2px 8px}.legend i{margin-right:4px}.legend i.ln{width:12px}.legend .mk{width:13px;height:13px}.legend .wc{width:18px;height:13px}.legend .nr{width:8px;height:8px;margin-right:2px}}
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
@@ -203,13 +220,13 @@ dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-siz
 .av{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem}.av img{width:100%;height:100%;object-fit:cover}
 .acct.in{padding:4px 12px 4px 5px;border-radius:99px}.acct .nm{max-width:130px;overflow:hidden;text-overflow:ellipsis}@media(max-width:900px){.top .acct.in{padding:4px}.acct .nm{display:none}}
 dialog.st{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:auto;overscroll-behavior:contain}
-dialog h2:focus{outline:0}dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+dialog h2:focus,#list:focus,#detail:focus{outline:0}dialog.st::backdrop{background:rgba(10,20,18,.45)}.st header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
 .st h2{margin:0;font-size:1.2rem}.st header button{border:0;background:none;font-size:1.5rem;line-height:1;color:var(--muted);padding:4px}.st section{padding:16px 22px;border-bottom:1px solid var(--line)}.st section:last-of-type{border:0}
 .st h3{margin:0 0 12px;font-size:.95rem}.st p{margin:6px 0 0;font-size:.84rem;color:var(--muted)}.st .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}.st h3+.row{margin-top:0}.st .row>span,.st .row>label{font-size:.92rem}
 .st .me{display:flex;gap:16px;align-items:center}.st .me .av{width:72px;height:72px;font-size:1.8rem}.st .bs{display:flex;gap:8px;flex-wrap:wrap}.st .btn{padding:7px 12px}
 .st input[type=text]{flex:1;min-width:150px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}.st .row select{width:auto;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;background:var(--bg);color:var(--ink)}
 .sws{display:flex;flex-wrap:wrap;gap:8px 4px;margin-top:10px}.sw{border:0;background:none;padding:2px 0;width:55px;font-size:.76rem;color:var(--muted);text-align:center;cursor:pointer}.sw i{display:block;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;border:1px solid rgba(120,125,118,.45)}
-.sw[aria-pressed=true]{color:var(--ink);font-weight:600}.sw[aria-pressed=true] i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw:focus-within i{outline:2px solid var(--water);outline-offset:3px}.st .bad{color:#b3372a;border-color:currentColor}:root[data-dark] .st .bad{color:#f08a7a}
+.sw[aria-pressed=true],.sw[data-on]{color:var(--ink);font-weight:600}.sw[aria-pressed=true] i,.sw[data-on] i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}.sw input{position:absolute;opacity:0;width:1px;height:1px}.sw:focus-within i{outline:2px solid var(--water);outline-offset:3px}.st .bad{color:#b3372a;border-color:currentColor}:root[data-dark] .st .bad{color:#f08a7a}
 .st .m{position:sticky;bottom:0;margin:0;padding:10px 22px;background:var(--surface2);border-top:1px solid var(--line);color:var(--ink)}.st .m:empty{display:none}
 /* settings: the gear, groups, locked look, and bigger targets for fingers */
 .gear{padding:8px 10px;position:relative}.gear .i{width:1.25em;height:1.25em;vertical-align:-.25em}.gear::after{content:"";position:absolute;inset:-6px -8px}@media(max-width:900px){.top .gear{margin-left:0;padding:6px 5px;border-color:transparent;background:none}}
@@ -231,11 +248,11 @@ dialog h2:focus{outline:0}dialog.st::backdrop{background:rgba(10,20,18,.45)}.st 
 .rng{display:flex;align-items:center;gap:10px;margin:10px 0 0}.rng input{margin:0;min-width:0;flex:1}.rng button,.gn{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:1.25rem;font-weight:600;line-height:1;display:grid;place-items:center}.rng button:hover,.gn:hover{background:var(--surface2)}
 .pr1{margin:12px 0 0}#psum{font-size:.92rem;font-variant-numeric:tabular-nums}#pch{margin-left:6px;font-size:.88rem}
 .tell{font-size:.84rem;line-height:1.4}#tlab{display:none}/* the Time and Distance buttons right above say it */
-.facts .dm{display:none;margin-left:auto}.facts .dm,.tell .best{color:color-mix(in srgb,var(--green) 85%,var(--ink))}.facts .dm::after{content:"↓";content:"↓" / ""}.route[aria-pressed=true] .dm{display:inline-flex}
+.dm{display:none;gap:4px;font-size:.84rem;font-weight:600}.dm,.tell .best{color:color-mix(in srgb,var(--green) 85%,var(--ink))}.dm::after{content:"↓";content:"↓" / ""}.route[aria-pressed=true] .dm{display:inline-flex}
 .stats.six{grid-template-columns:repeat(3,minmax(0,1fr))}.stats.six div:nth-child(3n+1){border-left:0;padding-left:0}.stats.six div:nth-child(3){border-left:1px solid var(--line);padding-left:12px;border-top:0}.stats.six div:nth-child(n+4){border-top:1px solid var(--line)}
 #dtop{display:contents}
 @media(max-width:900px){.top .combo input,#plan select,.pf input,.pf select,.pf textarea{font-size:16px;min-height:44px}/* under 16 px, iPhones zoom the whole page in when a field is tapped */
- .facts .dm{display:inline-flex}.rng button,.gn{width:44px;height:44px}.rng input{height:44px}
+ .dm{display:inline-flex}#cmpb::before{content:"";position:absolute;inset:-8px 0}.rng button,.gn{width:44px;height:44px}.rng input{height:44px}
  #plan .seg button,.top .tbtn,#more,#fx,#pch{position:relative}#plan .seg button::after,.top .tbtn::before,#more::after,#fx::after,#pch::after{content:"";position:absolute;inset:-8px 0}.top .tbtn::before{inset:-6px 0}#fx::after,#pch::after{inset:-8px -10px}/* easier to hit, same look */
  #plan .chip,#detail .chip,#alts .chip,.pace input[type=text]{min-height:44px}#plan .chip{padding:4px 12px}details.more summary{min-height:46px;margin:-9px 0 -3px}#detail .actions .btn,#list .btn,#first .btn,.tr{min-height:44px}.under .lnk,.sv+.svm .lnk,#tlm,#svall{padding:11px 0;display:inline-block}}
 @media(max-width:900px){.note{padding:10px 16px}}@media(max-width:360px){body #go{gap:8px;padding-left:12px;padding-right:12px}body #go .btn{padding:12px 11px}body #go b{font-size:.9rem}}
@@ -274,12 +291,12 @@ button,summary,label,select{touch-action:manipulation}.btn:active,.tbtn:active,.
 /* what's chosen shows a check mark or a border, not only a color */
 .chip[aria-pressed=true]::before{content:"✓ ";content:"✓ " / ""}.seg button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .route[aria-pressed=true]::after{content:"✓";content:"✓" / "";position:absolute;left:14px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--surface);font:700 12px/20px system-ui,sans-serif;text-align:center}
-.sw[aria-pressed=true] i{display:grid;place-items:center}.sw[aria-pressed=true] i::after{content:"✓";content:"✓" / "";color:#14211c;font:800 14px/1 system-ui,sans-serif}
+.sw[aria-pressed=true] i,.sw[data-on] i{display:grid;place-items:center}.sw[aria-pressed=true] i::after,.sw[data-on] i::after{content:"✓";content:"✓" / "";color:#14211c;font:800 14px/1 system-ui,sans-serif}
 .best{display:inline-block;margin-right:7px;padding:1px 6px;border:1px solid var(--green);border-radius:4px;color:var(--green);font-size:.72rem;font-weight:600}
 /* loading, step by step */
 .lp{min-height:72px;margin-bottom:10px}.lp p{display:flex;justify-content:space-between;gap:10px;margin:0 0 7px;font-size:.92rem;max-width:none}.lp p span{color:var(--muted);font-size:.84rem}.lp .pb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.lp .pb i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .25s}
 .lp ul{list-style:none;margin:9px 0 0;padding:0;font-size:.86rem;color:var(--muted);display:grid;gap:3px}.lp li::before{content:"○";display:inline-block;width:1.4em}.lp li.ok{color:var(--ink)}.lp li.ok::before{content:"✓";color:var(--green);font-weight:800}
-.lp .skel{margin:0}#sug .no{cursor:default;color:var(--muted);font-size:.88rem}#sug .no:hover{background:none}#sug .skel{flex:1;height:16px;margin:3px 0;border-radius:4px}#sug .act{color:var(--green);font-weight:600}
+.lp .lw{color:var(--warn);font-size:.86rem}.lp .skel{margin:0}#sug .no{cursor:default;color:var(--muted);font-size:.88rem}#sug .no:hover{background:none}#sug .skel{flex:1;height:16px;margin:3px 0;border-radius:4px}#sug .act{color:var(--green);font-weight:600}
 /* fields: the label stays above, and the note under it says how to fix the entry */
 .fm{margin:6px 0 0!important;font-size:.84rem!important;color:#b3372a!important}:root[data-dark] .fm{color:#f08a7a!important}.fm:empty{display:none}.pace input[type=text]{width:54px;padding:7px 4px;font:600 1rem/1 var(--display)}.pace+.fm{margin:-6px 0 10px!important}
 input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:#c8432f}.si input.ok{border-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3.2 3L13 5' fill='none' stroke='%232a7a4f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px}
@@ -290,6 +307,13 @@ input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:
 @media(max-width:900px){#go:not([hidden]){display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.09)}
  #go div{flex:1;min-width:0;line-height:1.3}#go b,#go span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#go b{font-size:.98rem}#go span{font-size:.8rem;color:var(--muted)}#go .btn{flex:none;padding:12px 18px}
  body.hasgo .side{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body.hasgo #rgo,body.hasgo #dtop .actions,body.hasgo #lf{display:none}body.hasgo:not(.run) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* fingers need 44 px, and nothing on the map may cover anything else */
+@media(max-width:900px),(pointer:coarse){.svx{min-width:44px;min-height:44px;padding:4px}.chk{min-height:44px}.tlm summary{padding-top:12px;padding-bottom:12px}.sv+.svm .lnk,.svm+.svm .lnk{min-height:44px}.si .x{min-width:44px;min-height:44px;top:2px;right:2px}.si .btn,.si input{min-height:44px}.gear::after{inset:-7px -8px}#sa{min-height:44px;max-width:calc(100% - 128px);white-space:normal;line-height:1.25}}
+#st:not([hidden])~#sa{display:none}
+/* long names wrap instead of being cut off, and so does the bar at the bottom when the text is large or the phone narrow */
+.rtop{flex-wrap:wrap}.rtime{white-space:nowrap}.sv .tr b,.sv .tr>span{white-space:normal;overflow-wrap:anywhere}.st .seg{flex-wrap:wrap;max-width:100%}
+@media(max-width:900px){body #go{flex-wrap:wrap}body #go div{flex:99 1 5.5rem}body #go .btn{flex:1 0 auto}/* very large text: the button gets its own line */body #go b,body #go span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}body.hasgo .side{padding-bottom:calc(5rem + 30px + env(safe-area-inset-bottom))}html:has(body.hasgo){scroll-padding-bottom:calc(5rem + 40px)}}/* so a focused button never hides under the bar */
+@media(max-height:360px) and (min-width:560px){.attr{max-width:calc(100% - 72px);right:64px}}@media(max-width:900px) and (max-height:500px) and (min-width:560px){.top{flex-wrap:nowrap}.top .combo{min-width:0}}
 /* phones held sideways: everything on the first screen fits between the search bar and the main button */
 @media(max-width:900px) and (max-height:500px) and (min-width:560px){.top .combo{order:0;flex:1 1 200px}.top .tbtn{margin-left:0}.mapcol{height:calc(100vh - 124px);min-height:200px}.legend{display:none}}
 @media(max-width:360px){.legend{font-size:.64rem;gap:2px 7px;padding:4px 7px}.legend i{margin-right:3px}.top{column-gap:6px}.top .tbtn{padding:6px 8px;font-size:.82rem;gap:5px}}
@@ -301,7 +325,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 </head>
 <body>
 <header class="top">
- <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--brand)"/><path d="M7 22c4-11 8 3 12-5s6-6 6-6" stroke="#ff7a52" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="22" r="2.8" fill="#fff"/></svg><h1>Longrun<small>Routes with water &amp; bathrooms</small></h1></div>
+ <div class="logo"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--brand)"/><path d="M7 22c4-11 8 3 12-5s6-6 6-6" stroke="#ff7a52" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="22" r="2.8" fill="#fff"/></svg><h1>Longrun<small>Every mile, better planned</small></h1></div>
  <div class="combo" role="search"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 10.5 3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   <input id="q" type="text" placeholder="Search a city, park or trail" aria-label="Search a city, park or trail" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul></div>
  <button class="tbtn" id="here"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 1.5 1.5 7l5.6 1.9L9 14.5z" fill="currentColor"/></svg>Near me</button>
@@ -311,7 +335,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <main class="app">
  <aside class="side">
   <p class="note" aria-live="polite"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5z" fill="currentColor"/><circle cx="8" cy="6" r="1.7" fill="#fff"/></svg><span id="msg">Finding trails…</span></p>
-  <section class="card" id="first" aria-label="Where do you run?" hidden><div class="ph"><h2>Where do you run?</h2><button class="svx" id="fx" aria-label="Close">×</button></div><p class="muted" id="ft" style="margin:4px 0 12px"></p><div class="actions"><button class="btn" id="fh">Use my location</button><button class="btn sec" id="fs">Search a place</button></div></section>
+  <section class="card" id="first" aria-labelledby="fh2" hidden><div class="ph"><h2 id="fh2">Your next run, planned around you</h2><button class="svx" id="fx" aria-label="Close">×</button></div><p>Find running routes with water fountains, bathrooms, and trails along the way. Choose your distance or time, set your pace, and go.</p><div class="actions"><button class="btn" id="fh">Use my location</button><button class="btn sec" id="fs">Search a place</button></div><p class="muted" id="ft"></p></section>
   <div class="chips" id="alts" hidden></div>
   <section class="card" id="plan" aria-label="Plan your run">
    <div class="ph"><h2>Your run</h2><div class="seg" role="group" aria-label="Plan by"><button data-mode="time">Time</button><button data-mode="dist">Distance</button></div></div>
@@ -330,25 +354,31 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    </details>
    <p class="wx" id="wx" hidden></p>
   </section>
-  <p class="sr" id="lsr" role="status"></p><section id="list"></section>
+  <p class="sr" id="lsr" role="status"></p><section id="list" tabindex="-1" aria-label="Routes"></section>
   <section class="card" id="saved" aria-label="Saved routes" hidden></section>
-  <section class="card" id="detail"></section>
+  <section class="card" id="detail" tabindex="-1" aria-label="Details"></section>
   <section class="card" id="tl" hidden></section>
   <section class="card" id="runs" aria-label="Your runs" hidden></section>
-  <p class="svm" style="padding:0 20px 20px">Longrun is a free route planner for runners. It finds loops and out-and-backs on real trails that pass drinking fountains and bathrooms, using OpenStreetMap. <a class="lnk" href="privacy.html">Privacy policy</a><br><br>Is a fountain, bathroom or trail missing? <a class="lnk" id="osmn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Tell OpenStreetMap</a>, and it shows up here after the next map update.<br><br>Trails, water and search: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap, Photon. Maps: Esri, HERE, Garmin, USGS, Maxar. Weather: <a class="lnk" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Elevation: Terrain Tiles (Mapzen, USGS and others).</p>
+  <p class="svm" style="padding:0 20px 20px"><b>Every mile, better planned.</b> Longrun is a free route planner for runners. It finds loops and out-and-backs on real trails that pass drinking fountains and bathrooms, using OpenStreetMap. <a class="lnk" href="privacy.html">Privacy policy</a><br><br>Is a fountain, bathroom or trail missing? <a class="lnk" id="osmn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Tell OpenStreetMap</a>, and it shows up here after the next map update.<br><br>Trails, water and search: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap, Photon. Maps: Esri, HERE, Garmin, USGS, Maxar. Weather: <a class="lnk" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Elevation: Terrain Tiles (Mapzen, USGS and others).</p>
  </aside>
  <section class="mapcol" aria-label="Map">
   <div id="mw"><div class="bar"></div><canvas id="cv" tabindex="0" role="img" aria-label="Interactive trail map. Drag to move, scroll or pinch to zoom, arrow keys pan, plus and minus zoom. Click a trail for details or an empty spot to start a run there."></canvas>
    <div class="ctl"><div class="grp"><button id="zi" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="zo" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="grp"><button id="fit" aria-label="Show the whole route" title="Show the whole route"><svg class="i" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="bg" aria-label="Map style"><svg class="i" viewBox="0 0 16 16"><path d="m8 2 6.5 3.5L8 9 1.5 5.5zM1.5 8.5 8 12l6.5-3.5M1.5 11 8 14.5l6.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div></div>
-   <div class="pill" id="st" role="status" hidden></div>
+   <div class="pill" id="st" hidden></div>
    <button class="pill" id="sa" hidden>Retry missing areas</button><div class="tip" id="tip" role="status" hidden></div><div class="pop" id="pop" hidden></div>
-   <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln rt"></i>Your route</span><span><i class="mk"><svg viewBox="-5 -6 10 11" aria-hidden="true"><path d="M0-5C4.2 0 4.2 4.2 0 4.2S-4.2 0 0-5" fill="#fff"/></svg></i>Water</span><span><i class="mk wc">WC</i>Bathroom</span><span id="lgnr" hidden><i class="nr"></i><i class="nr sq"></i>Off route</span></div>
+   <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln rt"></i>Your route</span><span><i class="mk"><svg viewBox="-5 -6 10 11" aria-hidden="true"><path d="M0-5C4.2 0 4.2 4.2 0 4.2S-4.2 0 0-5" fill="#fff"/></svg></i>Water</span><span><i class="mk wc">WC</i>Bathroom</span><span id="lgnr" hidden><i class="nr"></i><i class="nr sq"></i>Off route</span><span id="lgx" hidden><i class="nr no"></i>Not counted</span></div>
    <div class="attr" id="attr"></div></div>
  </section>
 </main>
 <section id="go" aria-label="Selected route" hidden><div><b id="gt"></b><span id="gs"></span></div><button class="gn" id="gn" title="Next route" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="gb"></button></section>
 <div id="rcue" hidden></div><p class="sr" id="rsay" role="status"></p>
+<dialog class="si" id="amd" aria-labelledby="amh"><button class="x" id="amx" aria-label="Close">×</button><h2 id="amh"></h2><p id="amw"></p>
+ <h3>On this device</h3><p id="amt"></p><button class="btn" id="amk"></button>
+ <h3>For everyone</h3><p>The map data comes from OpenStreetMap. You can leave a public note there, at this exact spot. The map here changes only after OpenStreetMap is updated.</p>
+ <div class="seg" role="group" aria-label="What’s wrong?"><button data-w="0">Broken</button><button data-w="1">Closed</button><button data-w="2">Not there</button></div>
+ <p id="amq"></p><button class="lnk" id="amc">Copy this text</button><span class="sr" id="ams" role="status"></span>
+ <a class="btn sec" id="aml" target="_blank" rel="noopener">Write a note on OpenStreetMap<span class="sr"> (opens in a new tab)</span></a></dialog>
 <section id="run" aria-label="Your run" hidden><button class="btn" id="rfol" hidden>Re-center</button><div class="rn"><div><span>Left</span><b id="rleft"></b></div><div><span>Time</span><b id="rtime"></b></div><div><span id="rpl">Pace</span><b id="rpace"></b></div></div>
  <div class="rx"><p id="rnx" hidden></p><p id="rnote"></p></div>
  <div class="rb"><button class="btn" id="rpause">Pause</button><button class="btn sec" id="rmute"></button><button class="btn sec" id="rend">End run</button></div></section>
@@ -480,7 +510,7 @@ function readHash(str,label){if(!str||!str.includes('ll='))return false;const h=
  if(ll.length!==2||!okLL(ll[0],ll[1]))return false;C={lat:ll[0],lon:ll[1],label:label||'a shared route'};
  if(['time','dist'].includes(h.get('m')))S.mode=h.get('m');if(['mi','km'].includes(h.get('u')))S.units=h.get('u');S.streets=h.get('st')==='1';
  for(const [k,p] of [['t','min'],['d','dist'],['p','pace']])if(+h.get(k))S[p]=+h.get(k);
- const st=(h.get('s')||'').split(',').map(Number);fixS();SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r'),label};return true}
+ const st=(h.get('s')||'').split(',').map(Number);fixS();SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r'),label,h:str};return true}
 if(readHash(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
 /* the same tab again (a reload, back from the privacy page, or a phone that closed the page to save memory): the route that was on screen */
 if(!SHARED)try{const q=JSON.parse(sessionStorage.getItem('lr:now'));if(q&&Date.now()-q.t<432e5&&!/[?&#](code|access_token|error_code)=/.test(location.search+location.hash)&&!/^#saved=/.test(location.hash)&&readHash(q.h,q.l)){SHARED.back=1;SHARED.card=!!q.c;SHARED.label=''}}catch(e){}
@@ -509,8 +539,9 @@ async function post(u,body,ms,ext){const ctl=new AbortController(),t=setTimeout(
    request on another (first answer wins). */
 const freeM=tried=>{const now=Date.now();let b=null;for(const m of MS)if(!tried.has(m)&&m.fail<3&&m.busy<2&&m.until<=now&&(!b||m.ms<b.ms))b=m;return b};
 async function acquire(tried){for(;;){if(MS.every(m=>tried.has(m)||m.fail>2))return null;/* a server that failed 3 times in a row is left alone until the next load */const m=freeM(tried);if(m){m.busy++;return m}await sleep(150)}}
+let HALT=new AbortController();/* set off when a load gives up (see pullOr) */
 function overpassDirect(q){const body='data='+encodeURIComponent(q),tried=new Set(),errs=[],ctls=[];
- return new Promise((res,rej)=>{let done=false,live=0;
+ return new Promise((res,rej)=>{let done=false,live=0;HALT.signal.addEventListener('abort',()=>{if(done)return;done=true;ctls.forEach(c=>c.abort());rej(new Error('gave up'))});
   const launch=async()=>{live++;const m=await acquire(tried);
    if(done){if(m)m.busy--;live--;return}
    if(!m){live--;if(!live){done=true;rej(new Error(errs.join('; ')||'no map server answered'))}return}
@@ -522,7 +553,7 @@ function overpassDirect(q){const body='data='+encodeURIComponent(q),tried=new Se
    finally{clearTimeout(hedge);m.busy--;live--;if(failed&&!done)launch();else if(!done&&!live){done=true;rej(new Error(errs.join('; ')))}}};
   launch()})}
 async function overpass(q){
- if(proxy){try{return await post('/api/overpass',q,150000)}catch(e){if(!/ (404|405|501)$|Failed to fetch|NetworkError|Load failed/.test(e.message))throw e;proxy=false}}
+ if(proxy){try{return await post('/api/overpass',q,150000,HALT.signal)}catch(e){if(!/ (404|405|501)$|Failed to fetch|NetworkError|Load failed/.test(e.message))throw e;proxy=false}}
  return overpassDirect(q)}
 async function geocode(q){const sig=AbortSignal.timeout(8000),v=viewBounds(),pad=.5,qs='q='+encodeURIComponent(q)+'&limit=5&viewbox='+[v[1]-pad,v[2]+pad,v[3]+pad,v[0]-pad].map(x=>x.toFixed(3)).join(',');/* nearby matches rank first */
  if(proxy){try{const r=await fetch('/api/geocode?'+qs,{signal:sig});if(r.ok)return await r.json();if(r.status===404||r.status===501)proxy=false}catch(e){}}/* a plain static host has no proxy: stop asking it */
@@ -587,9 +618,17 @@ function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]
    const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0;/* how far a sidewalk can be from the road's centre line, m */
    for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.L.push([kd,lay,pc,wd])}}
  return o}
-async function fetchTile(c,first){const u=(await tileTpl()).replace('{z}',TZ).replace('{x}',(c[0]%2**TZ+2**TZ)%2**TZ/* past the date line */).replace('{y}',c[1]);
- const end=await dlTurn(first);let b,r;try{r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(r.status===204||r.status===404)return {L:[],N:[],A:[]};
- if(!r.ok)throw new Error('tile server '+r.status);b=await r.arrayBuffer()}finally{const e=performance.getEntriesByName(u).pop();end(b?b.byteLength:0,e&&e.duration)}const o=decodeTile(b,c[0],c[1]);if(!b.byteLength)o.z=1;/* nothing at all: maybe a hiccup, so not kept */return o}
+/* A tile may take as long as it needs while it's still coming in, but 10 s without a byte is a failure. After three failures in a row the
+   tile server is left alone for half a minute, so the other pieces go straight to the backup instead of each waiting its turn to fail. */
+let tBad=0,tBadT=0;const tDown=()=>{if(tBad>2&&Date.now()-tBadT<30000)throw new Error('tile server not answering')};
+async function fetchTile(c,first){tDown();const u=(await tileTpl()).replace('{z}',TZ).replace('{x}',(c[0]%2**TZ+2**TZ)%2**TZ/* past the date line */).replace('{y}',c[1]);
+ const end=await dlTurn(first),ctl=new AbortController();let b,r,w=0;const more=()=>{clearTimeout(w);w=setTimeout(()=>ctl.abort(),10000)};
+ try{tDown();more();r=await fetch(u,{signal:ctl.signal});if(r.status===204||r.status===404){tBad=0;return {L:[],N:[],A:[]}}
+  if(!r.ok)throw new Error('tile server '+r.status);b=await bytes(r,more);tBad=0}
+ catch(e){if(w){tBad++;tBadT=Date.now()}throw e}
+ finally{clearTimeout(w);const e=performance.getEntriesByName(u).pop();end(b?b.byteLength:0,e&&e.duration)}const o=decodeTile(b,c[0],c[1]);if(!b.byteLength)o.z=1;/* nothing at all: maybe a hiccup, so not kept */return o}
+async function bytes(r,more){if(!r.body||!r.body.getReader)return r.arrayBuffer();const q=r.body.getReader(),a=[];let n=0;for(;;){const {done,value}=await q.read();if(done)break;more();a.push(value);n+=value.length}
+ const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o.buffer}
 /* Rebuild a routable network (ways of node ids, like OpenStreetMap's) from the tiles' lines */
 const fromTiles=(tl,upm)=>allAtOnce(joinTiles(tl,upm));
 /* yields now and then, so a big area can be joined a little at a time (see bySlices) */
@@ -672,9 +711,9 @@ function hold(k,d){cstore.set(k,d);tileAt.set(d,k.slice(1).split(',').map(v=>v*Q
 const COMING=new Map();
 function getTile(c,first){const k=ckey(c);if(!COMING.has(k))COMING.set(k,fetchTile(c,first).then(d=>{if(!d.z)idbPut('mt3:'+keyOf2(c),d);return d}).finally(()=>COMING.delete(k)));return COMING.get(k)}
 /* Fetch tiles (memory, then browser cache, then network), several at a time; failures are retried once. Returns the tiles still missing. */
-async function pull(cells,gen,each){await idbReady;let todo=cells,done=0;
- for(let pass=0;pass<(navigator.onLine===false?1:2)&&todo.length&&gen===LG;pass++){let k=0;const bad=[],list=todo;
-  const worker=async()=>{while(k<list.length&&gen===LG){const c=list[k++],key=ckey(c),ik='mt3:'+keyOf2(c);
+async function pull(cells,gen,each,on=()=>gen===LG){await idbReady;let todo=cells,done=0;
+ for(let pass=0;pass<(navigator.onLine===false?1:2)&&todo.length&&on();pass++){if(pass&&tBad>2)tBad=2;/* one more try */let k=0;const bad=[],list=todo;
+  const worker=async()=>{while(k<list.length&&on()){const c=list[k++],key=ckey(c),ik='mt3:'+keyOf2(c);
    if(!cstore.has(key)){const hit=await idbGet(ik);if(hit&&!cstore.has(key)){hold(key,hit);prepNow(c)}}
    if(cstore.has(key)){done++;each(done,cells.length);continue}
    try{let data;try{data=await getTile(c)}
@@ -682,7 +721,14 @@ async function pull(cells,gen,each){await idbReady;let todo=cells,done=0;
     if(!cstore.has(key))hold(key,data);prepNow(c);done++;each(done,cells.length,c)}
    catch(e){bad.push(c);lastErr=(e&&e.message)||String(e)}}};
   await Promise.all(Array.from({length:Math.min(list.length,6)},worker));todo=bad}
- return gen===LG?todo:[]}
+ return on()?todo:[]}
+/* pull() that never leaves anyone waiting: once nothing new has come for 45 s (20 s when half of it is here already) it stops, and what didn't
+   come counts as missing. Counted in ticks, so a phone that was asleep doesn't give up the moment it wakes. */
+function pullOr(cells,gen,each){return new Promise((ok,no)=>{let w=0,n=0,on=true;const T=500,q=PG,end=f=>x=>{on=false;clearInterval(iv);f(x)},
+ iv=setInterval(()=>{w+=T;const lim=n*2>=cells.length?20000:45000;Object.assign(q,{w,lim});if(gen!==LG)return end(ok)([]);
+  if(w===8000&&!G){stat('Slow to load. Still trying…');if($('first').hidden)say('The trail map is slow to load. Still trying…')}
+  if(w>=lim){HALT.abort();HALT=new AbortController();end(ok)(cells.filter(c=>!cstore.has(ckey(c))))}},T);
+ pull(cells,gen,(d,t,c)=>{if(!on)return;n=d;w=q.w=0;each(d,t,c)},()=>on&&gen===LG).then(end(ok),end(no))})}
 const gather=()=>allAtOnce(gatherBits());
 function* gatherBits(){const tl=[],Wy=new Map(),P={},A=new Map();
  for(const a of ACTIVE){const c=cstore.get('t'+a);if(!c)continue;if(!c.o){tl.push(c);continue}
@@ -763,8 +809,8 @@ function build(D){
   for(const n in adj)if(adj[n].length&&adj[n][0][1].drop)delete adj[n]}
  /* Water and bathrooms count for every path that passes within ~35 m (parks often have several paths side by side), and
     for the nearest path within ~60 m. Every one is drawn on the map, even when no path passes close. */
- const keep=[];
- for(const [k,la,lo,id] of ams){const p=[la,lo],near=new Map();let best=null,bd=.037;const [ga,gb]=gk(p).split(',').map(Number);
+ const keep=[],offs=OFF.all();
+ for(const [k,la,lo,id] of ams){const p=[la,lo],near=new Map();if(offOf(k,p,offs)){keep.dead=1;keep.push({k,p,x:mx(lo),y:my(la),dead:1});continue}/* marked as not working here: drawn, but never counted */let best=null,bd=.037;const [ga,gb]=gk(p).split(',').map(Number);
   for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const [s,q] of grid[(ga+i)+','+(gb+j)]||[]){if(s.drop)continue;const d=hav(p,s.pts[q]);
    if(d<bd){bd=d;best=s}if(d<.022&&(!near.has(s)||d<near.get(s)[0]))near.set(s,[d,s.cum[q]])}
   if(best&&!near.has(best)){let o=null,od=1e9;best.pts.forEach((q,j)=>{const d=hav(p,q);if(d<od){od=d;o=best.cum[j]}});near.set(best,[od,o])}
@@ -989,7 +1035,7 @@ function findRoutes(o={}){
  const target=targetMi(),tol=Math.max(.25,target*.12),pref=S.pref,hills=!o.quick&&(pref==='flat'||pref==='hilly'),tok=++hillT;
  /* sorting by climb needs the heights first: wait for them, so the list doesn't change after it appears */
  if(hills&&!o.hill&&G&&start!==null){const b=startBox(),g=[];for(let i=0;i<=12;i++)for(let j=0;j<=12;j++)g.push([b[0]+(b[2]-b[0])*i/12,b[1]+(b[3]-b[1])*j/12]);
-  if(g.some(p=>hgt(p)===undefined)){routes=[];active++;PG={hill:1,t0:performance.now()-450};refresh();terrain(g).then(()=>{active--;if(tok===hillT)findRoutes({...o,hill:1});else list();if(!active)schedEnsure()});return}}
+  if(g.some(p=>hgt(p)===undefined)){routes=[];active++;PG={hill:1,t0:performance.now()-450};refresh();terrain(g).then(()=>{active--;if(tok===hillT){findRoutes({...o,hill:1});if(g.every(p=>hgt(p)===undefined))say('Hill data isn’t loading right now, so these routes may not be the '+(S.pref==='flat'?'flattest':'hilliest')+' ones.',1)}else list();if(!active)schedEnsure()});return}}
  const keep=o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null;
  routes=[];sel=0;preview=-1;why='';near=false;
  if(G&&start!==null&&G.adj[start]){
@@ -1035,8 +1081,9 @@ function findRoutes(o={}){
 let frT=0;const schedRoutes=()=>{clearTimeout(frT);$('list').classList.add('stale');frT=setTimeout(()=>{AVOID.clear();SH=0;userPicked=false;findRoutes()},150)};
 const refresh=()=>{const k=focusOf();list();drawWx();savedList();trails();popup();detail();redraw();refocus(k)};
 /* redrawing a list must not lose a keyboard user's place in it */
-const focusOf=()=>{const f=document.activeElement;if(!f||f===document.body)return null;if(f.id)return '#'+f.id;const b=f.closest('[id]'),d=Object.entries(f.dataset)[0];return b&&d&&/^\w+$/.test(d[1])?`#${b.id} [data-${d[0]}="${d[1]}"]`:null},
- refocus=k=>{if(!k||document.activeElement!==document.body)return;const n=document.querySelector(k);if(n)n.focus({preventScroll:true})};
+let FIN=null;/* the section it was in, in case the button itself is gone */
+const focusOf=()=>{const f=document.activeElement;if(!f||f===document.body)return null;FIN=f.closest('#list,#detail');if(f.id)return '#'+f.id;const b=f.closest('[id]'),d=Object.entries(f.dataset)[0];return b&&d&&/^\w+$/.test(d[1])?`#${b.id} [data-${d[0]}="${d[1]}"]`:null},
+ refocus=k=>{if(!k||document.activeElement!==document.body)return;const n=document.querySelector(k)||FIN;if(n)n.focus({preventScroll:true})};
 
 /* ---------- Side panel ---------- */
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -1050,10 +1097,12 @@ let PG=null,pgT=0;
 function drawLp(){const el=$('lp'),q=PG;if(!el||!q)return;const el0=performance.now()-q.t0;if(el0<450)return;/* most loads are over before anyone could read it */
  if(q.hill){el.innerHTML='<p><b>Checking how hilly the area is…</b></p>';return}
  let w=0,t=0;for(const k of ACTIVE){const c=cstore.get('t'+k);if(c)for(const a of c.o?c.a:c.A)a[0]==='w'?w++:t++}
- const done=q.n>=q.t,left=!done&&q.n&&el0>1200?Math.max(1,Math.ceil(el0/1000*(q.t-q.n)/q.n)):0;
- el.innerHTML=`<p><b>${done?'Building your routes':'Reading the trail map'}</b><span>${left?`about ${left>90?Math.round(left/60)+' min':left+' s'} left`:!q.n&&el0>4000?'the map is slow to answer':''}</span></p><div class="pb"><i style="width:${Math.max(3,Math.round(q.n/q.t*(done?96:90)))}%"></i></div>
+ const done=q.n>=q.t,slow=!done&&q.w>=6000,left=!done&&!slow&&q.n&&el0>1200?Math.max(1,Math.ceil(el0/1000*(q.t-q.n)/q.n)):0;
+ el.innerHTML=`<p><b>${done?'Building your routes':'Reading the trail map'}</b><span>${left?`about ${left>90?Math.round(left/60)+' min':left+' s'} left`:''}</span></p>${slow?`<p class="lw">The map is slow to load. Still trying, for up to ${Math.max(5,Math.ceil((q.lim-q.w)/5000)*5)} more seconds.</p>`:''}<div class="pb"><i style="width:${Math.max(3,Math.round(q.n/q.t*(done?96:90)))}%"></i></div>
  <ul><li class="${done?'ok':''}">${q.n} of ${q.t} map areas read</li><li class="${done?'ok':''}">${plural(w,'water stop')} and ${plural(t,'bathroom')} found</li><li>Building routes for your ${S.mode==='time'?fmt(S.min):fd(S.dist)}</li></ul>`}
-function list(){const k=focusOf();drawList();refocus(k);
+/* the climb never came: say so instead of dots that look like loading */
+const noClimb=()=>{if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .e.pend').forEach(e=>{e.innerHTML=IC.up+'Climb unknown';e.title='Elevation isn’t available right now';e.classList.remove('pend')})};
+function list(){const k=focusOf();drawList();noClimb();refocus(k);
  /* one short sentence for screen readers, instead of reading the whole list out each time it changes */
  const r=routes[0],t=active?'':r?`${plural(routes.length,'route')} for your ${S.mode==='time'?fmt(S.min):fd(S.dist)}. First: ${fmt(r.dist*S.pace)}, ${fd(r.dist)}, ${kindTxt(r)}.`:$('list').querySelector('.empty p')?.textContent||'';if(t!==$('lsr').textContent)$('lsr').textContent=t}
 function drawList(){
@@ -1061,7 +1110,7 @@ function drawList(){
  const el=$('list'),p=S.pace,tg=S.mode==='time'?fmt(S.min):fd(S.dist),head=`<div class="sh"><h2>Routes for your ${tg}</h2>`;
  if(!routes.length){
   if(active){el.innerHTML=head+'</div>'+'<div class="lp" id="lp" aria-live="off"><div class="skel"></div></div><div class="skel"></div><div class="skel"></div>';drawLp();return}
-  if(!G){el.innerHTML=why==='offline'?`${head}</div><div class="empty"><p><b>You’re offline, and this area isn’t saved on this device yet.</b> Trails you’ve opened before still work without a signal, so load your route at home before you head out.</p></div>`:why==='down'?`${head}</div><div class="empty"><p><b>The trail map couldn’t be loaded.</b> The free map servers didn’t answer. Your saved routes and runs are safe.</p><div class="actions"><button class="btn" id="fx-r">Try again</button></div></div>`:why==='empty'?`${head}</div><div class="empty"><p><b>No trails are mapped here.</b> ${S.streets?'Try a park or a town nearby.':'Routes can use quiet streets instead, or you can look somewhere else.'}</p><div class="actions">${S.streets?'':'<button class="btn" id="fx-st">Include streets</button>'}<button class="btn sec" id="fx-q">Search another place</button></div></div>`:'';bindFx();return}
+  if(!G){el.innerHTML=why==='offline'?`${head}</div><div class="empty"><p><b>You’re offline, and this area isn’t saved on this device yet.</b> Trails you’ve opened before still work without a signal, so load your route at home before you head out.</p><div class="actions"><button class="btn" id="fx-r">Try again</button></div></div>`:why==='down'?`${head}</div><div class="empty"><p><b>The trail map couldn’t be loaded.</b> The free map servers didn’t answer, or the connection is too weak. Try again now, or in a few minutes. Your saved routes and runs are safe.</p><div class="actions"><button class="btn" id="fx-r">Try again</button></div></div>`:why==='empty'?`${head}</div><div class="empty"><p><b>No trails are mapped here.</b> ${S.streets?'Try a park or a town nearby.':'Routes can use quiet streets instead, or you can look somewhere else.'}</p><div class="actions">${S.streets?'':'<button class="btn" id="fx-st">Include streets</button>'}<button class="btn sec" id="fx-q">Search another place</button></div></div>`:'';bindFx();return}
   const none=start===null?`There’s no path close to this spot. ${TAP} a trail on the map to start there${S.streets?'':', or include streets'}.`:'',comp=start!==null?G.clen[G.comp[start]]||0:0;
   const txt=none||(why==='small'?`The paths connected to this start only add up to ${fd(comp)}.${S.streets?` ${TAP} a bigger trail on the map to start there.`:' <b>Include streets</b> to link more paths together, or '+TAP.toLowerCase()+' a bigger trail to start there.'}`
    :S.streets?`No route of about ${fd(targetMi())} found from this start. Try another start point or a shorter run.`
@@ -1072,18 +1121,20 @@ function drawList(){
   bindFx();return}
  const opt=[];if(S.gap<99)opt.push(`within ${fd(S.gap)} of water`);if(S.needwc)opt.push('past a bathroom');
  const lapsOnly=!S.streets&&routes.every(r=>r.laps>1);
- el.innerHTML=head+`<button class="iconbtn" id="more" title="Show different routes">${IC.shuf}Shuffle</button></div>`
+ el.innerHTML=head+`<span class="shb">${routes.length>1?`<button class="iconbtn" id="cmpb" aria-expanded="${CMP}" aria-controls="cmp" title="See these routes side by side">Compare</button>`:''}<button class="iconbtn" id="more" title="Show different routes">${IC.shuf}Shuffle</button></span></div>`
   +(waiting()?'<p class="muted upd">Still loading trails, so these routes may change…</p>':'')
   +(near?`<div class="hint">${IC.warn}<span>No route here stays ${opt.join(' and ')}. These come closest. <button class="link" id="fx-f">Clear water options</button></span></div>`:'')
   +(lapsOnly&&!near?`<div class="hint">${IC.warn}<span>Too small for one ${fd(targetMi())} loop here, so these repeat a shorter one. <button class="link" id="fx-st">Include streets</button> for one long loop.</span></div>`:'')
+  +(routes.length>1?`<div id="cmp"${CMP?'':' hidden'}>${CMP?cmpTable():''}</div>`:'')
   +routes.map((r,i)=>`<button class="route" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
-  <span class="rmain"><span class="rtop"><span class="rtime">${S.mode==='time'?fmt(r.dist*p):fd(r.dist)}</span><span class="kind">Route ${i+1} · ${kindTxt(r)}</span></span>
-  ${tellTxt(r)}<span class="rsub">${S.mode==='time'?fd(r.dist):fmt(r.dist*p)}${r.laps>1?' · '+fd(r.dist/r.laps)+' each':''}${S.streets?' · '+Math.round(r.trail*100)+'% on trails':''}${via(r)}</span>
-  <span class="facts"><span class="w" title="Water stops">${IC.drop}${r.nw}<span class="sr"> water stops,</span></span><span class="t" title="Bathrooms">${IC.wc}${r.nt}<span class="sr"> bathrooms,</span></span><span class="e${r.el?'':' pend'}" data-k="${r.key}" title="${r.el?'Total climb':'Climb is loading'}">${r.el?climbTxt(r):IC.up+'…'}</span><span class="dm">Details</span></span>
-  ${!r.anyW?'<span class="warnline">No water on route, so bring your own</span>':r.maxW>1.5?`<span class="warnline">Carry water: ${fd(r.maxW)} without a fountain</span>`:''}</span></button>`).join('');
- el.querySelectorAll('.route').forEach(b=>{const i=+b.dataset.i;
+  <span class="rmain"><span class="rtop"><span class="rtime">${S.mode==='time'?fmt(r.dist*p):fd(r.dist)}</span> <span class="rt2">${S.mode==='time'?fd(r.dist):fmt(r.dist*p)}</span> <span class="kind">Route ${i+1}</span></span>
+  ${tellTxt(r)}<span class="rline"><span class="rsub">${kindTxt(r)}${r.laps>1?' of '+fd(r.dist/r.laps):''}${S.streets?' · '+Math.round(r.trail*100)+'% on trails':''}${via(r)}</span> <span class="dm">Details</span></span></span>
+  <span class="facts"><span class="${r.nw?'w':'z'}">${IC.drop}${r.nw?plural(r.nw,'water stop'):'No water'}</span> <span class="${r.nt?'t':'z'}">${IC.wc}${r.nt?plural(r.nt,'bathroom'):'No bathroom'}</span> <span class="e${r.el?'':' pend'}" data-k="${r.key}" title="${r.el?'Total climb':'Climb is loading'}">${r.el?climbTxt(r):IC.up+'Climb…'}</span></span>
+  ${!r.anyW?'<span class="warnline">Carry water: none is mapped on this route</span>':r.maxW>1.5?`<span class="warnline">Carry water: ${fd(r.maxW)} without a fountain</span>`:''}</button>`).join('');
+ el.querySelectorAll('.route,.cr').forEach(b=>{const i=+(b.dataset.i||b.dataset.c);
   b.onclick=()=>{const again=showing==='loop'&&sel===i&&!phone();BKY=phone()||again?panel().y():null;sel=i;showing='loop';selT=null;pin=null;userPicked=true;refresh();fly(()=>showRoute(routes[i]));toDetail(again)};
   b.onmouseenter=b.onfocus=()=>{if(i!==sel){preview=i;redraw()}};b.onmouseleave=b.onblur=()=>{preview=-1;redraw()}});
+ if($('cmpb'))$('cmpb').onclick=()=>{CMP=!CMP;list()};
  $('more').onclick=()=>{routes.forEach(r=>AVOID.add(r.key));SH++;userPicked=false;findRoutes();if(routes[0])showRoute(routes[0])};
  bindFx();
 }
@@ -1093,7 +1144,7 @@ const twice=r=>{if(r.tw===undefined){const n=new Map(),one=r.path.slice(0,r.path
 const via=r=>{if(r.via===undefined){const m=new Map();for(const l of r.legs)if(l.name)m.set(l.name,(m.get(l.name)||0)+l.len);const t=[...m].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>r.dist*.15).slice(0,2);r.via=t.length?' · '+esc(t.map(x=>x[0]).join(', ')):''}return r.via};
 const kindTxt=r=>r.laps>1?r.laps+' laps':r.kind==='ob'||twice(r)>.85?'Out & back':twice(r)>.5?'Out & back + loop':'Loop';
 function bindFx(){
- if($('fx-r'))$('fx-r').onclick=()=>{TPP=null;FAILED.clear();loadArea(areaFor(C),true)};
+ if($('fx-r'))$('fx-r').onclick=()=>{again();loadArea(areaFor(C),true)};
  if($('fx-q'))$('fx-q').onclick=()=>{$('q').focus();$('q').select()};
  if($('fx-st'))$('fx-st').onclick=()=>{S.streets=true;$('streets').checked=true;saveS();lgst();userPicked=false;loadArea(areaFor(C),false)};
  if($('fx-f'))$('fx-f').onclick=()=>{S.gap=99;S.needwc=false;saveS();renderInputs();findRoutes()}}
@@ -1125,12 +1176,12 @@ function goBar(){const r=routes[sel];let a=null;
  else if(r&&G&&!waiting()&&$('first').hidden)/* not for the example a first visit opens on */a=[S.mode==='time'?fmt(r.dist*S.pace)+' · '+fd(r.dist):fd(r.dist)+' · '+fmt(r.dist*S.pace),`Route ${sel+1}${routes.length>1?' of '+routes.length:''} · ${kindTxt(r)}`,canRun?'Start this run':'Send to watch',()=>canRun?runStart(r):$('gpx').onclick()];
  $('go').hidden=!a;document.body.classList.toggle('hasgo',!!a);if(a){$('gt').textContent=a[0];$('gs').textContent=a[1];$('gb').textContent=a[2];$('gb').onclick=a[3]}nextBtn(!!a&&showing==='loop')}
 /* on a phone the details are further down: go there, and remember the place in the list to come back to */
-let BKY=null;const phone=()=>innerWidth<=900,toDetail=go=>{if(go||phone())$('detail').scrollIntoView({behavior:'smooth',block:'start'})},
+let BKY=null,BKF=null;/* where on the page, and which button */const phone=()=>innerWidth<=900,toDetail=go=>{if(go||phone()){const d=$('detail');BKF=focusOf();d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'start'})}},
  bk=()=>BKY===null?'':'<button class="lnk bk" id="bk">‹ Back to the list</button>',
- bindBk=()=>{if($('bk'))$('bk').onclick=()=>{const y=BKY;BKY=null;if(showing==='trail'){selT=null;showing='loop'}refresh();panel().to(y)}};
+ bindBk=()=>{if($('bk'))$('bk').onclick=()=>{const y=BKY;BKY=null;if(showing==='trail'){selT=null;showing='loop'}refresh();panel().to(y);const b=BKF&&document.querySelector(BKF)||document.querySelector('.route[aria-pressed=true]');if(b)b.focus({preventScroll:true})}};
 /* coming back from another page, or after a reload: the same place on the page once the routes are there again */
 let YB=null;try{if(/reload|back_forward/.test((performance.getEntriesByType('navigation')[0]||{}).type))YB=JSON.parse(sessionStorage.getItem('lr:y'))}catch(e){}
-const keepNow=()=>{try{if(RUN||SHARED)return;sessionStorage.setItem('lr:y',JSON.stringify([scrollY,document.querySelector('.side').scrollTop]));
+const keepNow=()=>{try{if(RUN)return;if(SHARED){/* not open yet: a reload tries it again */if(SHARED.h&&!SHARED.run&&!SHARED.after)sessionStorage.setItem('lr:now',JSON.stringify({t:Date.now(),h:SHARED.h,l:C.label,c:!$('first').hidden}));return}sessionStorage.setItem('lr:y',JSON.stringify([scrollY,document.querySelector('.side').scrollTop]));
  const r=routes[sel];if(r&&G&&start!==null&&(startPt||userPicked))sessionStorage.setItem('lr:now',JSON.stringify({t:Date.now(),h:routeHash(r),l:C.label,c:!$('first').hidden}));else sessionStorage.removeItem('lr:now')}catch(e){}};
 addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keepNow()});
 function backTo(){const y=YB;if(!y||!routes.length)return;YB=null;if(scrollY<5&&y[0])scrollTo(0,y[0]);const d=document.querySelector('.side');if(d.scrollTop<5&&y[1])d.scrollTop=y[1]}
@@ -1163,11 +1214,25 @@ function tellTxt(r){const t=[];if(routes.length>1){
   else if(r.anyW&&clear(r,x=>x.maxW,.3))t.push('shortest stretch without water');else if(clear(r,x=>-x.nw,1))t.push('most water stops');
   if(S.streets&&clear(r,x=>-x.trail,.1))t.push('most on trails');if(clear(r,x=>kindTxt(x)==='Loop'?0:1,1))t.push('only full loop');
   if(clear(r,x=>Math.abs(x.dist-targetMi()),.1))t.push('closest to your '+(S.mode==='time'?'time':'distance'))}
- if(r.best&&!t.length)t.push('best mix of distance and water');const s=t.slice(0,t.slice(0,2).join().length>(r.best?28:40)?1:2).join(', ');/* one line on a phone */
+ if(r.best&&!t.length)t.push(r.anyW?'best mix of distance and water':'best fit overall');const s=t.slice(0,t.slice(0,2).join().length>(r.best?28:40)?1:2).join(', ');/* one line on a phone */
  return s||r.best?`<span class="tell">${r.best?'<span class="best">Best match</span> ':''}${s[0].toUpperCase()+s.slice(1)}</span>`:''}
-const climbTxt=r=>{const g=x=>x.el?x.el.gain:NaN,by=Math.max(30,g(r)*.25),w=routes.length<2?'':clear(r,g,by)?', flattest':clear(r,x=>-g(x),by)?', hilliest':'';return IC.up+elevU(g(r))+(w||' climb')};
+const steep=r=>{const g=x=>x.el?x.el.gain:NaN,by=Math.max(30,g(r)*.25);return routes.length<2?'':clear(r,g,by)?'flattest':clear(r,x=>-g(x),by)?'hilliest':''};
+const climbTxt=r=>{const w=steep(r);return IC.up+elevU(r.el.gain)+(w?', '+w:' climb')};
 /* the climbs arrive one by one, and can only be compared once all are there */
-function climbTags(){if(routes.every(r=>r.el))for(const r of routes)for(const b of document.querySelectorAll(`.facts .e[data-k="${r.key}"]`))b.innerHTML=climbTxt(r)}
+function climbTags(){for(const b of document.querySelectorAll('#cmp [data-ck]')){const r=routes.find(r=>r.key===b.dataset.ck);if(r)b.innerHTML=cmpClimb(r)}
+ if(routes.every(r=>r.el))for(const r of routes)for(const b of document.querySelectorAll(`.facts .e[data-k="${r.key}"]`))b.innerHTML=climbTxt(r)}
+/* The routes side by side. A word under a figure says which one is best, only when the difference is real. For the climb, flat or hilly is only
+   called better (green) to someone who asked for it. The column buttons use data-c, so focusOf doesn't mix them up with the cards */
+let CMP=false;
+const bt=(w,n)=>w?` <span class="bt${n?' n':''}">${w}</span>`:'',
+ cmpClimb=r=>{const w=steep(r);return r.el?elevU(r.el.gain)+bt(w&&w[0].toUpperCase()+w.slice(1),w!=={flat:'flattest',hilly:'hilliest'}[S.pref]):'<span title="Climb is loading">…</span>'};
+function cmpTable(){const T=S.mode==='time',p=S.pace,tg=targetMi(),goal=on=>on?`<small>Your goal: ${T?fmt(S.min):fd(S.dist)}</small>`:'',near=r=>bt(clear(r,x=>Math.abs(x.dist-tg),.1)&&'Closest'),
+  most=(r,k)=>bt(r[k]&&routes.every(x=>x[k]<=r[k])&&routes.some(x=>x[k]<r[k])&&'Most'),none='<span class="no">None</span>',cls=i=>showing==='loop'&&i===sel?' class="on"':'',
+  row=(h,f,a)=>`<tr><th scope="row">${h}</th>${routes.map((r,i)=>`<td${cls(i)}${a?` data-ck="${r.key}"`:''}>${f(r)}</td>`).join('')}</tr>`;
+ return `<table><caption><span class="sr">Routes side by side. </span>${TAP} a route to choose it.</caption><thead><tr><td></td>${routes.map((r,i)=>`<th scope="col"${cls(i)}><button class="cr" id="cmp${i}" data-c="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}<span>Route ${i+1}<span class="sr">, ${kindTxt(r)}</span></span></button></th>`).join('')}</tr></thead><tbody>`
+  +row('Time'+goal(T),r=>fmt(r.dist*p)+(T?near(r):''))+row('Distance'+goal(!T),r=>fd(r.dist)+(T?'':near(r)))+row('Climb',cmpClimb,1)
+  +row('Water stops',r=>r.nw?r.nw+most(r,'nw'):none)+row('Longest stretch without water',r=>r.anyW?fd(r.maxW)+bt(clear(r,x=>x.maxW,.3)&&'Shortest'):'<span class="no">Whole run</span>')
+  +row('Bathrooms',r=>r.nt?r.nt+most(r,'nt'):none)+(S.streets?row('On trails',r=>Math.round(r.trail*100)+'%'+bt(clear(r,x=>-x.trail,.1)&&'Most')):'')+'</tbody></table>'}
 /* what scrolls: the page on a phone, the side panel on a bigger screen */
 const panel=()=>{const el=phone()?window:document.querySelector('.side');return {y:()=>phone()?scrollY:el.scrollTop,to:y=>el.scrollTo({top:y,behavior:'smooth'})}};
 /* phones: look through the routes on the map without scrolling down to the list */
@@ -1250,6 +1315,14 @@ const routeTrails=r=>{const m=new Map();for(const l of r.legs)if(l.name)m.set(l.
 function bend(r,at){ensureXY(r);const pd=r.pd,P=r.pts,pt=d=>{d=Math.max(0,Math.min(r.dist,d));let a=0,b=pd.length-1;while(b-a>1){const m=a+b>>1;pd[m]<=d?a=m:b=m}const t=(d-pd[a])/((pd[b]-pd[a])||1);return [P[a][0]+(P[b][0]-P[a][0])*t,P[a][1]+(P[b][1]-P[a][1])*t]};
  const c=pt(at),d=((bear(c,pt(at+.016))-bear(pt(at-.016),c)+540)%360)-180,a=Math.abs(d);return a<35?'':a<145?(d<0?'left':'right'):'back'}
 const BEND={left:'Turn left',right:'Turn right',back:'Turn back'};
+/* Each time the route passes water ('w') or a bathroom ('t'), in order. Ones within a few steps are one stop. nx: how far from there to the next
+   stop, or to the finish after the last one. Counted between the same points as maxW in measure(), so the longest stretch here is the "Dry stretch". */
+function passes(r,k){const o=[];let g=null;for(const s of r.stops){if(s.k!==k)continue;if(g&&s.at-g.at<.05){g.ps.push(s.p);g.end=s.at;continue}if(g)g.nx=s.at-g.end;o.push(g={at:s.at,end:s.at,ps:[s.p]})}if(g){g.nx=r.dist-g.end;g.last=1}return o}
+const gapU=v=>v<.1?near2(v):fd(v);/* 0.0 mi would say nothing */
+/* start, 0.4 mi, water, 1.9 mi, water, 0.4 mi, finish. With many stops: a sentence, since the list below has them all */
+function waterGaps(r){const a=passes(r,'w'),n=a.length;if(!n)return '';const v=[a[0].at,...a.map(s=>s.nx)],big=mxv(v),mid=v.slice(1,-1),lo=n>1&&gapU(mn(mid)),hi=n>1&&gapU(mxv(mid)),z=x=>x<.05;
+ return '<h3>Distance between water stops</h3>'+(n>(r.laps>1?7:10)?`<p class="under" style="margin:0">You pass water ${n} times, ${lo===hi?lo:(lo.split(' ')[1]===hi.split(' ')[1]?lo.split(' ')[0]:lo)+' to '+hi} apart. The first is ${z(v[0])?'at the start':`after ${gapU(v[0])}`} and the last is ${z(v[n])?'at the finish':`${gapU(v[n])} before the finish`}.</p>`
+  :`<ol class="wg"><li>Start</li>${v.map((d,i)=>{const end=i===n,to=end?'<span class="e">Finish</span>':IC.drop+'<span class="sr">Water</span>';return z(d)?`<li class="z">${to}</li>`:`<li${d===big&&n?' class="mx"':''}><span class="d"><span>${gapU(d)}</span></span>${to}</li>`}).join('')}</ol>`)}
 /* everything that happens along a route, in order. full: for run mode, also bends at unnamed junctions and every lap */
 function cueList(r,full){const ev=[];let last=null;
  r.legs.forEach((l,i)=>{if(i===0){ev.push({at:0,k:'s',d:IC.go,h:`Start on <b>${esc(l.name||'the path')}</b>`});last=l.name;return}
@@ -1257,14 +1330,41 @@ function cueList(r,full){const ev=[];let last=null;
   const w=r.kind==='ob'&&Math.abs(l.at-r.dist/2)<.02?'':bend(r,l.at);ev.push({at:l.at,k:'g',d:w==='left'||w==='right'?IC[w]:'',h:w?BEND[w]+(l.name?` onto <b>${esc(l.name)}</b>`:' onto the connecting path'):l.name?`Continue onto <b>${esc(l.name)}</b>`:'Take the connecting path'})});
  if(full&&G){let c=0;for(const [s,f] of r.path){c+=s.len;const n=G.adj[f?s.bn:s.a];if(!n||n.length<3||c>r.dist-.02||r.kind==='ob'&&Math.abs(c-r.dist/2)<.03)continue;
   const w=bend(r,c);if(BEND[w]&&!ev.some(e=>Math.abs(e.at-c)<.015))ev.push({at:c,k:'g',d:IC[w]||IC.turn,h:BEND[w]})}}
- let pw=-9,pt=-9;for(const s of r.stops){if(s.k==='w'){if(s.at-pw<.05)continue;pw=s.at;ev.push({at:s.at,k:'w',d:IC.drop,h:'Drinking water'})}else{if(s.at-pt<.05)continue;pt=s.at;ev.push({at:s.at,k:'t',d:'WC',h:'Bathroom'})}}
+ for(const s of passes(r,'w'))ev.push({at:s.at,k:'w',d:IC.drop,h:'Drinking water',s});for(const s of passes(r,'t'))ev.push({at:s.at,k:'t',d:'WC',h:'Bathroom',s});
  if(r.kind==='ob')ev.push({at:r.dist/2,k:'u',d:IC.turn,h:'<b>Turn around</b> and head back'});
  for(let i=1;i<r.laps;i++)ev.push({at:r.dist*i/r.laps,k:'u',d:IC.turn,h:`Back at the start: <b>lap ${i+1} of ${r.laps}</b>`});
  ev.push({at:r.dist,k:'e',d:IC.flag,h:'Finish back at the start'});const ko={s:0,g:1,w:2,t:2,u:3,e:4};ev.sort((a,b)=>(Math.abs(a.at-b.at)<.02?0:a.at-b.at)||ko[a.k]-ko[b.k]||a.at-b.at);/* a few steps apart: water before the turnaround */
  return ev}
+let CUES=[];
 function cues(r){const p=S.pace,ev=cueList(r);
- const li=e=>`<li class="k-${e.k}"><span class="dot">${e.d}</span><span>${e.h}</span><small>${fd(e.at)}<br>${fmt(e.at*p)}</small></li>`;
+ const nx=(e,i)=>`<span class="nx">${e.k!=='w'?'':(e.s.last?e.s.nx<.05?'Last water':`Last water, ${gapU(e.s.nx)} before the finish`:'Next water in '+gapU(e.s.nx))+' · '}<button class="lnk" data-am="${i}" aria-label="Report a problem with the ${e.k==='w'?'water':'bathroom'} at ${fd(e.at)}">Report</button></span>`;CUES=ev;
+ const li=e=>`<li class="k-${e.k}"><span class="dot">${e.d}</span><span>${e.h}${e.s?nx(e,ev.indexOf(e)):''}</span><small>${fd(e.at)}<br>${fmt(e.at*p)}</small></li>`;
  return `<ol class="tl">${ev.slice(0,12).map(li).join('')}</ol>${ev.length>12?`<details class="tlm"><summary>Show ${ev.length-12} more</summary><ol class="tl">${ev.slice(12).map(li).join('')}</ol></details>`:''}`}
+/* ---------- A fountain or bathroom that's broken, closed or gone ----------
+   People can write to OpenStreetMap about it themselves (nothing is sent from here), and keep it out of routes on this device. build() leaves
+   marked stops off the paths, so counts, stretches, route finding and run mode all follow. A mark wears off, since fountains get fixed. */
+const OFFD=90,OFF={all(){try{return JSON.parse(localStorage.getItem('lr:off')||'[]').filter(x=>x&&Array.isArray(x.ps)&&Date.now()-x.t<OFFD*864e5)}catch(e){return []}},
+ put(a){try{localStorage.setItem('lr:off',JSON.stringify(a.slice(0,200)));return true}catch(e){toast('Browser storage is full, so this couldn’t be saved.');return false}}},
+ offOf=(k,p,a=OFF.all())=>a.find(x=>x.k===k&&x.ps.some(q=>Math.abs(q[0]-p[0])<2e-4&&hav(q,p)<.006)),amName=k=>k==='w'?'Drinking water':'Bathroom',dayOf=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+/* the map with the marks as they are now. The routes on screen stay, with new numbers; if one no longer meets the water options, others are found beside it */
+function recount(){if(!G||RUN)return;$('tip').hidden=true;const g=build(gather());if(!g.segs.length)return;useGraph(g);findRoutes({stay:true});
+ if(!active&&routes[sel]&&routes.some(r=>r.maxW>S.gap||S.needwc&&!r.nt)){userPicked=true;findRoutes({keep:true})}}
+const offFocus=()=>{const n=document.querySelector('#ofl summary')||[...document.querySelectorAll('#detail [data-am]')].filter(b=>!b.closest('details:not([open])')).pop();if(n)n.focus({preventScroll:true})};
+function skipStop(k,ps,back){const h=nearestOn(ps[0],G.segs.filter(s=>s.name)),t=Date.now();if(!OFF.put([{k,ps:ps.map(p=>p.map(v=>+v.toFixed(6))),t,n:h&&h.d<.06?h.s.name:''},...OFF.all()]))return;recount();if(back)offFocus();toast(k==='w'?'No longer counted as water here.':'No longer counted as a bathroom here.',()=>countAgain(t,true))}
+function countAgain(t,quiet){const all=OFF.all(),x=all.find(v=>v.t===t);if(!x||!OFF.put(all.filter(v=>v!==x)))return;recount();if(!quiet)toast(amName(x.k)+' counted again.',null,true)}
+function offList(){const a=OFF.all(),s=start!==null&&G&&G.P[start];return a.length?`<details class="tlm ofl" id="ofl"${offList.open?' open':''}><summary>${plural(a.length,'stop')} you marked as not working</summary>${a.map(x=>{const d=s?hav(s,x.ps[0]):99;
+  return `<div class="ofr"><span>${amName(x.k)}${x.n?' by '+esc(x.n):''}<small>${d<20?`${gapU(d)} from this start in a straight line. `:''}Not counted until ${dayOf(x.t+OFFD*864e5)}</small></span><button class="iconbtn" data-on="${x.t}">Count it again</button></div>`}).join('')}</details>`:''}
+function bindOff(){const d=$('ofl');if(!d)return;d.ontoggle=()=>offList.open=d.open;d.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{countAgain(+b.dataset.on);offFocus()})}
+/* the window for one stop. ps: the spot, and any others right beside it, which routes count as the same stop. back: opened from the list */
+function askStop(k,ps0,back){const p=ps0[0],off=offOf(k,p),ps=[...new Map([p,...ps0,...G.ams.filter(m=>m.k===k&&!m.dead&&hav(m.p,p)<.03).map(m=>m.p)].map(q=>[q.join(),q])).values()],w=k==='w'?'water':'a bathroom',d=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ $('amh').textContent=amName(k);$('amw').textContent=amWhere({k,p,on:1});$('amt').textContent=off?`You marked this as not working, so routes don’t count it until ${dayOf(off.t+OFFD*864e5)}.`:(ps.length>1?`${ps.length} are mapped side by side here, and this covers all of them. `:'')+`Routes here stop counting it as ${w} ${KEEPS?`for ${OFFD} days`:'until you close this page'}. You can bring it back any time.`;
+ $('amk').textContent=off?'Count it again':'Don’t count it';$('amk').onclick=()=>{$('amd').close();setTimeout(()=>{if(off){countAgain(off.t);if(back)offFocus()}else skipStop(k,ps,back)},40)};/* close first: on a slow phone, joining a big map again takes a second or two */
+ $('aml').href=`https://www.openstreetmap.org/note/new#map=19/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
+ const it=k==='w'?'The drinking water here':'The bathroom here',say=i=>{$('amq').textContent=[`${it} wasn’t working on ${d}.`,`${it} was closed on ${d}.`,k==='w'?`I couldn’t find any drinking water here on ${d}.`:`I couldn’t find a bathroom here on ${d}.`][i];$('amc').textContent='Copy this text';$('ams').textContent='';$('amd').querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i))};
+ $('amd').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(+b.dataset.w));say(0);$('amd').showModal();$('amd').scrollTop=0}
+$('amc').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('amq').textContent)}catch(e){ok=false;getSelection().selectAllChildren($('amq'))}$('amc').textContent=ok?'Copied':'Selected, so you can copy it';$('ams').textContent=$('amc').textContent};
+$('amx').onclick=()=>$('amd').close();$('amd').onclick=e=>{if(e.target===$('amd'))$('amd').close()};
+addEventListener('storage',e=>{if(e.key==='lr:off')recount()});/* changed in another tab */
 function detail(){
  const el=$('detail');hoverPt=null;el.className='card';
  if(showing==='trail'&&selT){const g=selT,K='trail:'+(g.name||g.segs[0].id);
@@ -1276,8 +1376,8 @@ function detail(){
   bindBk();$('dsh').onclick=()=>startHere(g);bindSocial(K);if($('comm'))loadPosts(g);return}
  const r=routes[sel];
  if(!r){const gs=G?G.groups.filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,3):[];/* the longest named trails in the area shown */
-  el.className='card welcome';el.innerHTML=`<h2>Plan a run that never leaves you thirsty</h2><p class="muted" style="margin:0">Longrun finds loops and out-and-backs that pass drinking fountains and bathrooms from OpenStreetMap.</p>
-  <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see hills, water stops and directions, then send it to your watch.</span></li></ol>
+  el.className='card welcome';el.innerHTML=`<h2>How Longrun works</h2>
+  <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see its hills, water stops and directions. Then follow it on your phone or send it to your watch.</span></li></ol>
 `+(gs.length?`<p class="muted" style="margin:14px 0 8px">Trails here</p><div class="chips">${gs.map((g,i)=>`<button class="chip" data-t="${i}">${esc(g.name)}</button>`).join('')}</div>`:'');
   el.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.t],null,true));return}
  const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[];
@@ -1287,9 +1387,12 @@ function detail(){
  <div class="stats six"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water stops</span><b style="color:var(--water)">${r.nw}</b></div><div><span>Bathrooms</span><b style="color:var(--wc)">${r.nt}</b></div><div><span>Dry stretch</span><b>${fd(r.maxW)}</b></div></div>
  <div class="actions">${canRun&&$('first').hidden?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun&&$('first').hidden?' sec':''}" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <p class="under"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pts[0][0].toFixed(5)},${r.pts[0][1].toFixed(5)}">Directions to the start</a>${r.kind==='loop'?' · <button class="lnk" id="flip">Run it the other way</button>':''}</p>
+ <p class="svm" id="shn">Anyone with a shared link can see this route and where it starts.</p>
  <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both on this route.'}</span></div>
- <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
+ ${waterGaps(r)}<p class="svm">Stops and trails come from OpenStreetMap. Some may be closed, seasonal or out of date, and Longrun can’t see today’s trail conditions. Follow the signs, and carry water on long stretches.</p>
+ <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${offList()}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
  el.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>pick(rt[+b.dataset.rt],null,true,true));bindSocial(K);$('gpx').onclick=()=>{if(!needSignIn('gpx',r))gpx(r)};$('shr').onclick=()=>share(r);$('sv').onclick=()=>{if(!needSignIn('save',r))toggleSave(r)};if($('rgo'))$('rgo').onclick=()=>runStart(r);
+ bindOff();tipAgain();el.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{const e=CUES[+b.dataset.am];askStop(e.k,e.s.ps,1)});
  bindBk();if($('flip'))$('flip').onclick=()=>{const q=resolve(encPath({path:r.path.map(([s,f])=>[s,!f]).reverse()}));if(!q)return;q.best=r.best;routes[sel]=q;userPicked=true;refresh();schedElev(0);toast('Direction switched')};drawElev(r);
 }
 function sample(pts,all){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.length;i++){c+=hav(pts[i-1],pts[i]);if(c-l>=.05){o.push(pts[i]);d.push(c);l=c}}
@@ -1342,27 +1445,29 @@ async function runElev(){if(active&&!RUN){schedElev(1000);return}/* routes shown
  await terrain(todo.flatMap(r=>smpAll(r)[0]));if(routes!==set)return;await fill(smp(todo[0])[0],set);setEl(todo[0]);
  if(todo.length>1){await fill(todo.slice(1).flatMap(r=>smp(r)[0]),set);todo.forEach(setEl)}
  if(routes!==set||set.every(r=>r.el))return;
- eTry++;if(eTry<=6)schedElev(Math.max(elevPause-Date.now(),eTry*3000)+500);/* try again by itself */
+ eTry++;if(eTry<=6)schedElev(Math.max(elevPause-Date.now(),eTry*3000)+500);/* try again by itself */else noClimb();
  const r=routes[sel];if(r&&!r.el&&showing!=='trail')drawElev(r)}
 let elW=innerWidth;addEventListener('resize',()=>{if(innerWidth===elW)return;elW=innerWidth;clearTimeout(drawElev.t);drawElev.t=setTimeout(()=>{const r=routes[sel];if(r&&r.el&&showing!=='trail'&&!RUN)drawElev(r)},200)});
 function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
  if(!e){if(!eTry&&Date.now()>=elevPause){box.innerHTML='<div class="skel" style="height:120px"></div>';schedElev(60);return}
   const wait=Math.max(0,Math.ceil((elevPause-Date.now())/1000)),gave=eTry>6;
   box.innerHTML=`<p class="muted">${wait&&eLong?`The elevation services can’t be reached right now, so climb will be back in about ${Math.ceil(wait/3600)} h.`:gave?'Elevation isn’t available right now.':`The free elevation service is busy, so the chart and climb will fill in by themselves${wait>5?` in about ${wait>50?'a minute':wait+' s'}`:' shortly'}.`} <button class="iconbtn" id="er">Try now</button></p>`;
-  $('er').onclick=()=>{elevPause=0;eTry=0;box.innerHTML='<div class="skel" style="height:120px"></div>';schedElev(0)};return}
+  if(gave&&$('dclimb'))$('dclimb').textContent='Unknown';$('er').onclick=()=>{if($('dclimb'))$('dclimb').textContent='…';elevPause=0;eTry=0;box.innerHTML='<div class="skel" style="height:120px"></div>';schedElev(0)};return}
  const VW=Math.max(280,Math.round(box.clientWidth||600)),RX=VW-12;/* drawn at the panel's real width, so labels stay readable */
  const cv=v=>isKm()?v/3.281:v,uu=isKm()?'m':'ft',span=Math.max(e.hi-e.lo,60),lo=(e.hi+e.lo)/2-span/2,/* small hills are drawn small, centred */tot=e.d[e.d.length-1]||1;
  const X=i=>44+e.d[i]/tot*(RX-44),Y=v=>132-(v-lo)/span*104,pts=e.sm.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
  const y0=Math.max(0,Y(e.hi)-28),/* a flat route needs less height */ftmi=e.gain/r.dist,kind=ftmi<30?'mostly flat':ftmi<80?'rolling':'hilly';
- box.innerHTML=`<div class="ew"><svg id="es" viewBox="0 ${y0.toFixed(0)} ${VW} ${(160-y0).toFixed(0)}" tabindex="0" role="img" aria-label="Elevation profile from ${Math.round(cv(e.lo))} to ${Math.round(cv(e.hi))} ${uu}. Use the arrow keys to read values along the route.">
+ const wat=passes(r,'w'),drops=[];for(const s of wat){const x=44+Math.min(1,s.at/r.dist)*(RX-44);if(!drops.length||x-drops[drops.length-1]>=11)drops.push(x)}/* water, where there's room */
+ box.innerHTML=`<div class="ew"><svg id="es" viewBox="0 ${y0.toFixed(0)} ${VW} ${(160-y0).toFixed(0)}" tabindex="0" role="img" aria-label="Elevation profile from ${Math.round(cv(e.lo))} to ${Math.round(cv(e.hi))} ${uu}. ${wat.length?`Water at ${wat.slice(0,8).map(s=>fd(s.at)).join(', ')}${wat.length>8?' and further on':''}. `:''}Use the arrow keys to read values along the route.">
   <defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".28"/><stop offset="1" stop-color="var(--green)" stop-opacity=".03"/></linearGradient></defs>
   <line x1="44" x2="${RX}" y1="132" y2="132" stroke="var(--line)"/><line x1="44" x2="${RX}" y1="${Y(e.hi).toFixed(1)}" y2="${Y(e.hi).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 4"/>
   <path d="M44,132L${pts.join('L')}L${RX},132Z" fill="url(#eg)"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/>
   <text x="38" y="${(Y(e.hi)+4).toFixed(1)}" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${Math.round(cv(e.hi))} ${uu}</text><text x="38" y="${(Y(e.lo)+4).toFixed(1)}" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${Math.round(cv(e.lo))} ${uu}</text>
   <text x="44" y="152" font-size="11" font-family="inherit" fill="var(--muted)">0</text><text x="${RX}" y="152" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${fd(tot)}</text>
+  ${drops.map(x=>`<path transform="translate(${x.toFixed(1)} 132)" d="M0-8C5.400-.5 5.400 5.400 0 5.400S-5.400-.5 0-8" fill="var(--water)" stroke="var(--surface)" stroke-width="1.500"/>`).join('')}
   <g id="ex" visibility="hidden"><line id="exl" y1="${(y0+22).toFixed(0)}" y2="132" stroke="var(--muted)"/><circle id="exc" r="5" fill="var(--green)" stroke="var(--surface2)" stroke-width="2"/></g>
   <rect x="44" y="0" width="${RX-44}" height="160" fill="transparent"/></svg><div class="etip" id="etip" hidden></div></div>
-  <p class="muted" style="margin:6px 2px 0">${elevU(e.gain)} of climbing · ${kind}${kind==='hilly'&&targetMin()>=60?', so pace yourself':''}</p>`;
+  <p class="muted" style="margin:6px 2px 0">${elevU(e.gain)} of climbing · ${kind}${kind==='hilly'&&targetMin()>=60?', so pace yourself':''}${wat.length?` · <span class="nx">${IC.drop}</span> marks water`:''}</p>`;
  const svg=$('es'),tip=$('etip');let cur=-1;
  const show=i=>{cur=i;const x=X(i),y=Y(e.sm[i]);$('exl').setAttribute('x1',x);$('exl').setAttribute('x2',x);$('exc').setAttribute('cx',x);$('exc').setAttribute('cy',y);$('ex').setAttribute('visibility','visible');
   tip.hidden=false;tip.textContent='';const b=document.createElement('b');b.textContent=Math.round(cv(e.sm[i]))+' '+uu;tip.append(b,' at '+fd(e.d[i]));tip.style.left=Math.max(14,Math.min(86,x/VW*100))+'%';hoverPt=e.o[i];redraw()};
@@ -1394,11 +1499,13 @@ function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>x.h=
  detail();savedList()}
 function savedList(){const el=$('saved'),all=SV.all();el.hidden=!all.length;if(!all.length){el.innerHTML='';return}
  el.innerHTML='<h2 style="margin-bottom:4px">Saved routes</h2>'+(savedList.all?all:all.slice(0,4)).map((x,i)=>`<div class="sv"><button class="tr" data-i="${i}"><b>${esc(x.name)}</b><span>${fd(x.dist)} · ${fmt(x.dist*S.pace)}${x.nw?' · '+plural(x.nw,'water stop'):''}</span></button><button class="svx" data-x="${i}" aria-label="Remove ${esc(x.name)}" title="Remove">×</button></div>`).join('')+
-  (all.length>4&&!savedList.all?`<button class="lnk" id="svall">Show all ${all.length}</button>`:'')+'<p class="svm">'+(user?'Saved in your account.</p>':'Saved in this browser. <button class="lnk" id="svsend">Open them on another device</button></p>');
+  (all.length>4&&!savedList.all?`<button class="lnk" id="svall">Show all ${all.length}</button>`:'')+'<p class="svm">A saved route is a plan. It keeps the start point and the full path. '+(user?'Saved in your account.</p>':'Saved in this browser.</p><p class="svm"><button class="lnk" id="svsend">Open them on another device</button><br>This makes one link. Anyone who has it can see all your saved routes and where they start.</p>');
  if($('svall'))$('svall').onclick=()=>{savedList.all=true;savedList()};
  if($('svsend'))$('svsend').onclick=sendSaved;
  el.querySelectorAll('.tr').forEach(b=>b.onclick=()=>openSaved(all[+b.dataset.i]));
- el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>fold(b.parentNode,()=>{unsave(all[+b.dataset.x]);savedList();detail()}));swipe(el)}
+ el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>fold(b.parentNode,()=>{unsave(all[+b.dataset.x]);savedList();detail();nextX(el,+b.dataset.x)}));swipe(el)}
+/* after a row is removed, the keyboard goes on from the next one */
+const nextX=(el,i)=>{if(document.activeElement!==document.body)return;const x=el.querySelectorAll('.svx'),b=x[Math.min(i,x.length-1)]||$('list');b.focus({preventScroll:true})};
 function openSaved(x){if(!readHash(x.h,x.name))return;C.label=x.place||C.label;S.last=C;saveS();renderInputs();lgst();$('alts').hidden=true;
  say('Opening “'+x.name+'”…');loadArea(areaFor(C),true);(innerWidth<=900?window:document.querySelector('.side')).scrollTo({top:0,behavior:'smooth'})}
 /* Moving saved routes to another device without an account: all of them go into one link (compressed where the browser can),
@@ -1410,7 +1517,7 @@ async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new Te
  if(window.CompressionStream)try{u=await pipe(u,CompressionStream);z='z'}catch(e){}
  const url=location.origin+location.pathname+'#saved='+z+b64(u),text=`${plural(all.length,'saved route')} from Longrun`;
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun saved routes',text,url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast('Link copied. Open it on your other device.')}catch(e){prompt('Open this link on your other device:',url)}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied. Open it on your other device. Anyone who has it can see your saved routes.')}catch(e){prompt('Open this link on your other device. Anyone who has it can see your saved routes.',url)}}
 async function takeSaved(t){if(t[0]==='z'&&!window.DecompressionStream)return toast('This browser is too old to open that link. Update it and try again.');try{let u=unb64(t.slice(1));if(t[0]==='z')u=await pipe(u,DecompressionStream);
   const got=JSON.parse(new TextDecoder().decode(u)).filter(x=>x&&typeof x.h==='string'&&x.h.includes('ll=')&&typeof x.name==='string'),all=SV.all(),have=new Set(all.map(x=>x.h));
   const add=got.filter(x=>!have.has(x.h)).map(x=>({h:x.h,name:x.name.slice(0,120),place:String(x.place||'').slice(0,120),dist:+x.dist||0,kind:x.kind,laps:+x.laps||1,nw:+x.nw||0,nt:+x.nt||0,at:+x.at||Date.now()}));
@@ -1552,11 +1659,11 @@ addEventListener('popstate',()=>{if($('rsum').hasAttribute('open'))$('rsum').clo
 function runList(){const el=$('runs'),all=RL.all();el.hidden=!all.length;if(!all.length){el.innerHTML='';return}
  const wk=new Date();wk.setHours(0,0,0,0);wk.setDate(wk.getDate()-(wk.getDay()+6)%7);const w=all.filter(x=>x.t>=+wk).reduce((a,x)=>a+x.d,0),more=runList.all;
  el.innerHTML=`<div class="ph" style="margin-bottom:4px"><h2>Your runs</h2><span class="muted">${fd(w)} this week</span></div>`+(more?all:all.slice(0,5)).map((x,i)=>`<div class="sv"><div class="tr"><b>${esc(new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} · ${fd(x.d,2)}</b><span>${clock(x.s)} · ${rpace(x.s,x.d)} /${S.units} · ${esc(x.n||'')}</span>${LASTTR&&LASTTR.t===x.t?splHtml()+'<button class="lnk" id="rgpx">Download this run for Strava (GPX)</button>':''}</div><button class="svx" data-x="${i}" aria-label="Delete this run" title="Delete">×</button></div>`).join('')+
-  `<p class="svm">${runsOn()?'Kept in your account.':'Kept in this browser only.'}${authOn&&!runsOn()?' <button class="lnk" id="rkeep">Keep them in my account</button>':''}${all.length>5&&!more?' <button class="lnk" id="rmore">Show all '+all.length+'</button>':''}</p>`;
+  `<p class="svm">A run keeps only its date, distance, time and route name, never your path. ${runsOn()?'Kept in your account.':'Kept in this browser only.'}${authOn&&!runsOn()?' <button class="lnk" id="rkeep">Keep them in my account</button>':''}${all.length>5&&!more?' <button class="lnk" id="rmore">Show all '+all.length+'</button>':''}</p>`;
  if($('rmore'))$('rmore').onclick=()=>{runList.all=true;runList()};
  if($('rkeep'))$('rkeep').onclick=()=>{if(!user)return openAcct();keepRuns(true)};
  if($('rgpx'))$('rgpx').onclick=runGpx;
- el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>{if(!confirm('Delete this run?'))return;fold(b.parentNode,()=>{const x=all[+b.dataset.x],a=RL.all().filter(v=>v.t!==x.t);if(x.up)RL.gone([...RL.gone(),x.t]);RL.put(a);runList();syncRuns()})});swipe(el)}
+ el.querySelectorAll('.svx').forEach(b=>b.onclick=()=>{if(!confirm('Delete this run?'))return;fold(b.parentNode,()=>{const x=all[+b.dataset.x],a=RL.all().filter(v=>v.t!==x.t);if(x.up)RL.gone([...RL.gone(),x.t]);RL.put(a);runList();syncRuns();nextX(el,+b.dataset.x)})});swipe(el)}
 /* the page closed in the middle of a run: offer to carry on, or keep what was recorded */
 function dropCur(){try{localStorage.removeItem('lr:cur');localStorage.removeItem('lr:tr')}catch(e){}}
 function keepCur(x,msg){LASTTR={t:x.t,s:RL.track(),sp:x.sp,su:x.su};dropCur();if(x.d>=.05&&RL.add({t:x.t,d:x.d,s:x.s,n:x.n}))setTimeout(()=>toast(msg||'Your last run was saved.'),msg?0:1500)}
@@ -1568,8 +1675,10 @@ try{const x=JSON.parse(localStorage.getItem('lr:cur'));if(x&&x.open&&Date.now()-
   const mins=Math.round((Date.now()-x.now)/6e4);$('rst').textContent=`You were ${fd(x.at)} into a ${fd(x.rd)} route${mins?', '+fmt(mins)+' ago':''}. ${x.go?'If you kept running, that time is counted.':'It was paused.'}`;$('resume').showModal()}
  else keepCur(x)}}catch(e){}
 function runBack(r){RSR=r;if(!BACKRUN)return;if(!r){const x=BACKRUN;BACKRUN=null;$('resume').close();keepCur(x,'That route couldn’t be reopened, so your run was saved.');runList();syncRuns()}else if(RSW)$('rsgo').onclick()}
+/* the map for that route didn't load: don't leave them waiting at a dead button */
+function runStuck(){if(!BACKRUN)return;RSW=false;$('rsgo').disabled=false;$('rsgo').textContent='Try again';$('rst').textContent='The map for your route couldn’t be loaded. Try again, or save the run as it is.'}
 $('resume').oncancel=e=>e.preventDefault();$('resume').onclose=()=>{const x=BACKRUN;BACKRUN=null;if(x){keepCur(x);runList();syncRuns()}};
-$('rsgo').onclick=()=>{if(!RSR){RSW=true;$('rsgo').disabled=true;$('rsgo').textContent='Finding your route…';return}const x=BACKRUN;BACKRUN=null;$('resume').close();if(x)runStart(RSR,x)};
+$('rsgo').onclick=()=>{if(!RSR){RSW=true;$('rsgo').disabled=true;$('rsgo').textContent='Finding your route…';if(!active){again();loadArea(areaFor(C),true)}return}const x=BACKRUN;BACKRUN=null;$('resume').close();if(x)runStart(RSR,x)};
 $('rsend').onclick=()=>{const x=BACKRUN;BACKRUN=null;$('resume').close();if(!x)return;keepCur(x,`Run saved: ${fd(x.d,2)} in ${clock(x.s)}`);runList();syncRuns()};
 if(location.hash==='#run')history.replaceState(null,'',location.pathname+location.search);
 /* --- run mode's parts --- */
@@ -1654,7 +1763,7 @@ function needSignIn(act,r){if(!authOn||user)return false;doing={act,r};
 function openAcct(){if(user)return openSet();const d=$('signin');$('sim').textContent='';
  authInit();d.showModal();if(!user){if(INAPP)$('sim').textContent=`Google sign-in doesn’t work inside ${INNAME}. ${OUT}, or use an email link here.`;gsi()}}
 /* the sign-in library is there, or gets loaded now */
-const needSb=async()=>{if(!sb){$('sim').textContent='One moment…';await authInit();$('sim').textContent=sb?'':'Sign-in couldn’t load. Check your connection and try again.'}return !!sb};
+const needSb=async()=>{if(!sb){$('sim').textContent='One moment…';await Promise.race([authInit(),sleep(15000)]);$('sim').textContent=sb?'':'Sign-in couldn’t load. Check your connection and try again.'}return !!sb};
 const back=()=>location.origin+location.pathname;
 /* Google's own button: sign-in happens on this page, so Google shows this site's address and nobody is sent away and back.
    If its script can't load, the plain button (which goes through Supabase) stays. */
@@ -1685,7 +1794,7 @@ function siStep(n){clearInterval(siT);const b=$('sigo');b.disabled=false;b.textC
 $('siem').onblur=()=>{if($('siem').value.trim())siCheck()};
 $('siem').oninput=()=>{siStep(1);const v=siMail();if($('siemm').textContent)siCheck();else $('siem').classList.toggle('ok',/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v))};
 $('siform').onsubmit=async e=>{e.preventDefault();if(!siCheck()){$('siem').focus();return}if(!await needSb())return;const email=siMail(),b=$('sigo');$('siem').value=email;b.disabled=true;b.textContent='Sending…';$('sim').textContent='';
- let error;try{error=(await sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}})).error}catch(x){error=x}
+ let error;try{error=(await Promise.race([sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}}),sleep(20000).then(()=>({error:{message:'network'}}))])).error}catch(x){error=x}
  if(error){siStep(1);$('sim').textContent='The link wasn’t sent. '+siErr(error);return}
  siStep(2);$('sim').textContent='Check '+email+' for a sign-in link, and your spam folder too. Use the newest email: each link works once.';
  let n=60;const w=()=>{b.disabled=n>0;b.textContent=n>0?'Send it again in '+n+' s':'Send it again';if(n--<=0)clearInterval(siT)};w();siT=setInterval(w,1000)};
@@ -1721,7 +1830,7 @@ function drawSet(){if(!$('setmap').length)$('setmap').innerHTML=ORD.map(i=>`<opt
  if(document.activeElement!==$('uname'))$('uname').value=uname();$('setmap').value=S.bg;$('setruns').checked=!!P.runs;
  document.querySelectorAll('#setmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(P.mode||'')));
  const own=P.col&&!COLS.some(c=>c[0]===P.col);document.querySelectorAll('#sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(P.col||'')));
- const c=document.querySelector('#sws label');c.setAttribute('aria-pressed',!!own);c.firstChild.style.background=own?P.col:'conic-gradient(#f0a3b8,#f2b184,#e9d98a,#9fd0ae,#8fc3ee,#b9a5ee,#f0a3b8)';drawMore()}
+ const c=document.querySelector('#sws label');c.toggleAttribute('data-on',!!own);$('swc').setAttribute('aria-label','Custom background color'+(own?', in use':''));c.firstChild.style.background=own?P.col:'conic-gradient(#f0a3b8,#f2b184,#e9d98a,#9fd0ae,#8fc3ee,#b9a5ee,#f0a3b8)';drawMore()}
 function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();$('settings').scrollTop=0;drawLoc();drawMaps();if(!profOk)syncSaved();loadQueue()}
 $('sws').innerHTML=COLS.map(c=>`<button class="sw" data-c="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')+'<label class="sw"><i></i>Custom<input type="color" id="swc" value="#8fc3ee" aria-label="Custom background color"></label>';
 $('sws').querySelectorAll('button').forEach(b=>b.onclick=()=>edit(()=>{P.col=b.dataset.c}));
@@ -1793,7 +1902,7 @@ async function syncSaved(){if(!sb||!user)return;const {data,error}=await sb.from
 const routeHash=r=>new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:encPath(r)}).toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
 async function share(r){const url=location.origin+location.pathname+'#'+routeHash(r);
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun route',text:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link:',url)}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied. Anyone who has it can see this route and where it starts.')}catch(e){prompt('Copy this link. Anyone who has it can see this route and where it starts.',url)}}
 
 /* ---------- Settings page: what it holds besides the profile ----------
    Everything that works without an account can be changed by anyone. The look and comfort extras are locked until people sign in. */
@@ -1851,7 +1960,7 @@ async function drawLoc(){let st=locOk;if(!navigator.geolocation)st='none';else i
   :INAPP?`Location is blocked inside ${INNAME}. ${OUT}.`:IOS?(/CriOS|FxiOS|EdgiOS/.test(UA)?'To allow it, open your iPhone’s Settings app, find this browser in the list of apps, tap Location and choose “While Using the App”.':'To allow it, tap the button beside the address, then Website Settings, then Location. Still blocked? In your iPhone’s Settings app, open Privacy & Security, Location Services, Safari Websites and choose “While Using the App”.')+' Then reload this page.'
   :/Android/.test(UA)?'To allow it, tap the icon to the left of the address, then Permissions, and turn on Location. Check that location is also on for your phone. Then reload this page.'
   :/Macintosh/.test(UA)&&!/Chrome|Firefox/.test(UA)?'To allow it, open the Safari menu, then Settings, Websites, Location, and choose Allow for this site. Then reload this page.':'To allow it, click the icon to the left of the address and turn on Location. Then reload this page.'}
-$('locb').onclick=()=>{$('locs').textContent='Asking…';navigator.geolocation.getCurrentPosition(()=>{locOk='granted';drawLoc()},e=>{locOk=e.code===1?'denied':'';drawLoc();if(e.code!==1)$('setm').textContent='Your location couldn’t be found right now. Try again outside or near a window.'},{timeout:15000,maximumAge:6e5})};
+$('locb').onclick=()=>{$('locs').textContent='Asking…';setTimeout(()=>{if($('locs').textContent==='Asking…'){drawLoc();$('setm').textContent='No answer yet. If your browser asks about location, choose Allow.'}},20000);navigator.geolocation.getCurrentPosition(()=>{locOk='granted';drawLoc()},e=>{locOk=e.code===1?'denied':'';drawLoc();if(e.code!==1)$('setm').textContent='Your location couldn’t be found right now. Try again outside or near a window.'},{timeout:15000,maximumAge:6e5})};
 /* trails kept for days without a signal */
 const mapCount=()=>new Promise(r=>{if(!idb)return r(0);try{const q=idb.transaction('c').objectStore('c').getAllKeys();q.onsuccess=()=>r(q.result.filter(k=>/^mt\d/.test(k)).length);q.onerror=()=>r(0)}catch(e){r(0)}}),
  clearMaps=()=>new Promise(r=>{if(!idb)return r(false);try{const t=idb.transaction('c','readwrite');t.objectStore('c').clear();t.oncomplete=()=>r(true);t.onerror=t.onabort=()=>r(false)}catch(e){r(false)}});
@@ -1893,7 +2002,7 @@ const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
 const tkey=(z,x,y,L='url')=>S.bg+L+(STY[S.bg].dk&&DM.matches?'d':'')+'/'+z+'/'+x+'/'+y;
 function tile(z,x,y,L='url',far=0){const k=tkey(z,x,y,L);let t=tiles.get(k),n=t&&t.n||0;
  if(t&&t.bad&&Date.now()>t.bad)t=null;/* a picture that failed is asked for again, less and less often */
- if(!t){t={img:new Image(),ok:false,n};t.img.onload=()=>{t.ok=true;redraw()};t.img.onerror=()=>{const w=Math.min(60000,3000*2**n);t.n=n+1;t.bad=Date.now()+w;setTimeout(redraw,w+50)};t.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}
+ if(!t){t={img:new Image(),ok:false,n};t.img.onload=()=>{t.ok=true;picOk=1;redraw()};t.img.onerror=()=>{picBad();const w=Math.min(60000,3000*2**n);t.n=n+1;t.bad=Date.now()+w;setTimeout(redraw,w+50)};t.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}
  if(!t.ok&&!t.bad&&!t.on)WANT.push([far,t]);return t}
 /* Toned-down map pictures, made once per tile: the street map in gray (or dark) and the topo map in dark. iPhones and Safari can't
    filter a canvas, so there the same look is mixed by blending flat colours over the picture ('img': the picture itself, for its hues). */
@@ -1927,6 +2036,8 @@ function drawTiles(){const st=STY[S.bg],dk=DM.matches;let hi=false;WANT.length=0
  loadPics()}
 /* Pictures load a few at a time, the middle of the map first, and only what's still wanted: Esri sends six at once, so asking for everything a
    zoom passes on its way kept the sharp ones waiting behind pictures nobody would see. WANT is remade each time the map is drawn. */
+/* the background map is only decoration for the trails, but say so once when none of it comes */
+let picOk=0,picErr=0;const noPics=()=>!picOk&&picErr>3&&navigator.onLine!==false?' The background map isn’t loading right now. Trails and routes still work.':'',picBad=()=>{if(++picErr===4&&G&&!active&&!RUN&&noPics())say(($('msg').textContent+noPics()).trim())};
 const WANT=[],NOPIC={ok:false};let picN=0,picZ=0,picZT=-1e9,picZR=0;
 function loadPics(){WANT.sort((a,b)=>a[0]-b[0]);while(picN<8&&WANT.length){const t=WANT.shift()[1];if(t.on||t.ok)continue;t.on=1;picN++;const f=()=>{picN--;loadPics()};t.img.addEventListener('load',f);t.img.addEventListener('error',f);t.img.src=t.src}}
 /* a zoom level reached less than 0.18 s ago: probably just passing through */
@@ -2017,13 +2128,20 @@ cv.addEventListener('pointermove',e=>{
  if(PT.size===2){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const q=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pinch&&d&&drag&&drag.q){V.x-=(q[0]-drag.q[0])/sc();V.y-=(q[1]-drag.q[1])/sc();/* two fingers also drag */zoomAt(q[0],q[1],V.z+Math.log2(d/pinch))}pinch=d;if(!drag)drag={h:[]};drag.q=q;drag.m=true;drag.h=[];return}
  if(PT.size===1&&drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.m||Math.hypot(dx,dy)>(e.pointerType==='touch'?7:4)){drag.m=true;const n=e.timeStamp;drag.h.push([n,e.offsetX,e.offsetY]);while(n-drag.h[0][0]>90)drag.h.shift();if(RUN&&RUN.fol){RUN.fol=false;runDraw()}V.x=drag.vx-dx/sc();V.y=drag.vy-dy/sc();moved=true;$('tip').hidden=true;showSA();redraw()}return}
  if(!G||hq||e.pointerType==='touch')return;const x=e.offsetX,y=e.offsetY;
- hq=requestAnimationFrame(()=>{hq=0;const h=hit(x,y),t=$('tip');cv.style.cursor=h?'pointer':'grab';if(!h){t.hidden=true;return}
-  clearTimeout(tipT);t.hidden=false;if(h.am)t.innerHTML=h.am.map(amTxt).join('<br>');
+ hq=requestAnimationFrame(()=>{hq=0;const h=hit(x,y),t=$('tip');cv.style.cursor=h?'pointer':'grab';if(pinned())return;if(!h){t.hidden=true;return}
+  clearTimeout(tipT);unpin();t.hidden=false;if(h.am)t.innerHTML=h.am.map(m=>amTxt(m)).join('<br>')+'<br><span class="muted">Click to report a problem</span>';
   else{const g=h.seg.g;t.innerHTML=`<b>${esc(g.name||(h.seg.st?'Street':'Unnamed path'))}</b><br>${fd(g.len)} · ${fmt(g.len*S.pace)} one way<br><span class="muted">Click for details</span>`}putTip(x,y)})});
 const putTip=(x,y,up)=>{const t=$('tip'),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(x+14,W-w-6))+'px';t.style.top=(up&&y-h-24>4?y-h-24/* above the finger, not under it */:y+14+h>H-20?Math.max(6,y-h-14):y+14)+'px'};
-/* a fountain or bathroom, and when the chosen route gets there */
-function amTxt(m){const r=showing!=='trail'&&routes[sel],at=r?r.stops.filter(q=>q.k===m.k&&q.p[0]===m.p[0]&&q.p[1]===m.p[1]).map(q=>q.at).filter((v,i,a)=>!i||v-a[i-1]>.05):[];
- return `<b>${m.k==='w'?'Drinking water':'Bathroom'}</b>`+(at.length?`<br><span class="muted">${at.slice(0,2).map(v=>`${fd(v)} (${fmt(v*S.pace)})`).join(' and ')} into Route ${sel+1}</span>`:(r?`<br><span class="muted">${offRoute(m,r)} off your route</span>`:'')+(m.on?'':'<br><span class="muted">Not next to a mapped path</span>'))}
+/* a fountain or bathroom: whether it's on the chosen route, and when the route gets there */
+function amWhere(m){const r=showing!=='trail'&&routes[sel];if(!r)return m.on?'':'Not next to a mapped path.';
+ const at=r.stops.filter(q=>q.k===m.k&&q.p[0]===m.p[0]&&q.p[1]===m.p[1]).map(q=>q.at).filter((v,i,a)=>!i||v-a[i-1]>.05),n=at.length,T=at.slice(0,2).map(v=>`${fd(v)} (${fmt(v*S.pace)})`);
+ return n?`On Route ${sel+1}, at ${T.join(n>2?', ':' and ')}${n>2?` and ${n-2} more ${n>3?'times':'time'}`:''}.`:`Not on Route ${sel+1}. It’s ${offRoute(m,r)} away${m.on?'':', and not next to a mapped path'}.`}
+const amTxt=(m,i)=>`<b>${amName(m.k)}</b>`+(t=>t&&`<br><span class="muted">${t}</span>`)(m.dead?'You marked this as not working, so it isn’t counted.':amWhere(m))+(i===undefined?'':`<br><button class="lnk" id="amb${i}">${m.dead?'Change this':'Report a problem'}<span class="sr">: ${low(amName(m.k))}</span></button>`);
+/* clicked or tapped: the note stays, with its button, until the map is touched again */
+let TIPA=null;const pinned=()=>TIPA&&!$('tip').hidden,unpin=()=>{TIPA=null;$('tip').classList.remove('on')};
+function pinTip(a,x,y,up){clearTimeout(tipT);TIPA=a;TIPM=a[0];$('tip').hidden=false;$('tip').classList.add('on');tipAgain();putTip(x,y,up);redraw()}
+function tipAgain(){if(!pinned())return;$('tip').innerHTML=TIPA.map(amTxt).join('<br>');TIPA.forEach((m,i)=>$('amb'+i).onclick=()=>{$('tip').hidden=true;redraw();askStop(m.k,[m.p])})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pinned()){$('tip').hidden=true;redraw()}});
 cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);cv.style.cursor='grab';
  const touch=e.pointerType==='touch';
  if(drag&&!drag.m&&PT.size===0){const x=e.offsetX,y=e.offsetY,n=e.timeStamp;clearTimeout(clickT);
@@ -2033,11 +2151,11 @@ cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);cv.style.cursor='grab
  if(PT.size===1){const [x,y]=[...PT.values()][0];drag={x,y,vx:V.x,vy:V.y,m:true,h:[]}}else drag=null;pinch=0});
 function onClick(x,y,touch){if(RUN)return;const h=G&&hit(x,y,touch);
  if(h&&h.seg){pick(h.seg.g,ptLL(x,y),false);return}
- if(h&&h.am){if(touch){const t=$('tip');t.innerHTML=h.am.map(amTxt).join('<br>');t.hidden=false;TIPM=h.am[0];putTip(x,y,1);redraw();clearTimeout(tipT);tipT=setTimeout(()=>{t.hidden=true;redraw()},6000)}return}
+ if(h&&h.am){pinTip(h.am,x,y,touch);return}
  if(showing==='trail'||showing==='pin'){selT=null;pin=null;showing='loop';refresh();return}
  pin=ptLL(x,y);showing='pin';refresh()}
 cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);drag=null});
-cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')$('tip').hidden=true});
+cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!pinned())$('tip').hidden=true});
 /* a trackpad pinch arrives as a wheel with ctrlKey and small steps (Safari on a Mac sends gesture events instead) */
 cv.addEventListener('wheel',e=>{e.preventDefault();land();$('tip').hidden=true;zoomAt(e.offsetX,e.offsetY,V.z-Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?.05:e.ctrlKey?.012:.0018))))},{passive:false});
 let gz=0;cv.addEventListener('gesturestart',e=>{e.preventDefault();gz=PT.size?0:V.z;land()});cv.addEventListener('gesturechange',e=>{e.preventDefault();if(!gz||PT.size)return;const b=cv.getBoundingClientRect();zoomAt(e.clientX-b.left,e.clientY-b.top,gz+Math.log2(e.scale))});cv.addEventListener('gestureend',e=>e.preventDefault());
@@ -2058,9 +2176,11 @@ let ROUTE=null,TIPM=null,NAMES=null;
 const drop=(g,c,k)=>{g.beginPath();g.moveTo(0,-5*k);g.bezierCurveTo(4.2*k,0,4.2*k,4.2*k,0,4.2*k);g.bezierCurveTo(-4.2*k,4.2*k,-4.2*k,0,0,-5*k);g.fillStyle=c;g.fill()},
  blob=(g,k,a,fill,edge,lw)=>{g.beginPath();if(k==='w')g.arc(0,0,a,0,7);else{const b=a>5?a+1:a,h=a>5?a-1:a;g.roundRect?g.roundRect(-b,-h,2*b,2*h,a>5?5:2):g.rect(-b,-h,2*b,2*h)}g.fillStyle=fill;g.fill();g.lineWidth=lw;g.strokeStyle=edge;g.stroke()},
  wcT=(g,c,n)=>{g.font=`800 ${n}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText('WC',0,.5)},
+ slash=g=>{g.beginPath();g.moveTo(-4,4);g.lineTo(4,-4);g.lineWidth=2;g.strokeStyle='#66706b';g.stroke()},
  STAMP={w:g=>{blob(g,'w',10.5,'#fff','rgba(0,0,0,.3)',1);blob(g,'w',9,MC.w,MC.w,0.1);drop(g,'#fff',1)},t:g=>{blob(g,'t',10.5,'#fff','rgba(0,0,0,.3)',1);blob(g,'t',9,MC.t,MC.t,.1);wcT(g,'#fff',9)},
   w0:g=>{blob(g,'w',7,'#fff',MC.w,1.8);drop(g,MC.w,.8)},t0:g=>{blob(g,'t',7,'#fff',MC.t,1.8);wcT(g,MC.t,7.5)},
   wd:g=>blob(g,'w',4.5,MC.w,'#fff',1.5),td:g=>blob(g,'t',4,MC.t,'#fff',1.5),wo:g=>blob(g,'w',3,'#fff',MC.w,1.8),to:g=>blob(g,'t',2.8,'#fff',MC.t,1.8),
+  wx:g=>{blob(g,'w',6,'#fff','#66706b',1.8);slash(g)},tx:g=>{blob(g,'t',6,'#fff','#66706b',1.8);slash(g)},/* marked as not working */
   u:g=>{blob(g,'w',12,'#fff','rgba(0,0,0,.3)',1);blob(g,'w',10.5,MC.lab,MC.lab,.1);g.strokeStyle=g.fillStyle='#fff';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(3.6,5);g.lineTo(3.6,-1.5);g.arc(0,-1.5,3.6,0,Math.PI,true);g.lineTo(-3.6,1);g.stroke();g.beginPath();g.moveTo(-7,.6);g.lineTo(-.2,.6);g.lineTo(-3.6,5.4);g.closePath();g.fill()}},SPR=new Map();
 function stamp(k,x,y){if(x<-14||y<-14||x>W+14||y>H+14)return;const id=k+dpr;let c=SPR.get(id);
  if(!c){c=document.createElement('canvas');c.width=c.height=Math.ceil(30*dpr);const g=c.getContext('2d');g.scale(dpr,dpr);g.translate(15,15);STAMP[k](g);SPR.set(id,c)}ctx.drawImage(c,x-15,y-15,c.width/dpr,c.height/dpr)}
@@ -2105,11 +2225,12 @@ function drawStops(r,SX,SY){const p=place(r),w=rw();
  ctx.font='800 10px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
  for(const o of p.miles){const x0=SX(o.x),y0=SY(o.y),x=x0+o.ox,y=y0+o.oy;if(x<-24||y<-24||x>W+24||y>H+24)continue;if(o.ox||o.oy){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x,y);ctx.lineWidth=2;ctx.strokeStyle=MC.edge;ctx.stroke()}
   ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=MC.edge;ctx.stroke();ctx.fillStyle='#10221f';ctx.fillText(o.n,x,y+.5)}
- ctx.textBaseline='alphabetic';for(const o of p.icons)stamp(o.k,SX(o.x)+o.ox,SY(o.y)+o.oy)}
+ ctx.textBaseline='alphabetic';if(G.ams.dead&&V.z>=10.5)for(const m of G.ams)if(m.dead)stamp(m.k+'x',SX(m.x),SY(m.y));/* on top of the line, so a marked one can still be found */
+ for(const o of p.icons)stamp(o.k,SX(o.x)+o.ox,SY(o.y)+o.oy)}
 /* water and bathrooms that aren't on the route: small and hollow, with their symbol up close. Without a route they're all the same. */
-function drawNearby(r,pk,SX,SY){const g=$('lgnr');if(g.hidden!==!r){g.hidden=!r;obst()}if(V.z<10.5)return;const pos=r&&place(r).pos,e=V.z>=(r?15:14.5)?r?'0':'':r?'o':'d',t=TIPM&&!$('tip').hidden?TIPM:null;
- for(const m of G.ams)if(!pos||!pos.has(m))stamp(m.k+e,SX(m.x),SY(m.y));for(const q of pk)for(const m of q.A)stamp(m.k+e,SX(m.x),SY(m.y));
- if(t){const o=pos&&pos.get(t),x=SX(t.x)+(o?o.ox:0),y=SY(t.y)+(o?o.oy:0);ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=MC[t.k];ctx.stroke();if(!o)stamp(t.k+e,x,y)}}/* the one just tapped */
+function drawNearby(r,pk,SX,SY){const g=$('lgnr'),gx=$('lgx'),nox=!G.ams.dead;if(g.hidden!==!r||gx.hidden!==nox){g.hidden=!r;gx.hidden=nox;obst()}if(V.z<10.5)return;const pos=r&&place(r).pos,e=V.z>=(r?15:14.5)?r?'0':'':r?'o':'d',t=TIPM&&!RUN&&!$('tip').hidden?TIPM=G.ams.includes(TIPM)?TIPM:G.ams.find(m=>m.k===TIPM.k&&m.p.join()===TIPM.p.join())||TIPM:null,sk=m=>m.k+(m.dead?'x':e);
+ for(const m of G.ams)if(!pos||!pos.has(m)&&!m.dead)stamp(sk(m),SX(m.x),SY(m.y));for(const q of pk)for(const m of q.A)stamp(m.k+e,SX(m.x),SY(m.y));
+ if(t){const o=pos&&pos.get(t),x=SX(t.x)+(o?o.ox:0),y=SY(t.y)+(o?o.oy:0);ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=MC[t.k];ctx.stroke();if(!o)stamp(sk(t),x,y)}}/* the one just tapped */
 /* water and bathrooms within lim pixels of a tap, where they're really drawn: [distance, marker] */
 function marksAt(px,py,lim){const o=[];if(V.z<10.5)return o;const s=sc(),pos=ROUTE&&place(ROUTE.r).pos;for(const m of G.ams){const q=pos&&pos.get(m),d=Math.hypot((m.x-V.x)*s+W/2+(q?q.ox:0)-px,(m.y-V.y)*s+H/2+(q?q.oy:0)-py);if(d<lim)o.push([d,m])}return o}
 const offRoute=(m,r)=>{let d=1e9;for(const p of r.pts)d=Math.min(d,hav(p,m.p));return d<.1?(isKm()?Math.max(10,Math.round(d*160.9344)*10)+' m':Math.max(50,Math.round(d*105.6)*50)+' ft'):fd(d)};
@@ -2178,7 +2299,7 @@ let idle=0;
 function showSA(){clearTimeout(idle);if(RUN)return;peek();
  idle=setTimeout(()=>{if(active)return;if(PT.size)return showSA();/* a finger is still on the map */const sa=$('sa'),b=viewBounds(),cells=cellsIn(b),big=cells.length>MAXC,miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
   if(!big&&miss.length){sa.hidden=true;if(!G)C={lat:(b[0]+b[2])/2,lon:(b[1]+b[3])/2,label:'this area'};loadArea(b,false,!!G);return}
-  const bad=cells.some(c=>FAILED.has(keyOf2(c)));sa.hidden=!(big&&miss.length)&&!bad;sa.textContent=big?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails here':'Retry missing areas'},300)}
+  sa.hidden=!(big&&miss.length)&&!FAILED.size;sa.textContent=big&&miss.length?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails here':G?'Retry missing areas':'Try again'},300)}
 let ent=0;const schedEnsure=()=>{clearTimeout(ent);ent=setTimeout(ensureArea,900)};
 /* Longer runs need a bigger map: load the extra cells around the start automatically */
 const startBox=()=>areaFor(start!==null&&G&&G.P[start]?{lat:G.P[start][0],lon:G.P[start][1]}:C);
@@ -2189,6 +2310,7 @@ async function runArea(b,fit,stay){
  const gen=++LG,cells=cellsIn(b);lastB=b;
  if(cells.length>MAXC){say('That’s a big area. Zoom in a little, then search again.');return}
  if(fit){ACTIVE.clear();FAILED.clear();AVOID.clear();SH=0;start=null;startAuto=true;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;why='';refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
+ if(fit&&!SHARED&&$('first').hidden)say('Finding trails near '+C.label+'…');
  cells.forEach(c=>ACTIVE.add(keyOf2(c)));
  const cx=mx((b[1]+b[3])/2)*2**TZ,cy=my((b[0]+b[2])/2)*2**TZ,dist=a=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy);
  const all=[...ACTIVE].map(k=>k.split(',').map(Number)).sort((a,c)=>dist(a)-dist(c));
@@ -2201,36 +2323,41 @@ async function runArea(b,fit,stay){
  let grown=0;const upd=(n,t,c)=>{if(gen===LG)Object.assign(PG,{n,t});drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(c&&!PEEK.has(keyOf2(c))&&performance.now()-t0>600){PEEK.set(keyOf2(c),null);pkQ.push([keyOf2(c),cstore.get(ckey(c))]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}/* a slow line: draw each piece as it comes */
   const el=performance.now()-t0;if(stay||n<2*grown||el<1200||el*(t-n)<3000*n)return;later(()=>{if(gen!==LG||n>=t)return;grown=n;const g=build(gather());if(g.segs.length)useGraph(g)})};/* joining them all takes long, so only with a while to go, and each time the map has doubled */
  upd(0,all.length);list();
- const slow=setTimeout(()=>{if(gen===LG&&!G)stat('The free map servers are busy. Still trying…')},12000);
- const failed=await pull(all,gen,upd);if(gen!==LG)return;clearTimeout(rt);let D=await bySlices(gatherBits(),gen);if(!D)return;
+ const failed=await pullOr(all,gen,upd);if(gen!==LG)return;clearTimeout(rt);let D=await bySlices(gatherBits(),gen);if(!D)return;
  /* The run must fit around the start, which may not be the middle of the search: load those cells too before finishing,
     so the routes don't change again a moment after the list looks done */
  let g=build(D),picked=false;
  if(g.segs.length&&!stay){useGraph(g,true);picked=true;const need=needCells();
-  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;const f2=await pull(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=build(D)}}
+  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;const f2=await pullOr(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=build(D)}}
  await breathe();if(gen!==LG)return;/* let the finished map show before the routes are worked out */
- clearTimeout(slow);clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
+ clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');
- if(!g.segs.length){if(failed.length&&navigator.onLine===false){G=null;why='offline';refresh();say('You’re offline. Trails load by themselves when the signal is back.')}else if(failed.length){G=null;why='down';refresh();say('')}else{G=null;why='empty';refresh();say(S.streets?'No trails or streets are mapped there. Try a park or town nearby.':'No trails are mapped there. Include streets, or try another place.')}return}
+ if(!g.segs.length){if(failed.length&&navigator.onLine===false){G=null;why='offline';refresh();say('You’re offline. Trails load by themselves when the signal is back.')}else if(failed.length){G=null;why='down';refresh();say('The trail map couldn’t be loaded. '+TAP+' “Try again” on the map.',1)}else{G=null;why='empty';refresh();say(S.streets?'No trails or streets are mapped there. Try a park or town nearby.':'No trails are mapped there. Include streets, or try another place.')}if(failed.length)runStuck();return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
+ const bad=failed.length&&navigator.onLine===false?' You’re offline and part of this map isn’t saved here, so some trails, water or bathrooms may be missing. The rest loads by itself when the signal is back.':failed.length?' '+plural(failed.length,'map area')+' didn’t load, so some trails, water or bathrooms may be missing. '+TAP+' “Retry missing areas” on the map.':'',pics=noPics();
  let lost=null;/* a saved or shared route whose paths changed in the map data since: say so, rather than quietly showing others */
+ if(SHARED&&SHARED.late&&userPicked)SHARED=null;/* they chose something else meanwhile */
  if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
-  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();if(sh.run){say('Showing the route you were running.');runBack(r);return}say(sh.back?'Showing '+C.label+', with the route you had open.':sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.');if(sh.after)afterSignIn(sh.after,r);return}
-  if(sh.run)runBack(null);else if(sh.r&&!sh.back)lost=sh.label||''}
+  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();if(sh.run){say('Showing the route you were running.');runBack(r);return}say((sh.back?'Showing '+C.label+', with the route you had open.':sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.')+bad+pics,!!bad);MISS=!!bad;if(sh.after)afterSignIn(sh.after,r);return}
+  if(sh.run){if(bad){SHARED=sh;runStuck()}else runBack(null)}else if(sh.r){if(bad){SHARED={...sh,late:1};lost=sh.label||''}/* its paths may be in what's missing: Retry opens it */else if(!sh.back)lost=sh.label||''}}
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
  here1=(GUESS||'Showing '+C.label+'. ')+(start!==null&&startAuto&&hav(G.P[start],[C.lat,C.lon])>.5?'The closest good trails start '+fd(hav(G.P[start],[C.lat,C.lon]))+' away. ':'')+TAP+' the map to move the start.';
- const bad=failed.length?' '+plural(failed.length,'map area')+' didn’t load. '+TAP+' “Retry missing areas” on the map to try again.':'';if(!stay||bad||MISS)say($('first').hidden?here1+bad:bad.trim());MISS=!!bad;/* the first-visit card already says where this is */
- if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
+ if(!stay||bad||MISS)say($('first').hidden?here1+bad+pics:(bad+pics).trim(),!!bad);MISS=!!bad;/* the first-visit card already says where this is */
+ if(lost!==null&&bad)say('Part of the map didn’t load, so '+(lost?'your saved route “'+lost+'”':'that route')+' can’t be shown yet. '+TAP+' “Retry missing areas” on the map to open it. Until then, these are other routes from the same start.',1);
+ else if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
  if(failed.length)return;
  /* quietly fetch the closest neighbouring cells so the next pan is instant */
  const ring=new Map();for(const c of cells)for(let di=-1;di<2;di++)for(let dj=-1;dj<2;dj++){const n=[c[0]+di,c[1]+dj];if(!ACTIVE.has(keyOf2(n)))ring.set(keyOf2(n),n)}
  pull([...ring.values()].sort((a,c)=>dist(a)-dist(c)).slice(0,3),gen,()=>{});
 }
+/* asked to try again: nobody is still counted as down */
+function again(){TPP=null;tBad=0;MS.forEach(m=>{m.fail=0;m.until=0});FAILED.clear()}
 const later=f=>{clearTimeout(rt);rt=setTimeout(f,250)};
 const firstOff=()=>{if($('first').hidden)return;$('first').hidden=true;goBar();drawWx()};let here1='';
-if(FIRST&&(!SHARED||SHARED.card)){say('');$('first').hidden=false;$('ft').textContent=`The map shows an example in ${C.label}. Go to your own area to get routes you can run.`;
- $('fx').onclick=()=>{firstOff();detail();if(!$('msg').textContent)say(here1)};$('fh').onclick=()=>$('here').click();$('fs').onclick=()=>{$('q').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}}
+const SEEN=(()=>{try{return localStorage.getItem('lr:seen')}catch(e){}})();/* closed with ×: it doesn't come back */
+if(FIRST&&!SEEN&&(!SHARED||SHARED.card)){say('');$('first').hidden=false;$('ft').textContent=`The map shows an example in ${C.label}. Go to your own area to get routes near you.`;
+ $('fx').onclick=e=>{try{localStorage.setItem('lr:seen','1')}catch(e){}firstOff();detail();if(!e.detail)document.querySelector('#plan button').focus({preventScroll:true});/* closed with the keyboard: on to the next section */if(!$('msg').textContent)say(here1)};$('fh').onclick=()=>$('here').click();$('fs').onclick=()=>{$('q').focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}}
 /* the last few places looked up, kept in this browser only */
 const RC={all(){try{return JSON.parse(localStorage.getItem('lr:recent'))||[]}catch(e){return []}},put(a){try{localStorage.setItem('lr:recent',JSON.stringify(a))}catch(e){}},
  add(x){this.put([x,...this.all().filter(v=>v.name+v.sub!==x.name+x.sub)].slice(0,5))}};
@@ -2248,8 +2375,8 @@ function typed(q){const h=q.match(/#(ll=\S+)$/),sv=q.match(/#saved=([jz][\w-]+)$
  let a=m?+m[1]:+t[1],o=m?+m[2]:+t[3];if(t&&/s/i.test(t[2]||''))a=-Math.abs(a);if(t&&/w/i.test(t[4]||''))o=-Math.abs(o);if(!okLL(a,o))return false;
  goTo({lat:a,lon:o,label:a.toFixed(4)+', '+o.toFixed(4)});return true}
 async function find(){
- const q=$('q').value.trim();clearTimeout(sugT);if(sugCtl)sugCtl.abort();sugs=[];hideSug();if(!q||typed(q))return;const tk=++findT;busy(true);stat('');say('Looking up “'+q+'”…');
- try{const j=await geocode(q);if(j[0]&&!j[0].place_id)j.sort((a,b)=>farK(a.class)-farK(b.class));const g=j[0];if(tk!==findT)return;
+ const q=$('q').value.trim();clearTimeout(sugT);if(sugCtl)sugCtl.abort();sugs=[];hideSug();if(!q||typed(q))return;const tk=++findT;busy(true);stat('');say('Looking up “'+q+'”…');const slow=setTimeout(()=>{if(tk===findT)say('Still looking up “'+q+'”. Place search is slow to answer.')},6000);
+ try{const j=await geocode(q);clearTimeout(slow);if(j[0]&&!j[0].place_id)j.sort((a,b)=>farK(a.class)-farK(b.class));const g=j[0];if(tk!==findT)return;
   if(!g){const t='Couldn’t find “'+q+'”. Check the spelling, or add the city, like “Coyote Creek Trail, San Jose”.';if(document.activeElement===$('q'))sugBox('<li class="no" role="presentation">'+esc(t)+'</li>');/* right under what they typed */
    while(active)await sleep(100);if(tk!==findT)return;/* whatever was loading carries on, and doesn't cover this message */busy(false);say(t,1);return}
   const lab=x=>x.display_name.split(',').filter((v,i)=>!i||!/ County$/.test(v)).slice(0,2).join(','),guess=!g.place_id,/* only the backup search, which forgives typos, knew it */tr=x=>(x.class==='highway'||x.class==='route'||/trail|path|greenway/i.test(x.name||''))?(x.name||q):null;
@@ -2259,6 +2386,7 @@ async function find(){
   if(alts.length){el.hidden=false;el.innerHTML='<span>Not the right place?</span>'+alts.map((a,i)=>`<button class="chip" data-i="${i}">${esc(lab(a))}</button>`).join('');
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=alts[+b.dataset.i];goTo({lat:+a.lat,lon:+a.lon,label:lab(a),trail:tr(a)})})}
  }catch(e){while(active)await sleep(100);if(tk!==findT)return;busy(false);say(navigator.onLine===false?'You’re offline, so places can’t be looked up. Try again when you have a signal.':'Place search isn’t answering right now. Try again in a minute, or drag the map to your area.',1)}
+ finally{clearTimeout(slow)}
 }
 /* Suggestions while typing (Photon, OpenStreetMap-based, made for search-as-you-type) */
 let qWas='',sugs=[],sugI=-1,sugT=0,sugCtl=null;
@@ -2268,8 +2396,8 @@ function drawSug(){const el=$('sug');if(!sugs.length){hideSug();return}
  el.hidden=false;$('q').setAttribute('aria-expanded','true');if(sugI>=0)$('q').setAttribute('aria-activedescendant','sg'+sugI);else $('q').removeAttribute('aria-activedescendant');
  el.querySelectorAll('li').forEach(li=>li.onmousedown=e=>{e.preventDefault();choose(sugs[+li.dataset.i])})}
 function choose(s){hideSug();if(s.act){s.act();return}$('q').value=qWas=s.name;RC.add({lat:s.lat,lon:s.lon,name:s.name,sub:s.sub,trail:s.trail});goTo({lat:s.lat,lon:s.lon,label:s.name+(s.sub?', '+s.sub.split(',')[0]:''),trail:s.trail?s.name:null})}
-async function suggest(v){if(sugCtl)sugCtl.abort();sugCtl=new AbortController();
- try{const j=await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=10&lang=en&lat=${ilat(V.y).toFixed(3)}&lon=${ilon(V.x).toFixed(3)}`,{signal:sugCtl.signal})).json();
+async function suggest(v){if(sugCtl)sugCtl.abort();const ctl=sugCtl=new AbortController();let late=0;const slow=setTimeout(()=>{late=1;ctl.abort()},6000),here=()=>$('q').value.trim()===v&&document.activeElement===$('q');
+ try{const j=await (await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&limit=10&lang=en&lat=${ilat(V.y).toFixed(3)}&lon=${ilon(V.x).toFixed(3)}`,{signal:sugCtl.signal})).json();clearTimeout(slow);
   if($('q').value.trim()!==v||document.activeElement!==$('q'))return;
   const K={highway:'Trail',route:'Route',leisure:'Park',waterway:'Creek',boundary:'Area',natural:'Nature',place:'Place',tourism:'Spot',amenity:'Place',building:'Building'};
   sugs=(j.features||[]).map(f=>{const p=f.properties||{},[lon,lat]=f.geometry.coordinates,sub=[p.city||p.county,p.state,p.country].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i&&x!==p.name).join(', ');
@@ -2277,7 +2405,7 @@ async function suggest(v){if(sugCtl)sugCtl.abort();sugCtl=new AbortController();
    return {lat,lon,name:p.name||p.street||v,sub,trail,kind:trail?'Trail':p.osm_key==='place'?(p.osm_value==='city'||p.osm_value==='town'?'City':'Place'):(K[p.osm_key]||'Place')}});
   const far=(x,i)=>x.name.toLowerCase().startsWith(v.toLowerCase())?0:/_centre$/.test(j.features[i].properties.osm_value)?1:farK(j.features[i].properties.osm_key);sugs=sugs.map((x,i)=>[far(x,i),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const sk=new Set();sugs=sugs.filter(x=>{const k=x.name+'|'+x.sub;if(sk.has(k))return false;sk.add(k);return true}).slice(0,5);
-  sugI=-1;if(sugs.length)drawSug();else sugBox(`<li class="no" role="presentation">No match for “${esc(v)}” yet. Check the spelling, or add the city.</li>`)}catch(e){if(e.name!=='AbortError'&&!sugs.length)hideSug()}}
+  sugI=-1;if(sugs.length)drawSug();else sugBox(`<li class="no" role="presentation">No match for “${esc(v)}” yet. Check the spelling, or add the city.</li>`)}catch(e){clearTimeout(slow);if((late||e.name!=='AbortError')&&here()){sugI=-1;sugs=[{name:'Search for “'+v+'”',sub:'Suggestions aren’t loading right now',kind:'',act:()=>find()}];drawSug()}}}
 function sugBox(h){$('sug').innerHTML=h;$('sug').hidden=false;$('q').setAttribute('aria-expanded','true')}
 $('q').addEventListener('input',()=>{clearTimeout(sugT);const v=$('q').value.trim();if(v.length<3){sugs=[];if(v)hideSug();else drawRecent();return}if(!sugs.length||sugs[0].act){sugs=[];sugI=-1;sugBox('<li role="presentation"><i class="skel"></i></li>'.repeat(3))}sugT=setTimeout(()=>suggest(v),280)});
 $('q').addEventListener('keydown',e=>{const open=!$('sug').hidden&&sugs.length>0;
@@ -2288,15 +2416,21 @@ $('q').addEventListener('keydown',e=>{const open=!$('sug').hidden&&sugs.length>0
 $('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q'))hideSug()},150));
 $('q').addEventListener('focus',()=>{const v=$('q').value.trim();if(!v||v===qWas){$('q').select();drawRecent()}});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
-$('sa').onclick=()=>{$('sa').hidden=true;if(cellsIn(viewBounds()).length>MAXC){while(cellsIn(viewBounds()).length>MAXC)V.z+=.25;moved=true;showSA();redraw();return}FAILED.clear();if(!G)loadArea(areaFor(C),true);else loadArea(viewBounds(),false,true)};
+$('sa').onclick=()=>{const sa=$('sa');if(document.activeElement===sa)$('cv').focus({preventScroll:true});sa.hidden=true;if(/^Zoom/.test(sa.textContent)){while(cellsIn(viewBounds()).length>MAXC)V.z+=.25;moved=true;showSA();redraw();return}again();if(!G)loadArea(areaFor(C),true);else loadArea(cellsIn(viewBounds()).length>MAXC?startBox():viewBounds(),false,true)};
 /* the signal is back: finish whatever couldn't load without it */
-addEventListener('online',()=>{if(!sb)authInit();else if(user)syncSaved();if(RUN)return;TPP=null;MS.forEach(m=>{m.fail=0;m.until=0});for(const [k,t] of tiles)if(t.bad)tiles.delete(k);redraw();
+addEventListener('online',()=>{if(!sb)authInit();else if(user)syncSaved();if(RUN)return;TPP=null;tBad=0;MS.forEach(m=>{m.fail=0;m.until=0});for(const [k,t] of tiles)if(t.bad)tiles.delete(k);redraw();
  if(!G&&(active||FAILED.size))loadArea(areaFor(C),true);else if(FAILED.size||active)$('sa').onclick();else if(!WX){wxT=0;weather()}});
 $('osmn').onclick=()=>{$('osmn').href=`https://www.openstreetmap.org/note/new#map=17/${ilat(V.y).toFixed(5)}/${ilon(V.x).toFixed(5)}`};
+/* A permission question that is never answered would keep "Finding" up forever (the browser's own time limit only starts after it), so there's one here.
+   A late answer still counts, unless they've gone somewhere else by then. */
+let hereN=0;
 $('here').onclick=()=>{if(!navigator.geolocation){say('Location isn’t available in this browser. Search for your city or a park instead.',1);return}say('Finding your location…');
- const wait=on=>{const b=$('here');b.classList.toggle('wait',on);b.lastChild.data=on?'Finding…':'Near me';$('fh').textContent=on?'Finding you…':'Use my location'};wait(true);
- navigator.geolocation.getCurrentPosition(p=>{wait(false);$('q').value='';goTo({lat:p.coords.latitude,lon:p.coords.longitude,label:'your location'})},e=>{wait(false);$('fh').classList.add('sec');$('fs').classList.remove('sec');/* searching is the way on now */
-  say(e.code===1?(INAPP?`Location is blocked inside ${INNAME}. ${OUT}, or search for your city or a park.`:'Location is blocked for this site. Search for your city or a park instead, or allow location in your browser’s settings.'):'Couldn’t find your location. Try again, or search for your city or a park.',1)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+ const wait=on=>{const b=$('here');b.classList.toggle('wait',on);b.lastChild.data=on?'Finding…':'Near me';$('fh').textContent=on?'Finding you…':'Use my location'},me=++hereN,tk=findT,mine=()=>me===hereN&&tk===findT&&!RUN;wait(true);
+ const fail=t=>{if(me===hereN)wait(false);if(!mine())return;$('fh').classList.add('sec');$('fs').classList.remove('sec');/* searching is the way on now */say(t,1)},
+  t1=setTimeout(()=>{if(mine())say('Still waiting for your location. If your browser asks, choose Allow. Or search for your city or a park.')},7000),
+  t2=setTimeout(()=>fail('Your location didn’t come through. Check that location is allowed for this site, or search for your city or a park.'),25000),off=()=>{clearTimeout(t1);clearTimeout(t2)};
+ navigator.geolocation.getCurrentPosition(p=>{off();if(me===hereN)wait(false);if(!mine())return;$('q').value='';goTo({lat:p.coords.latitude,lon:p.coords.longitude,label:'your location'})},e=>{off();
+  fail(e.code===1?(INAPP?`Location is blocked inside ${INNAME}. ${OUT}, or search for your city or a park.`:'Location is blocked for this site. Search for your city or a park instead, or allow location in your browser’s settings.'):'Couldn’t find your location. Try again, or search for your city or a park.')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
 
 /* ---------- Run settings ---------- */
 function sliderFill(){const t=$('tgt');t.style.setProperty('--p',((t.value-t.min)/(t.max-t.min)*100)+'%')}

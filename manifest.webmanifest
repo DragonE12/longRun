@@ -1,7 +1,7 @@
 {
   "name": "Longrun",
   "short_name": "Longrun",
-  "description": "Plan run routes that pass water and bathrooms, and follow them live.",
+  "description": "Every mile, better planned. Plan run routes that pass water and bathrooms, and follow them live.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
