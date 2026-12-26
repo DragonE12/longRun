@@ -173,7 +173,7 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 @media(max-width:900px),(pointer:coarse){.nx .lnk::after{inset:-13px -10px}.ofl summary{padding:12px 0}.ofr .iconbtn,.tip .lnk,#amd .btn,#amd .seg button,#amc,#nbm,#pmiss{min-height:44px}#amd .x{min-width:44px;min-height:44px;top:2px;right:2px}}
 /* how a route gets to a watch: one closed row for each brand. The sign-in part shows only while it's true */
 [data-gh]{position:relative}#detail [data-gh]{padding:0;min-height:0}[data-gh]::after{content:"";position:absolute;inset:-6px -8px}body:has(#acct:is(.in,[hidden])) .gxs{display:none}
-#inst p{margin:0}#inst ol{margin:8px 0;padding-left:22px}#inst li{margin:5px 0}#gwd h3{margin:16px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#gwd p{margin:0 0 10px}#gwd details{border-top:1px solid var(--line)}#gwd summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600}#gwd details p{font-size:.88rem;margin:4px 0 10px}#gwd h2{padding-right:26px}#gwd p b{color:var(--ink)}#gwl{border-bottom:1px solid var(--line);margin-bottom:12px}
+#inst p{margin:0}#inst ol{margin:8px 0;padding-left:22px}#inst li{margin:5px 0}.fst{margin:0 0 12px;padding-left:20px}.fst li{margin:1px 0;line-height:1.45}.fst li::marker{font-weight:700;color:var(--green)}#amz:empty,#pex:empty{display:none}#amz{margin:10px 0 0}#gwd h3{margin:16px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#gwd p{margin:0 0 10px}#gwd details{border-top:1px solid var(--line)}#gwd summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600}#gwd details p{font-size:.88rem;margin:4px 0 10px}#gwd h2{padding-right:26px}#gwd p b{color:var(--ink)}#gwl{border-bottom:1px solid var(--line);margin-bottom:12px}
 @media(max-width:900px),(pointer:coarse){#detail [data-gh]::after{inset:-13px -10px}#gwd summary{padding:12px 0;min-height:44px}}
 .comm{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.comm h3{margin:0 0 4px}.comm .avg{font-size:.9rem;color:var(--muted);margin:0 0 10px}.comm .avg b{color:var(--ink)}.str{color:var(--accent);letter-spacing:1px}
 .pg{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.pg figure{margin:0;flex:none;width:132px;position:relative}.pg img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pg figcaption{font-size:.75rem;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px}.pg figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -214,7 +214,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .attr{position:absolute;right:4px;bottom:3px;font-size:10px;line-height:15px;color:var(--muted);background:color-mix(in srgb,var(--surface) 86%,transparent);padding:0 5px;border-radius:3px;z-index:2;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.attr a{color:inherit;text-decoration:none}.attr a:hover{text-decoration:underline}.attr .sm{display:none}
 @media(max-width:560px){.attr{right:0;bottom:0;max-width:100%;border-radius:3px 0 0}.attr .lg{display:none}.attr .sm{display:inline}.pop{left:8px;right:8px;width:auto;bottom:22px;padding:10px 12px}.pop .lng{display:none}.pop .actions{margin-top:8px}.legend{font-size:.68rem;gap:2px 9px;padding:4px 8px;bottom:22px;left:8px;max-width:calc(100% - 16px)}.legend i{width:8px;height:8px}.legend i.ln{width:12px}}
 /* map marks: the legend shows the same symbols as the map, and phones get buttons a thumb can hit */
-.legend span{display:inline-flex;align-items:center;white-space:nowrap}.legend i{flex:none}.legend i.ln{height:3px}.legend i.rt{height:5px;background:#e9572d;box-shadow:0 0 0 1px #6b1f0a}
+.legend span{display:inline-flex;align-items:center;white-space:nowrap}.legend i{flex:none}.legend button{display:inline-flex;align-items:center;position:relative;border:0;padding:0;background:none;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.legend button::after{content:'';position:absolute;inset:-12px -4px}.legend i.ln{height:3px}.legend i.rt{height:5px;background:#e9572d;box-shadow:0 0 0 1px #6b1f0a}
 .legend .mk{width:15px;height:15px;background:#1b7be0;display:inline-grid;place-items:center}.legend .mk svg{width:9px;height:10px}.legend .wc{width:20px;height:14px;border-radius:4px;background:#7655d6;color:#fff;font:800 8px/1 system-ui,sans-serif}
 .legend .nr{width:9px;height:9px;margin-right:3px;background:#fff;box-shadow:inset 0 0 0 2px #1b7be0}.legend .nr.sq{border-radius:2px;box-shadow:inset 0 0 0 2px #7655d6;margin-right:5px}.legend .nr.no{box-shadow:inset 0 0 0 2px #66706b;background:linear-gradient(135deg,#fff 42%,#66706b 42% 58%,#fff 58%)}
 .pop .x{min-width:32px;min-height:32px}@media(max-width:900px),(pointer:coarse){.grp button{width:44px;height:44px}.pop .x{min-width:44px;min-height:44px;right:2px;top:0}}
@@ -240,7 +240,7 @@ dialog h2:focus,#list:focus,#detail:focus{outline:0}dialog.st::backdrop{backgrou
 .st h3{color:var(--ink);font-size:1rem}.st h4{margin:18px 0 0;font:600 .92rem/1.4 var(--display)}.st fieldset{border:0;margin:0;padding:0;min-width:0}.st fieldset:disabled{opacity:.62}.st fieldset:disabled *{cursor:not-allowed}
 .st .lock{display:flex;gap:8px;align-items:center;margin:-4px 0 12px;font-size:.9rem;color:var(--ink)}.st .in{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.st .in p{margin:0 0 12px;font-size:.9rem}.st .in h3{margin-bottom:4px}
 .st .sub{border-left:3px solid var(--line);padding-left:14px;margin-top:12px}.st .sub .row:first-child{margin-top:0}.st .row .pace{margin:0}.st .pace input[type=text]{flex:none;min-width:0;width:78px;text-align:center}.st .row b.ok{color:var(--green)}.st .bs+p,.st .row+.bs{margin-top:10px}
-.st .links{display:flex;flex-wrap:wrap;gap:0 20px}.st section.del{margin-top:18px;border-top:1px solid var(--line);background:color-mix(in srgb,#b3372a 6%,var(--surface))}
+.st .links{display:flex;flex-wrap:wrap;gap:0 20px}.st .links{margin-top:14px}.st .del{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,#b3372a 6%,var(--surface))}.st .del h4,.st [hidden]+h4.first{margin-top:0}
 @media(max-width:900px),(pointer:coarse){.st section{padding:18px 20px}.st .seg button{min-height:44px;padding:4px 13px}.st .btn,.st .row select,.st input[type=text],.st .lnk{min-height:44px}.st .row select,.st input[type=text]{font-size:max(16px,1em)}.st .links .lnk{display:inline-flex;align-items:center}.st .chk{min-height:44px}.st .row{margin-top:10px}.st .row:has(.chk){margin-top:2px}.st header{padding:8px 10px 8px 20px}.st header button{width:44px;height:44px}.st .sw{min-height:62px}}
 /* comfort extras: larger text, stronger contrast (also when the device asks for it), less motion */
 :root[data-txt="1"]{font-size:112.5%}:root[data-txt="1"] body{font-size:17px}:root[data-txt="2"]{font-size:125%}:root[data-txt="2"] body{font-size:19px}
@@ -343,7 +343,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <main class="app">
  <aside class="side">
   <p class="note" aria-live="polite"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5z" fill="currentColor"/><circle cx="8" cy="6" r="1.7" fill="#fff"/></svg><span id="msg">Finding trails…</span></p>
-  <section class="card" id="first" aria-labelledby="fh2" hidden><div class="ph"><h2 id="fh2">Your next run, planned around you</h2><button class="svx" id="fx" aria-label="Close">×</button></div><p>Find running routes with water fountains, bathrooms, and trails along the way. Choose your distance or time, set your pace, and go.</p><div class="actions"><button class="btn" id="fh">Use my location</button><button class="btn sec" id="fs">Search a place</button></div><p class="muted" id="ft"></p></section>
+  <section class="card" id="first" aria-labelledby="fh2" hidden><div class="ph"><h2 id="fh2">Your next run, planned around you</h2><button class="svx" id="fx" aria-label="Close">×</button></div><ol class="fst"><li>Choose where to start.</li><li>Set your time or distance.</li><li>Pick a route with water and bathrooms.</li></ol><div class="actions"><button class="btn" id="fh">Use my location</button><button class="btn sec" id="fs">Search a place</button></div><p class="muted" id="ft"></p></section>
   <div class="chips" id="alts" hidden></div>
   <section class="card" id="plan" aria-label="Plan your run">
    <div class="ph"><h2>Your run</h2><div class="seg" role="group" aria-label="Plan by"><button data-mode="time">Time</button><button data-mode="dist">Distance</button></div></div>
@@ -353,11 +353,13 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    <div id="pbox" hidden>
    <div class="pace"><input id="pm" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Pace minutes" aria-describedby="pmsg"><b>:</b><input id="ps" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Pace seconds" aria-describedby="pmsg"><span class="muted">per</span><div class="seg" role="group" aria-label="Units"><button data-u="mi">mi</button><button data-u="km">km</button></div></div>
    <p class="fm" id="pmsg" role="status"></p>
-   <div class="chips"><button class="chip" data-p="20">Walk</button><button class="chip" data-p="12">Easy jog</button><button class="chip" data-p="10">Steady</button><button class="chip" data-p="8">Fast</button></div></div>
+   <div class="chips"><button class="chip" data-p="20">Walk</button><button class="chip" data-p="12">Easy jog</button><button class="chip" data-p="10">Steady</button><button class="chip" data-p="8">Fast</button></div><p class="svm" id="pex"></p></div>
    <p class="wx" id="wx" hidden></p>
    <details class="more"><summary><span>More options<span id="osum"></span></span></summary>
+    <p class="svm" style="margin-top:0">All optional. You can skip these on your first run.</p>
     <div class="opt"><label for="gap">Longest stretch without water</label><select id="gap"><option value="99">Any</option><option value="2.5"></option><option value="1.5"></option></select></div>
     <div class="opt"><label for="pref">Prioritize</label><select id="pref"><option value="balanced">Balanced</option><option value="water">Most water stops</option><option value="trail">Least time on roads</option><option value="flat">Flattest</option><option value="hilly">Hilliest</option></select></div>
+    <p class="svm" id="prefx" style="margin-top:4px"></p>
     <div class="opt"><label class="chk"><input id="needwc" type="checkbox"> Must pass a bathroom</label></div>
     <p class="svm" id="amn">Fountains and bathrooms can be missing, closed or off in winter, so check first. To report one, choose it on the map.</p>
     <div class="opt"><label class="chk"><input id="streets" type="checkbox"> Include streets (long runs, or areas without trails)</label></div>
@@ -376,7 +378,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
     <div class="grp"><button id="fit" aria-label="Show the whole route" title="Show the whole route"><svg class="i" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="bg" aria-label="Map style"><svg class="i" viewBox="0 0 16 16"><path d="m8 2 6.5 3.5L8 9 1.5 5.5zM1.5 8.5 8 12l6.5-3.5M1.5 11 8 14.5l6.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div></div>
    <div class="pill" id="st" hidden></div>
    <button class="pill" id="sa" hidden>Retry missing areas</button><div class="tip" id="tip" role="status" hidden></div><div class="pop" id="pop" hidden></div>
-   <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln rt"></i>Your route</span><span><i class="mk"><svg viewBox="-5 -6 10 11" aria-hidden="true"><path d="M0-5C4.2 0 4.2 4.2 0 4.2S-4.2 0 0-5" fill="#fff"/></svg></i>Water</span><span><i class="mk wc">WC</i>Bathroom</span><span id="lgnr" hidden><i class="nr"></i><i class="nr sq"></i>Off route</span><span id="lgx" hidden><i class="nr no"></i>Not counted</span></div>
+   <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln rt"></i>Your route</span><span><i class="mk"><svg viewBox="-5 -6 10 11" aria-hidden="true"><path d="M0-5C4.2 0 4.2 4.2 0 4.2S-4.2 0 0-5" fill="#fff"/></svg></i>Water</span><span><i class="mk wc">WC</i>Bathroom</span><span id="lgnr" hidden><button data-lg="Off route: water and bathrooms near your route, but not on it. You’d have to leave the route to reach them."><i class="nr"></i><i class="nr sq"></i>Off route</button></span><span id="lgx" hidden><button data-lg="Not counted: places you marked as not working. Routes ignore them. Choose one on the map to count it again."><i class="nr no"></i>Not counted</button></span></div>
    <div class="attr" id="attr"></div></div>
  </section>
 </main>
@@ -387,7 +389,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
  <h3>For everyone</h3><p>The map data comes from OpenStreetMap. You can leave a public note there, at this exact spot. The map here changes only after OpenStreetMap is updated.</p>
  <div class="seg" role="group" aria-label="What’s wrong?"><button data-w="0">Broken</button><button data-w="1">Closed</button><button data-w="2">Not there</button></div>
  <p id="amq"></p><button class="lnk" id="amc">Copy this text</button><span class="sr" id="ams" role="status"></span>
- <a class="btn sec" id="aml" target="_blank" rel="noopener">Write a note on OpenStreetMap<span class="sr"> (opens in a new tab)</span></a></dialog>
+ <a class="btn sec" id="aml" target="_blank" rel="noopener">Write a note on OpenStreetMap<span class="sr"> (opens in a new tab)</span></a><p id="amz" role="status"></p></dialog>
 <section id="run" aria-label="Your run" hidden><button class="btn" id="rfol" hidden>Re-center</button><div class="rn"><div><span>Left</span><b id="rleft"></b></div><div><span>Time</span><b id="rtime"></b></div><div><span id="rpl">Pace</span><b id="rpace"></b></div></div>
  <div class="rx"><p id="rnx" hidden></p><p id="rnote"></p></div>
  <div class="rb"><button class="btn" id="rpause">Pause</button><button class="btn sec" id="rmute"></button><button class="btn sec" id="rend">End run</button></div></section>
@@ -396,7 +398,10 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <dialog class="si" id="rstop" aria-labelledby="rth"><h2 id="rth">End this run?</h2><p id="rtt"></p><button class="btn" id="rtgo">Keep running</button><button class="btn sec" id="rthome"></button><button class="btn sec" id="rtend"></button></dialog>
 <dialog class="si" id="gwd" aria-labelledby="gwh"><button class="x" id="gwx" aria-label="Close">×</button><h2 id="gwh">Send a route to your watch</h2>
  <p>Longrun makes a <b>GPX file</b>, not a FIT file. It has the full path, plus the mapped water and bathrooms on it. Some apps may leave those stops out, and the file has no turn directions.</p><p id="gwt"></p><p class="gxs">You need to sign in to get the file. It’s free.</p>
- <h3>Steps for your watch</h3><div id="gwl"></div><p>Another watch? Check that its app can import GPX routes. Menus can change, so look in the app’s own help if a step doesn’t match.</p></dialog>
+ <h3>Steps for your watch</h3><div id="gwl"></div><p>Another watch? Check that its app can import GPX routes. These steps are based on each company’s help pages, but we haven’t tested them on real watches. If a step doesn’t match, look in the app’s own help.</p></dialog>
+<dialog class="si" id="shd" aria-labelledby="shh"><button class="x" id="shx" aria-label="Close">×</button><h2 id="shh" tabindex="-1" autofocus>Share this route</h2>
+ <p>Anyone with the link can see the <b>whole route and where it starts</b>, with your distance, time and pace. You can’t take a link back once it’s sent.</p><p>Starting at home or school? Move the start to a nearby corner first.</p>
+ <button class="btn" id="shgo"></button><button class="btn sec" id="shmv">Move the start first</button></dialog>
 <dialog class="si" id="rsum" aria-labelledby="ruh"><h2 id="ruh"></h2><p id="rut"></p><div class="rn"><div><span>Distance</span><b id="rud"></b></div><div><span>Time</span><b id="rus"></b></div><div><span id="rupl">Pace</span><b id="rup"></b></div></div><div id="rusp"></div><button class="btn" id="ruok">Done</button><button class="btn sec" id="rugpx">Download for Strava (GPX)</button><button class="btn sec" id="ruback">Not finished? Continue this run</button></dialog>
 <dialog class="st" id="settings" aria-labelledby="seth"><header><h2 id="seth" tabindex="-1" autofocus>Settings</h2><button id="setx" aria-label="Close">×</button></header>
  <section id="setin" hidden><div class="in"><h3>Sign in for more</h3><p>It’s free. Keep your saved routes on all your devices, send routes to your watch, and change how Longrun looks.</p><button class="btn" id="setsi">Sign in</button></div></section>
@@ -408,23 +413,23 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    <div class="row"><label for="usp">Pace</label><div class="pace"><input type="text" id="usp" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="uspu uspm"><span class="muted" id="uspu"></span></div></div><p class="fm" id="uspm" role="status"></p>
    <div class="row"><label for="usg">Longest stretch without water</label><select id="usg"></select></div><div class="row"><label for="usf">Prioritize</label><select id="usf"></select></div>
    <div class="row"><label class="chk"><input type="checkbox" id="usw"> Must pass a bathroom</label></div><div class="row"><label class="chk"><input type="checkbox" id="uss"> Include streets</label></div></div></section>
- <section><h3>Voice on a run</h3><div class="row"><label class="chk"><input type="checkbox" id="setvo"> Say turns and alerts out loud</label></div>
+ <section><h3>During a run</h3><div class="row"><label class="chk"><input type="checkbox" id="setvo"> Say turns and alerts out loud</label></div>
   <div class="row"><label class="chk"><input type="checkbox" id="setsp"> <span id="setspt"></span></label></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="setsay">Play a sample</button></div><p id="setvn"></p></section>
- <section><h3>Map and location</h3><div class="row"><label for="setmap">Map style</label><select id="setmap"></select></div>
+ <section><h3>Map and offline</h3><div class="row"><label for="setmap">Map style</label><select id="setmap"></select></div>
   <div class="row"><span>Location</span><b id="locs" role="status"></b></div><p id="loch"></p><div class="bs" style="margin-top:10px" id="locw" hidden><button class="btn sec" id="locb">Allow location</button></div>
-  <div class="row"><span>Offline trails</span><b id="mapn" role="status"></b></div><p>Trails you’ve looked at open without a signal for 14 days.</p><div class="bs" style="margin-top:10px" id="mapw" hidden><button class="btn sec" id="mapc">Clear saved trails</button></div></section>
- <section><h3 id="lookh">Look and comfort</h3><p class="lock" id="lockn" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.500" rx="1.500" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><button class="lnk" id="locksi">Sign in to change these</button></p>
+  <div class="row"><span>Offline trails</span><b id="mapn" role="status"></b></div><p>Longrun keeps the trails you look at for 14 days, so you can plan there without a signal. The background map still needs one.</p><div class="bs" style="margin-top:10px" id="mapw" hidden><button class="btn sec" id="mapc">Clear saved trails</button></div>
+  <div id="insw" hidden><h4>Put Longrun on your home screen</h4><div id="inst"></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="insb" hidden>Install Longrun</button></div></div></section>
+ <section><h3 id="lookh">Appearance and accessibility</h3><p class="lock" id="lockn" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.500" rx="1.500" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><button class="lnk" id="locksi">Sign in to change these</button></p>
   <fieldset id="lookf" aria-labelledby="lookh"><div class="row"><span>Appearance</span><div class="seg" id="setmode" role="group" aria-label="Appearance"><button data-v="">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
   <div class="row"><span>Text size</span><div class="seg" id="settxt" role="group" aria-label="Text size"><button data-v="0">Normal</button><button data-v="1">Large</button><button data-v="2">Largest</button></div></div>
   <div class="row"><label class="chk"><input type="checkbox" id="sethc"> Stronger contrast</label></div><div class="row"><label class="chk"><input type="checkbox" id="setst"> Less motion</label></div><p id="setstn" hidden>Your device already asks for less motion.</p>
   <div class="row"><span>Background color</span></div><div class="sws" id="sws" role="group" aria-label="Background color"></div></fieldset></section>
  <section id="modsec" hidden><h3>Posts to check</h3><p id="modn"></p><div id="modl"></div></section>
- <section data-in hidden><h3>Account</h3><div class="row"><label class="chk"><input type="checkbox" id="setruns"> Keep my past runs in my account</label></div><p style="margin-bottom:14px">Only the date, distance, time and route name. Never your path.</p><div class="bs"><button class="btn sec" id="sigout">Sign out</button><button class="btn sec" id="setdl">Download my data</button></div>
-  <p>Your settings are saved to your account, so they follow you to every device.</p></section>
- <section><h3>This device</h3><div id="insw" hidden><h4 style="margin-top:0">Put Longrun on your home screen</h4><div id="inst"></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="insb" hidden>Install Longrun</button></div></div>
-  <h4 id="wiph">Clear this browser</h4><p id="wipt" style="margin-bottom:10px"></p><button class="btn sec" id="setwipe">Clear this browser</button></section>
- <section><h3>Help</h3><div class="links"><a class="lnk" href="privacy.html">Privacy policy</a><a class="lnk" href="https://github.com/DragonE12/longRun/issues" target="_blank" rel="noopener">Report a problem</a></div></section>
- <section class="del" data-in hidden><h3>Delete my data</h3><p style="margin:0 0 12px">Deletes your saved routes, past runs, reviews, photos and profile from your account. This can’t be undone.</p><button class="btn sec bad" id="setdel">Delete my data</button></section>
+ <section><h3>Account and privacy</h3><div data-in hidden><div class="row"><label class="chk"><input type="checkbox" id="setruns"> Keep my past runs in my account</label></div><p style="margin-bottom:14px">Only the date, distance, time and route name. Never your path.</p><div class="bs"><button class="btn sec" id="sigout">Sign out</button><button class="btn sec" id="setdl">Download my data</button></div>
+  <p>Your settings are saved to your account, so they follow you to every device.</p></div>
+  <h4 class="first">Clear this browser</h4><p id="wipt" style="margin-bottom:10px"></p><button class="btn sec bad" id="setwipe">Clear this browser</button>
+  <div class="del" data-in hidden><h4>Delete my data</h4><p style="margin:0 0 12px">Deletes your saved routes, past runs, reviews, photos and profile from your account. This can’t be undone.</p><button class="btn sec bad" id="setdel">Delete my data</button></div>
+  <div class="links"><a class="lnk" href="privacy.html">Privacy policy</a><a class="lnk" href="https://github.com/DragonE12/longRun/issues" target="_blank" rel="noopener">Report a problem with Longrun</a></div></section>
  <p class="m" id="setm" role="status"></p></dialog>
 <dialog class="si" id="signin" aria-labelledby="sih"><button class="x" id="six" aria-label="Close">×</button>
  <div id="siin"><h2 id="sih" tabindex="-1" autofocus>Sign in to Longrun</h2><p id="sit">Sign in to send routes to your watch and keep your saved routes on all your devices.</p>
@@ -1045,7 +1050,7 @@ function sqs(s){if(s.sq)return s.sq;const o=[],N=2**20;let c=-1;for(let i=1;i<s.
 const oneLap=r=>r.path.slice(0,r.path.length/r.laps);
 /* share of a loop that runs back over or right beside itself, and (uy) the share that is dead ends, run in and straight back out */
 function doubled(r){if(r.dbl!==undefined)return r.dbl;const at=new Map(),p=oneLap(r);let d=0,b=0,uy=0;p.forEach(([s],i)=>{if(i&&p[i-1][0]===s){uy+=.05;for(let j=i-1,k=i;j>=0&&k<p.length&&p[j][0]===p[k][0];j--,k++)uy+=2*p[k][0].len/r.dist*r.laps}});for(const [s,f] of p){const q=sqs(s);for(let i=0;i<q.length;i++){const [k,l]=q[f?i:q.length-1-i],e=at.get(k);if(e!==undefined&&d-e>.12)b+=l;else at.set(k,d);d+=l}}r.uy=uy;return r.dbl=b/d}
-let SH=0,near=false,hillT=0;/* SH: Shuffle count (part of the seed). near: no route passes the water/bathroom options, showing the closest */
+let SH=0,near=false,NOT={},hillT=0;/* NOT: which option no route could meet (w: water, t: bathroom) *//* SH: Shuffle count (part of the seed). near: no route passes the water/bathroom options, showing the closest */
 let frEnd=0;/* extra variety is only looked for while it's quick, so a very long run doesn't freeze a phone */
 function findRoutes(o={}){
  const fr0=performance.now();
@@ -1068,7 +1073,7 @@ function findRoutes(o={}){
   const sp=G.P[start],sc=r=>climb(r)-r.maxW*(pref==='water'?30:12)-r.maxT*3-Math.abs(r.dist-target)*Math.max(8,140/target)-r.path.length/r.dist*.3-(r.kind==='ob'?12:0)+Math.min(r.nw,5)*1.5-(r.kind==='ob'?0:doubled(r)*25+r.uy*50)-(r.laps-1)*15
    +(S.streets?r.trail*(pref==='trail'?40:12):0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
   /* best first, each mostly different from the ones already picked, at most 2 out-and-backs in different directions */
-  const choose=()=>{let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near)ok=all.slice();/* nothing passes: show the closest */
+  const choose=()=>{let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near){ok=all.slice();NOT={w:!all.some(r=>r.maxW<=S.gap),t:S.needwc&&!all.some(r=>r.nt>0)}}/* nothing passes: show the closest */
    ok.forEach(r=>{r.key=r.key||keyOf(r);r.s=sc(r)-(AVOID.has(r.key)?1000:0)});ok.sort((a,b)=>b.s-a.s||(a.key<b.key?-1:1));
    const out=[],seen=new Set(),obB=[],used=new Set(),dry=mn(ok.map(r=>r.maxW))+Math.max(3,target*.2);
    /* clearly different ones first; then ones that share more; options far drier than the best one only if there's nothing else */
@@ -1145,11 +1150,11 @@ function drawList(){
   el.innerHTML=`${head}</div><div class="empty"><p>${txt}</p><div class="actions">${S.streets?'':'<button class="btn" id="fx-st">Include streets</button>'}${start!==null&&sh>=(S.mode==='time'?15:1)?`<button class="btn sec" id="fx-sh">Try ${S.mode==='time'?fmt(sh):sh.toFixed(1)+' '+S.units}</button>`:''}</div></div>`;
   if($('fx-sh'))$('fx-sh').onclick=()=>{if(S.mode==='time')S.min=sh;else S.dist=sh/(isKm()?KM:1);saveS();renderInputs();schedRoutes()};
   bindFx();return}
- const opt=[];if(S.gap<99)opt.push(`within ${fd(S.gap)} of water`);if(S.needwc)opt.push('past a bathroom');
+ const lim=fd(S.gap),{w:noW,t:noT}=NOT,both=noW===noT,miss=near&&(noW?`Every route here has a stretch of more than ${lim} without water${noT?', and none passes a bathroom':''}. The shortest in this list is ${fd(mn(routes.map(r=>r.maxW)))}.`:noT?'No route here passes a bathroom.':`No route here does both: water at least every ${lim}, and a bathroom.`);
  const lapsOnly=!S.streets&&routes.every(r=>r.laps>1);
  el.innerHTML=head+`<span class="shb">${routes.length>1?`<button class="iconbtn" id="cmpb" aria-expanded="${CMP}" aria-controls="cmp" title="See these routes side by side">Compare</button>`:''}<button class="iconbtn" id="more" title="Show different routes">${IC.shuf}Shuffle</button></span></div>`
   +(waiting()?'<p class="muted upd">Still loading trails, so these routes may change…</p>':'')
-  +(near?`<div class="hint">${IC.warn}<span>No route here stays ${opt.join(' and ')}. These come closest. <button class="link" id="fx-f">Clear water options</button></span></div>`:'')
+  +(near?`<div class="hint">${IC.warn}<span>${miss} These come closest. <button class="link" id="fx-f">${both?'Clear both options':noW?'Allow longer stretches':'Allow routes without a bathroom'}</button></span></div>`:'')
   +(lapsOnly&&!near?`<div class="hint">${IC.warn}<span>Too small for one ${fd(targetMi())} loop here, so these repeat a shorter one. <button class="link" id="fx-st">Include streets</button> for one long loop.</span></div>`:'')
   +(routes.length>1?`<div id="cmp"${CMP?'':' hidden'}>${CMP?cmpTable():''}</div>`:'')
   +routes.map((r,i)=>`<button class="route" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
@@ -1173,7 +1178,7 @@ function bindFx(){
  if($('fx-r'))$('fx-r').onclick=()=>{again();loadArea(areaFor(C),true)};
  if($('fx-q'))$('fx-q').onclick=()=>{$('q').focus();$('q').select()};
  if($('fx-st'))$('fx-st').onclick=()=>{S.streets=true;$('streets').checked=true;saveS();lgst();userPicked=false;loadArea(areaFor(C),false)};
- if($('fx-f'))$('fx-f').onclick=()=>{S.gap=99;S.needwc=false;saveS();renderInputs();findRoutes()}}
+ if($('fx-f'))$('fx-f').onclick=()=>{const {w,t}=NOT,both=w===t;if(both||w)S.gap=99;if(both||t)S.needwc=false;saveS();renderInputs();findRoutes()}}
 function trails(){
  const el=$('tl');if(!G){el.hidden=true;return}
  const ga=G.groups.filter(g=>g.name&&!g.st&&g.len>=.1).sort((a,b)=>b.len-a.len).slice(0,12),gs=trails.all?ga:ga.slice(0,4),p=S.pace;
@@ -1400,10 +1405,11 @@ const winterAt=(lat,m=new Date().getMonth())=>lat>=39?m>9||m<3:lat<=-39&&m>3&&m<
 function askStop(k,ps0,back){const p=ps0[0],off=offOf(k,p),ps=[...new Map([p,...ps0,...G.ams.filter(m=>m.k===k&&!m.dead&&hav(m.p,p)<.03).map(m=>m.p)].map(q=>[q.join(),q])).values()],w=k==='w'?'water':'a bathroom',d=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
  $('amh').textContent=amName(k);$('amw').textContent=amWhere({k,p,on:1});$('amt').textContent=off?`You marked this as not working, so routes don’t count it until ${dayOf(off.t+OFFD*864e5)}.`:(ps.length>1?`${ps.length} are mapped side by side here, and this covers all of them. `:'')+`Routes here stop counting it as ${w} ${KEEPS?`for ${OFFD} days`:'until you close this page'}. You can bring it back any time.`;
  $('amk').textContent=off?'Count it again':'Don’t count it';$('amk').onclick=()=>{$('amd').close();setTimeout(()=>{if(off){countAgain(off.t);if(back)offFocus()}else skipStop(k,ps,back)},40)};/* close first: on a slow phone, joining a big map again takes a second or two */
- $('aml').href=noteAt(p);
+ $('aml').href=noteAt(p);$('amz').textContent='';
  const it=k==='w'?'The drinking water here':'The bathroom here',say=i=>{$('amq').textContent=[`${it} wasn’t working on ${d}.`,`${it} was closed on ${d}.`,k==='w'?`I couldn’t find any drinking water here on ${d}.`:`I couldn’t find a bathroom here on ${d}.`][i];$('amc').textContent='Copy this text';$('ams').textContent='';$('amd').querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i))};
  $('amd').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(+b.dataset.w));say(0);$('amd').showModal();$('amd').scrollTop=0}
 $('amc').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('amq').textContent)}catch(e){ok=false;getSelection().selectAllChildren($('amq'))}$('amc').textContent=ok?'Copied':'Selected, so you can copy it';$('ams').textContent=$('amc').textContent};
+$('aml').addEventListener('click',()=>{$('amz').textContent='OpenStreetMap opened in a new tab. Nothing is sent until you add the note there. After that, a volunteer can check it and fix the map.'});
 $('amx').onclick=()=>$('amd').close();$('amd').onclick=e=>{if(e.target===$('amd'))$('amd').close()};
 addEventListener('storage',e=>{if(e.key==='lr:off')recount()});/* changed in another tab */
 /* What's underfoot, from the map's surface tags: shares of the distance that are paved, unpaved and not mapped. Null when part of the route comes
@@ -1450,16 +1456,15 @@ function detail(){
   <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see its hills, water stops and directions. Then follow it on your phone or send it to your watch. <button class="lnk" data-gh>How sending to a watch works</button></span></li></ol>
 `+(gs.length?`<p class="muted" style="margin:14px 0 8px">Trails here</p><div class="chips">${gs.map((g,i)=>`<button class="chip" data-t="${i}">${esc(g.name)}</button>`).join('')}</div>`:'');
   el.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.t],null,true));return}
- const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[];
+ const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[],has=[r.nw&&plural(r.nw,'mapped water stop'),r.nt&&plural(r.nt,'mapped bathroom')].filter(Boolean).join(' and '),fits=has?`Passes ${has}${S.gap<99&&r.maxW<=S.gap?`, and keeps to your limit of ${fd(S.gap)} without water`:''}. `:'';
  if(r.anyW&&r.maxW>1.5)notes.push(`The longest stretch without water is ${fd(r.maxW)}, so carry some.`);if(!r.anyW)notes.push('There’s no mapped water on this route, so bring your own.');if(!r.nt)notes.push('There’s no mapped bathroom on this route.');
  const fitTxt=S.mode==='time'?(e=>e?`${fmt(Math.abs(e))} ${e>0?'over':'under'} your ${fmt(min)}`:`Exactly your ${fmt(min)}`)(Math.round(est)-Math.round(min)):`At ${fpace()}`;
  el.innerHTML=bk()+`<div class="dh"><div><h2>Route ${sel+1} · ${r.laps>1?r.laps+' laps of a loop':kindTxt(r).replace('&','and').replace('+ loop','with a loop')}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats six"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water stops</span><b style="color:var(--water)">${r.nw}</b></div><div><span>Bathrooms</span><b style="color:var(--wc)">${r.nt}</b></div><div><span>Dry stretch</span><b>${fd(r.maxW)}</b></div></div>
  <div class="actions">${canRun&&$('first').hidden?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun&&$('first').hidden?' sec':''}" id="gpx" title="Makes a GPX file for Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <p class="under"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pts[0][0].toFixed(5)},${r.pts[0][1].toFixed(5)}">Directions to the start</a>${r.kind==='loop'?' · <button class="lnk" id="flip">Run it the other way</button>':''}</p>
- <p class="svm" id="shn">Anyone with a shared link can see this route and where it starts.</p>
- <p class="svm">Send to watch makes a GPX file<span class="gxs"> and needs a free sign-in</span>. <button class="lnk" data-gh aria-label="How sending to a watch works">How it works</button></p>
- <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both mapped on this route.'}</span></div>
+  <p class="svm">Send to watch makes a GPX file with the route line and its water and bathrooms, but no turn directions. Your watch’s app has to accept GPX files.<span class="gxs"> You need a free sign-in.</span> <button class="lnk" data-gh aria-label="How sending to a watch works">How it works</button></p>
+ <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${fits+notes.join(' ')}</span></div>
  ${waterGaps(r)}<p class="svm">Stops and trails come from OpenStreetMap. ${r.anyW&&winterAt(r.pts[0][0])?'Some may be closed or out of date, and where it freezes, outdoor fountains are often shut off at this time of year. Longrun':'Some may be closed, seasonal or out of date, and Longrun'} can’t see today’s trail conditions. Follow the signs, and carry water on long stretches.</p>
  ${surface(r)}<h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${nearList(r)}${offList()}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
  el.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>pick(rt[+b.dataset.rt],null,true,true));bindSocial(K);$('gpx').onclick=()=>{if(!needSignIn('gpx',r))gpx(r)};$('shr').onclick=()=>share(r);$('sv').onclick=()=>{if(!needSignIn('save',r))toggleSave(r)};if($('rgo'))$('rgo').onclick=()=>runStart(r);
@@ -1553,11 +1558,11 @@ function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
 function gpx(r){const nm=`Longrun ${fd(r.dist)} ${r.kind==='ob'?'out and back':'loop'}`/* Garmin watches show about 15 letters, so the distance comes first */,seen=new Set();
  const w=r.stops.filter(s=>{const k=s.k+s.p.join();if(seen.has(k))return false;seen.add(k);return true}).map(s=>`<wpt lat="${s.p[0].toFixed(6)}" lon="${s.p[1].toFixed(6)}"><name>${s.k==='w'?'Water':'Bathroom'}</name><sym>${s.k==='w'?'Drinking Water':'Restroom'}</sym></wpt>`).join('\n');
  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Longrun" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(nm)}</name></metadata>\n${w}\n<trk><name>${esc(nm)}</name><type>running</type><trkseg>\n${r.pts.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
- saveGpx(x,`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`,INAPP?`No file? ${OUT} and download it there.`:'GPX downloaded. Import it into your watch app.')}
+ saveGpx(x,`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`,INAPP?`No file? ${OUT} and download it there.`:'GPX file downloaded. Next, import it into your watch’s app.')}
 /* iPhones: the share sheet can hand the file straight to Garmin Connect, WorkOutDoors or Strava. Everywhere else (and if that fails): a download */
-async function saveGpx(x,name,msg){const type='application/gpx+xml';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)try{const f=new File([x],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+async function saveGpx(x,name,msg){const type='application/gpx+xml';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)try{const f=new File([x],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});if(msg)toast('File shared. Save the route in that app, then sync your watch.');return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(msg)toast(msg)}
-/* What Send to watch does and what to do with the file, from each company's own help pages (December 2026). The steps for this device come first */
+/* What Send to watch does and what to do with the file, based on each company's help pages (December 2026), not tested on real watches. The steps for this device come first */
 function watchHelp(){const ua=navigator.userAgent,and=/Android/.test(ua),ios=/iPhone|iPad/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,mob=and||ios,open=a=>ios?`Choose ${a} in the share menu`:`Open the file with ${a}`,
   two=(ph,pc)=>{const a=[`<p><b>On ${mob?'this device':'your phone'}:</b> ${ph}</p>`,`<p><b>On ${mob?'a':'this'} computer:</b> ${pc}</p>`];return (mob?a:a.reverse()).join('')},
   L=[['Garmin',two(`${open('Garmin Connect')}${ios?' (it may be under More)':''}, pick a course type and save.`,'In Garmin Connect on the web, open Training & Planning, then Courses, then Import.')+'<p>Then send the course to your watch from the Garmin Connect app or Garmin Express. The watch has to support courses.</p>'],
@@ -2046,9 +2051,15 @@ async function syncSaved(){if(!sb||!user)return;const {data,error}=await sb.from
  out.sort((a,b)=>(b.at||0)-(a.at||0));SV.put(out.slice(0,200));savedList();detail()}
 /* everything needed to rebuild this exact route: place, settings, start point and its path pieces */
 const routeHash=r=>new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:encPath(r)}).toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
-async function share(r){const url=location.origin+location.pathname+'#'+routeHash(r);
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun route',text:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast('Link copied. Anyone who has it can see this route and where it starts.')}catch(e){prompt('Copy this link. Anyone who has it can see this route and where it starts.',url)}}
+/* A link for other people is centred on the start, never on the place that was searched for or found with Near me: that can be someone's home, even after they moved the start */
+const shareUrl=r=>{const h=new URLSearchParams(routeHash(r));h.set('ll',G.P[start].map(v=>v.toFixed(5)).join(','));return location.origin+location.pathname+'#'+h.toString().replace(/%7E/gi,'~').replace(/%2C/gi,',')};
+const canShare=()=>navigator.share&&matchMedia('(pointer:coarse)').matches;let SHR=null;
+function share(r){SHR=r;$('shgo').textContent=canShare()?'Share link':'Copy link';$('shd').showModal()}
+$('shx').onclick=()=>$('shd').close();$('shd').onclick=e=>{if(e.target===$('shd'))$('shd').close()};
+$('shgo').onclick=async()=>{const r=SHR,url=shareUrl(r);$('shd').close();
+ if(canShare()){try{await navigator.share({title:'Longrun route',text:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast('Link copied.')}catch(e){prompt('Copy this link.',url)}};
+$('shmv').onclick=()=>{$('shd').close();const p=G.P[start],t=`${TAP} the map where you want to start instead. You’ll get new routes from there.`;fly(()=>{V.x=mx(p[1]);V.y=my(p[0]);V.z=Math.max(V.z,16);moved=true});if(phone())scrollTo({top:0,behavior:'smooth'});say(t);toast(t)};
 
 /* ---------- Settings page: what it holds besides the profile ----------
    Everything that works without an account can be changed by anyone. The look and comfort extras are locked until people sign in. */
@@ -2115,7 +2126,7 @@ async function drawMaps(){await idbReady;const n=await mapCount();let mb=0;if(n)
 $('mapc').onclick=async()=>{const ok=await clearMaps();$('setm').textContent=ok?'Cleared. Trails are saved again as you look around.':'That didn’t work. Try again after a reload.';await drawMaps();if(ok)$('seth').focus({preventScroll:true})};
 /* putting it on the home screen: a button where the browser offers one, otherwise how to do it */
 let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;drawInst()});addEventListener('appinstalled',()=>{INST=null;drawInst()});
-function drawInst(){const has=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ph=IOS||/Android/.test(UA);$('insw').hidden=has||!INST&&!ph;$('wiph').hidden=$('insw').hidden;/* the button says it already */$('insb').hidden=!INST;
+function drawInst(){const has=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ph=IOS||/Android/.test(UA);$('insw').hidden=has||!INST&&!ph;$('insb').hidden=!INST;
  $('inst').innerHTML='<p>It opens full screen, and without a signal. '+(INST?'':INAPP?OUT+' first.':IOS?'</p><ol>'+(/CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo|GSA\//.test(UA)?'<li>Tap <b>Share</b>, in the address bar or the browser’s menu.</li>'
   :'<li>Tap <b>•••</b> next to the address bar, then <b>Share</b>. No •••? Tap the Share button, a square with an arrow pointing up.</li>')+'<li>Scroll down the list and tap <b>Add to Home Screen</b>. Not there? Tap <b>Edit Actions</b> at the end of the list to add it.</li><li>Tap <b>Add</b>.</li></ol><p>The app keeps its own saved routes, so sign in there to see yours.':'Open the browser menu and tap “Add to Home screen” or “Install”.')+'</p>'}
 $('insb').onclick=async()=>{const e=INST;if(!e)return;INST=null;try{await e.prompt()}catch(x){}drawInst()};
@@ -2144,6 +2155,7 @@ const credit=a=>`<span class="lg">${a?'Map © '+a+' · ':''}Trails © ${OFM} · 
 const sc=()=>256*2**V.z;
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);obst();cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 /* the buttons and the legend, which the labels drawn on the map keep clear of */
+document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>toast(b.dataset.lg));
 const obst=()=>{OB=['.ctl','.legend'].map(q=>document.querySelector(q)).filter(e=>e.offsetWidth).map(e=>[e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])};
 const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
 const tkey=(z,x,y,L='url')=>S.bg+L+(STY[S.bg].dk&&DM.matches?'d':'')+'/'+z+'/'+x+'/'+y;
@@ -2283,7 +2295,7 @@ const putTip=(x,y,up)=>{const t=$('tip'),w=t.offsetWidth,h=t.offsetHeight;t.styl
 function amWhere(m){const r=showing!=='trail'&&routes[sel];if(!r)return m.on?'':'Not next to a mapped path.';
  const at=r.stops.filter(q=>q.k===m.k&&q.p[0]===m.p[0]&&q.p[1]===m.p[1]).map(q=>q.at).filter((v,i,a)=>!i||v-a[i-1]>.05),n=at.length,T=at.slice(0,2).map(v=>`${fd(v)} (${fmt(v*S.pace)})`);
  return n?`On Route ${sel+1}, at ${T.join(n>2?', ':' and ')}${n>2?` and ${n-2} more ${n>3?'times':'time'}`:''}.`:`Not on Route ${sel+1}. It’s ${offRoute(m,r)} away${m.on?'':', and not next to a mapped path'}.`}
-const amTxt=(m,i)=>`<b>${amName(m.k)}</b>`+(t=>t&&`<br><span class="muted">${t}</span>`)(m.dead?'You marked this as not working, so it isn’t counted.':amWhere(m))+(i===undefined?'':`<br><button class="lnk" id="amb${i}">${m.dead?'Change this':'Report a problem'}<span class="sr">: ${low(amName(m.k))}</span></button>`);
+const amTxt=(m,i)=>`<b>${amName(m.k)}</b>`+(t=>t&&`<br><span class="muted">${t}</span>`)(m.dead?'You marked this as not working, so it isn’t counted.':amWhere(m)+(i===undefined?'':(m.k==='w'&&winterAt(m.p[0])?' It’s on the map, but may be shut off for winter.':' It’s on the map, but may be closed.')))+(i===undefined?'':`<br><button class="lnk" id="amb${i}">${m.dead?'Change this':'Report a problem'}<span class="sr">: ${low(amName(m.k))}</span></button>`);
 /* clicked or tapped: the note stays, with its button, until the map is touched again */
 let TIPA=null;const pinned=()=>TIPA&&!$('tip').hidden,unpin=()=>{TIPA=null;$('tip').classList.remove('on')};
 function pinTip(a,x,y,up){clearTimeout(tipT);TIPA=a;TIPM=a[0];$('tip').hidden=false;$('tip').classList.add('on');tipAgain();putTip(x,y,up);redraw()}
@@ -2592,8 +2604,10 @@ function renderInputs(){
  const go=$('gap').options;go[1].textContent=fd(2.5);go[2].textContent=fd(1.5);$('gap').value=String(S.gap);
  $('needwc').checked=S.needwc;$('streets').checked=S.streets;$('pref').value=S.pref;optSum();renderTarget()}
 /* the closed "More options" line names every choice in there that isn't the usual one, so none of them works unseen */
-function optSum(){const t=[S.gap<99&&`up to ${fd(S.gap)} without water`,{water:'most water stops',trail:'least time on roads',flat:'flattest',hilly:'hilliest'}[S.pref],S.needwc&&'past a bathroom',S.streets&&'streets included'].filter(Boolean).join(', ');$('osum').textContent=t&&t[0].toUpperCase()+t.slice(1)}
-function renderTarget(){drawWx();roll($('tv'),S.mode==='time'?fmt(S.min):fd(S.dist));$('tsum').innerHTML='about <b>'+(S.mode==='time'?fd(targetMi()):fmt(targetMin()))+'</b>';paceSum();sliderFill()}
+/* what Prioritize really does (see sc in findRoutes) */
+const PREFX={balanced:'Weighs short stretches without water, a bathroom, your distance and little repeating.',water:'Keeps the stretches between water as short as it can, even if the distance fits a little less well.',trail:'Prefers trails over streets. It only matters with “Include streets” on, since routes are all on trails without it.',flat:'Looks for the least climbing for the distance.',hilly:'Looks for the most climbing for the distance.'};
+function optSum(){$('prefx').textContent=PREFX[S.pref];const t=[S.gap<99&&`up to ${fd(S.gap)} without water`,{water:'most water stops',trail:'least time on roads',flat:'flattest',hilly:'hilliest'}[S.pref],S.needwc&&'past a bathroom',S.streets&&'streets included'].filter(Boolean).join(', ');$('osum').textContent=t&&t[0].toUpperCase()+t.slice(1)}
+function renderTarget(){drawWx();roll($('tv'),S.mode==='time'?fmt(S.min):fd(S.dist));$('tsum').innerHTML='about <b>'+(S.mode==='time'?fd(targetMi()):fmt(targetMin()))+'</b>';paceSum();sliderFill();$('pex').textContent=S.mode==='time'?`At this pace, ${fmt(S.min)} covers about ${fd(targetMi())}. A slower pace gives you a shorter route.`:`At this pace, ${fd(S.dist)} takes about ${fmt(targetMin())}. Your pace changes the time, not the route.`}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.mode)return;
  if(b.dataset.mode==='dist')S.dist=Math.max(.5,Math.round(du(targetMi())*2)/2/(isKm()?KM:1));else S.min=Math.max(15,Math.round(targetMin()/5)*5);
  S.mode=b.dataset.mode;saveS();renderInputs();schedRoutes()});
