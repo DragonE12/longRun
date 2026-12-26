@@ -420,7 +420,8 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    <div class="row"><label for="usg">Longest stretch without water</label><select id="usg"></select></div><div class="row"><label for="usf">Sort by</label><select id="usf"></select></div>
    <div class="row"><label class="chk"><input type="checkbox" id="usw"> Must pass a bathroom</label></div><div class="row"><label class="chk"><input type="checkbox" id="uss"> Include streets</label></div></div></section>
  <section><h3>During a run</h3><div class="row"><label class="chk"><input type="checkbox" id="setvo"> Say turns and alerts out loud</label></div>
-  <div class="row"><label class="chk"><input type="checkbox" id="setsp"> <span id="setspt"></span></label></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="setsay">Play a sample</button></div><p id="setvn"></p></section>
+  <div class="row"><label class="chk"><input type="checkbox" id="setsp"> <span id="setspt"></span></label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="setvx"> Use the lifelike voice</label></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="setsay">Play a sample</button></div><p id="setvn"></p></section>
  <section><h3>Map and offline</h3><div class="row"><label for="setmap">Map style</label><select id="setmap"></select></div>
   <div class="row"><span>Location</span><b id="locs" role="status"></b></div><p id="loch"></p><div class="bs" style="margin-top:10px" id="locw" hidden><button class="btn sec" id="locb">Allow location</button></div>
   <div class="row"><span>Offline trails</span><b id="mapn" role="status"></b></div><p>Longrun keeps the trails you look at for 14 days, so you can plan there without a signal. The background map still needs one.</p><div class="bs" style="margin-top:10px" id="mapw" hidden><button class="btn sec" id="mapc">Clear saved trails</button></div>
@@ -1703,8 +1704,39 @@ function split(q){if(!q.sp)return;const s=runSec(),u=isKm()?1/KM:1,g=q.gd,[g0,s0
 const spl=sp=>sp.map((x,i)=>clock(x-(sp[i-1]||0)));
 const speakable=t=>t.replace(/(\d) mi\b/g,'$1 miles').replace(/(\d) ft\b/g,'$1 feet').replace(/(\d) km\b/g,'$1 kilometers').replace(/(\d) m\b/g,'$1 meters');
 /* a turn cuts in on whatever is being said; a mile time waits its turn */
-function speak(t,wait){if(S.mute||!window.speechSynthesis){$('rsay').textContent=t;return}/* for screen readers */
- try{const n=Date.now();if(!wait&&n-(speak.t||0)>2500)speechSynthesis.cancel();/* something short was only just started: let it finish */if(!wait)speak.t=n;speechSynthesis.speak(new SpeechSynthesisUtterance(speakable(t)))}catch(e){}}
+function speak(t,wait){if(S.mute||!VOICE){$('rsay').textContent=t;return}/* for screen readers */
+ const n=Date.now();if(!wait&&n-(speak.t||0)>2500)hush();/* something short was only just started: let it finish */if(!wait)speak.t=n;if(!voxSay(t))phoneSay(t)}
+const VOICE=!!(window.speechSynthesis||window.AudioContext);
+function phoneSay(t){try{speechSynthesis.speak(new SpeechSynthesisUtterance(speakable(t)))}catch(e){}}
+function hush(){VOX.g++;VOX.src.forEach(x=>{try{x.stop()}catch(e){}});VOX.src.clear();VOX.end=0;try{speechSynthesis.cancel()}catch(e){}}
+/* ---------- The lifelike voice ----------
+   Recorded pieces ("Turn left in 250 feet", "Mile 3", "42 seconds") played one after another. voice/b.bin has the ones for everyone, i.bin those with
+   miles and feet, m.bin those with kilometers and meters. A file is a length, a list of what is said and where, and then the MP3s, so only the pieces
+   needed are unpacked. Names of trails and streets can't be recorded ahead, so they are left out: they're on the screen. Whatever has no recording, or
+   can't be loaded or played, is said by the phone's own voice. */
+const VOX={p:{},src:new Set(),g:0,end:0,c:null,bad:0,busy:0,q:Promise.resolve()},voxOn=()=>!S.phv&&!!window.AudioContext;
+function voxLoad(){return Promise.all(['b',isKm()?'m':'i'].map(k=>VOX.p[k]||(VOX.p[k]=fetch('voice/'+k+'.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0);return {b,o:4+n,ix:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))}}).catch(e=>{delete VOX.p[k];throw e}))))}
+/* phones only allow sound after a tap: called from the buttons that start a run or play a sample */
+function voxWake(){if(S.mute||!voxOn())return;VOX.bad=0;try{if(navigator.audioSession)navigator.audioSession.type='transient';/* music gets quieter for a moment instead of stopping */
+ if(!VOX.c)VOX.c=new AudioContext();VOX.c.resume().catch(()=>{});const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}catch(e){}voxLoad().then(()=>{VOX.bad=0},()=>{})/* on a slow line the phone's voice speaks until it is here */}
+/* the same message, worded the way it was recorded */
+function voxText(t){const q=RUN,N=q?[...new Set([q,q.back,q.lead].flatMap(x=>x?[x.nm,...x.r.legs.map(l=>l.name)]:[]).concat('the path','the street'))].filter(Boolean).sort((a,b)=>b.length-a.length):[];
+ for(const n of N)for(const w of ['Start on ',' onto ',' on '])t=t.split(w+n).join('');
+ const D='(\\d[\\d.]* \\w+)',r=(a,b)=>{t=t.replace(new RegExp(a,'gi'),b)};t=speakable(t);r('\\bcontinue\\b','keep going straight');r('\\bit(?: is|’s) ','');r(D+' away\\b','$1');r(D+' ahead\\b','$1. Ahead of you');r(D+' to go\\b','still to go, $1');
+ r(D+' to the start\\b','To the start, $1');r(D+' left this way','Left this way, $1');r(D+' in (?=\\d)','$1. ');return t}
+/* the longest recorded pieces that make up the message, or null if part of it was never recorded */
+function voxKeys(t,ps){const W=[];for(const x of t.toLowerCase().replace(/’/g,"'").replace(/[.,:](?!\d)/g,' | ').replace(/[^a-z0-9.'| ]+/g,' ').split(/\s+/))if(x==='|'){if(W.length)W[W.length-1].p=1}else if(x)W.push({x});
+ const o=[];for(let i=0;i<W.length;){let n=Math.min(16,W.length-i),h=null;for(;n;n--){const k=W.slice(i,i+n).map(w=>w.x).join(' '),p=ps.find(p=>Object.hasOwn(p.ix,k));if(p){h={p,at:p.ix[k],gap:W[i+n-1].p?.14:0};break}}if(!h)return null;o.push(h);i+=n}return o.length?o:null}
+/* sound off between messages, so music isn't kept quiet */
+function voxRest(){setTimeout(()=>{if(!VOX.src.size&&!VOX.busy&&VOX.c)VOX.c.suspend().catch(()=>{})},400)}
+function voxSay(full){const c=VOX.c,g=VOX.g;if(!voxOn()||!c||VOX.bad)return false;const t=voxText(full);/* now: the names belong to this moment of the run */
+ VOX.q=VOX.q.then(async()=>{if(g!==VOX.g)return;let ok=0;VOX.busy++;/* a new message is on its way: don't switch the sound off */
+  try{const ps=await Promise.race([Promise.all([voxLoad(),c.resume()]).then(a=>a[0]),sleep(2500).then(()=>{throw 0})]),ks=voxKeys(t,ps)||voxKeys(t.replace(/ now\b/,''),ps);
+   if(ks){const bs=await Promise.all(ks.map(k=>k.buf=k.buf||new Promise((y,n)=>c.decodeAudioData(k.p.b.slice(k.p.o+k.at[0],k.p.o+k.at[0]+k.at[1]),y,n))));
+    for(let i=0;i<40&&g===VOX.g&&window.speechSynthesis&&speechSynthesis.speaking;i++)await sleep(200);if(g!==VOX.g)return;
+    let at=Math.max(c.currentTime+.04,VOX.end);bs.forEach((b,i)=>{const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(at);VOX.src.add(s);s.onended=()=>{VOX.src.delete(s);voxRest()};at+=b.duration+ks[i].gap});VOX.end=at+.15;ok=1}
+  }catch(e){VOX.bad=1/* until the next tap, or until the recordings are here */}finally{VOX.busy--;voxRest()}
+  if(!ok&&g===VOX.g){const w=VOX.end-c.currentTime;if(w>0&&c.state==='running')await sleep(w*1e3);if(g===VOX.g)phoneSay(full)}});return true}
 /* Where on the route is this position? A route can pass the same spot twice (out and back, crossings), so of the places close by,
    take the one that fits the run so far: hw is the furthest point reached, ex where the runner should be by now, lim how far they could have got. */
 function along(r,p,hw,ex,lim,hd){const hx=hd==null?0:Math.sin(hd*rd),hy=hd==null?0:-Math.cos(hd*rd),x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,bd=1e9,md=1e9,m=null,bo=0;
@@ -1719,7 +1751,7 @@ setInterval(()=>{if(WX&&!RUN&&document.visibilityState==='visible')drawWx()},600
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!RUN&&WX&&Date.now()-wxT>12e5)weather()});
 /* back after the phone was locked: some phones quietly stop sending positions, so ask again */
 document.addEventListener('visibilitychange',()=>{if(!RUN)return;if(document.visibilityState!=='visible'){RUN.hid=Date.now();return}if(Date.now()-(RUN.hid||Date.now())>2e4)RUN.back1=1;/* until a new position arrives, the turn shown would be an old one */RUN.gt=RUN.gt&&Date.now();wake();runWatch();runDraw()});
-function runStart(r,c){if(RUN)return;ensureXY(r);const ev=runCues(r);
+function runStart(r,c){if(RUN)return;voxWake();ensureXY(r);const ev=runCues(r);
  RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units,dir:1,g0:0,hi:0,hs:0,ho:0,ht:0};
  RUN.link=routeHash(r);RUN.pl=C.label;
  if(c)Object.assign(RUN,{hb:c.hb,hi:c.at,sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
@@ -1795,12 +1827,12 @@ function runDraw(){const q=RUN;if(!q)return;const c=runRec(),s=runFin()?c.s:runS
  const h=ic+`<span>${d?`<b class="far">${d}</b>`:''}${a}${b?`<small>${b}</small>`:''}</span>`;if(q.h!==h){q.h=h;el.innerHTML=h}el.classList.toggle('off',off);el.classList.toggle('wn',!off&&ic===IC.warn)}
 function runEnd(ask){const q=RUN;if(!q)return;if(ask&&!q.done){runStop();return false}/* still running, or still paused */
  const old={sec:q.sec,t:q.t},rec=runRec(),fin=!!q.done;if(q.t){q.sec=runSec();q.t=0}
- navigator.geolocation.clearWatch(q.w);clearInterval(q.iv);if(q.lock)q.lock.release().catch(()=>{});RUN=null;dropCur();if(window.speechSynthesis)speechSynthesis.cancel();
+ navigator.geolocation.clearWatch(q.w);clearInterval(q.iv);if(q.lock)q.lock.release().catch(()=>{});RUN=null;dropCur();hush();
  if(location.hash==='#run')history.replaceState(null,'',location.pathname+location.search);
  document.body.classList.remove('run');$('run').hidden=$('rcue').hidden=true;document.documentElement.style.removeProperty('--rh');$('rstop').close();
  if(q.back){routes[sel]=q.back.r;refresh()}resize();fitRoute((q.back||q).r);ENDED={q,old,rec};
  if(rec.d>=.05){const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr,sp:q.sp,su:q.su};runList();runSum(rec,fin,ok)}else toast('That run was too short to keep.',runUndo);return true}
-$('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute&&window.speechSynthesis)speechSynthesis.cancel();else speak('Voice on');runDraw()};
+$('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute)hush();else{voxWake();speak('Voice on.')}runDraw()};
 $('rfol').onclick=()=>{land();RUN.fol=true;if(RUN.wide)RUN.wide=1;else V.z=Math.max(V.z,16);if(RUN.pos)runView();runDraw();redraw()};
 $('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0;q.pp=null;q.pn=0}else{q.t=Date.now();q.last=q.rp=q.ref=null;q.cnt=q.gd}runDraw();saveCur(1)};
 addEventListener('popstate',()=>{if($('rsum').hasAttribute('open'))$('rsum').close();if(RUN&&location.hash!=='#run'&&runEnd(true)===false)history.pushState(null,'','#run')});
@@ -1937,6 +1969,8 @@ function runGpx(){saveGpx(`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version=
 function runSum(c,fin,ok){$('ruh').textContent=fin?'Nice run!':'Run saved';$('rut').textContent=ok?c.n:'Browser storage is full, so this run couldn’t be saved. Download it to keep it.';if(!ok)$('ruh').textContent='Run ended';
  $('rud').textContent=fd(c.d,2);$('rus').textContent=clock(c.s);$('rup').textContent=rpace(c.s,c.d);$('rupl').textContent='Pace /'+S.units;$('rusp').innerHTML=splHtml();$('rugpx').hidden=!LASTTR.s.some(g=>g.length>1);$('rsum').showModal()}
 const splHtml=()=>LASTTR.sp&&LASTTR.sp.length?`<ol class="spl" aria-label="Time for each ${LASTTR.su==='km'?'kilometer':'mile'}">${spl(LASTTR.sp).map((v,i)=>`<li><i>${i+1} ${LASTTR.su}</i> ${v}</li>`).join('')}</ol>`:'';
+/* fetched once the routes are there, so the first words of a run don't have to wait. Not on a slow line, or with the voice or its download off */
+if(canRun){const iv=setInterval(()=>{if(!G||!routes.length||waiting()||active||dlNow)return;clearInterval(iv);const n=navigator.connection||{};if(!S.mute&&voxOn()&&dlMax>3&&!n.saveData&&!/2g|3g/.test(n.effectiveType||''))voxLoad().catch(()=>{})},4000)}
 function runUndo(){const e=ENDED;if(!e||RUN)return;ENDED=null;RL.put(RL.all().filter(v=>v.t!==e.rec.t));LASTTR=null;runList();RUN=Object.assign(e.q,e.old,{lock:null,fol:true,wide:0});if(RUN.back)routes[sel]=RUN.r;runShow();speak('Run continued.')}
 $('ruok').onclick=()=>{$('rsum').close();if($('rsum').classList.contains('old'))$('rsum').onclose()};$('rugpx').onclick=runGpx;$('ruback').onclick=()=>{runUndo();$('rsum').close()};
 $('rsum').onclose=()=>{if(RUN)return;ENDED=null;syncRuns();$('runs').scrollIntoView({behavior:'smooth',block:'center'})};
@@ -2152,15 +2186,15 @@ $('usp').oninput=$('usp').onchange=e=>{const x=$('usp').value.trim().match(/^(\d
  if(e.type==='input'&&!ok&&!$('uspm').textContent)return;/* still typing */$('uspm').textContent=ok?'':`Enter a pace like ${isKm()?'6:15':'10:00'}.`;ok?$('usp').removeAttribute('aria-invalid'):$('usp').setAttribute('aria-invalid','true');if(ok&&e.type==='change')setUsual({pace:v})};
 $('usp').onfocus=()=>$('usp').select();$('usp').onblur=()=>{if(!$('uspm').textContent)setTimeout(drawUsual)};
 /* the voice in run mode (S.mute is the same switch as the button there) */
-const VOICE=!!window.speechSynthesis;
-$('setvo').onchange=()=>{S.mute=!$('setvo').checked;saveS();if(S.mute&&VOICE)speechSynthesis.cancel();pushProf()};$('setsp').onchange=()=>{S.nosp=!$('setsp').checked;saveS();pushProf()};
-$('setsay').onclick=()=>{speak('Turn left in '+near2(.057)+'.');$('setm').textContent='Can’t hear it? Turn up the volume, and check that your phone isn’t on silent.'};
+$('setvo').onchange=()=>{S.mute=!$('setvo').checked;saveS();if(S.mute)hush();pushProf();drawMore()};$('setvx').onchange=()=>{S.phv=!$('setvx').checked;saveS();hush();drawMore()};$('setsp').onchange=()=>{S.nosp=!$('setsp').checked;saveS();pushProf()};
+$('setsay').onclick=()=>{hush();speak.t=0;voxWake();speak('Turn left in '+near2(.057)+'.');$('setm').textContent='Can’t hear it? Turn up the volume, and check that your phone isn’t on silent.'};
 /* everything below the profile */
 function drawMore(){const out=authOn&&!user;$('setin').hidden=!out;document.querySelectorAll('#settings [data-in]').forEach(e=>e.hidden=!user);
  $('lockn').hidden=!out;$('lookf').disabled=out;$('sethc').checked=document.documentElement.hasAttribute('data-hc');$('setst').checked=STILL.matches;$('setst').disabled=STILL.q.matches;$('setstn').hidden=!STILL.q.matches;
  document.querySelectorAll('#settxt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(P.txt===1||P.txt===2?P.txt:0)));
- drawUsual();$('setvo').checked=VOICE&&!S.mute;$('setvo').disabled=!VOICE;$('setsp').checked=VOICE&&!S.mute&&!S.nosp;$('setsp').disabled=$('setsay').disabled=!VOICE||!!S.mute;$('setspt').textContent='Say my time at each '+(isKm()?'kilometer':'mile');
- $('setvn').textContent=!VOICE?'This browser can’t speak. Turns still show on the screen.':canRun?'You’ll hear it after you tap “Start this run”, while the screen is on.':'You’ll hear it on a phone, where Longrun can follow your run.';
+ drawUsual();$('setvo').checked=VOICE&&!S.mute;$('setvo').disabled=!VOICE;$('setsp').checked=VOICE&&!S.mute&&!S.nosp;$('setvx').checked=voxOn()&&!S.mute;$('setvx').disabled=!window.AudioContext||!!S.mute;$('setsp').disabled=$('setsay').disabled=!VOICE||!!S.mute;$('setspt').textContent='Say my time at each '+(isKm()?'kilometer':'mile');
+ $('setvn').textContent=!VOICE?'This browser can’t speak. Turns still show on the screen.':canRun?'You’ll hear it after you tap “Start this run”, while the screen is on.':'You’ll hear it on a phone, where Longrun can follow your run.';if(VOICE&&!S.mute&&window.AudioContext)$('setvn').textContent+=' The lifelike voice leaves out trail and street names, which stay on the screen. Turn it off to hear them in your phone’s own voice.';
+
  $('wipt').textContent=user?'Removes everything Longrun keeps here and signs you out on this device. What’s in your account stays there.':'Removes everything Longrun keeps here: settings, recent places, saved routes, past runs and saved trails.';drawInst()}
 document.querySelectorAll('#settxt button').forEach(b=>b.onclick=()=>edit(()=>{const v=+b.dataset.v;if(v)P.txt=v;else delete P.txt}));
 $('sethc').onchange=()=>edit(()=>{P.hc=$('sethc').checked?1:0});$('setst').onchange=()=>edit(()=>{if($('setst').checked)P.still=1;else delete P.still});
