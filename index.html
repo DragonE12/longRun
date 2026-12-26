@@ -173,7 +173,7 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 @media(max-width:900px),(pointer:coarse){.nx .lnk::after{inset:-13px -10px}.ofl summary{padding:12px 0}.ofr .iconbtn,.tip .lnk,#amd .btn,#amd .seg button,#amc,#nbm,#pmiss{min-height:44px}#amd .x{min-width:44px;min-height:44px;top:2px;right:2px}}
 /* how a route gets to a watch: one closed row for each brand. The sign-in part shows only while it's true */
 [data-gh]{position:relative}#detail [data-gh]{padding:0;min-height:0}[data-gh]::after{content:"";position:absolute;inset:-6px -8px}body:has(#acct:is(.in,[hidden])) .gxs{display:none}
-#inst p{margin:0}#inst ol{margin:8px 0;padding-left:22px}#inst li{margin:5px 0}.fst{margin:0 0 12px;padding-left:20px}.fst li{margin:1px 0;line-height:1.45}.fst li::marker{font-weight:700;color:var(--green)}#amz:empty,#pex:empty{display:none}#amz{margin:10px 0 0}#gwd h3{margin:16px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#gwd p{margin:0 0 10px}#gwd details{border-top:1px solid var(--line)}#gwd summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600}#gwd details p{font-size:.88rem;margin:4px 0 10px}#gwd h2{padding-right:26px}#gwd p b{color:var(--ink)}#gwl{border-bottom:1px solid var(--line);margin-bottom:12px}
+#inst p{margin:0}#inst ol{margin:8px 0;padding-left:22px}#inst li{margin:5px 0}#sortb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:14px 20px 0}#sortb[hidden]{display:none}#sortb label{font-weight:600;font-size:.88rem}#sortb select{flex:1 1 9rem;min-width:0;max-width:20rem}#prefx{flex:1 0 100%;margin:0}#prefx:empty{display:none}.fst{margin:0 0 12px;padding-left:20px}.fst li{margin:1px 0;line-height:1.45}.fst li::marker{font-weight:700;color:var(--green)}#amz:empty,#pex:empty{display:none}#amz{margin:10px 0 0}#gwd h3{margin:16px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#gwd p{margin:0 0 10px}#gwd details{border-top:1px solid var(--line)}#gwd summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600}#gwd details p{font-size:.88rem;margin:4px 0 10px}#gwd h2{padding-right:26px}#gwd p b{color:var(--ink)}#gwl{border-bottom:1px solid var(--line);margin-bottom:12px}
 @media(max-width:900px),(pointer:coarse){#detail [data-gh]::after{inset:-13px -10px}#gwd summary{padding:12px 0;min-height:44px}}
 .comm{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.comm h3{margin:0 0 4px}.comm .avg{font-size:.9rem;color:var(--muted);margin:0 0 10px}.comm .avg b{color:var(--ink)}.str{color:var(--accent);letter-spacing:1px}
 .pg{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.pg figure{margin:0;flex:none;width:132px;position:relative}.pg img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pg figcaption{font-size:.75rem;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px}.pg figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -257,7 +257,7 @@ dialog h2:focus,#list:focus,#detail:focus{outline:0}dialog.st::backdrop{backgrou
 .dm{display:none;gap:4px;font-size:.84rem;font-weight:600}.dm,.tell .best{color:color-mix(in srgb,var(--green) 85%,var(--ink))}.dm::after{content:"↓";content:"↓" / ""}.route[aria-pressed=true] .dm{display:inline-flex}
 .stats.six{grid-template-columns:repeat(3,minmax(0,1fr))}.stats.six div:nth-child(3n+1){border-left:0;padding-left:0}.stats.six div:nth-child(3){border-left:1px solid var(--line);padding-left:12px;border-top:0}.stats.six div:nth-child(n+4){border-top:1px solid var(--line)}
 #dtop{display:contents}
-@media(max-width:900px){.top .combo input,#plan select,.pf input,.pf select,.pf textarea{font-size:16px;min-height:44px}/* under 16 px, iPhones zoom the whole page in when a field is tapped */
+@media(max-width:900px){.top .combo input,#plan select,#sortb select,.pf input,.pf select,.pf textarea{font-size:16px;min-height:44px}/* under 16 px, iPhones zoom the whole page in when a field is tapped */
  .dm{display:inline-flex}#cmpb::before{content:"";position:absolute;inset:-8px 0}.rng button,.gn{width:44px;height:44px}.rng input{height:44px}
  #plan .seg button,.top .tbtn,#more,#fx,#pch{position:relative}#plan .seg button::after,.top .tbtn::before,#more::after,#fx::after,#pch::after{content:"";position:absolute;inset:-8px 0}.top .tbtn::before{inset:-6px 0}#fx::after,#pch::after{inset:-8px -10px}/* easier to hit, same look */
  #plan .chip,#detail .chip,#alts .chip,.pace input[type=text]{min-height:44px}#plan .chip{padding:4px 12px}details.more summary{min-height:46px;margin:-9px 0}#plan{padding-top:14px}#plan .ph{margin-bottom:6px}#pbox .pace{flex-wrap:wrap}.pace .seg button{min-width:44px}#plan .rng{margin-top:6px}#plan .pr1{margin-top:4px}#plan .wx{margin-top:2px}#pbox:not([hidden])+.wx{margin-top:10px}details.more:not([open]) summary:has(#osum:not(:empty)){padding:8px 0}details.more{margin-top:10px}#detail .actions .btn,#list .btn,#first .btn,.tr{min-height:44px}.under .lnk,.sv+.svm .lnk,#tlm,#svall{padding:11px 0;display:inline-block}}
@@ -315,7 +315,7 @@ input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:
 /* fingers need 44 px, and nothing on the map may cover anything else */
 @media(max-width:900px),(pointer:coarse){.svx{min-width:44px;min-height:44px;padding:4px}.chk{min-height:44px}.tlm summary{padding-top:12px;padding-bottom:12px}.sv+.svm .lnk,.svm+.svm .lnk{min-height:44px}.si .x{min-width:44px;min-height:44px;top:2px;right:2px}.si .btn,.si input{min-height:44px}.si input{font-size:max(16px,1em)}.si .x{outline-offset:-3px}.gear::after{inset:-7px -8px}#sa{min-height:44px;max-width:calc(100% - 128px);white-space:normal;line-height:1.25}}
 #st:not([hidden])~#sa{display:none}
-@media(pointer:coarse){.top .combo input,#plan select,.pf input,.pf select,.pf textarea{font-size:16px}}/* iPads zoom in on small fields too */
+@media(pointer:coarse){.top .combo input,#plan select,#sortb select,.pf input,.pf select,.pf textarea{font-size:16px}}/* iPads zoom in on small fields too */
 /* long names wrap instead of being cut off, and so does the bar at the bottom when the text is large or the phone narrow */
 .rtop{flex-wrap:wrap}.rtime{white-space:nowrap}.sv .tr b,.sv .tr>span{white-space:normal;overflow-wrap:anywhere}.st .seg{flex-wrap:wrap;max-width:100%}
 @media(max-width:900px){body #go{flex-wrap:wrap}body #go div{flex:99 1 5.5rem}body #go .btn{flex:1 0 auto}/* very large text: the button gets its own line */body #go b,body #go span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}body.hasgo .side{padding-bottom:calc(5rem + 30px + env(safe-area-inset-bottom))}html:has(body.hasgo){scroll-padding-bottom:calc(5rem + 40px)}}/* so a focused button never hides under the bar */
@@ -358,14 +358,13 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    <details class="more"><summary><span>More options<span id="osum"></span></span></summary>
     <p class="svm" style="margin-top:0">All optional. You can skip these on your first run.</p>
     <div class="opt"><label for="gap">Longest stretch without water</label><select id="gap"><option value="99">Any</option><option value="2.5"></option><option value="1.5"></option></select></div>
-    <div class="opt"><label for="pref">Prioritize</label><select id="pref"><option value="balanced">Balanced</option><option value="water">Most water stops</option><option value="trail">Least time on roads</option><option value="flat">Flattest</option><option value="hilly">Hilliest</option></select></div>
-    <p class="svm" id="prefx" style="margin-top:4px"></p>
     <div class="opt"><label class="chk"><input id="needwc" type="checkbox"> Must pass a bathroom</label></div>
     <p class="svm" id="amn">Fountains and bathrooms can be missing, closed or off in winter, so check first. To report one, choose it on the map.</p>
     <div class="opt"><label class="chk"><input id="streets" type="checkbox"> Include streets (long runs, or areas without trails)</label></div>
    </details>
   </section>
-  <p class="sr" id="lsr" role="status"></p><section id="list" tabindex="-1" aria-label="Routes"></section>
+  <p class="sr" id="lsr" role="status"></p><div id="sortb" hidden><label for="pref">Sort by</label><select id="pref" aria-describedby="prefx"><option value="balanced">Best match</option><option value="water">Most water stops</option><option value="wc">Most bathrooms</option><option value="trail">Least road running</option><option value="flat">Flattest</option><option value="hilly">Hilliest</option><option value="paved">Most paved</option><option value="soft">Most dirt or gravel</option></select><p class="svm" id="prefx"></p></div>
+  <section id="list" tabindex="-1" aria-label="Routes"></section>
   <section class="card" id="saved" aria-label="Saved routes" hidden></section>
   <section class="card" id="detail" tabindex="-1" aria-label="Details"></section>
   <section class="card" id="tl" hidden></section>
@@ -411,7 +410,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
   <div class="row"><span>Start each visit with</span><div class="seg" id="setus" role="group" aria-label="Start each visit with"><button data-v="">My last plan</button><button data-v="1">My usual run</button></div></div><p id="usn"></p>
   <div class="sub" id="usb" hidden><div class="row"><label for="usl">Run length</label><select id="usl"></select></div>
    <div class="row"><label for="usp">Pace</label><div class="pace"><input type="text" id="usp" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="uspu uspm"><span class="muted" id="uspu"></span></div></div><p class="fm" id="uspm" role="status"></p>
-   <div class="row"><label for="usg">Longest stretch without water</label><select id="usg"></select></div><div class="row"><label for="usf">Prioritize</label><select id="usf"></select></div>
+   <div class="row"><label for="usg">Longest stretch without water</label><select id="usg"></select></div><div class="row"><label for="usf">Sort by</label><select id="usf"></select></div>
    <div class="row"><label class="chk"><input type="checkbox" id="usw"> Must pass a bathroom</label></div><div class="row"><label class="chk"><input type="checkbox" id="uss"> Include streets</label></div></div></section>
  <section><h3>During a run</h3><div class="row"><label class="chk"><input type="checkbox" id="setvo"> Say turns and alerts out loud</label></div>
   <div class="row"><label class="chk"><input type="checkbox" id="setsp"> <span id="setspt"></span></label></div><div class="bs" style="margin-top:10px"><button class="btn sec" id="setsay">Play a sample</button></div><p id="setvn"></p></section>
@@ -498,7 +497,7 @@ let S=Object.assign({},DEF);try{Object.assign(S,JSON.parse(localStorage.getItem(
 const okLL=(a,o)=>Math.abs(a)<=85&&Math.abs(o)<=180;/* false for anything that isn't a number too */
 /* a damaged setting or a hand-edited link must never stop routes from loading */
 function fixS(){for(const [k,a,b] of [['min',5,600],['dist',.5,62],['pace',3,45]]){const v=+S[k];S[k]=v>0?Math.min(b,Math.max(a,v)):DEF[k]}S.min=Math.min(S.min,Math.round(62*S.pace));
- if(!['balanced','water','trail','flat','hilly'].includes(S.pref))S.pref='balanced';if(!['mi','km'].includes(S.units))S.units='mi';if(!['time','dist'].includes(S.mode))S.mode='time';if(![99,2.5,1.5].includes(S.gap))S.gap=99;
+ if(!['balanced','water','wc','trail','flat','hilly','paved','soft'].includes(S.pref))S.pref='balanced';if(!['mi','km'].includes(S.units))S.units='mi';if(!['time','dist'].includes(S.mode))S.mode='time';if(![99,2.5,1.5].includes(S.gap))S.gap=99;
  if(S.last&&!okLL(S.last.lat,S.last.lon))S.last=null}
 fixS();
 /* miles or km on a first visit: by the country in the browser's language ("fr" alone means France). American English is also what many
@@ -1042,7 +1041,7 @@ const plen=p=>p.reduce((a,x)=>a+x[0].len,0),repOf=p=>{const seen=new Set();let l
 /* the tidied versions of a loop that have the right length and repeat little (out), the loop as it was if that fits (raw), and how long it really is (d) */
 function neat(path,target,tol,max){const l0=plen(path),out=[];let d=0,last=0;
  const add=p=>{const r=measure(p,'loop');r.rep=repOf(p)/r.dist;return r.rep<=max?r:null};
- for(const w of S.gap<99||S.pref==='water'||S.needwc?[false,true]:[false]){const p=tidy(path,w),l=plen(p);d=d||Math.max(l,l0*.4);if(p.length<3||Math.abs(l-last)<1e-9||Math.abs(l-target)>tol)continue;last=l;const r=add(p);if(r)out.push(r)}
+ for(const w of S.gap<99||S.pref==='water'||S.pref==='wc'||S.needwc?[false,true]:[false]){const p=tidy(path,w),l=plen(p);d=d||Math.max(l,l0*.4);if(p.length<3||Math.abs(l-last)<1e-9||Math.abs(l-target)>tol)continue;last=l;const r=add(p);if(r)out.push(r)}
  return {out,d,raw:!out.length&&Math.abs(l0-target)<=tol?add(path):null}}
 /* The map squares (about 30 m) a path piece runs through, with the distance inside each: shows when a route comes back beside itself
    on a parallel path, and when two options follow the same way on different sides of it */
@@ -1051,6 +1050,9 @@ const oneLap=r=>r.path.slice(0,r.path.length/r.laps);
 /* share of a loop that runs back over or right beside itself, and (uy) the share that is dead ends, run in and straight back out */
 function doubled(r){if(r.dbl!==undefined)return r.dbl;const at=new Map(),p=oneLap(r);let d=0,b=0,uy=0;p.forEach(([s],i)=>{if(i&&p[i-1][0]===s){uy+=.05;for(let j=i-1,k=i;j>=0&&k<p.length&&p[j][0]===p[k][0];j--,k++)uy+=2*p[k][0].len/r.dist*r.laps}});for(const [s,f] of p){const q=sqs(s);for(let i=0;i<q.length;i++){const [k,l]=q[f?i:q.length-1-i],e=at.get(k);if(e!==undefined&&d-e>.12)b+=l;else at.set(k,d);d+=l}}r.uy=uy;return r.dbl=b/d}
 let SH=0,near=false,NOT={},hillT=0;/* NOT: which option no route could meet (w: water, t: bathroom) *//* SH: Shuffle count (part of the seed). near: no route passes the water/bathroom options, showing the closest */
+/* What "Sort by" puts first: higher comes first. It also counts in the score below, so the routes are picked for it from everything that was found, not just reordered */
+const surfAt=(r,i)=>{const v=surfOf(r);return v?v[i]:0},RANK={water:r=>r.nw-r.maxW/1e3,wc:r=>r.nt,trail:r=>r.trail,flat:r=>r.el?-r.el.gain/r.dist:NaN,hilly:r=>r.el?r.el.gain/r.dist:NaN,paved:r=>surfAt(r,0),soft:r=>surfAt(r,1)},
+ RANKW={water:r=>r.nw*8,wc:r=>r.nt*10,trail:r=>S.streets?r.trail*60:0,paved:r=>surfAt(r,0)*90,soft:r=>surfAt(r,1)*90};
 let frEnd=0;/* extra variety is only looked for while it's quick, so a very long run doesn't freeze a phone */
 function findRoutes(o={}){
  const fr0=performance.now();
@@ -1065,13 +1067,14 @@ function findRoutes(o={}){
  const keep=o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null;
  routes=[];sel=0;preview=-1;why='';near=false;
  if(G&&start!==null&&G.adj[start]){
-  const seed=n=>rng=seeded(hash([n,start,target.toFixed(2),S.streets,S.gap,S.needwc,pref,SH].join('|')));
+  const /* the same draw for every order, so changing it sorts the same routes */seed=n=>rng=seeded(hash([n,start,target.toFixed(2),S.streets,S.gap,S.needwc,'balanced',SH].join('|')));
   const wet=S.gap<99||pref==='water',steps=o.quick?30000:90000,pass=r=>r.maxW<=S.gap&&(!S.needwc||r.nt>0);
   areaOnly(o.all);UNTIDY=[];seed(1);const {ds,prev}=dijk(start,(target+tol)/2+.01)/* no route goes further out */,all=search(target,tol,ds,steps,wet?.35:0).map(p=>measure(p,'loop'));
+  /* a chosen order needs more to pick from: one draw can be unlucky */if(pref!=='balanced'&&!o.quick){seed(5);all.push(...search(target,tol,ds,steps,wet?0:.35).map(p=>measure(p,'loop')))}
   seed(2);all.push(...outBacks(target,ds,prev));if(!o.quick){seed(3);all.push(...wayLoops(target,ds,prev,16));if(target>=2){seed(4);all.push(...hopLoops(target,ds))}}
   const climb=r=>hills&&calcEl(r)?Math.min(400,r.el.gain/r.dist)*(pref==='flat'?-1.5:1.5):0;
-  const sp=G.P[start],sc=r=>climb(r)-r.maxW*(pref==='water'?30:12)-r.maxT*3-Math.abs(r.dist-target)*Math.max(8,140/target)-r.path.length/r.dist*.3-(r.kind==='ob'?12:0)+Math.min(r.nw,5)*1.5-(r.kind==='ob'?0:doubled(r)*25+r.uy*50)-(r.laps-1)*15
-   +(S.streets?r.trail*(pref==='trail'?40:12):0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
+  const sp=G.P[start],sc=r=>climb(r)+(RANKW[pref]?RANKW[pref](r):0)-r.maxW*12-r.maxT*3-Math.abs(r.dist-target)*Math.max(8,140/target)-r.path.length/r.dist*.3-(r.kind==='ob'?12:0)+Math.min(r.nw,5)*1.5-(r.kind==='ob'?0:doubled(r)*25+r.uy*50)-(r.laps-1)*15
+   +(S.streets?r.trail*12:0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
   /* best first, each mostly different from the ones already picked, at most 2 out-and-backs in different directions */
   const choose=()=>{let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near){ok=all.slice();NOT={w:!all.some(r=>r.maxW<=S.gap),t:S.needwc&&!all.some(r=>r.nt>0)}}/* nothing passes: show the closest */
    ok.forEach(r=>{r.key=r.key||keyOf(r);r.s=sc(r)-(AVOID.has(r.key)?1000:0)});ok.sort((a,b)=>b.s-a.s||(a.key<b.key?-1:1));
@@ -1091,9 +1094,9 @@ function findRoutes(o={}){
   if(!o.quick&&(routes.length<2||near)){frEnd=fr0+(routes.length?1500:5000);for(const k of [1,2,3]){const t=target/k;if(t<.75)break;
     for(const p of tourLoops(t,ds,8,k>1?tol/k:undefined)){const r=k>1?measure(Array.from({length:k},()=>p.path).flat(),'loop'):p;r.rep=p.rep;all.push(r)}
     routes=choose();if(routes.length>1&&!near)break}}
-  const top=()=>routes.forEach((r,i)=>r.best=!i&&!SH&&!near&&routes.length>1);top();
+  const top=()=>routes.forEach((r,i)=>r.best=!i&&!SH&&!near&&pref==='balanced'&&routes.length>1);top();
   if(keep){const r=resolve(keep);if(r)r.best=routes.some(x=>x.best&&x.key===r.key);if(r)routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);else userPicked=false}
-  if(hills&&routes.every(r=>r.el)&&!keep)routes.sort((a,b)=>(a.el.gain/a.dist-b.el.gain/b.dist)*(pref==='flat'?1:-1)),top();
+  const rk=RANK[pref];if(rk&&routes.length>1&&(pref!=='flat'&&pref!=='hilly'||routes.every(calcEl))){const on=routes[0];routes.sort((a,b)=>rk(b)-rk(a));if(keep&&userPicked)sel=routes.indexOf(on)}
   /* long paths with few junctions (moors): nothing fits in that area, so look at everything that's loaded */
   if(!routes.length&&!o.all&&!o.quick&&net().ok&&net().ok.includes(0))return findRoutes({...o,all:1});
   /* the start was picked automatically and nothing fits there (a small park): use the closest bigger network, if it's near */
@@ -1137,7 +1140,7 @@ function list(){const k=focusOf();drawList();noClimb();refocus(k);
  /* one short sentence for screen readers, instead of reading the whole list out each time it changes */
  const r=routes[0],t=active?'':r?`${plural(routes.length,'route')} for your ${S.mode==='time'?fmt(S.min):fd(S.dist)}. First: ${fmt(r.dist*S.pace)}, ${fd(r.dist)}, ${kindTxt(r)}.`:$('list').querySelector('.empty p')?.textContent||'';if(t!==$('lsr').textContent)$('lsr').textContent=t}
 function drawList(){
- $('list').classList.remove('stale');
+ $('list').classList.remove('stale');$('sortb').hidden=!routes.length&&!active;sortTxt();
  const el=$('list'),p=S.pace,tg=S.mode==='time'?fmt(S.min):fd(S.dist),head=`<div class="sh"><h2>Routes for your ${tg}</h2>`;
  if(!routes.length){
   if(active){el.innerHTML=head+'</div>'+'<div class="lp" id="lp" aria-live="off"><div class="skel"></div></div>'+'<div class="skr" aria-hidden="true"><i class="skel"></i><div><div class="skel"></div><div class="skel"></div></div></div>'.repeat(2);drawLp();return}
@@ -1159,7 +1162,7 @@ function drawList(){
   +(routes.length>1?`<div id="cmp"${CMP?'':' hidden'}>${CMP?cmpTable():''}</div>`:'')
   +routes.map((r,i)=>`<button class="route" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
   <span class="rmain"><span class="rtop"><span class="rtime">${S.mode==='time'?fmt(r.dist*p):fd(r.dist)}</span> <span class="rt2">${S.mode==='time'?fd(r.dist):fmt(r.dist*p)}</span> <span class="kind">Route ${i+1}</span></span>
-  ${tellTxt(r)}<span class="rline"><span class="rsub">${kindTxt(r)}${r.laps>1?' of '+fd(r.dist/r.laps):''}${S.streets?' · '+Math.round(r.trail*100)+'% on trails':''}${via(r)}</span> <span class="dm">Details</span></span></span>
+  ${tellTxt(r)}<span class="rline"><span class="rsub">${kindTxt(r)}${r.laps>1?' of '+fd(r.dist/r.laps):''}${underfoot(r)||(S.streets?' · '+Math.round(r.trail*100)+'% on trails':'')}${via(r)}</span> <span class="dm">Details</span></span></span>
   <span class="facts"><span class="${r.nw?'w':'z'}">${IC.drop}${r.nw?plural(r.nw,'water stop'):'No water'}</span> <span class="${r.nt?'t':'z'}">${IC.wc}${r.nt?plural(r.nt,'bathroom'):'No bathroom'}</span> <span class="e${r.el?'':' pend'}" data-k="${r.key}" title="${r.el?'Total climb':'Climb is loading'}">${r.el?climbTxt(r):IC.up+'Climb…'}</span></span>
   ${!r.anyW?'<span class="warnline">Carry water: none is mapped on this route</span>':r.maxW>1.5?`<span class="warnline">Carry water: ${fd(r.maxW)} without a fountain</span>`:''}</button>`).join('');
  el.querySelectorAll('.route,.cr').forEach(b=>{const i=+(b.dataset.i||b.dataset.c);
@@ -1169,6 +1172,8 @@ function drawList(){
  $('more').onclick=()=>{routes.forEach(r=>AVOID.add(r.key));SH++;userPicked=false;findRoutes();if(routes[0])showRoute(routes[0])};
  bindFx();
 }
+/* sorted by surface: show the share that decides the order */
+const underfoot=r=>{const i=['paved','soft'].indexOf(S.pref),v=i>=0&&surfOf(r);return v?` · ${pct(v)[i]}% ${i?'dirt or gravel':'paved'}`:''};
 /* how much of a "loop" is run twice */
 const twice=r=>{if(r.tw===undefined){const n=new Map(),one=r.path.slice(0,r.path.length/r.laps);let a=0,t=0;for(const [s] of one){const k=s.id.split('@')[0],e=n.get(k)||[0,0];e[0]++;e[1]+=s.len;n.set(k,e);t+=s.len}for(const [c,l] of n.values())if(c>1)a+=l;r.tw=Math.max(a/t,r.kind==='loop'?doubled(r)*2:0)}return r.tw};
 /* the one or two trails that make up most of a route */
@@ -2604,9 +2609,10 @@ function renderInputs(){
  const go=$('gap').options;go[1].textContent=fd(2.5);go[2].textContent=fd(1.5);$('gap').value=String(S.gap);
  $('needwc').checked=S.needwc;$('streets').checked=S.streets;$('pref').value=S.pref;optSum();renderTarget()}
 /* the closed "More options" line names every choice in there that isn't the usual one, so none of them works unseen */
-/* what Prioritize really does (see sc in findRoutes) */
-const PREFX={balanced:'Weighs short stretches without water, a bathroom, your distance and little repeating.',water:'Keeps the stretches between water as short as it can, even if the distance fits a little less well.',trail:'Prefers trails over streets. It only matters with “Include streets” on, since routes are all on trails without it.',flat:'Looks for the least climbing for the distance.',hilly:'Looks for the most climbing for the distance.'};
-function optSum(){$('prefx').textContent=PREFX[S.pref];const t=[S.gap<99&&`up to ${fd(S.gap)} without water`,{water:'most water stops',trail:'least time on roads',flat:'flattest',hilly:'hilliest'}[S.pref],S.needwc&&'past a bathroom',S.streets&&'streets included'].filter(Boolean).join(', ');$('osum').textContent=t&&t[0].toUpperCase()+t.slice(1)}
+/* what the chosen order means, and when the map can't tell */
+function sortTxt(){const k=S.pref,un=mxv([0,...routes.map(r=>{const v=surfOf(r);return v?v[2]:1})]),t={water:'Ties go to the shortest stretch without water.',trail:S.streets?'':'These routes already stay on trails. This helps when “Include streets” is on.',flat:`Least climb per ${isKm()?'kilometer':'mile'} first.`,hilly:`Most climb per ${isKm()?'kilometer':'mile'} first.`}[k]||'';
+ $('prefx').textContent=t+((k==='paved'||k==='soft')&&routes.length&&un>.1?`The map doesn’t say what’s underfoot on up to ${Math.round(un*100)}% of a route here.`:'')}
+function optSum(){const t=[S.gap<99&&`up to ${fd(S.gap)} without water`,S.needwc&&'past a bathroom',S.streets&&'streets included'].filter(Boolean).join(', ');$('osum').textContent=t&&t[0].toUpperCase()+t.slice(1)}
 function renderTarget(){drawWx();roll($('tv'),S.mode==='time'?fmt(S.min):fd(S.dist));$('tsum').innerHTML='about <b>'+(S.mode==='time'?fd(targetMi()):fmt(targetMin()))+'</b>';paceSum();sliderFill();$('pex').textContent=S.mode==='time'?`At this pace, ${fmt(S.min)} covers about ${fd(targetMi())}. A slower pace gives you a shorter route.`:`At this pace, ${fd(S.dist)} takes about ${fmt(targetMin())}. Your pace changes the time, not the route.`}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.mode)return;
  if(b.dataset.mode==='dist')S.dist=Math.max(.5,Math.round(du(targetMi())*2)/2/(isKm()?KM:1));else S.min=Math.max(15,Math.round(targetMin()/5)*5);
@@ -2621,7 +2627,7 @@ const readPace=()=>{const v=typedPace()*(isKm()?KM:1);if(v>=3&&v<=45){pmsg(v);S.
 document.querySelectorAll('.chip[data-p]').forEach(b=>b.onclick=()=>{S.pace=+b.dataset.p;saveS();renderInputs();schedRoutes()});
 $('gap').addEventListener('input',()=>{S.gap=+$('gap').value;saveS();optSum();schedRoutes()});
 $('needwc').addEventListener('input',()=>{S.needwc=$('needwc').checked;saveS();optSum();schedRoutes()});
-$('pref').addEventListener('input',()=>{S.pref=$('pref').value;saveS();optSum();schedRoutes()});
+$('pref').addEventListener('input',()=>{S.pref=$('pref').value;saveS();sortTxt();schedRoutes()});
 $('streets').addEventListener('input',()=>{S.streets=$('streets').checked;saveS();lgst();userPicked=false;loadArea(areaFor(C),false)});
 /* small steps for thumbs, and the pace in one line until someone wants to change it */
 for(const [id,f] of [['tless','stepDown'],['tmore','stepUp']])$(id).onclick=()=>{const t=$('tgt');t[f]();t.dispatchEvent(new Event('input'))};
