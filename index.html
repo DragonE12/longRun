@@ -481,7 +481,7 @@ function swipe(el){el.querySelectorAll('.sv').forEach(row=>{let x0=0,y0=0,on=0,d
  row.addEventListener('pointermove',e=>{if(!on)return;const x=x0-e.clientX,y=Math.abs(y0-e.clientY);if(on===1){if(y>12&&y>x){on=0;return}if(x<10||x<y)return;on=2;row.setPointerCapture(e.pointerId)}set(Math.max(0,Math.min(row.offsetWidth*.7,x-10)))});
  row.addEventListener('pointerup',()=>end(true));row.addEventListener('pointercancel',()=>end(false));
  row.addEventListener('click',e=>{if(Date.now()-(+row.dataset.sw||0)<350){e.stopPropagation();e.preventDefault()}},true)})}
-function toast(t,undo,ok){const e=$('toast');e.textContent=t;if(ok)e.insertAdjacentHTML('afterbegin','<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="m7.5 12.5 3 3 6-6.5" pathLength="1"/></svg>');if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,undo?6000:Math.max(2200,Math.min(7000,t.length*75)))/* long enough to read */}
+function toast(t,undo,ok,lbl){const e=$('toast');e.textContent=t;if(ok)e.insertAdjacentHTML('afterbegin','<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="m7.5 12.5 3 3 6-6.5" pathLength="1"/></svg>');if(undo){const b=document.createElement('button');b.textContent=lbl||'Undo';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,undo?lbl?15000:6000:Math.max(2200,Math.min(7000,t.length*75)))/* long enough to read */}
 /* small inline icons */
 const I=(d,vb='0 0 16 16')=>`<svg class="i" viewBox="${vb}" aria-hidden="true">${d}</svg>`;
 const IC={drop:I('<path d="M8 1.5S3.2 6.8 3.2 9.9a4.8 4.8 0 0 0 9.6 0C12.8 6.8 8 1.5 8 1.5z" fill="currentColor"/>'),
@@ -541,6 +541,7 @@ function readHash(str,label){if(!str||!str.includes('ll='))return false;const h=
  for(const [k,p] of [['t','min'],['d','dist'],['p','pace']])if(+h.get(k))S[p]=+h.get(k);
  const st=(h.get('s')||'').split(',').map(Number);fixS();SHARED={start:st.length===2&&!st.some(isNaN)?st:null,r:h.get('r'),label,h:str};return true}
 if(readHash(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+const LINK=SHARED?SHARED.h:'';/* the shared link this visit came from, if any */
 /* the same tab again (a reload, back from the privacy page, or a phone that closed the page to save memory): the route that was on screen */
 if(!SHARED)try{const q=JSON.parse(sessionStorage.getItem('lr:now'));if(q&&Date.now()-q.t<432e5&&!/[?&#](code|access_token|error_code)=/.test(location.search+location.hash)&&!/^#saved=/.test(location.hash)&&readHash(q.h,q.l)){SHARED.back=1;SHARED.card=!!q.c;SHARED.label=''}}catch(e){}
 /* back from signing in: reopen the route they were on, then finish what they were doing (see Accounts) */
@@ -2732,6 +2733,16 @@ renderInputs();setBg();resize();refresh();loadArea(areaFor(C),true);hashSaved();
 if(!$('first').hidden&&!SHARED&&!FROMAUTH)try{if(!localStorage.getItem('lr:how'))howTo()}catch(e){}
 /* the sign-in part is big: right away for people who are signed in, a little later for everyone else, so the map comes first */
 if(FROMAUTH||keptUser())authInit();else{acctBtn();const t0=Date.now(),au=()=>active&&Date.now()-t0<12000?setTimeout(au,600):authInit();setTimeout(au,2500)}
+/* A new version of Longrun: sw.js tells the page when the saved copy it opened turned out to be an old one. In the first seconds, with nothing
+   touched yet, the page just opens again by itself; after that there is a button instead. Never during a run or over a window. */
+let HANDS=FROMAUTH||/^#saved=/.test(BACK),NEWV=false,nvT=0,nvAt=Date.now();for(const n of ['pointerdown','keydown','wheel','hashchange'])addEventListener(n,()=>{HANDS=true},{capture:true,passive:true,once:true});
+function newVer(){NEWV=true;clearTimeout(nvT);if(RUN||BACKRUN||document.querySelector('dialog[open]')){nvT=setTimeout(newVer,3000);return}
+ let auto=false;if(!HANDS&&performance.now()<8000)try{/* once in 10 minutes at most, so it can never go round in circles */auto=Date.now()-(+sessionStorage.getItem('lr:upd')||0)>6e5;if(auto)sessionStorage.setItem('lr:upd',Date.now())}catch(e){auto=false}
+ if(!auto){toast('Longrun has a new version.',()=>location.reload(),0,'Update');return}
+ if(LINK)history.replaceState(null,'',location.pathname+location.search+'#'+LINK);location.reload()}
+if(navigator.serviceWorker){const w=navigator.serviceWorker,ask=()=>{if(w.controller)w.controller.postMessage('new?')};w.onmessage=e=>{if(e.data==='new')newVer()};ask();
+ /* a home-screen app can stay open for days without loading again, so it looks when you come back to it */
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||RUN||!w.controller||Date.now()-nvAt<18e5)return;nvAt=Date.now();if(NEWV)newVer();else fetch('./').then(r=>r.text()).then(ask).catch(()=>{})})}
 /* opens without a signal, and can be put on the home screen */
 if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')if(navigator.serviceWorker){const t0=Date.now(),reg=()=>active&&!navigator.serviceWorker.controller&&Date.now()-t0<12000?setTimeout(reg,600):navigator.serviceWorker.register('sw.js').catch(()=>{});reg()}/* on a first visit it downloads the page once more, so the routes go first */
 </script>
