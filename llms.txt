@@ -1,0 +1,38 @@
+# Longrun
+
+> A free run route planner. Choose a place and a time or distance, and it finds loops and out-and-backs on real trails that pass drinking water and bathrooms, using OpenStreetMap. No account needed.
+
+Website: https://longrun.ethanwong12.workers.dev/
+
+Routes are worked out in the visitor's browser with JavaScript. A tool that only downloads the page sees no routes. It can still give someone a link that plans their run when they open it.
+
+## Links that plan a run
+
+https://longrun.ethanwong12.workers.dev/?place=PLACE&miles=DISTANCE
+
+- place (required): a park, trail, city, address, or coordinates like 47.68,-122.335. Encode spaces as + or %20.
+- One of: miles (0.5 to 62), km, or minutes (5 to 600)
+- streets=1 (optional): also use streets, for places with few trails or to start at a door. streets=0 keeps to trails and paths.
+
+Examples:
+- 5 miles at Green Lake, Seattle: https://longrun.ethanwong12.workers.dev/?place=Green+Lake,+Seattle&miles=5
+- 45 minutes in Hyde Park, London: https://longrun.ethanwong12.workers.dev/?place=Hyde+Park,+London&minutes=45
+- 10 km from Times Square, on streets too: https://longrun.ethanwong12.workers.dev/?place=Times+Square,+New+York&km=10&streets=1
+
+## Using the page in a browser
+
+- The map is a canvas. A text version of it is in the element with the id "mapd": the start, every route, and where the chosen route's water and bathrooms are.
+- Search box (id "q"): type a place or coordinates and press Enter to move the start.
+- Routes are buttons in the list (id "list"). "Shuffle" shows different ones, "Compare" puts them side by side.
+- "More options" has the longest stretch without water, must pass a bathroom, and include streets. "Sort by" changes which routes come first.
+- The first visit opens a short guide. Close it with "Got it".
+
+## Good to know
+
+- Water and bathrooms come from OpenStreetMap. They can be missing, closed, or off in winter, so tell people to check first.
+- Longrun does not know which paths are lit, shaded or safe.
+
+## More
+
+- Privacy policy: https://longrun.ethanwong12.workers.dev/privacy
+- Source code: https://github.com/DragonE12/longRun

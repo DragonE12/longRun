@@ -23,6 +23,7 @@ try{const c=JSON.parse(localStorage.getItem('lr:tj')||'null');if(!c||Date.now()-
 </script>
 <title>Longrun: run route planner with water stops and bathrooms</title>
 <meta name="description" content="Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="About Longrun, in plain text">
 <link rel="canonical" href="https://longrun.ethanwong12.workers.dev/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Longrun"><meta property="og:url" content="https://longrun.ethanwong12.workers.dev/">
 <meta property="og:title" content="Longrun: Every mile, better planned"><meta property="og:description" content="Free run route planner. Pick a time or distance and get loops on real trails that pass drinking water and bathrooms, with hills, turn-by-turn directions and GPX for your watch.">
@@ -315,6 +316,9 @@ input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:
 /* fingers need 44 px, and nothing on the map may cover anything else */
 @media(max-width:900px),(pointer:coarse){.svx{min-width:44px;min-height:44px;padding:4px}.chk{min-height:44px}.tlm summary{padding-top:12px;padding-bottom:12px}.sv+.svm .lnk,.svm+.svm .lnk{min-height:44px}.si .x{min-width:44px;min-height:44px;top:2px;right:2px}.si .btn,.si input{min-height:44px}.si input{font-size:max(16px,1em)}.si .x{outline-offset:-3px}.gear::after{inset:-7px -8px}#sa{min-height:44px;max-width:calc(100% - 128px);white-space:normal;line-height:1.25}}
 #st:not([hidden])~#sa{display:none}
+.mshuf{position:absolute;left:12px;top:12px;z-index:2;display:flex;background:var(--surface);color:var(--ink);border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.14);overflow:hidden}.mshuf[hidden],.mshuf:has(~#st:not([hidden])),body.run .mshuf,.app:has(#first:not([hidden])) .mshuf{display:none}
+.mshuf button{border:0;background:none;color:inherit;font-size:.84rem;font-weight:600;padding:0 13px;height:36px;display:inline-flex;align-items:center;gap:7px}.mshuf button[hidden]{display:none}@media(hover:hover){.mshuf button:hover{background:var(--surface2)}}.mshuf button+button{border-left:1px solid var(--line);padding:0 11px;order:-1;border-left:0;border-right:1px solid var(--line)}@media(max-width:900px),(pointer:coarse){.mshuf button{height:44px}}
+.sets{display:flex;gap:18px}.route.nw{animation:nw .32s cubic-bezier(.2,.7,.3,1) backwards}.route.nw+.route.nw{animation-delay:.05s}.route.nw+.route.nw+.route.nw{animation-delay:.1s}@keyframes nw{from{opacity:0;transform:translateY(10px)}}
 @media(pointer:coarse){.top .combo input,#plan select,#sortb select,.pf input,.pf select,.pf textarea{font-size:16px}}/* iPads zoom in on small fields too */
 /* long names wrap instead of being cut off, and so does the bar at the bottom when the text is large or the phone narrow */
 .rtop{flex-wrap:wrap}.rtime{white-space:nowrap}.sv .tr b,.sv .tr>span{white-space:normal;overflow-wrap:anywhere}.st .seg{flex-wrap:wrap;max-width:100%}
@@ -332,6 +336,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 </style>
 </head>
 <body>
+<noscript><div style="max-width:42rem;margin:24px auto;padding:0 20px"><h1>Longrun: run route planner</h1><p>Longrun finds loops and out-and-backs on real trails that pass drinking water and bathrooms, for a time or distance you choose. It draws the routes in your browser, so it needs JavaScript. Please turn it on, or open this page in another browser.</p><p>A link can plan a run directly, for example <a href="/?place=Green+Lake,+Seattle&amp;miles=5">5 miles at Green Lake, Seattle</a>. <a href="/llms.txt">How these links work</a>.</p></div></noscript>
 <header class="top">
  <div class="logo"><h1><button id="hwb" aria-haspopup="dialog" title="How Longrun works"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" style="fill:var(--brand)"/><path d="M7 22c4-11 8 3 12-5s6-6 6-6" stroke="#ff7a52" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="22" r="2.8" fill="#fff"/></svg><span>Longrun<small>Every mile, better planned</small></span></button></h1></div>
  <div class="combo" role="search"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 10.5 3.6 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -372,9 +377,10 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
   <p class="svm" style="padding:0 20px 20px"><b>Every mile, better planned.</b> Longrun is a free route planner for runners. It finds loops and out-and-backs on real trails that pass drinking fountains and bathrooms, using OpenStreetMap. <a class="lnk" href="privacy.html">Privacy policy</a><br><br>Is a fountain, bathroom or trail missing? <a class="lnk" id="osmn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Tell OpenStreetMap<span class="sr"> (opens in a new tab)</span></a>. Once a mapper adds it there, it shows up here after the next map update.<br><br>Trails, water and search: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap, Photon. Maps: Esri, HERE, Garmin, USGS, Maxar. Weather: <a class="lnk" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Elevation: Terrain Tiles (Mapzen, USGS and others).</p>
  </aside>
  <section class="mapcol" aria-label="Map">
-  <div id="mw"><div class="bar"></div><canvas id="cv" tabindex="0" role="img" aria-label="Interactive trail map. Drag to move, scroll or pinch to zoom, arrow keys pan, plus and minus zoom. Click a trail for details or an empty spot to start a run there."></canvas>
+  <div id="mw"><div class="bar"></div><canvas id="cv" tabindex="0" role="application" aria-roledescription="map" aria-describedby="mapd" aria-label="Interactive trail map. Drag to move, scroll or pinch to zoom, arrow keys pan, plus and minus zoom. Click a trail for details or an empty spot to start a run there."></canvas><div class="sr" id="mapd"></div>
    <div class="ctl"><div class="grp"><button id="zi" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="zo" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
     <div class="grp"><button id="fit" aria-label="Show the whole route" title="Show the whole route"><svg class="i" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="bg" aria-label="Map style"><svg class="i" viewBox="0 0 16 16"><path d="m8 2 6.5 3.5L8 9 1.5 5.5zM1.5 8.5 8 12l6.5-3.5M1.5 11 8 14.5l6.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button></div></div>
+   <div class="mshuf" id="msh" hidden><button id="ms" title="Show different routes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.5h3c3 0 4 7 7 7h3m-2-2 2 2-2 2M1.5 11.5h3c1.2 0 2-1 2.6-2.2M9.4 6.6c.6-1.1 1.3-2.1 2.6-2.1h2.5m-2-2 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle</button><button id="mb" title="Previous routes" aria-label="Previous routes" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    <div class="pill" id="st" hidden></div>
    <button class="pill" id="sa" hidden>Retry missing areas</button><div class="tip" id="tip" role="status" hidden></div><div class="pop" id="pop" hidden></div>
    <div class="legend"><span><i class="ln" style="background:#23935b"></i>Trail</span><span id="lgst" hidden><i class="ln" style="background:#8f9d9b;height:2px"></i>Street</span><span><i class="ln rt"></i>Your route</span><span><i class="mk"><svg viewBox="-5 -6 10 11" aria-hidden="true"><path d="M0-5C4.2 0 4.2 4.2 0 4.2S-4.2 0 0-5" fill="#fff"/></svg></i>Water</span><span><i class="mk wc">WC</i>Bathroom</span><span id="lgnr" hidden><button data-lg="Off route: water and bathrooms near your route, but not on it. You’d have to leave the route to reach them."><i class="nr"></i><i class="nr sq"></i>Off route</button></span><span id="lgx" hidden><button data-lg="Not counted: places that you or other runners reported as not working. Routes ignore them. Choose one on the map to count it again."><i class="nr no"></i>Not counted</button></span></div>
@@ -399,7 +405,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <dialog class="si" id="how" aria-labelledby="hwh"><button class="x" id="hwx" aria-label="Close">×</button><div class="hb" tabindex="0" role="group" aria-labelledby="hwh"><h2 id="hwh" tabindex="-1" autofocus>How Longrun works</h2>
  <p>A free planner for runs on real trails, past drinking water and bathrooms.</p>
  <ol class="fst"><li><b>Choose where to start.</b> Use “Near me”, search for a place, or <span data-tap></span> the map.</li><li><b>Set your time or distance,</b> and your pace.</li><li><b>Pick a route</b> from the list.</li></ol>
- <h3>What you can do</h3><ul class="hl"><li data-ic="drop"><b>Plan your stops.</b> “More options” can limit how far you go without water.</li><li data-ic="shuf"><b>Sort and compare.</b> By water, hills, pavement and more.</li><li data-ic="go"><b>Run with directions.</b> On a phone, “Start this run” leads you to the start and says each turn.</li><li data-ic="dl"><b>Send to your watch.</b> Download a GPX file. No sign-in needed.</li><li data-ic="star"><b>Save and share.</b> Send anyone a link. Saving needs a free sign-in.</li><li data-ic="ok"><b>Plan without a signal.</b> Trails you’ve viewed stay on this device for 14 days.</li></ul>
+ <h3>What you can do</h3><ul class="hl"><li data-ic="drop"><b>Plan your stops.</b> “More options” can limit how far you go without water.</li><li data-ic="shuf"><b>Shuffle, sort and compare.</b> Each shuffle shows different routes.</li><li data-ic="go"><b>Run with directions.</b> On a phone, “Start this run” leads you to the start and says each turn.</li><li data-ic="dl"><b>Send to your watch.</b> Download a GPX file. No sign-in needed.</li><li data-ic="star"><b>Save and share.</b> Send anyone a link. Saving needs a free sign-in.</li><li data-ic="ok"><b>Plan without a signal.</b> Trails you’ve viewed stay on this device for 14 days.</li></ul>
  <p class="hn"><b>Before you go:</b> fountains and bathrooms can be closed or missing, so check first.</p></div>
  <div class="hf"><button class="btn" id="hwok">Got it</button><p>To see this again, <span data-tap></span> the Longrun logo.</p></div></dialog>
 <dialog class="si" id="gwd" aria-labelledby="gwh"><button class="x" id="gwx" aria-label="Close">×</button><h2 id="gwh">Send a route to your watch</h2>
@@ -524,7 +530,7 @@ const elevU=ft=>isKm()?Math.round(ft/3.281)+' m':Math.round(ft)+' ft';
 const radiusFor=mi=>Math.max(1200,Math.min(6000,mi*1609.34*.3));
 
 let G=null,start=null,startAuto=true,routes=[],sel=0,mem={},showing='loop',selT=null,lastClick=null,moved=false,TRAIL=null,SHARED=null;
-let startPt=null,userPicked=false,preview=-1,hoverPt=null,pin=null,why='',AVOID=new Set();
+let startPt=null,userPicked=false,preview=-1,hoverPt=null,pin=null,why='';
 let C={lat:37.252,lon:-121.8,label:'south San Jose'};
 /* First visit: open on a park in the biggest city of the visitor's time zone, which the browser knows without asking for a location */
 const FIRST=!S.last,TZN=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
@@ -546,6 +552,12 @@ const LINK=SHARED?SHARED.h:'';/* the shared link this visit came from, if any */
 if(!SHARED)try{const q=JSON.parse(sessionStorage.getItem('lr:now'));if(q&&Date.now()-q.t<432e5&&!/[?&#](code|access_token|error_code)=/.test(location.search+location.hash)&&!/^#saved=/.test(location.hash)&&readHash(q.h,q.l)){SHARED.back=1;SHARED.card=!!q.c;SHARED.label=''}}catch(e){}
 /* back from signing in: reopen the route they were on, then finish what they were doing (see Accounts) */
 const BACK=location.search+location.hash,FROMAUTH=/[?&#](code|access_token|error_code)=/.test(BACK),PND=FROMAUTH?takePend():null;if(PND&&readHash(PND.h,'')){C.label=PND.place||C.label;SHARED.after=PND.act}
+
+/* A link can plan a run by itself: ?place=Green Lake, Seattle&miles=5 (or km=8, or minutes=45; streets=1 to include streets). For people who
+   write links by hand, and for AI helpers that can't use the page (llms.txt explains it to them) */
+const ASK=(()=>{if(SHARED&&!SHARED.back||FROMAUTH)return '';const q=new URLSearchParams(location.search),v=(q.get('place')||'').trim().slice(0,200);if(!v)return '';const n=k=>parseFloat(q.get(k))||0;
+ if(n('miles')>0){S.mode='dist';S.units='mi';S.dist=n('miles')}else if(n('km')>0){S.mode='dist';S.units='km';S.dist=n('km')/KM}else if(n('minutes')>0){S.mode='time';S.min=n('minutes')}
+ if(q.has('streets'))S.streets=q.get('streets')==='1';fixS();SHARED=null;history.replaceState(null,'',location.pathname);return v})();
 
 /* ---------- Map data from OpenStreetMap ---------- */
 /* Public Overpass servers spend most of their time queueing, not sending data: a 3 km cell takes as long as a 1 km one.
@@ -889,11 +901,12 @@ function splitAt(p,segs,minLen=0,exact=false){const h=nearestOn(p,segs||G.segs,m
  G.adj[k]=[[s.a,s1,0],[s.bn,s2,1]].sort(ord);return k}
 
 /* ---------- Route search: loops (time-boxed so the page never freezes) and out-and-backs ---------- */
-/* shortest distances from s; with lim, nodes further than lim are left out (the ones kept are still exact) */
-function dijk(s,lim=Infinity){const {ids,ix,off,to,sg,fw,ln,ok}=net(),a=ix.get(+s),g=new Float64Array(ids.length).fill(Infinity),pe=new Int32Array(ids.length),pn=new Int32Array(ids.length),done=new Uint8Array(ids.length),ds={},prev={};
+/* shortest distances from s; with lim, nodes further than lim are left out (the ones kept are still exact). pen: how much longer each path
+   should seem (Shuffle: paths on routes already shown), so the ways lead somewhere new; the distances given back are the real ones */
+function dijk(s,lim=Infinity,pen=null){const {ids,ix,off,to,sg,fw,ln,ok}=net(),a=ix.get(+s),g=new Float64Array(ids.length).fill(Infinity),pe=new Int32Array(ids.length),pn=new Int32Array(ids.length),done=new Uint8Array(ids.length),tl=pen?new Float64Array(ids.length):g,ds={},prev={};
  g[a]=0;HK.length=HV.length=0;hput(0,a);
- while(HK.length){const u=hget();if(done[u])continue;done[u]=1;const n=ids[u];ds[n]=g[u];if(u!==a)prev[n]=[ids[pn[u]],sg[pe[u]],fw[pe[u]]];
-  for(let e=off[u];e<off[u+1];e++){const v=to[e],d=g[u]+ln[e];if(d>lim||d>=g[v]||ok&&!ok[v])continue;g[v]=d;pe[v]=e;pn[v]=u;hput(d,v)}}
+ while(HK.length){const u=hget();if(done[u])continue;done[u]=1;const n=ids[u];ds[n]=tl[u];if(u!==a)prev[n]=[ids[pn[u]],sg[pe[u]],fw[pe[u]]];
+  for(let e=off[u];e<off[u+1];e++){const v=to[e],l=tl[u]+ln[e],d=pen?g[u]+ln[e]*pen[e]:l;if(l>lim||d>=g[v]||ok&&!ok[v])continue;g[v]=d;tl[v]=l;pe[v]=e;pn[v]=u;hput(d,v)}}
  return {ds,prev}}
 /* Seeded randomness: the same place and settings always give the same routes (Shuffle changes the seed) */
 const hash=s=>{let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))|0;return h>>>0};
@@ -1037,7 +1050,7 @@ function hget(){const v=HV[0],k=HK.pop(),w=HV.pop(),n=HK.length;if(n){let i=0;fo
 function way(s,t,used){if(s==t)return [];const N=net(),a=N.ix.get(+s),b=N.ix.get(+t);if(a===undefined||b===undefined)return null;const {off,to,sg,ln,g,pe,pn,x,y,ok}=N,tx=x[b],ty=y[b],cl=Math.cos(ty/R)*.99,h=i=>{const dx=(x[i]-tx)*cl,dy=(y[i]-ty)*.99;return Math.sqrt(dx*dx+dy*dy)},done=new Uint8Array(off.length);
  g.fill(Infinity);g[a]=0;HK.length=HV.length=0;hput(h(a),a);
  while(HK.length){const u=hget();if(done[u])continue;done[u]=1;if(u===b)break;const gu=g[u];
-  for(let e=off[u];e<off[u+1];e++){const v=to[e];if(done[v]||ok&&!ok[v])continue;const d=gu+(used&&used.has(sg[e])?ln[e]*5:ln[e]);if(d<g[v]){g[v]=d;pe[v]=e;pn[v]=u;hput(d+h(v),v)}}}
+  for(let e=off[u];e<off[u+1];e++){const v=to[e];if(done[v]||ok&&!ok[v])continue;const d=gu+(used&&used.has(sg[e])?ln[e]*5:ln[e])*(PEN?PEN[e]:1);if(d<g[v]){g[v]=d;pe[v]=e;pn[v]=u;hput(d+h(v),v)}}}
  if(g[b]===Infinity)return null;const o=[];for(let i=b;i!==a;i=pn[i])o.push([sg[pe[i]],N.fw[pe[i]]]);return o.reverse()}
 /* the plain shortest way, anywhere on the loaded map (run mode uses it to find a way back) */
 function astar(s,t){const N=net(),ok=N.ok;N.ok=null;try{return way(s,t)}finally{N.ok=ok}}
@@ -1059,10 +1072,71 @@ function sqs(s){if(s.sq)return s.sq;const o=[],N=2**20;let c=-1;for(let i=1;i<s.
 const oneLap=r=>r.path.slice(0,r.path.length/r.laps);
 /* share of a loop that runs back over or right beside itself, and (uy) the share that is dead ends, run in and straight back out */
 function doubled(r){if(r.dbl!==undefined)return r.dbl;const at=new Map(),p=oneLap(r);let d=0,b=0,uy=0;p.forEach(([s],i)=>{if(i&&p[i-1][0]===s){uy+=.05;for(let j=i-1,k=i;j>=0&&k<p.length&&p[j][0]===p[k][0];j--,k++)uy+=2*p[k][0].len/r.dist*r.laps}});for(const [s,f] of p){const q=sqs(s);for(let i=0;i<q.length;i++){const [k,l]=q[f?i:q.length-1-i],e=at.get(k);if(e!==undefined&&d-e>.12)b+=l;else at.set(k,d);d+=l}}r.uy=uy;return r.dbl=b/d}
-let SH=0,near=false,NOT={},hillT=0;/* NOT: which option no route could meet (w: water, t: bathroom) *//* SH: Shuffle count (part of the seed). near: no route passes the water/bathroom options, showing the closest */
+let near=false,NOT={},hillT=0;/* NOT: which option no route could meet (w: water, t: bathroom) *//* near: no route passes the water/bathroom options, showing the closest */
 /* What "Sort by" puts first: higher comes first. It also counts in the score below, so the routes are picked for it from everything that was found, not just reordered */
 const surfAt=(r,i)=>{const v=surfOf(r);return v?v[i]:0},RANK={water:r=>r.nw-r.maxW/1e3,wc:r=>r.nt,trail:r=>r.trail,street:r=>-r.trail,flat:r=>r.el?-r.el.gain/r.dist:NaN,hilly:r=>r.el?r.el.gain/r.dist:NaN,paved:r=>surfAt(r,0),soft:r=>surfAt(r,1)},
  RANKW={water:r=>r.nw*8,wc:r=>r.nt*10,trail:r=>S.streets?r.trail*60:0,street:r=>-r.trail*72,paved:r=>surfAt(r,0)*90,soft:r=>surfAt(r,1)*90};
+/* ---------- Shuffle ----------
+   Every shuffle shows routes that are clearly different from all the ones before it, not only from the last three. Everything found so far
+   stays in POOL; each shuffle adds a new search in which paths already shown count as longer, so it leads somewhere else. That search
+   runs ahead of time in small steps while nothing else is going on (preShuf), so the button answers at once.
+   HS: the sets shown since the start or the length changed, HP: the one on screen, PRE: the next one, ready.
+   SAME: a route sharing more than this with one already shown is a repeat, even if it isn't exactly the same */
+const SAME=.65,CLOSE=.75;/* CLOSE: allowed when nothing more different is left */let HS=[],HP=0,POOL=null,PRE=null,PEN=null,ENDSET='',preT=0,preI=0;
+const noShuf=()=>{HS=[];HP=0;POOL=PRE=null;ENDSET='';preT++},shufKey=()=>[start,targetMi().toFixed(2),S.streets,S.gap,S.needwc].join('|');
+/* all routes shown, apart from the set on screen (it's the one being chosen again) */
+const shown=()=>HS.filter((_,i)=>i!==HP).flat();
+/* the biggest part of r that also belongs to one route shown before (0 to 1), by map square, so the other side of the same street counts too */
+const sqOf=r=>r.sm||(r.sm=oneLap(r).flatMap(([s])=>sqs(s))),newness=(r,old)=>{const m=r.nm||(r.nm=new Map());let n=0;for(const h of old){let v=m.get(h);if(v===undefined){const on=h.ss||(h.ss=new Set(sqOf(h).map(q=>q[0])));let a=0,b=0;for(const [k,l] of sqOf(r)){b+=l;if(on.has(k))a+=l}m.set(h,v=b?a/b:1)}n=Math.max(n,v)}return n};
+/* the best three of what was found. old: routes already shown, which these may not repeat */
+function bestOf(all,target,hills,old){
+  const pass=r=>r.maxW<=S.gap&&(!S.needwc||r.nt>0);
+  const pref=S.pref,climb=r=>hills&&calcEl(r)?Math.min(400,r.el.gain/r.dist)*(pref==='flat'?-1.5:1.5):0;
+  const sp=G.P[start],sc=r=>climb(r)+(RANKW[pref]?RANKW[pref](r):0)-r.maxW*12-r.maxT*3-Math.abs(r.dist-target)*Math.max(8,140/target)-r.path.length/r.dist*.3-(r.kind==='ob'?12:0)+Math.min(r.nw,5)*1.5-(r.kind==='ob'?0:doubled(r)*25+r.uy*50)-(r.laps-1)*15
+   +(S.streets?r.trail*12-r.big*45/* quiet streets before main roads */:0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
+  /* best first, each mostly different from the ones already picked, at most 2 out-and-backs in different directions */
+  let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near){ok=all.slice();NOT={w:!all.some(r=>r.maxW<=S.gap),t:S.needwc&&!all.some(r=>r.nt>0)}}/* nothing passes: show the closest */
+   ok.forEach(r=>{r.key=r.key||keyOf(r);r.nv=old.length?newness(r,old):0;r.s=sc(r)-r.nv*40});ok.sort((a,b)=>b.s-a.s||(a.key<b.key?-1:1));
+   /* after a shuffle: only routes that are really different from every one shown, and none far worse than the best there is */
+   const best=ok.length?ok[0].s+ok[0].nv*40:0;if(old.length){ok=ok.filter(r=>r.nv<=CLOSE&&r.s>best-90);if(ok.some(r=>r.nv<=SAME))ok=ok.filter(r=>r.nv<=SAME)}
+   const out=[],seen=new Set(),obB=[],used=new Set(),dry=mn(ok.map(r=>r.maxW))+Math.max(3,target*.2);
+   /* clearly different ones first; then ones that share more; options far drier than the best one only if there's nothing else */
+   for(const [lim,far,nv] of old.length?[[.45,dry,.45],[.7,dry,.45],[.6,dry,CLOSE],[.7,1e9,CLOSE]]:[[.45,dry,1],[.7,dry,1],[.7,1e9,1]])for(const r of ok){if(out.length>=3)break;if(seen.has(r.key)||r.maxW>far||r.nv>nv)continue;
+    let sh=0,d=0;const p=oneLap(r);if(out.length){for(const [sg] of p)for(const [k,l] of sqs(sg)){d+=l;if(used.has(k))sh+=l}if(sh/d>lim)continue}
+    if(r.kind==='ob'){const b=bear(sp,r.turn);if(obB.length>=2||obB.some(x=>adiff(x,b)<45))continue;obB.push(b)}
+    seen.add(r.key);out.push(r);for(const [sg] of p)for(const [k] of sqs(sg))used.add(k)}
+   return out}
+/* more map has arrived since: what was found belongs to the old network, so begin again on the new one */
+function poolFix(){if(POOL.G!==G){POOL.G=G;POOL.all=[];POOL.todo=[]}}
+/* one more search, cut in steps: around the paths already shown, by the usual shortest ways (T) and by ways that avoid those paths (F) */
+function moreSteps(){poolFix();if(POOL.all.length>2000){POOL.all.sort((a,b)=>(b.s||0)-(a.s||0));POOL.all.length=1200}const k=++POOL.k,target=targetMi(),tol=Math.max(.25,target*.12),wet=S.gap<99||S.pref==='water',all=POOL.all,have=new Set(all.map(r=>r.key||(r.key=keyOf(r)))),
+  seed=n=>rng=seeded(hash([n,start,target.toFixed(2),S.streets,S.gap,S.needwc,'more',k].join('|'))),add=l=>{for(const r of l){r.key=keyOf(r);if(!have.has(r.key)){have.add(r.key);all.push(r)}}},
+  few=()=>all.filter(r=>newness(r,[...shown(),...routes])<=SAME).length<8;let T,F,loose=[];
+ const cnt=new Map();for(const r of [...shown(),...(HS[HP]||[])])for(const id of new Set(r.path.map(x=>x[0].id.split('@')[0])))cnt.set(id,(cnt.get(id)||0)+1);
+ return [()=>{const N=net();POOL.pen=Float32Array.from(N.sg,s=>1+1.5*Math.min(3,cnt.get(s.id)||0));T=dijk(start,(target+tol)/2+.01);F=dijk(start,(target+tol)/2+.01,POOL.pen)},()=>{seed(2);add(outBacks(target,F.ds,F.prev));seed(7);add(outBacks(target,T.ds,T.prev))},
+  ()=>{seed(1);add(search(target,tol,T.ds,60000,wet?.35:0).map(p=>measure(p,'loop')))},
+  ...[0,1,2,3,4,5].map(i=>()=>{const D=i<4?F:T;seed(20+i);add(wayLoops(target,D.ds,D.prev,4));loose.push(...UNTIDY)}),
+  ()=>{if(target>=2&&few()){seed(6);add(hopLoops(target,T.ds))}},
+  ()=>{if(!few())return;add(loose);for(const n of [2,3]){const t=target/n;if(t<.75)break;seed(8+n);add(search(t,tol/n,T.ds,30000,wet?.35:0).concat(wayLoops(t,T.ds,T.prev,6,tol/n).map(r=>r.path)).map(p=>measure(Array.from({length:n},()=>p).flat(),'loop')))}},
+  ()=>{if(!few())return;seed(12);frEnd=performance.now()+400;add(tourLoops(target,T.ds,8))}]}
+function poolStep(){const f=POOL.todo.shift();areaOnly(POOL.o.all);PEN=POOL.pen;UNTIDY=[];try{f()}finally{PEN=null;UNTIDY=[];rng=Math.random}}
+/* the next set: the one made ahead of time, or made now. When nothing new is left, it starts over from the best ones and says so (ENDSET) */
+function freshSet(){const t=targetMi(),hl=S.pref==='flat'||S.pref==='hilly',old=HS.slice(0,HP).flat();ENDSET='';if(PRE&&PRE.length&&PRE.key===HS.key+S.pref){const l=PRE;PRE=null;return POOL.G===G?l:l.map(r=>resolve(encPath(r))||r)}
+ const none=!!PRE&&PRE.key===HS.key+S.pref;/* looked already, and there was nothing */PRE=null;poolFix();const go=()=>{while(POOL.todo.length)poolStep();return bestOf(POOL.all,t,hl,old)};if(!POOL.todo.length&&!POOL.k)POOL.todo=moreSteps();
+ let l=none?[]:go();for(let i=0;i<2&&!l.length&&!none;i++){POOL.todo=moreSteps();l=go()}if(l.length)return l;
+ const last=HS[HP-1];HS=Object.assign([last],{key:HS.key});HP=1;l=bestOf(POOL.all,t,hl,last);ENDSET=l.length?'again':'only';if(!l.length){HP=0;return last}return l}
+/* look for the next set while the page is idle. Any change of plan (preT) ends it */
+function preShuf(ms){clearTimeout(preI);const me=++preT;PRE=null;let tries=0;if(!routes.length||!POOL)return;
+ const again=t=>preI=setTimeout(()=>me===preT&&(self.requestIdleCallback?requestIdleCallback(go,{timeout:400}):go()),t),go=()=>{if(me!==preT||RUN||!G||!POOL||!G.adj[start])return;if(POOL.G!==G&&!active){poolFix();tries=0}if(active||PT.size||FLY||document.hidden)return again(500);
+  if(!POOL.todo.length&&!tries)POOL.todo=moreSteps(),tries=1;if(POOL.todo.length){poolStep();return again(40)}
+  areaOnly(POOL.o.all);const was=near,no=NOT,l=bestOf(POOL.all,targetMi(),S.pref==='flat'||S.pref==='hilly',[...shown(),...routes]);near=was;NOT=no;
+  if(l.length<3&&tries<3){tries++;POOL.todo=moreSteps();return again(40)}
+  l.key=HS.key+S.pref;PRE=l;terrain(l.flatMap(r=>r.pts.filter((_,i)=>i%12===0))).catch(()=>{})/* and their hills */};again(ms)}
+const setsTxt=()=>ENDSET==='only'?`These are the only clearly different ${fd(targetMi())} routes from this start.`:ENDSET?'You’ve now seen every clearly different route found here, so they start over.':'';
+function shuffle(){if(!routes.length||active&&!calm||RUN)return;userPicked=false;selT=null;pin=null;showing='loop';HS[HP]=routes;HS.key=shufKey();HP=HS.length;findRoutes({shuf:1});showSet(ENDSET?setsTxt()+(S.streets?' Try another distance or start.':' “Include streets” gives more.'):routes.length>1?routes.length+' new routes.':'One new route.')}
+/* show a set already in HS: after a shuffle, or going back to an earlier one */
+function showSet(t){NEWSET=1;refresh();NEWSET=0;say(t);if(routes[sel]){reveal(routes[sel]);fly(()=>showRoute(routes[sel]))}}
+function toSet(i){if(!HS[i]||RUN)return;HS[HP]=routes;HP=i;routes=HS[i];sel=0;userPicked=false;ENDSET='';selT=null;pin=null;showing='loop';preview=-1;showSet(i?'Back to earlier routes.':'Back to the first routes.');schedElev();preShuf(600)}
 let frEnd=0;/* extra variety is only looked for while it's quick, so a very long run doesn't freeze a phone */
 function findRoutes(o={}){
  const fr0=performance.now();
@@ -1075,50 +1149,53 @@ function findRoutes(o={}){
  if(hills&&!o.hill&&G&&start!==null){const b=startBox(),g=[];for(let i=0;i<=12;i++)for(let j=0;j<=12;j++)g.push([b[0]+(b[2]-b[0])*i/12,b[1]+(b[3]-b[1])*j/12]);
   if(g.some(p=>hgt(p)===undefined)){routes=[];active++;PG={hill:1,t0:performance.now()-450};refresh();terrain(g).then(()=>{active--;if(tok===hillT){findRoutes({...o,hill:1});if(g.every(p=>hgt(p)===undefined))say('Hill data isn’t loading right now, so these routes may not be the '+(S.pref==='flat'?'flattest':'hilliest')+' ones.',1)}else list();if(!active)schedEnsure()});return}}
  const keep=o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null;
- routes=[];sel=0;preview=-1;why='';near=false;
+ preT++;if(HS.length&&HS.key!==shufKey())noShuf();/* another start or length: what was shown before doesn't count */
+ const last=routes;routes=[];sel=0;preview=-1;why='';near=false;
  if(G&&start!==null&&G.adj[start]){
-  const /* the same draw for every order, so changing it sorts the same routes */seed=n=>rng=seeded(hash([n,start,target.toFixed(2),S.streets,S.gap,S.needwc,'balanced',SH].join('|')));
-  const wet=S.gap<99||pref==='water',steps=o.quick?30000:90000,pass=r=>r.maxW<=S.gap&&(!S.needwc||r.nt>0);
-  areaOnly(o.all);UNTIDY=[];seed(1);const {ds,prev}=dijk(start,(target+tol)/2+.01)/* no route goes further out */,all=search(target,tol,ds,steps,wet?.35:0).map(p=>measure(p,'loop'));
+  const /* the same draw for every order, so changing it sorts the same routes */seed=n=>rng=seeded(hash([n,start,target.toFixed(2),S.streets,S.gap,S.needwc,'balanced',0].join('|')));
+  const wet=S.gap<99||pref==='water',steps=o.quick?30000:90000,again=(o.shuf||HP>0&&POOL&&POOL.G===G)&&POOL&&POOL.key===shufKey();
+  areaOnly(again?POOL.o.all:o.all);
+  if(again){routes=o.shuf?freshSet():bestOf(POOL.all,target,hills,shown());if(!routes.length)routes=bestOf(POOL.all,target,hills,[])}
+  else{
+  UNTIDY=[];seed(1);const {ds,prev}=dijk(start,(target+tol)/2+.01)/* no route goes further out */,all=search(target,tol,ds,steps,wet?.35:0).map(p=>measure(p,'loop'));
   /* a chosen order needs more to pick from: one draw can be unlucky */if(pref!=='balanced'&&!o.quick){seed(5);all.push(...search(target,tol,ds,steps,wet?0:.35).map(p=>measure(p,'loop')))}
   seed(2);all.push(...outBacks(target,ds,prev));if(!o.quick){seed(3);all.push(...wayLoops(target,ds,prev,16));if(target>=2){seed(4);all.push(...hopLoops(target,ds))}}
-  const climb=r=>hills&&calcEl(r)?Math.min(400,r.el.gain/r.dist)*(pref==='flat'?-1.5:1.5):0;
-  const sp=G.P[start],sc=r=>climb(r)+(RANKW[pref]?RANKW[pref](r):0)-r.maxW*12-r.maxT*3-Math.abs(r.dist-target)*Math.max(8,140/target)-r.path.length/r.dist*.3-(r.kind==='ob'?12:0)+Math.min(r.nw,5)*1.5-(r.kind==='ob'?0:doubled(r)*25+r.uy*50)-(r.laps-1)*15
-   +(S.streets?r.trail*12-r.big*45/* quiet streets before main roads */:0)-(near?Math.max(0,r.maxW-S.gap)*40+(S.needwc&&!r.nt?60:0):0);
-  /* best first, each mostly different from the ones already picked, at most 2 out-and-backs in different directions */
-  const choose=()=>{let ok=all.filter(pass);near=!ok.length&&all.length>0;if(near){ok=all.slice();NOT={w:!all.some(r=>r.maxW<=S.gap),t:S.needwc&&!all.some(r=>r.nt>0)}}/* nothing passes: show the closest */
-   ok.forEach(r=>{r.key=r.key||keyOf(r);r.s=sc(r)-(AVOID.has(r.key)?1000:0)});ok.sort((a,b)=>b.s-a.s||(a.key<b.key?-1:1));
-   const out=[],seen=new Set(),obB=[],used=new Set(),dry=mn(ok.map(r=>r.maxW))+Math.max(3,target*.2);
-   /* clearly different ones first; then ones that share more; options far drier than the best one only if there's nothing else */
-   for(const [lim,far] of [[.45,dry],[.7,dry],[.7,1e9]])for(const r of ok){if(out.length>=3)break;if(seen.has(r.key)||r.maxW>far)continue;
-    let sh=0,d=0;const p=oneLap(r);if(out.length){for(const [sg] of p)for(const [k,l] of sqs(sg)){d+=l;if(used.has(k))sh+=l}if(sh/d>lim)continue}
-    if(r.kind==='ob'){const b=bear(sp,r.turn);if(obB.length>=2||obB.some(x=>adiff(x,b)<45))continue;obB.push(b)}
-    seen.add(r.key);out.push(r);for(const [sg] of p)for(const [k] of sqs(sg))used.add(k)}
-   return out};
-  routes=choose();
+  const pick3=()=>bestOf(all,target,hills,[]);
+  routes=pick3();
   /* Parks too compact for enough different long loops: also offer a shorter loop run 2 or 3 times */
   if(!o.quick&&(routes.length<3||near)){all.push(...UNTIDY.splice(0));for(const k of [2,3]){const t=target/k;if(t<.75||routes.length&&performance.now()-fr0>1500)break;
     for(const p of search(t,tol/k,ds,steps/2,wet?.35:0).map(p=>({path:p})).concat(wayLoops(t,ds,prev,8,tol/k),UNTIDY.splice(0))){
      const r=measure(Array.from({length:k},()=>p.path).flat(),'loop');r.rep=p.rep||0;all.push(r)}}
-   routes=choose()}
+   routes=pick3()}
   if(!o.quick&&(routes.length<2||near)){frEnd=fr0+(routes.length?1500:5000);for(const k of [1,2,3]){const t=target/k;if(t<.75)break;
     for(const p of tourLoops(t,ds,8,k>1?tol/k:undefined)){const r=k>1?measure(Array.from({length:k},()=>p.path).flat(),'loop'):p;r.rep=p.rep;all.push(r)}
-    routes=choose();if(routes.length>1&&!near)break}}
-  const top=()=>routes.forEach((r,i)=>r.best=!i&&!SH&&!near&&pref==='balanced'&&routes.length>1);top();
+    routes=pick3();if(routes.length>1&&!near)break}}
+  if(!o.quick)POOL={G,key:shufKey(),all,o,k:0,todo:[]};
+  if(HP){const l=bestOf(all,target,hills,shown());if(l.length)routes=l}/* more map arrived after a shuffle: still not the ones shown before */
+  }
+  const top=()=>routes.forEach((r,i)=>r.best=!i&&!HP&&!near&&pref==='balanced'&&routes.length>1);top();
   if(keep){const r=resolve(keep);if(r)r.best=routes.some(x=>x.best&&x.key===r.key);if(r)routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);else userPicked=false}
   const rk=RANK[pref];if(rk&&routes.length>1&&(pref!=='flat'&&pref!=='hilly'||routes.every(calcEl))){const on=routes[0];routes.sort((a,b)=>rk(b)-rk(a));if(keep&&userPicked)sel=routes.indexOf(on)}
+  if(!o.quick&&routes.length){HS[HP]=routes;HS.key=shufKey()}
   /* long paths with few junctions (moors): nothing fits in that area, so look at everything that's loaded */
   if(!routes.length&&!o.all&&!o.quick&&net().ok&&net().ok.includes(0))return findRoutes({...o,all:1});
   /* the start was picked automatically and nothing fits there (a small park): use the closest bigger network, if it's near */
   if(!routes.length&&startAuto&&!userPicked&&!o.quick&&!o.far){const c=[C.lat,C.lon],m=nearestNode(c,target*1.5),was=start;
    if(m!==null&&G.comp[m]!==G.comp[was]&&G.clen[G.comp[m]]>=target*1.5&&hav(G.P[m],c)<hav(G.P[was],c)+.5){start=m;startPt=G.P[m];startAuto=false;asked=C.pt?c:null;findRoutes({...o,all:0,far:1});if(routes.length||active)return;start=was;startPt=null;startAuto=true;asked=null}}
+  if(!routes.length&&o.shuf)routes=last;
   if(!routes.length)why=G.clen[G.comp[start]]<target*.5?'small':'none';
  }
  rng=Math.random;
- if(!selT&&showing!=='pin')showing='loop';refresh();if(!o.quick&&!moved&&!RUN&&showing==='loop')showRoute(routes[sel]);/* only until someone moves the map themselves */schedElev();if(!active&&!o.quick)schedEnsure();weather();if(!o.quick)loadReps();
+ if(!selT&&showing!=='pin')showing='loop';refresh();if(!o.quick&&!o.shuf&&!moved&&!RUN&&showing==='loop')showRoute(routes[sel]);/* only until someone moves the map themselves */schedElev();if(!active&&!o.quick)schedEnsure();weather();if(!o.quick){loadReps();preShuf(o.shuf?250:1200)}
 }
-let frT=0;const schedRoutes=()=>{clearTimeout(frT);$('list').classList.add('stale');frT=setTimeout(()=>{AVOID.clear();SH=0;userPicked=false;findRoutes()},150)};
-const refresh=()=>{const k=focusOf();list();drawWx();savedList();trails();popup();detail();redraw();refocus(k)};
+let frT=0;const schedRoutes=()=>{clearTimeout(frT);$('list').classList.add('stale');frT=setTimeout(()=>{noShuf();userPicked=false;findRoutes()},150)};
+/* The map in words. A canvas is just a picture to a screen reader or an AI helper, so this says what is on it and how to do the same things
+   without it (the canvas is described by it, #mapd) */
+function mapWords(){const el=$('mapd'),r=routes[sel],ll=p=>p[0].toFixed(5)+', '+p[1].toFixed(5);if(!G||waiting()){el.textContent='The map is loading.';return}
+ const stop=(k,w)=>{const a=r.stops.filter(q=>q.k===k).map(q=>`${fd(q.at)} (${ll(q.p)})`);return a.length?` ${w} at ${a.slice(0,8).join('; ')}${a.length>8?`; and ${a.length-8} more`:''}.`:` No ${low(w)} on it.`};
+ el.textContent=`The map shows ${C.label}. `+(start!==null&&G.P[start]?`Runs start at ${ll(G.P[start])}. `:'')+(r?routes.map((q,i)=>`Route ${i+1}${i===sel?' (chosen)':''}: ${fd(q.dist)}, ${fmt(q.dist*S.pace)}, ${low(kindTxt(q))}${q.nw?', '+plural(q.nw,'water stop'):', no water'}${q.nt?', '+plural(q.nt,'bathroom'):', no bathroom'}.`).join(' ')+` On the chosen route:${stop('w','Water')}${stop('t','Bathrooms')} `:'No route is shown. ')
+  +'Without the map: choose a route in the list, press Shuffle for different ones, and type a place, an address or coordinates like 47.68, -122.33 in the search box to move the start.'}
+const refresh=()=>{const k=focusOf();mapWords();list();drawWx();savedList();trails();popup();detail();redraw();refocus(k)};
 /* redrawing a list must not lose a keyboard user's place in it */
 let FIN=null;/* the section it was in, in case the button itself is gone */
 const focusOf=()=>{const f=document.activeElement;if(!f||f===document.body)return null;FIN=f.closest('#list,#detail');if(f.id)return '#'+f.id;const b=f.closest('[id]'),d=Object.entries(f.dataset)[0];return b&&d&&/^\w+$/.test(d[1])?`#${b.id} [data-${d[0]}="${d[1]}"]`:null},
@@ -1166,20 +1243,22 @@ function drawList(){
  const lim=fd(S.gap),{w:noW,t:noT}=NOT,both=noW===noT,miss=near&&(noW?`Every route here has a stretch of more than ${lim} without water${noT?', and none passes a bathroom':''}. The shortest in this list is ${fd(mn(routes.map(r=>r.maxW)))}.`:noT?'No route here passes a bathroom.':`No route here does both: water at least every ${lim}, and a bathroom.`);
  const lapsOnly=!S.streets&&routes.every(r=>r.laps>1);
  el.innerHTML=head+`<span class="shb">${routes.length>1?`<button class="iconbtn" id="cmpb" aria-expanded="${CMP}" aria-controls="cmp" title="See these routes side by side">Compare</button>`:''}<button class="iconbtn" id="more" title="Show different routes">${IC.shuf}Shuffle</button></span></div>`
+  +(HP||HS.length>1?`<p class="muted upd sets">${HP?'<button class="link" id="prv">‹ Previous routes</button>':''}${HP<HS.length-1?'<button class="link" id="nxs">Later routes ›</button>':''}</p>`:'')
+  +(ENDSET?`<div class="hint">${IC.flag}<span>${setsTxt()} ${S.streets?'For more, try another distance or start.':'<button class="link" id="fx-st">Include streets</button> for more.'}</span></div>`:'')
   +(waiting()?'<p class="muted upd">Still loading trails, so these routes may change…</p>':'')
   +(near?`<div class="hint">${IC.warn}<span>${miss} These come closest. <button class="link" id="fx-f">${both?'Clear both options':noW?'Allow longer stretches':'Allow routes without a bathroom'}</button></span></div>`:'')
-  +(!S.streets&&offSpot()>.05?`<div class="hint how">${IC.flag}<span>This starts ${gapU(offSpot())} from your spot, at the nearest good path. <button class="link" id="fx-ss">Start on the street instead</button></span></div>`:S.streets&&offSpot()>.08?`<div class="hint how">${IC.flag}<span>This starts ${gapU(offSpot())} from your spot, at the closest street or path on the map.</span></div>`:lapsOnly&&!near?`<div class="hint">${IC.warn}<span>Too small for one ${fd(targetMi())} loop here, so these repeat a shorter one. <button class="link" id="fx-st">Include streets</button> for one long loop.</span></div>`:'')
+  +(!S.streets&&offSpot()>.05?`<div class="hint how">${IC.flag}<span>This starts ${gapU(offSpot())} from your spot, at the nearest good path. <button class="link" id="fx-ss">Start on the street instead</button></span></div>`:S.streets&&offSpot()>.08?`<div class="hint how">${IC.flag}<span>This starts ${gapU(offSpot())} from your spot, at the closest street or path on the map.</span></div>`:lapsOnly&&!near&&!ENDSET?`<div class="hint">${IC.warn}<span>Too small for one ${fd(targetMi())} loop here, so these repeat a shorter one. <button class="link" id="fx-st">Include streets</button> for one long loop.</span></div>`:'')
   +(routes.length>1?`<div id="cmp"${CMP?'':' hidden'}>${CMP?cmpTable():''}</div>`:'')
-  +routes.map((r,i)=>`<button class="route" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
+  +routes.map((r,i)=>`<button class="route${NEWSET?' nw':''}" data-i="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}
   <span class="rmain"><span class="rtop"><span class="rtime">${S.mode==='time'?fmt(r.dist*p):fd(r.dist)}</span> <span class="rt2">${S.mode==='time'?fd(r.dist):fmt(r.dist*p)}</span> <span class="kind">Route ${i+1}</span></span>
   ${tellTxt(r)}<span class="rline"><span class="rsub">${kindTxt(r)}${r.laps>1?' of '+fd(r.dist/r.laps):''}${underfoot(r)||(S.streets?' · '+Math.round(r.trail*100)+'% on trails':'')}${via(r)}</span> <span class="dm">Details</span></span></span>
   <span class="facts"><span class="${r.nw?'w':'z'}">${IC.drop}${r.nw?plural(r.nw,'water stop'):'No water'}</span> <span class="${r.nt?'t':'z'}">${IC.wc}${r.nt?plural(r.nt,'bathroom'):'No bathroom'}</span> <span class="e${r.el?'':' pend'}" data-k="${r.key}" title="${r.el?'Total climb':'Climb is loading'}">${r.el?climbTxt(r):IC.up+'Climb…'}</span></span>
   ${!r.anyW?'<span class="warnline">Carry water: none is mapped on this route</span>':r.maxW>1.5?`<span class="warnline">Carry water: ${fd(r.maxW)} without a fountain</span>`:''}</button>`).join('');
  el.querySelectorAll('.route,.cr').forEach(b=>{const i=+(b.dataset.i||b.dataset.c);
-  b.onclick=()=>{const again=showing==='loop'&&sel===i&&!phone();BKY=phone()||again?panel().y():null;sel=i;showing='loop';selT=null;pin=null;userPicked=true;refresh();fly(()=>showRoute(routes[i]));toDetail(again)};
+  b.onclick=()=>{const again=showing==='loop'&&sel===i&&!phone();BKY=phone()||again?panel().y():null;sel=i;showing='loop';selT=null;pin=null;userPicked=true;refresh();if(!again)reveal(routes[i]);fly(()=>showRoute(routes[i]));toDetail(again)};
   b.onmouseenter=b.onfocus=()=>{if(i!==sel){preview=i;redraw()}};b.onmouseleave=b.onblur=()=>{preview=-1;redraw()}});
  if($('cmpb'))$('cmpb').onclick=()=>{CMP=!CMP;list()};
- $('more').onclick=()=>{routes.forEach(r=>AVOID.add(r.key));SH++;userPicked=false;findRoutes();if(routes[0])showRoute(routes[0])};
+ $('more').onclick=shuffle;if($('prv'))$('prv').onclick=()=>toSet(HP-1);if($('nxs'))$('nxs').onclick=()=>toSet(HP+1);
  bindFx();
 }
 /* sorted by surface: show the share that decides the order */
@@ -1212,12 +1291,12 @@ function verdict(g){const min=targetMin(),p=S.pace,rt=g.len*p*2,tg=S.mode==='tim
 function goodSpot(h){const need=targetMi()*.5;if(!h||G.clen[G.comp[h.s.a]]>=need)return h;const n=nearestOn(h.p,G.segs,need);return n&&n.d<.3?{...n,moved:n.d}:h}
 const saidMove=h=>{if(h.moved)say('That piece of path isn’t linked to enough others for a run, so this one starts '+fd(h.moved)+' away on the closest bigger trail.')};
 function startHere(g){const h=goodSpot(nearestOn(lastClick||g.segs[0].pts[0],g.segs)),k=h?splitAt(h.p,[h.s]):null;if(k===null)return;
- start=k;startPt=G.P[k];startAuto=false;asked=null;userPicked=false;AVOID.clear();SH=0;selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h)}
+ start=k;startPt=G.P[k];startAuto=false;asked=null;userPicked=false;noShuf();selT=null;showing='loop';findRoutes();if(routes[0])showRoute(routes[0]);saidMove(h)}
 /* move the map if the pop-up covers the spot it's about */
 function unhide(p){if(unhide.p===p)return;unhide.p=p;const m=cv.getBoundingClientRect(),q=$('pop').getBoundingClientRect(),x=(mx(p[1])-V.x)*sc()+W/2,y=(my(p[0])-V.y)*sc()+H/2,top=q.top-m.top;
  if(x>q.left-m.left-20&&x<q.right-m.left+20&&y>top-26){V.y+=(y-Math.max(50,top-40))/sc();redraw()}}
 /* the main button for whatever is selected, always in the same place on a phone */
-function goBar(){const r=routes[sel];let a=null;
+function goBar(){const mh=!routes.length||!G||waiting()||showing!=='loop';if($('msh').hidden!==mh||$('mb').hidden!==!HP){$('msh').hidden=mh;$('mb').hidden=!HP;obst()}const r=routes[sel];let a=null;
  if(showing==='pin'&&pin)a=['Start your run here?',pinTxt()[0].replace(/^Routes will start and finish at/,'At'),['Start here','Start at path','Start on street'][pinTxt()[1]],()=>pinTxt()[1]===2?streetAt(pin):setStartAt(pin)];
  else if(showing==='trail'&&selT)a=[selT.name||(selT.st?'Unnamed street':'Unnamed path'),fd(selT.len)+' · '+fmt(selT.len*S.pace)+' one way','Start routes here',()=>startHere(selT)];
  else if(r&&G&&!waiting()&&$('first').hidden)/* not for the example a first visit opens on */a=[S.mode==='time'?fmt(r.dist*S.pace)+' · '+fd(r.dist):fd(r.dist)+' · '+fmt(r.dist*S.pace),`Route ${sel+1}${routes.length>1?' of '+routes.length:''} · ${kindTxt(r)}`,canRun?'Start this run':'Send to watch',()=>canRun?runStart(r):$('gpx').onclick()];
@@ -1255,9 +1334,9 @@ let asked=null;const spot=()=>asked||(startAuto&&C.pt?[C.lat,C.lon]:null),offSpo
 /* streets on or off: start again from the exact spot, so turning them on starts the run there and not at the path it had moved to */
 function setStreets(on){S.streets=on;$('streets').checked=on;saveS();lgst();sortTxt();userPicked=false;const p=asked;asked=null;
  if(p){if(C.lat!==p[0]||C.lon!==p[1])C={lat:p[0],lon:p[1],label:'your start point',pt:1};start=null;startPt=null;startAuto=true;refresh()}loadArea(areaFor(C),false)}
-function streetAt(p){firstOff();pin=null;showing='loop';selT=null;AVOID.clear();SH=0;asked=p;setStreets(true)}
+function streetAt(p){firstOff();pin=null;showing='loop';selT=null;noShuf();asked=p;setStreets(true)}
 /* Start wherever the person clicked: snap to the nearest path, or load that area first */
-function setStartAt(p){firstOff();pin=null;showing='loop';selT=null;userPicked=false;AVOID.clear();SH=0;
+function setStartAt(p){firstOff();pin=null;showing='loop';selT=null;userPicked=false;noShuf();
  const h=G?goodSpot(nearestOn(p,G.segs,.3)):null;/* the closest point on a path, not just the closest junction */
  if(h&&(h.moved||h.d<.35)){const k=splitAt(h.p,[h.s]);if(k!==null){start=k;startPt=G.P[k];startAuto=false;asked=p;findRoutes();if(routes[0])showRoute(routes[0]);const d=hav(G.P[k],p);if(h.moved)saidMove(h);else say(!routes.length?'No run of this length fits from there.':d>.03?`Your run now starts ${gapU(d)} from there, at the nearest ${S.streets?'street or path':'path'}.`:'Your run now starts there.');return}}
  asked=null;C={lat:p[0],lon:p[1],label:'your start point',pt:1};start=null;startPt=null;startAuto=true;refresh();loadArea(areaFor(C),false)}
@@ -1280,7 +1359,7 @@ function climbTags(){for(const b of document.querySelectorAll('#cmp [data-ck]'))
  if(routes.every(r=>r.el))for(const r of routes)for(const b of document.querySelectorAll(`.facts .e[data-k="${r.key}"]`))b.innerHTML=climbTxt(r)}
 /* The routes side by side. A word under a figure says which one is best, only when the difference is real. For the climb, flat or hilly is only
    called better (green) to someone who asked for it. The column buttons use data-c, so focusOf doesn't mix them up with the cards */
-let CMP=false;
+let CMP=false,NEWSET=0;
 const bt=(w,n)=>w?` <span class="bt${n?' n':''}">${w}</span>`:'',
  cmpClimb=r=>{const w=steep(r);return r.el?elevU(r.el.gain)+bt(w&&w[0].toUpperCase()+w.slice(1),w!=={flat:'flattest',hilly:'hilliest'}[S.pref]):'<span title="Climb is loading">…</span>'};
 function cmpTable(){const T=S.mode==='time',p=S.pace,tg=targetMi(),goal=on=>on?`<small>Your goal: ${T?fmt(S.min):fd(S.dist)}</small>`:'',near=r=>bt(clear(r,x=>Math.abs(x.dist-tg),.1)&&'Closest'),
@@ -1294,7 +1373,7 @@ function cmpTable(){const T=S.mode==='time',p=S.pace,tg=targetMi(),goal=on=>on?`
 const panel=()=>{const el=phone()?window:document.querySelector('.side');return {y:()=>phone()?scrollY:el.scrollTop,to:y=>el.scrollTo({top:y,behavior:'smooth'})}};
 /* phones: look through the routes on the map without scrolling down to the list */
 function nextBtn(on){const b=$('gn');b.hidden=!on||routes.length<2;b.setAttribute('aria-label',`Route ${sel+1} of ${routes.length}. Show the next one`);
- b.onclick=()=>{sel=(sel+1)%routes.length;userPicked=true;refresh();fly(()=>showRoute(routes[sel]))}}
+ b.onclick=()=>{takeRoute((sel+1)%routes.length)}}
 
 /* ---------- Details, elevation, timeline, sharing, photos, reviews ---------- */
 const store={get(k){try{return JSON.parse(localStorage.getItem('lr:'+k))||mem[k]||{photos:[],reviews:[]}}catch(e){return mem[k]||{photos:[],reviews:[]}}},
@@ -2247,12 +2326,12 @@ const sc=()=>256*2**V.z;
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);obst();cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 /* the buttons and the legend, which the labels drawn on the map keep clear of */
 document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>toast(b.dataset.lg));
-const obst=()=>{OB=['.ctl','.legend'].map(q=>document.querySelector(q)).filter(e=>e.offsetWidth).map(e=>[e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])};
+const obst=()=>{OB=['.ctl','.legend','.mshuf'].map(q=>document.querySelector(q)).filter(e=>e.offsetWidth).map(e=>[e.offsetLeft-4,e.offsetTop-4,e.offsetLeft+e.offsetWidth+4,e.offsetTop+e.offsetHeight+4])};
 const redraw=()=>{raf||(raf=requestAnimationFrame(()=>{raf=0;paint()}))};
 const tkey=(z,x,y,L='url')=>S.bg+L+(STY[S.bg].dk&&DM.matches?'d':'')+'/'+z+'/'+x+'/'+y;
 function tile(z,x,y,L='url',far=0){const k=tkey(z,x,y,L);let t=tiles.get(k),n=t&&t.n||0;
  if(t&&t.bad&&Date.now()>t.bad)t=null;/* a picture that failed is asked for again, less and less often */
- if(!t){t={img:new Image(),ok:false,n};t.img.onload=()=>{t.ok=true;picOk=1;redraw()};t.img.onerror=()=>{picBad();const w=Math.min(60000,3000*2**n);t.n=n+1;t.bad=Date.now()+w;setTimeout(redraw,w+50)};t.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}
+ if(!t){t={img:new Image(),ok:false,n};if(!S.bg&&L==='url')t.img.crossOrigin='anonymous';t.img.onload=()=>{t.ok=true;picOk=1;redraw()};t.img.onerror=()=>{picBad();const w=Math.min(60000,3000*2**n);t.n=n+1;t.bad=Date.now()+w;setTimeout(redraw,w+50)};t.src=STY[S.bg][L](z,x,y);tiles.set(k,t);if(tiles.size>600)tiles.delete(tiles.keys().next().value)}
  if(!t.ok&&!t.bad&&!t.on)WANT.push([far,t]);return t}
 /* Toned-down map pictures, made once per tile: the street map in gray (or dark) and the topo map in dark. iPhones and Safari can't
    filter a canvas, so there the same look is mixed by blending flat colours over the picture ('img': the picture itself, for its hues). */
@@ -2261,12 +2340,23 @@ const CANF='filter' in CanvasRenderingContext2D.prototype,TONED=[],TONE={
  grayD:['grayscale(1) invert(1) contrast(.8) brightness(1.9)',[['saturation','#808080'],['difference','#fff'],['color-dodge','#575757'],['lighter','#303030']]],
  topo:['saturate(.75) brightness(1.03)',[['saturation','rgba(128,128,128,.25)']]],
  topoD:['invert(1) hue-rotate(180deg) brightness(.78) contrast(.85) saturate(.5)',[['difference','#fff'],['saturation','#808080'],['color','img'],['source-over','rgba(57,57,57,.337)']]]};
-function toned(t,k){if(!k)return t.img;if(t.tn===k)return t.cv;const n=t.img.naturalWidth||256,c=t.cv||document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=n;
- if(CANF)x.filter=TONE[k][0];x.drawImage(t.img,0,0);
- if(!CANF)for(const [op,col] of TONE[k][1]){x.globalCompositeOperation=op;if(col==='img'){x.globalAlpha=.5;x.drawImage(t.img,0,0);x.globalAlpha=1}else{x.fillStyle=col;x.fillRect(0,0,n,n)}}
+/* The quiet gray map draws lakes and parks in one exact gray each. Here they become blue and green, pixel by pixel, once per picture, which
+   makes it much easier to see where a trail runs. Closer in it's Esri's street map, toned to gray, with its own water and parks kept. */
+let tintN=0,tintNo=false;const TINTC=document.createElement('canvas'),TINTX=TINTC.getContext('2d',{willReadFrequently:true});
+function tint(t,x,n,dk,hi){TINTC.width=TINTC.height=n;TINTX.drawImage(t.img,0,0);const I=TINTX.getImageData(0,0,n,n),o=I.data;let q=null,m=0;if(hi){q=x.getImageData(0,0,n,n);m=q.data}
+ const mix=(i,w,r,g,b)=>{const d=hi?m:o,b0=hi?m[i]:0;if(hi){d[i]=b0+(r-b0)*w;d[i+1]=m[i+1]+(g-m[i+1])*w;d[i+2]=m[i+2]+(b-m[i+2])*w}else{d[i]+=(r-d[i])*w;d[i+1]+=(g-d[i+1])*w;d[i+2]+=(b-d[i+2])*w}};
+ for(let i=0;i<o.length;i+=4){const r=o[i],g=o[i+1],b=o[i+2];
+  if(hi){if(b-r>26&&g>r&&g>150)mix(i,Math.min(1,(b-r-26)/20),...(dk?[24,58,78]:[186,217,238]));else if(g-b>32&&g>=r&&g>150)mix(i,Math.min(1,(g-b-32)/10)*(dk?.8:1),...(dk?[50,74,60]:[213,232,208]))}
+  else if(dk){if(g<58&&b-g>2)mix(i,Math.min(1,(58-g)/18),24,58,78);else if(g-r>=1&&g>71&&g<79&&g>=b)mix(i,1,56,80,66)}
+  else{const d=Math.abs(r-208)+Math.abs(g-207)+Math.abs(b-212);if(d<24&&b-g>2&&b-r>1)mix(i,Math.min(1,(24-d)/10),186,217,238);else if(g-r>=3&&g-b>=3&&Math.abs(r-227)+Math.abs(g-232)+Math.abs(b-226)<13)mix(i,1,213,232,208)}}
+ x.putImageData(hi?q:I,0,0)}
+function toned(t,k,raw=0){if(!k&&(S.bg||tintNo||raw))return t.img;if(!k)k=DM.matches?'mapD':'map';if(t.tn===k)return t.cv;if(tintN++>5&&!t.cv&&k[0]==='m'){redraw();return t.img}/* a few per frame, so the map stays smooth */const n=t.img.naturalWidth||256,c=t.cv||document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=n;
+ const T=TONE[k];if(CANF&&T)x.filter=T[0];x.drawImage(t.img,0,0);if(CANF)x.filter='none';
+ if(!CANF&&T)for(const [op,col] of TONE[k][1]){x.globalCompositeOperation=op;if(col==='img'){x.globalAlpha=.5;x.drawImage(t.img,0,0);x.globalAlpha=1}else{x.fillStyle=col;x.fillRect(0,0,n,n)}}
+ if(!S.bg&&!tintNo)try{x.globalCompositeOperation='source-over';tint(t,x,n,k.endsWith('D'),k[0]==='g')}catch(e){tintNo=true;if(!T)return t.img}/* a browser that won't let pictures be read: gray, as before */
  if(!t.cv){t.cv=c;TONED.push(t);if(TONED.length>(matchMedia('(pointer:coarse)').matches?160:320)){const o=TONED.shift();o.cv.width=0;o.cv=null;o.tn=''}}/* phones have little memory for these */
  t.tn=k;return c}
-function drawTiles(){const st=STY[S.bg],dk=DM.matches;let hi=false;WANT.length=0;
+function drawTiles(){tintN=0;const st=STY[S.bg],dk=DM.matches;let hi=false;WANT.length=0;
  /* Base tiles come half a zoom level finer on sharp (retina) screens, so they aren't blurry (a whole level would mean 4x the tiles),
     but never past the style's last real zoom: past it Esri sends "Map data not yet available" pictures.
     The gray map ends at 16, so closer in it becomes Esri's street map, grayed to match (it has its own labels).
@@ -2277,7 +2367,7 @@ function drawTiles(){const st=STY[S.bg],dk=DM.matches;let hi=false;WANT.length=0
  const tn=S.bg===3?(dk?'topoD':'topo'):hi?(dk?'grayD':'gray'):'',wait=!lab&&zoomPassing(zt);
  for(let ty=Math.floor(t);ty<=Math.floor(t+H/ts);ty++)for(let tx=Math.floor(l);tx<=Math.floor(l+W/ts);tx++){if(ty<0||ty>=n)continue;
   const x=((tx%n)+n)%n,dx=(tx-V.x*n)*ts+W/2,dy=(ty-V.y*n)*ts+H/2,far=(lab?1e4:0)+Math.hypot(dx+ts/2-W/2,dy+ts/2-H/2),had=wait&&tiles.get(tkey(zt,x,ty,L)),q=wait&&!had?NOPIC:tile(zt,x,ty,L,far);
-  if(q.ok){ctx.drawImage(toned(q,tn),dx,dy,ts+.5,ts+.5);continue}
+  if(q.ok){ctx.drawImage(toned(q,tn,lab),dx,dy,ts+.5,ts+.5);continue}
   if(lab)continue;/* labels: wait for the right zoom rather than stretch blurry text */
   if(zt>5)tile(zt-3,x>>3,ty>>3,L,-1);/* one small picture that covers all of this, so there's never a hole */
   let up=0;for(let k=1;k<=5&&zt-k>=0;k++){const a=tiles.get(tkey(zt-k,x>>k,ty>>k,L));if(a&&a.ok){const sz=a.img.naturalWidth/2**k,own=hi&&zt-k<=16;/* a gray tile standing in is right as it is */
@@ -2322,16 +2412,19 @@ function paint(){
  if(S.streets)path(LS.st,dark?'#6d8186':'#8f9d9b',Math.max(1,w*.45));/* streets: thin grey, so trails stand out */
   const {mi,mj,un,nd}=LS;
  if(mi.length)path(mi,dark?'#33704f':S.bg===1?'#a9d8bd':'#8fc0a6',Math.max(1.2,w*.4));
- path(mj,dark?'rgba(11,20,18,.85)':'rgba(255,255,255,.95)',w+3);if(un.length)path(un,dark?'#3cc07c':'#23935b',Math.max(1.6,w*.72));if(nd.length)path(nd,dark?'#3cc07c':'#23935b',w);
+ /* named trails stand out; unnamed paths (often a web of short ones on a campus or in a park) are thinner and softer until you zoom in */
+ const uw=Math.max(1.4,w*Math.min(.72,Math.max(.42,.42+(V.z-14)*.15))),cas=dark?'rgba(11,20,18,.85)':'rgba(255,255,255,.95)';if(un.length){path(un,cas,uw+2);path(un,dark?'#2f9562':S.bg===1?'#56c08b':'#3f9f70',uw)}if(nd.length){path(nd,cas,w+3);path(nd,dark?'#3cc07c':'#23935b',w)}
  if(!G){if(V.z>=10.5)for(const e of pk)for(const m of e.A)stamp(m.k+'d',SX(m.x),SY(m.y));return}
  const r=showing!=='trail'?routes[sel]:null,box=(p,n)=>{const x=SX(mx(p[1])),y=SY(my(p[0]));LB.push([x-n,y-n,x+n,y+n])};LB=OB.slice();if(start!==null&&G.P[start])box(G.P[start],12);ROUTE=r&&{r,SX,SY};if(r)for(const o of [...place(r).icons,...place(r).miles])LB.push([SX(o.x)+o.ox-9,SY(o.y)+o.oy-9,SX(o.x)+o.ox+9,SY(o.y)+o.oy+9,1]);if(r&&r.turn)box(turnAt(r).p,12);
  const hi=showing==='trail'&&selT?selT.segs:r?r.path.map(x=>x[0]):[];
+ ALTS=[];if(r&&!RUN&&showing==='loop'&&routes.length>1&&$('first').hidden)drawAlts(r,SX,SY,dark);
  if(preview>=0&&routes[preview]&&preview!==sel){const pv=routes[preview].path.map(x=>x[0]);path(pv,'#fff',w+5);path(pv,dark?'#ffb199':'#1f4a3a',Math.max(2.5,w),[8,7])}
  if(hi.length&&!r){path(hi,'#fff',w+8);path(hi,dark?'#9be3bb':'#1f4a3a',w+3.5)}
- drawNames(r,SX,SY,dark);drawNearby(r,pk,SX,SY);if(r){drawLine(r,SX,SY);drawStops(r,SX,SY)}
+ drawNames(r,SX,SY,dark);drawNearby(r,pk,SX,SY);if(r){if(RV&&RV.r===r&&drawing(r,SX,SY));else{drawLine(r,SX,SY);drawStops(r,SX,SY)}}
  if(start!==null&&G.P[start]){const x=SX(mx(G.P[start][1])),y=SY(my(G.P[start][0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='#1f4a3a';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.save();ctx.translate(x,y);if(r)ctx.rotate(place(r).head);/* the arrow points the way the route sets off */ctx.beginPath();ctx.moveTo(-5,-5);ctx.lineTo(7.5,0);ctx.lineTo(-5,5);ctx.lineTo(-2.4,0);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.restore();
   const o=showing==='trail'&&selT&&lastClick;if(!o||Math.abs(SX(mx(o[1]))-x)>65||Math.abs(SY(my(o[0]))-y)>40)label(x,y,15,r&&r.laps>1?`Start · ${r.laps} laps`:'Start','#1f4a3a','#fff')}
+ for(const a of ALTS){label(a.x,a.y,4,'Route '+(a.i+1),dark?'#f6c3ae':'#fff','#6b1f0a');const q=LB[LB.length-1];a.b=[q[0],q[1],q[2],q[3]]}
  /* the turnaround goes on top of water and bathroom markers, which often sit right at it */
  if(r&&r.kind==='ob'&&r.turn){const {ws,p}=turnAt(r),x=SX(mx(p[1])),y=SY(my(p[0]));if(ws){ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3.5;ctx.strokeStyle=MC.lab;ctx.stroke()}/* the turnaround is at a fountain: keep the fountain visible inside a ring */
   stamp(ws?'w':'u',x,y);label(x,y,ws?17:14,ws?'Turn around · water':'Turn around',MC.lab,'#fff')}
@@ -2343,8 +2436,33 @@ function paint(){
  if(RUN&&RUN.pos){const x=SX(mx(RUN.pos[1])),y=SY(my(RUN.pos[0])),a=RUN.acc/1609.344/(2*Math.PI*R*Math.cos(RUN.pos[0]*rd))*s;if(a>14&&a<400){ctx.beginPath();ctx.arc(x,y,a,0,7);ctx.fillStyle='rgba(27,123,224,.14)';ctx.fill()}
   if(RUN.head!=null){ctx.save();ctx.translate(x,y);ctx.rotate(RUN.head*rd);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(8,-10);ctx.lineTo(-8,-10);ctx.closePath();ctx.fillStyle='#1b7be0';ctx.fill();ctx.restore()}
   ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#1b7be0';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}
+ if(!RUN)scaleBar(s,dark);
  if(hoverPt){const x=SX(mx(hoverPt[1])),y=SY(my(hoverPt[0]));ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle='#23935b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}
 }
+/* The other routes on the list, thin and pale under the chosen one, each with its name where it's furthest from it. Choosing one there picks it */
+let ALTS=[],RV=null;
+function drawAlts(r,SX,SY,dark){routes.forEach((q,i)=>{if(q===r)return;ensureXY(q);const st=Math.max(1,Math.round(2**(14.5-V.z)));ctx.beginPath();for(let k=0;k<q.X.length;k+=st)(k?ctx.lineTo:ctx.moveTo).call(ctx,SX(q.X[k]),SY(q.Y[k]));ctx.lineTo(SX(q.X[q.X.length-1]),SY(q.Y[q.Y.length-1]));
+   ctx.lineJoin=ctx.lineCap='round';const w=Math.max(3,rw()*.62);ctx.lineWidth=w+3.5;ctx.strokeStyle=dark?'rgba(11,20,18,.9)':'#fff';ctx.stroke();ctx.lineWidth=w;ctx.strokeStyle=dark?'#b4694c':'#f0a184';ctx.stroke();
+   let best=null;for(const c of awayOf(q,r,i)){const x=SX(q.X[c.k]),y=SY(q.Y[c.k]);if(x>30&&y>24&&x<W-30&&y<H-30&&!OB.some(o=>x>o[0]&&x<o[2]&&y>o[1]&&y<o[3])&&c.d*sc()>22){best={i,x,y};break}}if(best)ALTS.push(best)})}
+/* points of route q, the ones furthest from route r (and from the other route's name) first */
+function awayOf(q,r,i){const m=q.aw||(q.aw=new Map()),id=i;let l=m.get(r);if(l&&l.id===id)return l;l=[];const sq=Math.max(1,Math.floor(q.X.length/40)),sr=Math.max(1,Math.floor(r.X.length/90)),o=routes.find((x,j)=>x!==q&&x!==r);if(o)ensureXY(o);
+ const dist=(x,y,t,s)=>{let d=1e9;for(let k=0;k<t.X.length;k+=s)d=Math.min(d,Math.hypot(t.X[k]-x,t.Y[k]-y));return d};
+ for(let k=0;k<q.X.length;k+=sq){const d=dist(q.X[k],q.Y[k],r,sr);l.push({k,d,f:d*.15+Math.min(d,o?dist(q.X[k],q.Y[k],o,sr)*1.6:1e9)})}l.sort((a,b)=>b.f-a.f);l.id=id;m.set(r,l);return l}
+/* the other route at this spot on the map: its name, or its line where the chosen route isn't */
+function altAt(px,py,touch){if(!ALTS.length&&routes.length<2||RUN||showing!=='loop'||!$('first').hidden)return -1;const m=touch?8:2,a=ALTS.find(a=>a.b&&px>a.b[0]-m&&px<a.b[2]+m&&py>a.b[1]-m&&py<a.b[3]+m);if(a)return a.i;return -2}
+function altLine(px,py,touch){const r=routes[sel],s=sc(),x=V.x+(px-W/2)/s,y=V.y+(py-H/2)/s,m=(touch?16:8)/s,near=t=>{let b=1e9;for(let k=1;k<t.X.length;k++){const ax=t.X[k-1],ay=t.Y[k-1],dx=t.X[k]-ax,dy=t.Y[k]-ay,l=dx*dx+dy*dy;let u=l?((x-ax)*dx+(y-ay)*dy)/l:0;u=u<0?0:u>1?1:u;const d=Math.hypot(ax+u*dx-x,ay+u*dy-y);if(d<b)b=d}return b};
+ if(!r)return -1;ensureXY(r);if(near(r)<m)return -1;let bi=-1,bd=m;routes.forEach((q,i)=>{if(i===sel)return;ensureXY(q);const d=near(q);if(d<bd){bd=d;bi=i}});return bi}
+function takeRoute(i){sel=i;showing='loop';selT=null;pin=null;userPicked=true;$('tip').hidden=true;refresh();reveal(routes[i]);fly(()=>showRoute(routes[i]))}
+/* a route that has just been picked is drawn from its start to its end, which shows the way it goes */
+function reveal(r){RV=r&&!STILL.matches&&!RUN&&!document.hidden?{r,t:0}:null}
+function drawing(r,SX,SY){const n=performance.now();RV.t=RV.t||n;const p=(n-RV.t)/650;if(p>=1){RV=null;return false}ensureXY(r);const e=1-(1-p)**2,end=r.pd[r.pd.length-1]*e/(r.laps||1),w=rw();ctx.beginPath();ctx.moveTo(SX(r.X[0]),SY(r.Y[0]));
+ for(let i=1;i<r.X.length;i++){if(r.pd[i]>end){const t=(end-r.pd[i-1])/((r.pd[i]-r.pd[i-1])||1);ctx.lineTo(SX(r.X[i-1]+(r.X[i]-r.X[i-1])*t),SY(r.Y[i-1]+(r.Y[i]-r.Y[i-1])*t));break}ctx.lineTo(SX(r.X[i]),SY(r.Y[i]))}
+ ctx.lineJoin=ctx.lineCap='round';for(const [c,l] of [['#fff',w+7],[MC.edge,w+2.2],[MC.line,w]]){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()}redraw();return true}
+/* how far things are: a small bar above the legend */
+function scaleBar(s,dark){if(V.z<9||W<200)return;const mi=2*Math.PI*R*Math.cos(ilat(V.y)*rd)/s,/* miles per pixel */km=isKm(),u=km?mi*KM:mi,n=[.05,.1,.25,.5,1,2,5,10,20,50].filter(v=>(km||v>=.1)&&v/u<=(W<560?80:110)).pop();if(!n)return;
+ const lg=OB.find(q=>q[1]>H/2&&q[0]<30),x=(lg?lg[0]+6:14),y=(lg&&$('pop').hidden?lg[1]-6:$('pop').hidden?H-30:0),w=n/u;if(!y)return;const t=km&&n<1?n*1000+' m':n+(km?' km':' mi');
+ ctx.save();ctx.lineCap='butt';ctx.lineJoin='miter';for(const [c,l] of [[dark?'rgba(11,20,18,.9)':'rgba(255,255,255,.95)',5],[dark?'#e8eeea':'#26332f',2]]){ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x,y);ctx.lineTo(x+w,y);ctx.lineTo(x+w,y-5);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()}
+ ctx.font='700 10.5px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.strokeStyle=dark?'rgba(11,20,18,.9)':'rgba(255,255,255,.95)';ctx.strokeText(t,x+4,y-4);ctx.fillStyle=dark?'#e8eeea':'#26332f';ctx.fillText(t,x+4,y-4);ctx.restore()}
 /* Short glides between two map views (buttons, route picks) and after a flick. V always holds the view being drawn; anything else that
    moves the map ends the glide. */
 let FLY=null;
@@ -2357,7 +2475,7 @@ function coast(vx,vy){const sp=Math.hypot(vx,vy);if(STILL.matches||sp<.25)return
   const q=.9955**dt;vx*=q;vy*=q;showSA();redraw();if(Math.hypot(vx,vy)>.04)me.id=requestAnimationFrame(step);else land()};me.id=requestAnimationFrame(step)}
 const zoomTo=(x,y,d)=>fly(()=>zoomAt(x,y,V.z+d));
 function zoomAt(px,py,nz){nz=Math.max(5,Math.min(19,nz));const s0=sc(),wx=V.x+(px-W/2)/s0,wy=V.y+(py-H/2)/s0;V.z=nz;const s1=sc();V.x=wx-(px-W/2)/s1;V.y=wy-(py-H/2)/s1;moved=true;if(RUN&&RUN.wide)RUN.wide=2;showSA();redraw()}
-const INS=()=>{const lg=OB.find(q=>q[1]>H/2),b=lg?H-lg[1]+16:40;return W<560?[46,86,b,50]:[50,70,b,70]};/* top, right, bottom, left: room for a route's labels, the buttons and the legend */
+const INS=()=>{const lg=OB.find(q=>q[1]>H/2),b=lg?H-lg[1]+16:40;return W<560?[H>280?62:46,86,b,34]:[50,70,b,70]};/* top, right, bottom, left (on phones the top also clears the Shuffle button): room for a route's labels, the buttons and the legend */
 function fitRoute(r){ensureXY(r);fitBox(r.bb,'route')}
 function fitBox(b,pad=.8){land();LF=[b,pad];const dx=Math.max(b[2]-b[0],1e-6),dy=Math.max(b[3]-b[1],1e-6);
  if(pad==='route'){const [t,rt,bt,l]=INS();V.z=Math.max(5,Math.min(17.5,Math.log2(Math.min(Math.max(80,W-l-rt)/dx,Math.max(80,H-t-bt)/dy)/256)));const s=sc();V.x=(b[0]+b[2])/2+(rt-l)/2/s;V.y=(b[1]+b[3])/2+(bt-t)/2/s;moved=false;showSA();redraw();return}
@@ -2372,13 +2490,13 @@ function hit(px,py,touch){const s=sc(),wx=V.x+(px-W/2)/s,wy=V.y+(py-H/2)/s;
  if(am&&(!best||ad<(ROUTE&&am.some(m=>place(ROUTE.r).pos.has(m))?21:14)||ad<Math.sqrt(bd)*s+7))return {am};return best?{seg:best}:null}
 const PT=new Map();let tapAt=null,drag=null,pinch=0,hq=0,clickT=0,lastTap=null,tipT=0;
 const ptLL=(x,y)=>{const s=sc();return [ilat(V.y+(y-H/2)/s),ilon(V.x+(x-W/2)/s)]};
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);land();$('tip').hidden=true;PT.set(e.pointerId,[e.offsetX,e.offsetY]);drag={x:e.offsetX,y:e.offsetY,vx:V.x,vy:V.y,m:false,h:[]};pinch=0;if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.q=[(a[0]+b[0])/2,(a[1]+b[1])/2]}cv.style.cursor='grabbing'});
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}/* a click made by a program has no real pointer */land();$('tip').hidden=true;PT.set(e.pointerId,[e.offsetX,e.offsetY]);drag={x:e.offsetX,y:e.offsetY,vx:V.x,vy:V.y,m:false,h:[]};pinch=0;if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.q=[(a[0]+b[0])/2,(a[1]+b[1])/2]}cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{
  if(PT.has(e.pointerId))PT.set(e.pointerId,[e.offsetX,e.offsetY]);
  if(PT.size===2){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const q=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pinch&&d&&drag&&drag.q){V.x-=(q[0]-drag.q[0])/sc();V.y-=(q[1]-drag.q[1])/sc();/* two fingers also drag */zoomAt(q[0],q[1],V.z+Math.log2(d/pinch))}pinch=d;if(!drag)drag={h:[]};drag.q=q;drag.m=true;drag.h=[];return}
  if(PT.size===1&&drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.m||Math.hypot(dx,dy)>(e.pointerType==='touch'?7:4)){drag.m=true;const n=e.timeStamp;drag.h.push([n,e.offsetX,e.offsetY]);while(n-drag.h[0][0]>90)drag.h.shift();if(RUN&&RUN.fol){RUN.fol=false;runDraw()}V.x=drag.vx-dx/sc();V.y=drag.vy-dy/sc();moved=true;$('tip').hidden=true;showSA();redraw()}return}
  if(!G||hq||e.pointerType==='touch')return;const x=e.offsetX,y=e.offsetY;
- hq=requestAnimationFrame(()=>{hq=0;const h=hit(x,y),t=$('tip');cv.style.cursor=h?'pointer':'grab';if(pinned())return;if(!h){t.hidden=true;return}
+ hq=requestAnimationFrame(()=>{hq=0;const t=$('tip'),al=altAt(x,y),h=al>=0?null:hit(x,y),ln=al>=0?al:al===-2&&!(h&&h.am)?altLine(x,y):-1;if(ln>=0&&!pinned()){const q=routes[ln];cv.style.cursor='pointer';clearTimeout(tipT);unpin();t.hidden=false;t.innerHTML=`<b>Route ${ln+1}</b><br>${fd(q.dist)} · ${fmt(q.dist*S.pace)}<br><span class="muted">Click to choose</span>`;return putTip(x,y)}cv.style.cursor=h?'pointer':'grab';if(pinned())return;if(!h){t.hidden=true;return}
   clearTimeout(tipT);unpin();t.hidden=false;if(h.am)t.innerHTML=h.am.map(m=>amTxt(m)).join('<br>')+'<br><span class="muted">Click to report a problem</span>';
   else{const g=h.seg.g;t.innerHTML=`<b>${esc(g.name||(h.seg.st?'Street':'Unnamed path'))}</b><br>${fd(g.len)} · ${fmt(g.len*S.pace)} one way<br><span class="muted">Click for details</span>`}putTip(x,y)})});
 const putTip=(x,y,up)=>{const t=$('tip'),w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.max(6,Math.min(x+14,W-w-6))+'px';t.style.top=(up&&y-h-24>4?y-h-24/* above the finger, not under it */:y+14+h>H-20?Math.max(6,y-h-14):y+14)+'px'};
@@ -2399,11 +2517,13 @@ cv.addEventListener('pointerup',e=>{PT.delete(e.pointerId);cv.style.cursor='grab
   else{lastTap=touch?[n,x,y,0]:null;if(!RUN){tapAt=[x,y];redraw()}clickT=setTimeout(()=>{tapAt=null;redraw();onClick(x,y,touch)},touch?280:220)}}
  else if(drag&&drag.m&&PT.size===0&&drag.h.length>1){const a=drag.h[0],b=drag.h[drag.h.length-1],dt=b[0]-a[0];if(dt>15&&e.timeStamp-b[0]<80)coast((b[1]-a[1])/dt,(b[2]-a[2])/dt)}
  if(PT.size===1){const [x,y]=[...PT.values()][0];drag={x,y,vx:V.x,vy:V.y,m:true,h:[]}}else drag=null;pinch=0});
-function onClick(x,y,touch){if(RUN)return;const h=G&&hit(x,y,touch);
+function onClick(x,y,touch){if(RUN)return;const al=altAt(x,y,touch);if(al>=0)return takeRoute(al);const h=G&&hit(x,y,touch),ln=al===-2&&!(h&&h.am)?altLine(x,y,touch):-1;if(ln>=0)return takeRoute(ln);
  if(h&&h.seg){pick(h.seg.g,ptLL(x,y),false);return}
  if(h&&h.am){pinTip(h.am,x,y,touch);return}
  if(showing==='trail'||showing==='pin'){selT=null;pin=null;showing='loop';refresh();return}
  pin=ptLL(x,y);showing='pin';refresh()}
+/* a click with no press before it (made by a program or an assistant) still counts */
+let pressed=false;cv.addEventListener('pointerdown',()=>{pressed=true},true);cv.addEventListener('click',e=>{if(pressed){pressed=false;return}if(e.clientX||e.clientY)onClick(e.offsetX,e.offsetY,false)});
 cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);drag=null});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!pinned())$('tip').hidden=true});
 /* a trackpad pinch arrives as a wheel with ctrlKey and small steps (Safari on a Mac sends gesture events instead) */
@@ -2415,6 +2535,7 @@ $('zi').onclick=()=>zoomTo(W/2,H/2,1);$('zo').onclick=()=>zoomTo(W/2,H/2,-1);
 $('fit').onclick=()=>fly(()=>{const r=routes[sel];if(r&&showing!=='trail')fitRoute(r);else if(G)fitBox(G.box)});
 function lgst(){$('lgst').hidden=!S.streets;optSum();obst()}
 function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[nextBg()].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').innerHTML=credit(STY[S.bg].a);redraw()}
+$('ms').onclick=shuffle;$('mb').onclick=()=>{toSet(HP-1);if($('mb').hidden)$('ms').focus({preventScroll:true})};
 $('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();pushProf();toast('Map style: '+STY[S.bg].n)};
 new ResizeObserver(resize).observe(cv);
 /* ---------- How the route, its stops and the trail names look on the map ----------
@@ -2520,7 +2641,7 @@ function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;for(
  selT=key?(G.groups.find(x=>(x.name||x.segs[0].id)===key)||null):null;if(!selT&&showing==='trail')showing='loop';trails();popup();redraw()}
 const viewBounds=()=>{const s=sc();return [ilat(V.y+H/2/s),ilon(V.x-W/2/s),ilat(V.y-H/2/s),ilon(V.x+W/2/s)]};
 let calm=false,MISS=false;const waiting=()=>active>0&&!calm;/* calm: only more map is loading, the routes stay */
-async function loadArea(b,fit,stay){calm=!!stay&&(!active||calm);active++;clearInterval(pgT);pgT=setInterval(drawLp,400);try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');console.error(e);say('Something went wrong while loading the trails. Search again, or reload the page.',1)}finally{active--;if(!active){clearInterval(pgT);PG=null}showSA();list();popup();if(!active){schedEnsure();backTo()}}}
+async function loadArea(b,fit,stay){calm=!!stay&&(!active||calm);active++;clearInterval(pgT);pgT=setInterval(drawLp,400);try{await runArea(b,fit,stay)}catch(e){busy(false);stat('');console.error(e);say('Something went wrong while loading the trails. Search again, or reload the page.',1)}finally{active--;if(!active){clearInterval(pgT);PG=null}showSA();list();mapWords();popup();if(!active){schedEnsure();backTo()}}}
 /* Move the map past the loaded area and its trails load by themselves; the start and routes stay as they are. The pill only
    says to zoom in (too much map for one load) or offers another try when some of the map in view failed to load. */
 /* Trails appear while the map is still moving: every map piece in view, and the next ones in the direction it's going, is fetched at once and
@@ -2560,7 +2681,7 @@ async function runArea(b,fit,stay){
  if(pkS!==S.streets){pkS=S.streets;PEEK.clear()}
  const gen=++LG,cells=cellsIn(b);lastB=b;
  if(cells.length>MAXC){say('That’s a big area. Zoom in a little, then search again.');return}
- if(fit){ACTIVE.clear();FAILED.clear();AVOID.clear();SH=0;start=null;startAuto=true;asked=null;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;why='';refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
+ if(fit){ACTIVE.clear();FAILED.clear();noShuf();start=null;startAuto=true;asked=null;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;why='';refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
  if(fit&&!SHARED&&$('first').hidden)say('Finding trails near '+C.label+'…');
  cells.forEach(c=>ACTIVE.add(keyOf2(c)));
  const cx=mx((b[1]+b[3])/2)*2**TZ,cy=my((b[0]+b[2])/2)*2**TZ,dist=a=>Math.hypot(a[0]+.5-cx,a[1]+.5-cy);
@@ -2729,13 +2850,13 @@ const paceBox=on=>{$('pbox').hidden=!on;$('pch').setAttribute('aria-expanded',on
 $('pch').onclick=()=>{S.pf=$('pbox').hidden;saveS();paceBox(S.pf)};paceBox(!!S.pf);
 
 tileTpl().catch(()=>{});/* look up the tile address while the page sets up */
-renderInputs();setBg();resize();refresh();loadArea(areaFor(C),true);hashSaved();runList();
+renderInputs();setBg();resize();refresh();if(ASK){firstOff();$('q').value=ASK;find().then(()=>{if(!G&&!active)loadArea(areaFor(C),true)})}else loadArea(areaFor(C),true);hashSaved();runList();
 if(!$('first').hidden&&!SHARED&&!FROMAUTH)try{if(!localStorage.getItem('lr:how'))howTo()}catch(e){}
 /* the sign-in part is big: right away for people who are signed in, a little later for everyone else, so the map comes first */
 if(FROMAUTH||keptUser())authInit();else{acctBtn();const t0=Date.now(),au=()=>active&&Date.now()-t0<12000?setTimeout(au,600):authInit();setTimeout(au,2500)}
 /* A new version of Longrun: sw.js tells the page when the saved copy it opened turned out to be an old one. In the first seconds, with nothing
    touched yet, the page just opens again by itself; after that there is a button instead. Never during a run or over a window. */
-let HANDS=FROMAUTH||/^#saved=/.test(BACK),NEWV=false,nvT=0,nvAt=Date.now();for(const n of ['pointerdown','keydown','wheel','hashchange'])addEventListener(n,()=>{HANDS=true},{capture:true,passive:true,once:true});
+let HANDS=FROMAUTH||!!ASK||/^#saved=/.test(BACK),NEWV=false,nvT=0,nvAt=Date.now();for(const n of ['pointerdown','keydown','wheel','hashchange'])addEventListener(n,()=>{HANDS=true},{capture:true,passive:true,once:true});
 function newVer(){NEWV=true;clearTimeout(nvT);if(RUN||BACKRUN||document.querySelector('dialog[open]')){nvT=setTimeout(newVer,3000);return}
  let auto=false;if(!HANDS&&performance.now()<8000)try{/* once in 10 minutes at most, so it can never go round in circles */auto=Date.now()-(+sessionStorage.getItem('lr:upd')||0)>6e5;if(auto)sessionStorage.setItem('lr:upd',Date.now())}catch(e){auto=false}
  if(!auto){toast('Longrun has a new version.',()=>location.reload(),0,'Update');return}
