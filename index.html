@@ -68,7 +68,7 @@ h3{font:600 .82rem/1 var(--display);color:var(--muted);margin:22px 0 10px}
 .side{overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);scrollbar-width:thin;padding-bottom:40px}
 .mapcol{position:relative;min-height:0}
 @media(min-width:901px){body{height:100vh;overflow:hidden}}
-@media(max-width:900px){.app{display:flex;flex-direction:column}.mapcol{order:-1;height:50vh;min-height:320px;flex:none}.side{overflow:visible;border:0}
+@media(max-width:900px){.app{display:flex;flex-direction:column}.mapcol{order:-1;height:46vh;min-height:300px;flex:none}.side{overflow:visible;border:0}
  .top{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}.logo small{display:none}.combo{order:3;flex-basis:100%;max-width:none}.top .tbtn{margin-left:auto;padding:6px 11px}}
 .card{padding:18px 20px;border-bottom:1px solid var(--line)}
 /* status line */
@@ -97,7 +97,7 @@ details.more{border-top:1px solid var(--line);margin:16px -20px -18px;padding:12
 details.more summary{cursor:pointer;font-weight:600;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
 details.more summary:hover{color:var(--ink)}
 details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"+";font-size:1.1rem}details.more[open] summary::after{content:"–"}
-details.more[open]{padding-bottom:18px}
+details.more[open]{padding-bottom:18px}#osum{display:block;color:var(--ink);font-weight:500;line-height:1.4}#osum:empty,details.more[open] #osum{display:none}
 .opt{margin-top:12px}.opt label{display:block;font-weight:600;font-size:.85rem;margin-bottom:5px}
 select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
 .chk{display:flex!important;gap:10px;align-items:center;font-weight:500!important}.chk input{width:24px;height:24px;flex:none;accent-color:var(--brand);margin:0}
@@ -124,14 +124,14 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 /* the same figures side by side, once someone asks for them */
 #list .sh{flex-wrap:wrap;gap:8px}#list .sh h2{flex:1 1 9rem;text-wrap:balance}.shb{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:430px){#more .i{display:none}}#cmpb{position:relative}#cmpb::after{content:"+";content:"+" / "";font-weight:500}#cmpb[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink)}#cmpb[aria-expanded=true]::after{content:"–";content:"–" / ""}
 #cmp{margin:0 -20px;padding:0 20px 14px;overflow-x:auto}#cmp table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.35;font-variant-numeric:tabular-nums}#cmp caption{text-align:left;color:var(--muted);font-size:.84rem;padding-bottom:8px}
-#cmp th,#cmp td{padding:7px 4px;border-top:1px solid var(--line);text-align:center;vertical-align:baseline;font-weight:600}#cmp thead th,#cmp thead td{border-top:0;padding:4px}#cmp tbody th{width:30%;padding-left:0;text-align:left;font-weight:500}#cmp th small{display:block;color:var(--muted);font-size:.76rem}#cmp .on{background:var(--surface2)}#cmp .no{color:var(--warn)}
+#cmp th,#cmp td{padding:7px 4px;border-top:1px solid var(--line);text-align:center;vertical-align:baseline;font-weight:600}#cmp thead th,#cmp thead td{border-top:0;padding:4px}#cmp tbody th{width:30%;padding-left:0;text-align:left;font-weight:500}#cmp small{display:block;font-weight:500;color:var(--muted);font-size:.76rem}#cmp .on{background:var(--surface2)}#cmp .no{color:var(--warn)}
 .cr{position:relative;width:100%;min-width:56px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.82rem;font-weight:600;white-space:nowrap}.cr:hover{background:var(--bg)}.cr .thumb{width:40px;height:40px}.cr[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.cr[aria-pressed=true]::after{content:"✓";content:"✓" / "";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font:700 11px/18px system-ui,sans-serif}
 .bt{display:block;font-size:.76rem;font-weight:700;color:color-mix(in srgb,var(--green) 85%,var(--ink))}.bt.n{color:var(--muted);font-weight:500}
 .hint{display:flex;gap:9px;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:9px 11px;font-size:.85rem;margin:0 0 12px}.hint .i{flex:none;margin-top:2px}
 .link{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:650;text-decoration:underline;cursor:pointer}
 .upd{margin:-4px 0 10px}
 .skel{height:72px;border-radius:6px;margin-bottom:10px;background:linear-gradient(90deg,var(--soft),var(--surface2),var(--soft));background-size:200% 100%;animation:sk 1.2s linear infinite}
-#list>.skel:last-child{margin-bottom:16px}
+.skr{display:flex;gap:14px;box-sizing:border-box;min-height:8.7rem;margin:0 -20px;padding:14px 20px;border-top:1px solid var(--line)}.skr .skel{flex:none;width:64px;height:64px;margin:0}.skr div{flex:1}.skr div .skel{width:62%;height:14px;margin:5px 0 12px}.skr div .skel+.skel{width:86%}/* as tall as a route, so nothing jumps when the routes come */
 @keyframes sk{from{background-position:200% 0}to{background-position:0 0}}
 .empty{border:1px dashed var(--line);border-radius:8px;padding:14px;margin-bottom:16px}.empty p{margin:0 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;padding:9px 14px;font-weight:600;font-size:.9rem;background:var(--btn);color:var(--btn-ink)}
@@ -151,6 +151,8 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .stats b{font:700 1.12rem/1.3 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 .callout{display:flex;gap:9px;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:9px 11px;font-size:.86rem;margin-top:14px}
+.sf .under{margin:0;font-variant-numeric:tabular-nums}.sfb{display:flex;gap:2px;height:10px;margin:0 0 8px}.sfb i{min-width:4px;border-radius:2px}.sf span::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;border-radius:2px}
+.sfb .k0,.sf .k0::before{background:var(--muted)}.sfb .k1,.sf .k1::before{background:repeating-linear-gradient(45deg,var(--accent) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--accent)}.sfb .k2,.sf .k2::before{box-shadow:inset 0 0 0 1px var(--muted)}
 .callout.ok{background:color-mix(in srgb,var(--green) 11%,transparent);color:color-mix(in srgb,var(--green) 75%,var(--ink))}
 .ew{position:relative}.ew svg{width:100%;height:auto;display:block;touch-action:pan-y}
 .etip{position:absolute;top:2px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.8rem;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
@@ -168,7 +170,11 @@ select,input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid va
 .tl .nx{display:block;font-size:.8rem;color:var(--muted);line-height:1.5}.nx .lnk,.tip .lnk{padding:0;position:relative}.nx .lnk::after{content:"";position:absolute;inset:-5px -8px}.nx .i{color:var(--water)}
 .ofr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem}.ofr small{display:block;color:var(--muted)}.ofr .iconbtn{flex:none}.ofl{margin-top:10px}.ofl summary{padding-left:0}
 #amd h3{margin:18px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#amd p{margin-bottom:10px}#amq{border-left:3px solid var(--line);padding-left:10px;user-select:all;-webkit-user-select:all}#amd #amq{color:var(--ink);margin:12px 0 0}#amd .seg{flex-wrap:wrap}#aml{text-decoration:none}#amc{display:block}
-@media(max-width:900px),(pointer:coarse){.nx .lnk::after{inset:-13px -10px}.ofl summary{padding:12px 0}.ofr .iconbtn,.tip .lnk,#amd .btn,#amd .seg button,#amc{min-height:44px}#amd .x{min-width:44px;min-height:44px;top:2px;right:2px}}
+@media(max-width:900px),(pointer:coarse){.nx .lnk::after{inset:-13px -10px}.ofl summary{padding:12px 0}.ofr .iconbtn,.tip .lnk,#amd .btn,#amd .seg button,#amc,#nbm,#pmiss{min-height:44px}#amd .x{min-width:44px;min-height:44px;top:2px;right:2px}}
+/* how a route gets to a watch: one closed row for each brand. The sign-in part shows only while it's true */
+[data-gh]{position:relative}#detail [data-gh]{padding:0;min-height:0}[data-gh]::after{content:"";position:absolute;inset:-6px -8px}body:has(#acct:is(.in,[hidden])) .gxs{display:none}
+#gwd h3{margin:16px 0 6px;color:var(--ink);font-size:.95rem;line-height:1.3}#gwd p{margin:0 0 10px}#gwd details{border-top:1px solid var(--line)}#gwd summary{cursor:pointer;padding:9px 0;font-size:.92rem;font-weight:600}#gwd details p{font-size:.88rem;margin:4px 0 10px}#gwd h2{padding-right:26px}#gwd p b{color:var(--ink)}#gwl{border-bottom:1px solid var(--line);margin-bottom:12px}
+@media(max-width:900px),(pointer:coarse){#detail [data-gh]::after{inset:-13px -10px}#gwd summary{padding:12px 0;min-height:44px}}
 .comm{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.comm h3{margin:0 0 4px}.comm .avg{font-size:.9rem;color:var(--muted);margin:0 0 10px}.comm .avg b{color:var(--ink)}.str{color:var(--accent);letter-spacing:1px}
 .pg{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}.pg figure{margin:0;flex:none;width:132px;position:relative}.pg img{width:132px;height:100px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pg figcaption{font-size:.75rem;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;gap:6px}.pg figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr{border-top:1px solid var(--line);padding:12px 0}.pr .h{display:flex;align-items:center;gap:8px;font-size:.88rem}.pr .h time{margin-left:auto;color:var(--muted);font-size:.8rem}.pr p{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}.pr .t{font-size:.8rem;color:var(--muted)}.lnk.s{font-size:.78rem}
@@ -201,7 +207,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .tip{position:absolute;z-index:3;background:var(--surface);color:var(--ink);border-radius:6px;padding:6px 10px;font-size:.83rem;pointer-events:none;max-width:230px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.18)}.tip.on{pointer-events:auto}
 .pop{position:absolute;left:12px;bottom:28px;z-index:5;width:min(380px,calc(100% - 70px));background:var(--surface);color:var(--ink);border-radius:10px;padding:14px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.24)}
 .pop b{font-weight:650;font-size:1rem}.pop .x{position:absolute;right:8px;top:6px;border:0;background:none;color:var(--muted);font-size:1.4rem;line-height:1}
-.pop .actions{margin-top:10px}
+.pop .actions{margin-top:10px}.pop{max-height:calc(100% - 34px);overflow:auto}#pmiss{flex:1 1 8rem;align-self:center;align-content:center;padding:2px 0 2px 4px;font-size:.8rem;line-height:1.3}
 .legend{position:absolute;left:12px;bottom:26px;z-index:2;display:flex;flex-wrap:wrap;gap:3px 12px;max-width:calc(100% - 70px);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px);border-radius:6px;padding:6px 10px;font-size:.75rem;font-weight:500;color:var(--muted);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 #mw:has(.pop:not([hidden])) .legend{display:none}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend i.ln{width:14px;height:3px;border-radius:2px;vertical-align:2px}
@@ -214,7 +220,7 @@ details.soc{margin:20px -20px -18px;border-top:1px solid var(--line);padding:12p
 .pop .x{min-width:32px;min-height:32px}@media(max-width:900px),(pointer:coarse){.grp button{width:44px;height:44px}.pop .x{min-width:44px;min-height:44px;right:2px;top:0}}
 @media(max-width:560px){.legend{gap:2px 8px}.legend i{margin-right:4px}.legend i.ln{width:12px}.legend .mk{width:13px;height:13px}.legend .wc{width:18px;height:13px}.legend .nr{width:8px;height:8px;margin-right:2px}}
 .acct{margin-left:8px}@media(max-width:900px){.top .acct{margin-left:0}}
-dialog:not([open]){display:none}dialog.old[open]{display:block;position:fixed;top:12px;left:0;right:0;margin:0 auto;z-index:50}dialog.si [hidden]{display:none}#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:8px;color-scheme:light}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog:not([open]){display:none}dialog.old[open]{display:block;position:fixed;top:12px;left:0;right:0;margin:0 auto;z-index:50;max-height:calc(100% - 24px);overflow:auto;box-shadow:0 0 0 100vmax rgba(10,20,18,.45)}dialog.si [hidden]{display:none}#gbtn{display:flex;justify-content:center;min-height:44px;margin-top:8px;color-scheme:light}dialog.si{border:0;border-radius:14px;padding:24px 22px 20px;width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.si::backdrop{background:rgba(10,20,18,.45)}.si h2{margin:0 0 6px;font-size:1.2rem}.si p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45}
 .si .btn{width:100%;margin-top:8px}.si .ap{background:#000;color:#fff}:root[data-dark] .si .ap{background:#fff;color:#000}
 .av{width:28px;height:28px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem}.av img{width:100%;height:100%;object-fit:cover}
@@ -254,7 +260,7 @@ dialog h2:focus,#list:focus,#detail:focus{outline:0}dialog.st::backdrop{backgrou
 @media(max-width:900px){.top .combo input,#plan select,.pf input,.pf select,.pf textarea{font-size:16px;min-height:44px}/* under 16 px, iPhones zoom the whole page in when a field is tapped */
  .dm{display:inline-flex}#cmpb::before{content:"";position:absolute;inset:-8px 0}.rng button,.gn{width:44px;height:44px}.rng input{height:44px}
  #plan .seg button,.top .tbtn,#more,#fx,#pch{position:relative}#plan .seg button::after,.top .tbtn::before,#more::after,#fx::after,#pch::after{content:"";position:absolute;inset:-8px 0}.top .tbtn::before{inset:-6px 0}#fx::after,#pch::after{inset:-8px -10px}/* easier to hit, same look */
- #plan .chip,#detail .chip,#alts .chip,.pace input[type=text]{min-height:44px}#plan .chip{padding:4px 12px}details.more summary{min-height:46px;margin:-9px 0 -3px}#detail .actions .btn,#list .btn,#first .btn,.tr{min-height:44px}.under .lnk,.sv+.svm .lnk,#tlm,#svall{padding:11px 0;display:inline-block}}
+ #plan .chip,#detail .chip,#alts .chip,.pace input[type=text]{min-height:44px}#plan .chip{padding:4px 12px}details.more summary{min-height:46px;margin:-9px 0}#plan{padding-top:14px}#plan .ph{margin-bottom:6px}#pbox .pace{flex-wrap:wrap}.pace .seg button{min-width:44px}#plan .rng{margin-top:6px}#plan .pr1{margin-top:4px}#plan .wx{margin-top:2px}#pbox:not([hidden])+.wx{margin-top:10px}details.more:not([open]) summary:has(#osum:not(:empty)){padding:8px 0}details.more{margin-top:10px}#detail .actions .btn,#list .btn,#first .btn,.tr{min-height:44px}.under .lnk,.sv+.svm .lnk,#tlm,#svall{padding:11px 0;display:inline-block}}
 @media(max-width:900px){.note{padding:10px 16px}}@media(max-width:360px){body #go{gap:8px;padding-left:12px;padding-right:12px}body #go .btn{padding:12px 11px}body #go b{font-size:.9rem}}
 /* weather line, start link, run history */
 .wx{display:flex;flex-wrap:wrap;gap:2px 12px;margin:10px 0 0;font-size:.84rem;color:var(--muted)}.wx b{color:var(--ink);font-weight:600}.wx .bad{flex-basis:100%;color:var(--warn)}
@@ -294,9 +300,8 @@ button,summary,label,select{touch-action:manipulation}.btn:active,.tbtn:active,.
 .sw[aria-pressed=true] i,.sw[data-on] i{display:grid;place-items:center}.sw[aria-pressed=true] i::after,.sw[data-on] i::after{content:"✓";content:"✓" / "";color:#14211c;font:800 14px/1 system-ui,sans-serif}
 .best{display:inline-block;margin-right:7px;padding:1px 6px;border:1px solid var(--green);border-radius:4px;color:var(--green);font-size:.72rem;font-weight:600}
 /* loading, step by step */
-.lp{min-height:72px;margin-bottom:10px}.lp p{display:flex;justify-content:space-between;gap:10px;margin:0 0 7px;font-size:.92rem;max-width:none}.lp p span{color:var(--muted);font-size:.84rem}.lp .pb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.lp .pb i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .25s}
-.lp ul{list-style:none;margin:9px 0 0;padding:0;font-size:.86rem;color:var(--muted);display:grid;gap:3px}.lp li::before{content:"○";display:inline-block;width:1.4em}.lp li.ok{color:var(--ink)}.lp li.ok::before{content:"✓";color:var(--green);font-weight:800}
-.lp .lw{color:var(--warn);font-size:.86rem}.lp .skel{margin:0}#sug .no{cursor:default;color:var(--muted);font-size:.88rem}#sug .no:hover{background:none}#sug .skel{flex:1;height:16px;margin:3px 0;border-radius:4px}#sug .act{color:var(--green);font-weight:600}
+.lp{box-sizing:border-box;min-height:8.7rem;margin:0 -20px;padding:14px 20px;border-top:1px solid var(--line)}@media(max-width:360px){.lp,.skr{min-height:10.4rem}}#list .sh{min-height:32px}.lp p{margin:6px 0 0;font-size:.86rem;max-width:none}.lp .lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 7px;font-size:.92rem}.lp .lt b{overflow-wrap:anywhere}.lp .lt span{flex:none;color:var(--muted);font-size:.84rem}.lp .pb{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.lp .pb i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .25s}
+.lp .lw{color:var(--warn)}#sug .no{cursor:default;color:var(--muted);font-size:.88rem}#sug .no:hover{background:none}#sug .skel{flex:1;height:16px;margin:3px 0;border-radius:4px}#sug .act{color:var(--green);font-weight:600}
 /* fields: the label stays above, and the note under it says how to fix the entry */
 .fm{margin:6px 0 0!important;font-size:.84rem!important;color:#b3372a!important}:root[data-dark] .fm{color:#f08a7a!important}.fm:empty{display:none}.pace input[type=text]{width:54px;padding:7px 4px;font:600 1rem/1 var(--display)}.pace+.fm{margin:-6px 0 10px!important}
 input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:#c8432f}.si input.ok{border-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3.2 3L13 5' fill='none' stroke='%232a7a4f' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px}
@@ -308,8 +313,9 @@ input[aria-invalid=true],.pace input[type=text][aria-invalid=true]{border-color:
  #go div{flex:1;min-width:0;line-height:1.3}#go b,#go span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#go b{font-size:.98rem}#go span{font-size:.8rem;color:var(--muted)}#go .btn{flex:none;padding:12px 18px}
  body.hasgo .side{padding-bottom:calc(92px + env(safe-area-inset-bottom))}body.hasgo #rgo,body.hasgo #dtop .actions,body.hasgo #lf{display:none}body.hasgo:not(.run) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* fingers need 44 px, and nothing on the map may cover anything else */
-@media(max-width:900px),(pointer:coarse){.svx{min-width:44px;min-height:44px;padding:4px}.chk{min-height:44px}.tlm summary{padding-top:12px;padding-bottom:12px}.sv+.svm .lnk,.svm+.svm .lnk{min-height:44px}.si .x{min-width:44px;min-height:44px;top:2px;right:2px}.si .btn,.si input{min-height:44px}.gear::after{inset:-7px -8px}#sa{min-height:44px;max-width:calc(100% - 128px);white-space:normal;line-height:1.25}}
+@media(max-width:900px),(pointer:coarse){.svx{min-width:44px;min-height:44px;padding:4px}.chk{min-height:44px}.tlm summary{padding-top:12px;padding-bottom:12px}.sv+.svm .lnk,.svm+.svm .lnk{min-height:44px}.si .x{min-width:44px;min-height:44px;top:2px;right:2px}.si .btn,.si input{min-height:44px}.si input{font-size:max(16px,1em)}.si .x{outline-offset:-3px}.gear::after{inset:-7px -8px}#sa{min-height:44px;max-width:calc(100% - 128px);white-space:normal;line-height:1.25}}
 #st:not([hidden])~#sa{display:none}
+@media(pointer:coarse){.top .combo input,#plan select,.pf input,.pf select,.pf textarea{font-size:16px}}/* iPads zoom in on small fields too */
 /* long names wrap instead of being cut off, and so does the bar at the bottom when the text is large or the phone narrow */
 .rtop{flex-wrap:wrap}.rtime{white-space:nowrap}.sv .tr b,.sv .tr>span{white-space:normal;overflow-wrap:anywhere}.st .seg{flex-wrap:wrap;max-width:100%}
 @media(max-width:900px){body #go{flex-wrap:wrap}body #go div{flex:99 1 5.5rem}body #go .btn{flex:1 0 auto}/* very large text: the button gets its own line */body #go b,body #go span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere}body.hasgo .side{padding-bottom:calc(5rem + 30px + env(safe-area-inset-bottom))}html:has(body.hasgo){scroll-padding-bottom:calc(5rem + 40px)}}/* so a focused button never hides under the bar */
@@ -321,6 +327,8 @@ body.run #go{display:none!important}body:has(input[type=text]:focus,input[type=e
 body.run{overflow:hidden}body.run .top,body.run .side,body.run .legend,body.run #pop,body.run #sa,body.run #st,body.run #tip{display:none!important}
 body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-height:0}body.run .ctl{top:auto;bottom:26px}body.run .ctl button{width:48px;height:48px}body.run .toast{bottom:calc(84px + var(--rh,0px));font-size:1.1rem}
 .toast:not([hidden]){display:flex;align-items:center;width:max-content;max-width:calc(100vw - 32px)}.toast{position:fixed;left:50%;bottom:calc(28px + var(--rh,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;font-size:.9rem}
+/* Safari before 16.2 can't mix colors, which would leave these see-through or in the wrong color */
+@supports not (color:color-mix(in srgb,red,blue)){.legend,.attr{background:var(--surface)}.callout.ok{background:var(--surface2);color:var(--ink)}.bt,.dm,.tell .best{color:var(--green)}}
 </style>
 </head>
 <body>
@@ -341,25 +349,26 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
    <div class="ph"><h2>Your run</h2><div class="seg" role="group" aria-label="Plan by"><button data-mode="time">Time</button><button data-mode="dist">Distance</button></div></div>
    <div class="target"><div><p class="lbl" id="tlab">Total time</p><div class="big" id="tv">45 min</div></div><div class="muted" id="tsum"></div></div>
    <div class="rng"><button id="tless" aria-label="Shorter run">−</button><input id="tgt" type="range"><button id="tmore" aria-label="Longer run">+</button></div>
-   <div class="ph pr1"><span><span class="lbl">Pace</span> <span id="psum"></span> <button class="lnk" id="pch" aria-expanded="false" aria-controls="pbox" aria-label="Change pace">Change</button></span><div class="seg" role="group" aria-label="Units"><button data-u="mi">mi</button><button data-u="km">km</button></div></div>
+   <div class="pr1"><span class="lbl">Pace</span> <span id="psum"></span> <button class="lnk" id="pch" aria-expanded="false" aria-controls="pbox" aria-label="Change pace or units">Change</button></div>
    <div id="pbox" hidden>
-   <div class="pace"><input id="pm" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Pace minutes" aria-describedby="pmsg"><b>:</b><input id="ps" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Pace seconds" aria-describedby="pmsg"><span class="muted" id="pu">per mile</span></div>
+   <div class="pace"><input id="pm" type="text" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Pace minutes" aria-describedby="pmsg"><b>:</b><input id="ps" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Pace seconds" aria-describedby="pmsg"><span class="muted">per</span><div class="seg" role="group" aria-label="Units"><button data-u="mi">mi</button><button data-u="km">km</button></div></div>
    <p class="fm" id="pmsg" role="status"></p>
    <div class="chips"><button class="chip" data-p="20">Walk</button><button class="chip" data-p="12">Easy jog</button><button class="chip" data-p="10">Steady</button><button class="chip" data-p="8">Fast</button></div></div>
-   <details class="more"><summary>More options</summary>
+   <p class="wx" id="wx" hidden></p>
+   <details class="more"><summary><span>More options<span id="osum"></span></span></summary>
     <div class="opt"><label for="gap">Longest stretch without water</label><select id="gap"><option value="99">Any</option><option value="2.5"></option><option value="1.5"></option></select></div>
     <div class="opt"><label for="pref">Prioritize</label><select id="pref"><option value="balanced">Balanced</option><option value="water">Most water stops</option><option value="trail">Least time on roads</option><option value="flat">Flattest</option><option value="hilly">Hilliest</option></select></div>
     <div class="opt"><label class="chk"><input id="needwc" type="checkbox"> Must pass a bathroom</label></div>
+    <p class="svm" id="amn">Fountains and bathrooms can be missing, closed or off in winter, so check first. To report one, choose it on the map.</p>
     <div class="opt"><label class="chk"><input id="streets" type="checkbox"> Include streets (long runs, or areas without trails)</label></div>
    </details>
-   <p class="wx" id="wx" hidden></p>
   </section>
   <p class="sr" id="lsr" role="status"></p><section id="list" tabindex="-1" aria-label="Routes"></section>
   <section class="card" id="saved" aria-label="Saved routes" hidden></section>
   <section class="card" id="detail" tabindex="-1" aria-label="Details"></section>
   <section class="card" id="tl" hidden></section>
   <section class="card" id="runs" aria-label="Your runs" hidden></section>
-  <p class="svm" style="padding:0 20px 20px"><b>Every mile, better planned.</b> Longrun is a free route planner for runners. It finds loops and out-and-backs on real trails that pass drinking fountains and bathrooms, using OpenStreetMap. <a class="lnk" href="privacy.html">Privacy policy</a><br><br>Is a fountain, bathroom or trail missing? <a class="lnk" id="osmn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Tell OpenStreetMap</a>, and it shows up here after the next map update.<br><br>Trails, water and search: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap, Photon. Maps: Esri, HERE, Garmin, USGS, Maxar. Weather: <a class="lnk" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Elevation: Terrain Tiles (Mapzen, USGS and others).</p>
+  <p class="svm" style="padding:0 20px 20px"><b>Every mile, better planned.</b> Longrun is a free route planner for runners. It finds loops and out-and-backs on real trails that pass drinking fountains and bathrooms, using OpenStreetMap. <a class="lnk" href="privacy.html">Privacy policy</a><br><br>Is a fountain, bathroom or trail missing? <a class="lnk" id="osmn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Tell OpenStreetMap<span class="sr"> (opens in a new tab)</span></a>. Once a mapper adds it there, it shows up here after the next map update.<br><br>Trails, water and search: © OpenStreetMap contributors, OpenMapTiles, OpenFreeMap, Photon. Maps: Esri, HERE, Garmin, USGS, Maxar. Weather: <a class="lnk" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Elevation: Terrain Tiles (Mapzen, USGS and others).</p>
  </aside>
  <section class="mapcol" aria-label="Map">
   <div id="mw"><div class="bar"></div><canvas id="cv" tabindex="0" role="img" aria-label="Interactive trail map. Drag to move, scroll or pinch to zoom, arrow keys pan, plus and minus zoom. Click a trail for details or an empty spot to start a run there."></canvas>
@@ -373,7 +382,7 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 </main>
 <section id="go" aria-label="Selected route" hidden><div><b id="gt"></b><span id="gs"></span></div><button class="gn" id="gn" title="Next route" hidden><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn" id="gb"></button></section>
 <div id="rcue" hidden></div><p class="sr" id="rsay" role="status"></p>
-<dialog class="si" id="amd" aria-labelledby="amh"><button class="x" id="amx" aria-label="Close">×</button><h2 id="amh"></h2><p id="amw"></p>
+<dialog class="si" id="amd" aria-labelledby="amh"><button class="x" id="amx" aria-label="Close">×</button><h2 id="amh" tabindex="-1" autofocus></h2><p id="amw"></p>
  <h3>On this device</h3><p id="amt"></p><button class="btn" id="amk"></button>
  <h3>For everyone</h3><p>The map data comes from OpenStreetMap. You can leave a public note there, at this exact spot. The map here changes only after OpenStreetMap is updated.</p>
  <div class="seg" role="group" aria-label="What’s wrong?"><button data-w="0">Broken</button><button data-w="1">Closed</button><button data-w="2">Not there</button></div>
@@ -385,6 +394,9 @@ body.run .mapcol{position:fixed;inset:0 0 var(--rh,150px) 0;height:auto;min-heig
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="si" id="resume" aria-labelledby="rsh"><h2 id="rsh">Continue your run?</h2><p id="rst"></p><button class="btn" id="rsgo">Continue run</button><button class="btn sec" id="rsend">Save and finish</button></dialog>
 <dialog class="si" id="rstop" aria-labelledby="rth"><h2 id="rth">End this run?</h2><p id="rtt"></p><button class="btn" id="rtgo">Keep running</button><button class="btn sec" id="rthome"></button><button class="btn sec" id="rtend"></button></dialog>
+<dialog class="si" id="gwd" aria-labelledby="gwh"><button class="x" id="gwx" aria-label="Close">×</button><h2 id="gwh">Send a route to your watch</h2>
+ <p>Longrun makes a <b>GPX file</b>, not a FIT file. It has the full path, plus the mapped water and bathrooms on it. Some apps may leave those stops out, and the file has no turn directions.</p><p id="gwt"></p><p class="gxs">You need to sign in to get the file. It’s free.</p>
+ <h3>Steps for your watch</h3><div id="gwl"></div><p>Another watch? Check that its app can import GPX routes. Menus can change, so look in the app’s own help if a step doesn’t match.</p></dialog>
 <dialog class="si" id="rsum" aria-labelledby="ruh"><h2 id="ruh"></h2><p id="rut"></p><div class="rn"><div><span>Distance</span><b id="rud"></b></div><div><span>Time</span><b id="rus"></b></div><div><span id="rupl">Pace</span><b id="rup"></b></div></div><div id="rusp"></div><button class="btn" id="ruok">Done</button><button class="btn sec" id="rugpx">Download for Strava (GPX)</button><button class="btn sec" id="ruback">Not finished? Continue this run</button></dialog>
 <dialog class="st" id="settings" aria-labelledby="seth"><header><h2 id="seth" tabindex="-1" autofocus>Settings</h2><button id="setx" aria-label="Close">×</button></header>
  <section id="setin" hidden><div class="in"><h3>Sign in for more</h3><p>It’s free. Keep your saved routes on all your devices, send routes to your watch, and change how Longrun looks.</p><button class="btn" id="setsi">Sign in</button></div></section>
@@ -427,12 +439,13 @@ const mn=a=>a.reduce((x,y)=>y<x?y:x,Infinity),mxv=a=>a.reduce((x,y)=>y>x?y:x,-In
 /* some privacy settings block a site's storage completely: use a stand-in for this visit, so the app still works */
 let KEEPS=true;for(const k of ['localStorage','sessionStorage'])try{window[k].getItem('x')}catch(e){KEEPS=false;const m=new Map();try{Object.defineProperty(window,k,{configurable:true,value:{getItem:a=>m.has(a)?m.get(a):null,setItem:(a,v)=>{m.set(a,String(v))},removeItem:a=>{m.delete(a)}}})}catch(x){}}
 /* the oldest iPhones that can open this page have no pop-up windows of this kind */
-if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)document.querySelectorAll('dialog').forEach(d=>{d.classList.add('old');d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open')});
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)document.querySelectorAll('dialog').forEach(d=>{d.classList.add('old');if(!('open' in d))Object.defineProperty(d,'open',{get:()=>d.hasAttribute('open')});d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open')});
 /* pages opened inside Instagram, TikTok and the like: Google refuses to sign people in there, and location and downloads often don't work */
 const INAPP=(navigator.userAgent.match(/Instagram|TikTok|musical_ly|BytedanceWebview|FBAN|FBAV|Snapchat|LinkedInApp|Twitter for/)||[])[0],INNAME=INAPP&&({musical_ly:'TikTok',BytedanceWebview:'TikTok',FBAN:'Facebook',FBAV:'Facebook',LinkedInApp:'LinkedIn','Twitter for':'X'}[INAPP]||INAPP),
  OUT=INAPP?`Tap the menu (•••) and open this page in ${/iPhone|iPad/.test(navigator.userAgent)?'Safari':'your browser'}`:'';
 /* iOS 15 and other older browsers don't have this yet, and every download uses it */
 if(!AbortSignal.timeout)AbortSignal.timeout=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+if(!crypto.randomUUID)crypto.randomUUID=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 addEventListener('error',e=>{if(/^(ResizeObserver|Script error)/.test(e.message||''))return;/* harmless, or from a browser add-on */const m=$('msg');if(m)m.textContent='Page error: '+e.message});
 addEventListener('unhandledrejection',e=>{const m=$('msg');if(m)m.textContent='Something failed: '+((e.reason&&e.reason.message)||e.reason)});
 const hav=(a,b)=>{const x=Math.sin((b[0]-a[0])*rd/2)**2+Math.cos(a[0]*rd)*Math.cos(b[0]*rd)*Math.sin((b[1]-a[1])*rd/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
@@ -483,7 +496,10 @@ function fixS(){for(const [k,a,b] of [['min',5,600],['dist',.5,62],['pace',3,45]
  if(!['balanced','water','trail','flat','hilly'].includes(S.pref))S.pref='balanced';if(!['mi','km'].includes(S.units))S.units='mi';if(!['time','dist'].includes(S.mode))S.mode='time';if(![99,2.5,1.5].includes(S.gap))S.gap=99;
  if(S.last&&!okLL(S.last.lat,S.last.lon))S.last=null}
 fixS();
-if(!localStorage.getItem('lr:settings')&&!/^(US|GB|LR|MM)$/.test(((navigator.language||'').split('-').pop()||'').toUpperCase())&&(navigator.language||'').includes('-'))S.units='km';
+/* miles or km on a first visit: by the country in the browser's language ("fr" alone means France). American English is also what many
+   browsers outside the US are set to, so there the time zone has a say */
+if(!localStorage.getItem('lr:settings'))try{const c=new Intl.Locale(navigator.language).maximize().region,z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+ if(!/^(US|GB|LR|MM)$/.test(c)||c==='US'&&/^(Europe|Asia|Africa|Australia)\//.test(z)&&!/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(z))S.units='km'}catch(e){}
 const saveS=()=>{try{localStorage.setItem('lr:settings',JSON.stringify(S))}catch(e){}};
 startUsual();/* opens with their usual run, if they set one (see Settings page) */
 const isKm=()=>S.units==='km',du=mi=>isKm()?mi*KM:mi,fd=(mi,p=1)=>du(mi).toFixed(p)+' '+S.units;
@@ -598,8 +614,10 @@ function clip(a,sc,X0,Y0){const out=[];let cur=null;
  return out.filter(c=>c.length>=4)}
 const WALK=/^(footway|path|cycleway|pedestrian|bridleway)$/;
 /* Keep only what routes need: walkable lines (p path, c cycleway, s street), other roads (r, only to spot sidewalks),
-   trail names (N) and water/bathrooms (A), in world grid units */
-function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]},X0=tx*Q,Y0=ty*Q;
+   trail names (N) and water/bathrooms (A), in world grid units. A line ends with its surface where that's mapped: 1 paved, 2 unpaved.
+   X: roads closed to walkers, which a path can still cross.
+   s marks a piece read with both: pieces saved before that have neither, which isn't the same as "not mapped" */
+function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[],X:[],s:1},X0=tx*Q,Y0=ty*Q;
  while(r.more()){const [f,t]=r.key();if(f!==3){r.skip(t);continue}
   const lr=pb(r.bytes()),L={name:'',keys:[],vals:[],feats:[],ext:4096};
   while(lr.more()){const [g,u]=lr.key();if(g===1)L.name=TD.decode(lr.bytes());else if(g===2)L.feats.push(lr.bytes());else if(g===3)L.keys.push(TD.decode(lr.bytes()));else if(g===4)L.vals.push(pval(lr.bytes()));else if(g===5)L.ext=lr.v();else lr.skip(u)}
@@ -614,25 +632,25 @@ function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]
    if(nm==='transportation_name'){if(!tg.name)continue;const pn=cl==='path'||cl==='track'?1:0;for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.N.push([tg.name,pc,pn]);continue}
    if(cl==='path'&&WALK.test(tg.subclass||''))kd=tg.subclass==='cycleway'?'c':'p';else if(cl==='track')kd='p';
    else if(/^(minor|tertiary|secondary|primary)$/.test(cl))kd='s';else if(/^(trunk|service|motorway)$/.test(cl))kd='r';else continue;/* s: runnable with "Include streets" (big avenues too: their sidewalks are left out) */
-   if(kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private)$/.test(tg.foot||'')))continue;
-   const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0;/* how far a sidewalk can be from the road's centre line, m */
-   for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.L.push([kd,lay,pc,wd])}}
+   const shut=kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private)$/.test(tg.foot||''));if(shut&&kd!=='s')continue;
+   const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0,/* how far a sidewalk can be from the road's centre line, m */sf={paved:1,unpaved:2}[tg.surface];
+   for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))if(shut)o.X.push([kd,lay,pc,wd]);else o.L.push(sf?[kd,lay,pc,wd,sf]:[kd,lay,pc,wd])}}
  return o}
 /* A tile may take as long as it needs while it's still coming in, but 10 s without a byte is a failure. After three failures in a row the
    tile server is left alone for half a minute, so the other pieces go straight to the backup instead of each waiting its turn to fail. */
 let tBad=0,tBadT=0;const tDown=()=>{if(tBad>2&&Date.now()-tBadT<30000)throw new Error('tile server not answering')};
 async function fetchTile(c,first){tDown();const u=(await tileTpl()).replace('{z}',TZ).replace('{x}',(c[0]%2**TZ+2**TZ)%2**TZ/* past the date line */).replace('{y}',c[1]);
- const end=await dlTurn(first),ctl=new AbortController();let b,r,w=0;const more=()=>{clearTimeout(w);w=setTimeout(()=>ctl.abort(),10000)};
+ const end=await dlTurn(first,keyOf2(c)),ctl=new AbortController();let b,r,w=0;const more=()=>{clearTimeout(w);w=setTimeout(()=>ctl.abort(),10000)};
  try{tDown();more();r=await fetch(u,{signal:ctl.signal});if(r.status===204||r.status===404){tBad=0;return {L:[],N:[],A:[]}}
   if(!r.ok)throw new Error('tile server '+r.status);b=await bytes(r,more);tBad=0}
  catch(e){if(w){tBad++;tBadT=Date.now()}throw e}
  finally{clearTimeout(w);const e=performance.getEntriesByName(u).pop();end(b?b.byteLength:0,e&&e.duration)}const o=decodeTile(b,c[0],c[1]);if(!b.byteLength)o.z=1;/* nothing at all: maybe a hiccup, so not kept */return o}
-async function bytes(r,more){if(!r.body||!r.body.getReader)return r.arrayBuffer();const q=r.body.getReader(),a=[];let n=0;for(;;){const {done,value}=await q.read();if(done)break;more();a.push(value);n+=value.length}
+async function bytes(r,more){if(!r.body||!r.body.getReader)return r.arrayBuffer();const q=r.body.getReader(),a=[];let n=0;for(;;){const {done,value}=await q.read();if(done)break;more();dlAt=performance.now();a.push(value);n+=value.length}
  const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o.buffer}
 /* Rebuild a routable network (ways of node ids, like OpenStreetMap's) from the tiles' lines */
 const fromTiles=(tl,upm)=>allAtOnce(joinTiles(tl,upm));
 /* yields now and then, so a big area can be joined a little at a time (see bySlices) */
-function* joinTiles(tl,upm=upmOf(tl)){const L=[],A=new Map();
+function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
  for(const t of tl){for(const l of t.L)L.push(l);for(const a of t.A)A.set(a[1]*QQ+a[2],a)}
  const ways=[],P={},ams=[];if(!L.length&&!A.size)return {ways,P,ams};
  const K=(x,y)=>x*QQ+y,al=new Map(),bnd=new Map();
@@ -650,17 +668,17 @@ function* joinTiles(tl,upm=upmOf(tl)){const L=[],A=new Map();
    if(skip&&skip(s))continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1;let t=((x-s[0])*ex+(y-s[1])*ey)/l2;t=t<0?0:t>1?1:t;
    const d=Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y);if(d>=bd||lim&&d>lim(s))continue;if(ang&&Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;bd=d;best=s}}return best};
  const NG=new Map(),RG=new Map();
- const pre=[];for(const t of tl){pre.push(prep(t,upm));yield}for(const q of pre){for(const v of q.n)gadd(NG,v,v);for(const v of q.r)gadd(RG,v,v)}/* only what lies near a tile edge: prep() did the rest */
+ const pre=[];for(const t of tl){pre.push(prep(t,upm,st));yield}for(const q of pre){for(const v of q.n)gadd(NG,v,v);for(const v of q.r)gadd(RG,v,v)}/* only what lies near a tile edge: prep() did the rest */
  /* 2. name each stretch from the name layer, drop sidewalks, and split lines where the name changes */
  const runs=[];
- for(let ti=0;ti<tl.length;ti++){const t=tl[ti];yield;for(let li=0;li<t.L.length;li++){const [kd,lay,p]=t.L[li],known=pre[ti].q[li];if(kd==='r'||(kd==='s'&&!S.streets))continue;let cur=null;
+ for(let ti=0;ti<tl.length;ti++){const t=tl[ti];yield;for(let li=0;li<t.L.length;li++){const [kd,lay,p,,m]=t.L[li],sf=t.s?m||0:-1,known=pre[ti].q[li];if(kd==='r'||(kd==='s'&&!st))continue;let cur=null;
   for(let i=2;i<p.length;i+=2){const kn=known[(i>>1)-1];if(kn===null){cur=null;continue}
-   if(kn!==undefined){if(!cur||cur.name!==kn){cur={name:kn,st:kd==='s'?1:0,lay,x:[p[i-2],p[i]],y:[p[i-1],p[i+1]]};runs.push(cur)}else{cur.x.push(p[i]);cur.y.push(p[i+1])}continue}
+   if(kn!==undefined){if(!cur||cur.name!==kn){cur={name:kn,st:kd==='s'?1:0,lay,sf,x:[p[i-2],p[i]],y:[p[i-1],p[i+1]]};runs.push(cur)}else{cur.x.push(p[i]);cur.y.push(p[i+1])}continue}
    const ax=p[i-2],ay=p[i-1],bx2=p[i],by2=p[i+1],mx2=(ax+bx2)/2,my2=(ay+by2)/2,dx=bx2-ax,dy=by2-ay;
    const pk=kd==='s'?0:1,nb=near(NG,mx2,my2,dx,dy,4*upm,30,s=>s[5]!==pk),name=nb?nb[4]:'';
    const side=kd==='p'&&!name&&near(RG,mx2,my2,dx,dy,36*upm,25,s=>s[4]!==lay,s=>s[5]);/* unnamed footway beside a road (wider roads: further out): a sidewalk */
    if(side){cur=null;continue}
-   if(!cur||cur.name!==name){cur={name,st:kd==='s'?1:0,lay,x:[ax,bx2],y:[ay,by2]};runs.push(cur)}else{cur.x.push(bx2);cur.y.push(by2)}}}}
+   if(!cur||cur.name!==name){cur={name,st:kd==='s'?1:0,lay,sf,x:[ax,bx2],y:[ay,by2]};runs.push(cur)}else{cur.x.push(bx2);cur.y.push(by2)}}}}
  /* 3. junctions the tile simplification dropped: a point of one path lying on another path's segment becomes a shared point */
  const EG=new Map();for(let ri=0;ri<runs.length;ri++){const w=runs[ri];if(ri%200===0)yield;for(let i=1;i<w.x.length;i++)gadd(EG,[w.x[i-1],w.y[i-1],w.x[i],w.y[i]],[w.x[i-1],w.y[i-1],w.x[i],w.y[i],ri,i])}
  const ins=new Map();
@@ -680,7 +698,7 @@ function* joinTiles(tl,upm=upmOf(tl)){const L=[],A=new Map();
  yield;const cl=new Map();for(const w of runs)if(w.n.length>1){const r=root(w.n[0]),c=cl.get(r)||{m:0,nm:0};c.m+=len(w);if(w.name||w.st)c.nm=1;cl.set(r,c)}
  const keep=runs.filter(w=>{if(w.n.length<2)return false;const c=cl.get(root(w.n[0]));return c.nm||c.m>=150});
  yield;keep.sort((a,b)=>a.n[0]-b.n[0]||a.n[a.n.length-1]-b.n[b.n.length-1]);
- let last=null,dup=0;for(const w of keep){const f=w.n[0];dup=f===last?dup+1:0;last=f;ways.push([f.toString(36)+(dup?'.'+dup:''),w.n,w.name,w.st]);
+ let last=null,dup=0;for(const w of keep){const f=w.n[0];dup=f===last?dup+1:0;last=f;ways.push([f.toString(36)+(dup?'.'+dup:''),w.n,w.name,w.st,w.sf,/^[bt]/.test(w.lay)?1:0]);/* last: on a bridge or in a tunnel */
   for(const k of w.n)if(!P[k]){const x=Math.floor(k/QQ),y=k-x*QQ;P[k]=[ilat(y/QQ),x/QQ*360-180]}}
  for(const [k,a] of A)ams.push([a[0],ilat(a[2]/QQ),a[1]/QQ*360-180,a[0]+k.toString(36)]);
  return {ways,P,ams}}
@@ -688,13 +706,15 @@ const HWP=['footway','path','cycleway','track','pedestrian'],STREETS=/^(living_s
 const qCell=bb=>{const hw=HWP.concat(['living_street','residential','unclassified','tertiary','secondary']);/* streets are always fetched; "Include streets" just uses them */
  return `[out:json][timeout:25];(${hw.map(h=>`way[highway=${h}]${h==='footway'?'[footway!=sidewalk][footway!=crossing]':''}(${bb});`).join('')})->.w;.w out body qt;node(w.w);out skel qt;`+
   `(node[amenity~"^(drinking_water|toilets|water_point)$"](${bb});node[drinking_water=yes](${bb});way[amenity=toilets](${bb}););out body center qt;`};
+/* the same split into paved and unpaved as the tiles make */
+const surf=t=>{const v=t.surface||(t.tracktype?t.tracktype==='grade1'?'paved':'unpaved':'');return /^(paved|asphalt|cobblestone|concrete|concrete:(lanes|plates)|metal|paving_stones|sett|unhewn_cobblestone|wood)$/.test(v)?1:/^(unpaved|compacted|dirt|earth|fine_gravel|grass|grass_paver|gravel|gravel_turf|ground|ice|mud|pebblestone|salt|sand|snow|woodchips)$/.test(v)?2:0};
 /* Turn an Overpass answer into a compact cell: ways, way nodes, amenities */
 function splitEls(els){const refs=new Set(),o={w:[],n:[],a:[]};
  for(const e of els)if(e.type==='way'&&e.nodes&&!(e.tags&&e.tags.amenity))for(const n of e.nodes)refs.add(n);
  for(const e of els){const t=e.tags||{},isW=t.amenity==='drinking_water'||t.amenity==='water_point'||t.drinking_water==='yes',isT=t.amenity==='toilets';
   if(isW||isT){if(/^(private|no)$/.test(t.access||''))continue;const p=e.type==='node'?[e.lat,e.lon]:e.center?[e.center.lat,e.center.lon]:null;
    if(p){if(isW)o.a.push(['w',p[0],p[1],'w'+e.type[0]+e.id]);if(isT)o.a.push(['t',p[0],p[1],'t'+e.type[0]+e.id])}continue}
-  if(e.type==='way'){if(!e.nodes||e.nodes.length<2||/^(private|no)$/.test(t.access||'')||t.foot==='no'||t.footway==='sidewalk'||t.footway==='crossing')continue;o.w.push([e.id,e.nodes,t.name||'',STREETS.test(t.highway||'')?1:0]);continue}
+  if(e.type==='way'){if(!e.nodes||e.nodes.length<2||/^(private|no)$/.test(t.access||'')||t.foot==='no'||t.footway==='sidewalk'||t.footway==='crossing')continue;o.w.push([e.id,e.nodes,t.name||'',STREETS.test(t.highway||'')?1:0,surf(t)]);continue}
   if(e.type==='node'&&refs.has(e.id))o.n.push([e.id,e.lat,e.lon])}
  return o}
 let idb=null;
@@ -726,14 +746,14 @@ async function pull(cells,gen,each,on=()=>gen===LG){await idbReady;let todo=cell
    come counts as missing. Counted in ticks, so a phone that was asleep doesn't give up the moment it wakes. */
 function pullOr(cells,gen,each){return new Promise((ok,no)=>{let w=0,n=0,on=true;const T=500,q=PG,end=f=>x=>{on=false;clearInterval(iv);f(x)},
  iv=setInterval(()=>{w+=T;const lim=n*2>=cells.length?20000:45000;Object.assign(q,{w,lim});if(gen!==LG)return end(ok)([]);
-  if(w===8000&&!G){stat('Slow to load. Still trying…');if($('first').hidden)say('The trail map is slow to load. Still trying…')}
+  if(w===8000&&!G){const c=coming();if(!c)stat('Slow to load. Still trying…');if($('first').hidden)say(c?'Slow connection, so finding trails takes a bit longer…':'The trail map is slow to load. Still trying…')}
   if(w>=lim){HALT.abort();HALT=new AbortController();end(ok)(cells.filter(c=>!cstore.has(ckey(c))))}},T);
  pull(cells,gen,(d,t,c)=>{if(!on)return;n=d;w=q.w=0;each(d,t,c)},()=>on&&gen===LG).then(end(ok),end(no))})}
 const gather=()=>allAtOnce(gatherBits());
-function* gatherBits(){const tl=[],Wy=new Map(),P={},A=new Map();
- for(const a of ACTIVE){const c=cstore.get('t'+a);if(!c)continue;if(!c.o){tl.push(c);continue}
-  for(const w of c.w)if(S.streets||!w[3])Wy.set(w[0],w);for(const n of c.n)P[n[0]]=[n[1],n[2]];for(const m of c.a)A.set(m[3],m)}
- const D=yield* joinTiles(tl);for(const w of Wy.values())D.ways.push(w);Object.assign(D.P,P);for(const m of A.values())D.ams.push(m);return D}
+function* gatherBits(from=ACTIVE,st=S.streets){const tl=[],Wy=new Map(),P={},A=new Map();
+ for(const a of from){const c=cstore.get('t'+a);if(!c)continue;if(!c.o){tl.push(c);continue}
+  for(const w of c.w)if(st||!w[3])Wy.set(w[0],w);for(const n of c.n)P[n[0]]=[n[1],n[2]];for(const m of c.a)A.set(m[3],m)}
+ const D=yield* joinTiles(tl,undefined,st);for(const w of Wy.values())D.ways.push(w);Object.assign(D.P,P);for(const m of A.values())D.ams.push(m);return D}
 
 /* ---- Speed: work done once per map piece, and downloads that take turns ---- */
 /* Grid units per metre, from the first line there is */
@@ -744,7 +764,7 @@ const tilesOn=()=>[...ACTIVE].map(a=>cstore.get('t'+a)).filter(c=>c&&!c.o);
    nothing where a neighbouring tile could matter (within 36 m of the edge). n and r are the names and roads near the edge, for those.
    The answer must be exactly what one big search over all tiles gives, or the same place would get other routes. */
 const PREP=new WeakMap(),tileAt=new WeakMap();
-function prep(t,upm){let c=PREP.get(t);if(c&&c.upm===upm&&c.st===S.streets)return c;
+function prep(t,upm,st=S.streets){let c=PREP.get(t);if(c&&c.upm===upm&&c.st===st)return c;
  const [X0,Y0]=tileAt.get(t)||[NaN,NaN],D=36*upm+1,E=2*D+2,GW=65,NG=[],RG=[],q=[],n=[],r=[];let wide=0;
  const edge=v=>!(Math.min(v[0],v[2])>X0+E&&Math.min(v[1],v[3])>Y0+E&&Math.max(v[0],v[2])<X0+Q-E&&Math.max(v[1],v[3])<Y0+Q-E);
  const put=(m,v)=>{if(X0!==X0)return;const i1=(Math.max(v[0],v[2])-X0)>>6,j0=(Math.min(v[1],v[3])-Y0)>>6,j1=(Math.max(v[1],v[3])-Y0)>>6;for(let i=(Math.min(v[0],v[2])-X0)>>6;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=i*GW+j;(m[k]||(m[k]=[])).push(v)}};
@@ -757,11 +777,11 @@ function prep(t,upm){let c=PREP.get(t);if(c&&c.upm===upm&&c.st===S.streets)retur
    if((s0<s2?s0:s2)-x>=bd||x-(s0>s2?s0:s2)>=bd||(s1<s3?s1:s3)-y>=bd||y-(s1>s3?s1:s3)>=bd)continue;
    if(lay===undefined?s[5]!==pk:s[4]!==lay)continue;const ex=s2-s0,ey=s3-s1,l2=ex*ex+ey*ey||1;let u=((x-s0)*ex+(y-s1)*ey)/l2;u=u<0?0:u>1?1:u;
    const d=Math.hypot(s0+ex*u-x,s1+ey*u-y);if(d>=bd||lay!==undefined&&d>s[5]||Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;if(lay!==undefined)return s;bd=d;best=s}}return best};
- for(const [kd,lay,p] of t.L){if(kd==='r'||kd==='s'&&!S.streets){q.push(null);continue}const o=[];q.push(o);
+ for(const [kd,lay,p] of t.L){if(kd==='r'||kd==='s'&&!st){q.push(null);continue}const o=[];q.push(o);
   for(let i=2;i<p.length;i+=2){const x=(p[i-2]+p[i])/2,y=(p[i-1]+p[i+1])/2,dx=p[i]-p[i-2],dy=p[i+1]-p[i-1];
    if(!(x>X0+D&&y>Y0+D&&x<X0+Q-D&&y<Y0+Q-D)){o.push(undefined);continue}
    const nb=look(NG,x,y,dx,dy,4*upm,c30,kd==='s'?0:1),name=nb?nb[4]:'';o.push(kd==='p'&&!name&&wide&&look(RG,x,y,dx,dy,wide,c25,0,lay)?null:name)}}
- c={upm,st:S.streets,q,n,r};PREP.set(t,c);return c}
+ c={upm,st,q,n,r};PREP.set(t,c);return c}
 /* do that for a piece as soon as it arrives. The scale comes from the first piece, so before that one is here it waits */
 function prepNow(c){const f=ACTIVE.values().next().value,t=cstore.get(ckey(c));if(t&&!t.o&&cstore.has('t'+f))prep(t,upmOf(tilesOn()))}
 /* the same work in one go, or in slices of about 10 ms so the page keeps answering (null if another load started meanwhile) */
@@ -769,9 +789,10 @@ const allAtOnce=g=>{let x;while(!(x=g.next()).done);return x.value};
 const sliceMC=new MessageChannel(),sliceQ=[],breathe=()=>new Promise(r=>{sliceQ.push(r);sliceMC.port2.postMessage(0)});sliceMC.port1.onmessage=()=>sliceQ.shift()();/* setTimeout would wait 4 ms each time */
 async function bySlices(g,gen){let t0=performance.now(),x;while(!(x=g.next()).done)if(performance.now()-t0>10){await breathe();if(gen!==LG)return null;t0=performance.now()}await breathe();return gen===LG?x.value:null}
 /* Downloads take turns: few at once until the line proves fast, so on a slow one the nearest pieces arrive whole first
-   instead of all of them crawling in side by side. What's on screen goes ahead of the rest. */
-let dlMax=3,dlNow=0;const dlSoon=[],dlThen=[];
-function dlTurn(first){return new Promise(ok=>{const go=()=>{dlNow++;const t0=performance.now();ok((n,net)=>{dlNow--;const ms=net||performance.now()-t0;/* the download alone: a busy phone isn't a slow line */if(n>2e4)dlMax=ms<400?8:ms<1200?4:2;while(dlNow<dlMax&&(dlSoon.length||dlThen.length))(dlSoon.length?dlSoon:dlThen).shift()()})};
+   instead of all of them crawling in side by side. What someone moves the map to see goes first, then the area routes are being made for,
+   then the rest, such as pieces of a place they have already left. */
+let dlMax=3,dlNow=0,dlAt=0;/* dlAt: when the last bytes came */const dlSoon=[],dlThen=[],dlNext=()=>{const i=dlSoon.length&&(moved||!waiting())?-1:dlThen.findIndex(g=>ACTIVE.has(g.k));return i<0?(dlSoon.length?dlSoon:dlThen).shift():dlThen.splice(i,1)[0]};
+function dlTurn(first,k){return new Promise(ok=>{const go=()=>{dlNow++;const t0=performance.now();ok((n,net)=>{dlNow--;const ms=net||performance.now()-t0;/* the download alone: a busy phone isn't a slow line */if(n>2e4)dlMax=ms<400?8:ms<1200?4:2;const next=()=>{while(dlNow<dlMax&&(dlSoon.length||dlThen.length))dlNext()()};if(n)next();else setTimeout(next,100)/* several often fail together: count them all before trying the next (see tDown) */})};go.k=k;
  if(dlNow<dlMax)go();else(first?dlSoon:dlThen).push(go)})}
 
 /* ---------- Build the trail graph (spatial grids keep this fast) ---------- */
@@ -780,14 +801,14 @@ function build(D){
  const use={};for(const w of ways){const ns=w[1];ns.forEach((n,i)=>use[n]=(use[n]||0)+(i===0||i===ns.length-1?2:1))}
  const dense=(a,b)=>{const n=Math.max(1,Math.ceil(hav(a,b)/.0125)),o=[];for(let i=1;i<=n;i++)o.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return o};
  const segs=[],adj={},grid={},gk=p=>Math.floor(p[0]/.0006)+','+Math.floor(p[1]/.0007),segById=new Map();
- for(const [wid,nodes,name,street] of ways){let from=0;
+ for(const [wid,nodes,name,street,sf,up] of ways){let from=0;
   for(let i=1;i<nodes.length;i++){if(use[nodes[i]]<2&&i<nodes.length-1)continue;
    const ns=nodes.slice(from,i+1);
    if(ns.every(n=>P[n])){const pts=[P[ns[0]]];for(let j=1;j<ns.length;j++)pts.push(...dense(P[ns[j-1]],P[ns[j]]));
     const cum=[0];for(let j=1;j<pts.length;j++)cum.push(cum[j-1]+hav(pts[j-1],pts[j]));
     const len=cum[cum.length-1],a=ns[0],b=ns[ns.length-1];
     if(len>0&&a!==b){const X=pts.map(p=>mx(p[1])),Y=pts.map(p=>my(p[0]));
-     const s={id:'w'+wid+'_'+from,a,bn:b,pts,cum,len,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name,st:street?1:0};
+     const s={id:'w'+wid+'_'+from,a,bn:b,pts,cum,len,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name,st:street?1:0,sf,up};
      segs.push(s);segById.set(s.id,s);pts.forEach((p,j)=>(grid[gk(p)]=grid[gk(p)]||[]).push([s,j]));
      (adj[a]=adj[a]||[]).push([b,s,1]);(adj[b]=adj[b]||[]).push([a,s,0]);}}
    from=i;}}
@@ -798,7 +819,7 @@ function build(D){
  const NG={},gn=p=>Math.floor(p[0]/.0004)+','+Math.floor(p[1]/.0005);for(const n in adj){const k=gn(P[n]);(NG[k]||(NG[k]=[])).push(n)}
  for(const n in adj){if(adj[n].length!==1)continue;const p=P[n],[ga,gb]=gn(p).split(',').map(Number);let best=null,bd=.022;
   for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const m of NG[(ga+i)+','+(gb+j)]||[]){if(root(m)===root(n))continue;const d=hav(p,P[m]);if(d<bd){bd=d;best=m}}
-  if(best){const q=P[best],X=[mx(p[1]),mx(q[1])],Y=[my(p[0]),my(q[0])],s={id:'g'+n+'_'+best,a:+n,bn:+best,pts:[p,q],cum:[0,bd],len:bd,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name:'',st:0};
+  if(best){const q=P[best],X=[mx(p[1]),mx(q[1])],Y=[my(p[0]),my(q[0])],s={id:'g'+n+'_'+best,a:+n,bn:+best,pts:[p,q],cum:[0,bd],len:bd,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name:'',st:0,sf:0};
    segs.push(s);segById.set(s.id,s);adj[n].push([+best,s,1]);adj[best].push([+n,s,0]);par[root(n)]=root(best)}}
  /* connected pieces of the network, so a start is never put on a tiny isolated path */
  const comp={},clen=[],cnam=[];for(const n in adj){if(comp[n]!==undefined)continue;const id=clen.length,stk=[n];comp[n]=id;let L=0,nm=0;
@@ -845,7 +866,7 @@ function splitAt(p,segs,minLen=0,exact=false){const h=nearestOn(p,segs||G.segs,m
  /* the new point sits on the half-metre world grid, so a shared link's coordinates give back the very same id (exact) */
  const src=exact?p:h.p,kx=Math.round(mx(src[1])*QQ),ky=Math.round(my(src[0])*QQ),k=kx*QQ+ky,q=[ilat(ky/QQ),ilon(kx/QQ)];if(G.adj[k])return k;
  const piece=(pts,am,id)=>{const cum=[0];for(let j=1;j<pts.length;j++)cum.push(cum[j-1]+hav(pts[j-1],pts[j]));const X=pts.map(v=>mx(v[1])),Y=pts.map(v=>my(v[0]));
-  const n={id,pts,cum,len:cum[cum.length-1],X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am,name:s.name,st:s.st,minor:s.minor,g:s.g};if(am.some(m=>m.k==='w'))n.hw=1;return n};
+  const n={id,pts,cum,len:cum[cum.length-1],X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am,name:s.name,st:s.st,sf:s.sf,up:s.up,minor:s.minor,g:s.g};if(am.some(m=>m.k==='w'))n.hw=1;return n};
  const ks=k.toString(36),s1=piece([...s.pts.slice(0,i),q],s.am.filter(m=>m.off<=off),s.id+'.'+ks+'a'),s2=piece([q,...s.pts.slice(i)],s.am.filter(m=>m.off>off).map(m=>({...m,off:m.off-off})),s.id+'.'+ks+'b');
  s1.a=s.a;s1.bn=k;s2.a=k;s2.bn=s.bn;G.P[k]=q;G.comp[k]=G.comp[s.a];
  const j=G.segs.indexOf(s);G.net=null;G.segs.splice(j,1,s1,s2);G.segById.set(s1.id,s1);G.segById.set(s2.id,s2);s.g.segs.splice(s.g.segs.indexOf(s),1,s1,s2);
@@ -885,7 +906,7 @@ function partial(s,fromA,off){off=Math.max(.001,Math.min(s.len-.001,off));
  const P=fromA?s.pts:s.pts.slice().reverse(),cum=fromA?s.cum:s.cum.map(c=>s.len-c).reverse(),pts=[P[0]],cc=[0];
  for(let i=1;i<P.length;i++){if(cum[i]>=off){const t=(off-cum[i-1])/((cum[i]-cum[i-1])||1);pts.push([P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t]);cc.push(off);break}pts.push(P[i]);cc.push(cum[i])}
  const X=pts.map(p=>mx(p[1])),Y=pts.map(p=>my(p[0])),am=(fromA?s.am:s.am.map(a=>({...a,off:s.len-a.off})).reverse()).filter(a=>a.off<=off+.015);/* a fountain a few steps past the turnaround still counts */
- return {id:s.id+'@'+(fromA?'a':'b')+off.toFixed(3),pts,cum:cc,len:off,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am,name:s.name,g:s.g,st:s.st}}
+ return {id:s.id+'@'+(fromA?'a':'b')+off.toFixed(3),pts,cum:cc,len:off,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am,name:s.name,g:s.g,st:s.st,sf:s.sf,up:s.up}}
 function outBacks(target,ds,prev){const half=target/2,c=[],cw=[],win=Math.max(.25,target*.12)*.4;
  for(const s of G.segs)for(const fromA of [true,false]){const n=fromA?s.a:s.bn,d=ds[n];if(d===undefined)continue;if(d<half&&d+s.len>half)c.push([s,fromA,n,half-d]);
   /* also turn around right at a fountain that sits about halfway: same run, but with water at the far end */
@@ -1092,14 +1113,19 @@ function thumb(r){const k=Math.max(1,Math.floor(r.pts.length/80)),P=r.pts.filter
  const x0=mn(X),y0=mn(Y),s=Math.max(mxv(X)-x0,mxv(Y)-y0)||1,ox=(s-(mxv(X)-x0))/2,oy=(s-(mxv(Y)-y0))/2,f=v=>(8+v*48/s).toFixed(1);
  const pts=X.map((x,i)=>f(x-x0+ox)+','+f(Y[i]-y0+oy)).join(' ');
  return `<svg class="thumb" viewBox="0 0 64 64" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--surface)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${pts}" fill="none" stroke="#e9572d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts.split(' ')[0].split(',')[0]}" cy="${pts.split(' ')[0].split(',')[1]}" r="4" fill="var(--brand)" stroke="#fff" stroke-width="1.5"/></svg>`}
-/* While the map loads: what has been read so far and about how long is left. Everything shown here is counted, nothing is made up */
-let PG=null,pgT=0;
+/* While the map loads: what has been found so far and about how long is left. Everything shown here is counted, nothing is made up.
+   n of t pieces are here, got of them came over the line in this load; the bar is only about what had to be downloaded */
+let PG=null,pgT=0;const coming=()=>performance.now()-dlAt<2500;/* slow, but something arrived just now */
+const pcOf=q=>q.pc=Math.max(q.pc||0,q.n>=q.t?1:q.got/(q.t-q.n+q.got)),nearC=()=>SHARED&&!SHARED.back||C.label==='this area'?'':' near '+C.label;
 function drawLp(){const el=$('lp'),q=PG;if(!el||!q)return;const el0=performance.now()-q.t0;if(el0<450)return;/* most loads are over before anyone could read it */
- if(q.hill){el.innerHTML='<p><b>Checking how hilly the area is…</b></p>';return}
+ if(q.hill){el.innerHTML='<p class="lt"><b>Checking how hilly the area is…</b></p>';return}
  let w=0,t=0;for(const k of ACTIVE){const c=cstore.get('t'+k);if(c)for(const a of c.o?c.a:c.A)a[0]==='w'?w++:t++}
- const done=q.n>=q.t,slow=!done&&q.w>=6000,left=!done&&!slow&&q.n&&el0>1200?Math.max(1,Math.ceil(el0/1000*(q.t-q.n)/q.n)):0;
- el.innerHTML=`<p><b>${done?'Building your routes':'Reading the trail map'}</b><span>${left?`about ${left>90?Math.round(left/60)+' min':left+' s'} left`:''}</span></p>${slow?`<p class="lw">The map is slow to load. Still trying, for up to ${Math.max(5,Math.ceil((q.lim-q.w)/5000)*5)} more seconds.</p>`:''}<div class="pb"><i style="width:${Math.max(3,Math.round(q.n/q.t*(done?96:90)))}%"></i></div>
- <ul><li class="${done?'ok':''}">${q.n} of ${q.t} map areas read</li><li class="${done?'ok':''}">${plural(w,'water stop')} and ${plural(t,'bathroom')} found</li><li>Building routes for your ${S.mode==='time'?fmt(S.min):fd(S.dist)}</li></ul>`}
+ const done=q.n>=q.t,late=!done&&q.w>=6000,here=late&&q.w<20000&&coming(),left=!done&&(!late||here)&&(q.got>2||q.got*4>=q.t-q.n)?Math.ceil((q.at/q.got*(q.t-q.n)-el0+q.at)/1000):0;
+ if(!el.querySelector('.pb'))el.innerHTML='<p class="lt"><b></b><span></span></p><div class="pb"><i></i></div><p></p><p class="lw"></p>';/* changed in place, so the bar moves smoothly */
+ const [a,b,c,d]=['b','.lt span','.lt~p','.lw'].map(x=>el.querySelector(x)),put=(e,x)=>{if(e.textContent!==x)e.textContent=x};
+ put(a,done?'Building your routes':'Finding trails'+nearC());put(b,left>0?`about ${left>90?Math.round(left/60)+' min':left+' s'} left`:'');el.querySelector('i').style.width=Math.round(pcOf(q)*100)+'%';
+ put(c,w+t?`${plural(w,'water stop')} and ${plural(t,'bathroom')} found${done?'':' so far'}`:done?'No water stops or bathrooms are mapped here':'Looking for water stops and bathrooms');
+ put(d,here?'Slow connection, but the map is coming in.':late?`Slow to load. Still trying, for up to ${Math.max(5,Math.ceil((q.lim-q.w)/5000)*5)} more seconds.`:'')}
 /* the climb never came: say so instead of dots that look like loading */
 const noClimb=()=>{if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .e.pend').forEach(e=>{e.innerHTML=IC.up+'Climb unknown';e.title='Elevation isn’t available right now';e.classList.remove('pend')})};
 function list(){const k=focusOf();drawList();noClimb();refocus(k);
@@ -1109,7 +1135,7 @@ function drawList(){
  $('list').classList.remove('stale');
  const el=$('list'),p=S.pace,tg=S.mode==='time'?fmt(S.min):fd(S.dist),head=`<div class="sh"><h2>Routes for your ${tg}</h2>`;
  if(!routes.length){
-  if(active){el.innerHTML=head+'</div>'+'<div class="lp" id="lp" aria-live="off"><div class="skel"></div></div><div class="skel"></div><div class="skel"></div>';drawLp();return}
+  if(active){el.innerHTML=head+'</div>'+'<div class="lp" id="lp" aria-live="off"><div class="skel"></div></div>'+'<div class="skr" aria-hidden="true"><i class="skel"></i><div><div class="skel"></div><div class="skel"></div></div></div>'.repeat(2);drawLp();return}
   if(!G){el.innerHTML=why==='offline'?`${head}</div><div class="empty"><p><b>You’re offline, and this area isn’t saved on this device yet.</b> Trails you’ve opened before still work without a signal, so load your route at home before you head out.</p><div class="actions"><button class="btn" id="fx-r">Try again</button></div></div>`:why==='down'?`${head}</div><div class="empty"><p><b>The trail map couldn’t be loaded.</b> The free map servers didn’t answer, or the connection is too weak. Try again now, or in a few minutes. Your saved routes and runs are safe.</p><div class="actions"><button class="btn" id="fx-r">Try again</button></div></div>`:why==='empty'?`${head}</div><div class="empty"><p><b>No trails are mapped here.</b> ${S.streets?'Try a park or a town nearby.':'Routes can use quiet streets instead, or you can look somewhere else.'}</p><div class="actions">${S.streets?'':'<button class="btn" id="fx-st">Include streets</button>'}<button class="btn sec" id="fx-q">Search another place</button></div></div>`:'';bindFx();return}
   const none=start===null?`There’s no path close to this spot. ${TAP} a trail on the map to start there${S.streets?'':', or include streets'}.`:'',comp=start!==null?G.clen[G.comp[start]]||0:0;
   const txt=none||(why==='small'?`The paths connected to this start only add up to ${fd(comp)}.${S.streets?` ${TAP} a bigger trail on the map to start there.`:' <b>Include streets</b> to link more paths together, or '+TAP.toLowerCase()+' a bigger trail to start there.'}`
@@ -1188,7 +1214,7 @@ function backTo(){const y=YB;if(!y||!routes.length)return;YB=null;if(scrollY<5&&
 function popup(){
  goBar();const el=$('pop');
  if(showing==='pin'&&pin){el.hidden=false;
-  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>Start your run here?</b><div class="muted">Routes will start and finish at the nearest path.</div><div class="actions"><button class="btn" id="lf">${IC.flag}Start here</button><button class="btn sec" id="pc">Cancel</button></div>`;
+  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>Start your run here?</b><div class="muted">Routes will start and finish at the nearest path.</div><div class="actions"><button class="btn" id="lf">${IC.flag}Start here</button><button class="btn sec" id="pc">Cancel</button><a class="lnk" id="pmiss" target="_blank" rel="noopener" href="${noteAt(pin)}">Report a missing fountain or bathroom<span class="sr"> here, on OpenStreetMap (opens in a new tab)</span></a></div>`;
   $('px').onclick=$('pc').onclick=()=>{pin=null;showing='loop';refresh()};$('lf').onclick=()=>setStartAt(pin);unhide(pin);return}
  if(showing!=='trail'||!selT){el.hidden=true;return}
  const g=selT,p=S.pace;el.hidden=false;
@@ -1232,7 +1258,7 @@ function cmpTable(){const T=S.mode==='time',p=S.pace,tg=targetMi(),goal=on=>on?`
  return `<table><caption><span class="sr">Routes side by side. </span>${TAP} a route to choose it.</caption><thead><tr><td></td>${routes.map((r,i)=>`<th scope="col"${cls(i)}><button class="cr" id="cmp${i}" data-c="${i}" aria-pressed="${showing==='loop'&&i===sel}">${thumb(r)}<span>Route ${i+1}<span class="sr">, ${kindTxt(r)}</span></span></button></th>`).join('')}</tr></thead><tbody>`
   +row('Time'+goal(T),r=>fmt(r.dist*p)+(T?near(r):''))+row('Distance'+goal(!T),r=>fd(r.dist)+(T?'':near(r)))+row('Climb',cmpClimb,1)
   +row('Water stops',r=>r.nw?r.nw+most(r,'nw'):none)+row('Longest stretch without water',r=>r.anyW?fd(r.maxW)+bt(clear(r,x=>x.maxW,.3)&&'Shortest'):'<span class="no">Whole run</span>')
-  +row('Bathrooms',r=>r.nt?r.nt+most(r,'nt'):none)+(S.streets?row('On trails',r=>Math.round(r.trail*100)+'%'+bt(clear(r,x=>-x.trail,.1)&&'Most')):'')+'</tbody></table>'}
+  +row('Bathrooms',r=>r.nt?r.nt+most(r,'nt'):none)+(S.streets?row('On trails',r=>Math.round(r.trail*100)+'%'+bt(clear(r,x=>-x.trail,.1)&&'Most')):'')+(routes.every(surfOf)?row('Paved',r=>{const [a,,c]=pct(surfOf(r));return a+'%'+(c?`<small>${c}% not mapped</small>`:'')}):'')+'</tbody></table>'}
 /* what scrolls: the page on a phone, the side panel on a bigger screen */
 const panel=()=>{const el=phone()?window:document.querySelector('.side');return {y:()=>phone()?scrollY:el.scrollTop,to:y=>el.scrollTo({top:y,behavior:'smooth'})}};
 /* phones: look through the routes on the map without scrolling down to the list */
@@ -1343,6 +1369,7 @@ function cues(r){const p=S.pace,ev=cueList(r);
 /* ---------- A fountain or bathroom that's broken, closed or gone ----------
    People can write to OpenStreetMap about it themselves (nothing is sent from here), and keep it out of routes on this device. build() leaves
    marked stops off the paths, so counts, stretches, route finding and run mode all follow. A mark wears off, since fountains get fixed. */
+const noteAt=p=>`https://www.openstreetmap.org/note/new#map=19/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
 const OFFD=90,OFF={all(){try{return JSON.parse(localStorage.getItem('lr:off')||'[]').filter(x=>x&&Array.isArray(x.ps)&&Date.now()-x.t<OFFD*864e5)}catch(e){return []}},
  put(a){try{localStorage.setItem('lr:off',JSON.stringify(a.slice(0,200)));return true}catch(e){toast('Browser storage is full, so this couldn’t be saved.');return false}}},
  offOf=(k,p,a=OFF.all())=>a.find(x=>x.k===k&&x.ps.some(q=>Math.abs(q[0]-p[0])<2e-4&&hav(q,p)<.006)),amName=k=>k==='w'?'Drinking water':'Bathroom',dayOf=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
@@ -1355,16 +1382,59 @@ function countAgain(t,quiet){const all=OFF.all(),x=all.find(v=>v.t===t);if(!x||!
 function offList(){const a=OFF.all(),s=start!==null&&G&&G.P[start];return a.length?`<details class="tlm ofl" id="ofl"${offList.open?' open':''}><summary>${plural(a.length,'stop')} you marked as not working</summary>${a.map(x=>{const d=s?hav(s,x.ps[0]):99;
   return `<div class="ofr"><span>${amName(x.k)}${x.n?' by '+esc(x.n):''}<small>${d<20?`${gapU(d)} from this start in a straight line. `:''}Not counted until ${dayOf(x.t+OFFD*864e5)}</small></span><button class="iconbtn" data-on="${x.t}">Count it again</button></div>`}).join('')}</details>`:''}
 function bindOff(){const d=$('ofl');if(!d)return;d.ontoggle=()=>offList.open=d.open;d.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{countAgain(+b.dataset.on);offFocus()})}
+/* Stops near the route but not on it, closest first: the same ones the map shows, for anyone who can't click the map. Ones side by side are listed once */
+function nearStops(r){ensureXY(r);const on=r.stops,u=2*Math.PI*R*Math.cos(r.pts[0][0]*rd),o=[];
+ for(const m of G.ams){if(m.dead||on.some(s=>s.k===m.k&&hav(s.p,m.p)<.03))continue;let d=1;for(let i=0;i<r.X.length;i++){const x=(r.X[i]-m.x)*u,y=(r.Y[i]-m.y)*u,q=x*x+y*y;if(q<d)d=q}if(d<1)o.push([d,m])}
+ return o.sort((a,b)=>a[0]-b[0]).map(v=>v[1]).filter((m,i,a)=>!a.slice(0,i).some(q=>q.k===m.k&&hav(q.p,m.p)<.03))}
+function nearList(r){const a=nearStops(r),w=a.some(m=>m.k==='w'),t=a.some(m=>m.k==='t');nearList.a=a;
+ return a.length?`<details class="tlm ofl" id="nby"${nearList.open?' open':''}><summary>${w&&t?'Water and bathrooms':w?'Water':'Bathrooms'} nearby, off the route</summary><div id="nbl">${nearList.open?nearRows(r):''}</div></details>`:''}
+function nearRows(r){const a=nearList.a,n=nearList.n,S=G.segs.filter(s=>s.name);return a.slice(0,n).map((m,i)=>{const h=nearestOn(m.p,S),by=h&&h.d<.06?' by '+esc(h.s.name):'';
+ return `<div class="ofr"><span>${amName(m.k)}${by}<small>${offRoute(m,r)} from the route</small></span><button class="iconbtn" data-nb="${i}">Report<span class="sr"> a problem with the ${low(amName(m.k))}${by}</span></button></div>`}).join('')+(a.length>n?`<button class="lnk" id="nbm">Show ${a.length-n} more</button>`:'')}
+nearList.n=8;
+function bindNear(r){const d=$('nby');if(!d)return;const fill=()=>{$('nbl').innerHTML=nearRows(r);go()},go=()=>{d.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{const m=nearList.a[+b.dataset.nb];askStop(m.k,[m.p],1)});
+  if($('nbm'))$('nbm').onclick=()=>{nearList.n=1e9;fill();d.querySelector('[data-nb="8"]').focus({preventScroll:true})}};go();
+ d.ontoggle=()=>{if(nearList.open===d.open)return;nearList.open=d.open;nearList.n=8;if(d.open)fill()}}
+/* Outdoor fountains are often shut off over winter where it freezes: roughly from 39 degrees, November to March in the north and May to September in the south */
+const winterAt=(lat,m=new Date().getMonth())=>lat>=39?m>9||m<3:lat<=-39&&m>3&&m<9;
 /* the window for one stop. ps: the spot, and any others right beside it, which routes count as the same stop. back: opened from the list */
 function askStop(k,ps0,back){const p=ps0[0],off=offOf(k,p),ps=[...new Map([p,...ps0,...G.ams.filter(m=>m.k===k&&!m.dead&&hav(m.p,p)<.03).map(m=>m.p)].map(q=>[q.join(),q])).values()],w=k==='w'?'water':'a bathroom',d=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
  $('amh').textContent=amName(k);$('amw').textContent=amWhere({k,p,on:1});$('amt').textContent=off?`You marked this as not working, so routes don’t count it until ${dayOf(off.t+OFFD*864e5)}.`:(ps.length>1?`${ps.length} are mapped side by side here, and this covers all of them. `:'')+`Routes here stop counting it as ${w} ${KEEPS?`for ${OFFD} days`:'until you close this page'}. You can bring it back any time.`;
  $('amk').textContent=off?'Count it again':'Don’t count it';$('amk').onclick=()=>{$('amd').close();setTimeout(()=>{if(off){countAgain(off.t);if(back)offFocus()}else skipStop(k,ps,back)},40)};/* close first: on a slow phone, joining a big map again takes a second or two */
- $('aml').href=`https://www.openstreetmap.org/note/new#map=19/${p[0].toFixed(5)}/${p[1].toFixed(5)}`;
+ $('aml').href=noteAt(p);
  const it=k==='w'?'The drinking water here':'The bathroom here',say=i=>{$('amq').textContent=[`${it} wasn’t working on ${d}.`,`${it} was closed on ${d}.`,k==='w'?`I couldn’t find any drinking water here on ${d}.`:`I couldn’t find a bathroom here on ${d}.`][i];$('amc').textContent='Copy this text';$('ams').textContent='';$('amd').querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===i))};
  $('amd').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(+b.dataset.w));say(0);$('amd').showModal();$('amd').scrollTop=0}
 $('amc').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('amq').textContent)}catch(e){ok=false;getSelection().selectAllChildren($('amq'))}$('amc').textContent=ok?'Copied':'Selected, so you can copy it';$('ams').textContent=$('amc').textContent};
 $('amx').onclick=()=>$('amd').close();$('amd').onclick=e=>{if(e.target===$('amd'))$('amd').close()};
 addEventListener('storage',e=>{if(e.key==='lr:off')recount()});/* changed in another tab */
+/* What's underfoot, from the map's surface tags: shares of the distance that are paved, unpaved and not mapped. Null when part of the route comes
+   from map pieces saved before surfaces were kept (they last 14 days at most) */
+function surfOf(r){const t=[0,0,0];for(const [s] of r.path){if(!(s.sf>=0))return null;t[s.sf]+=s.len}return [t[1],t[2],t[0]].map(v=>v/r.dist)}
+/* How often a route goes from one side of a road to the other. Only for routes that stay on paths: along a street the map doesn't say which side
+   you run on. Bridges and tunnels don't count, small service roads and driveways neither, and both halves of a wide road are one crossing.
+   Null when it can't be told */
+function crossings(r){if(r.xn!==undefined)return r.xn;r.xn=null;if(r.path.some(x=>x[0].st))return null;
+ const u=QQ/(40075016.7*Math.cos(r.pts[0][0]*rd)),X=r.pts.map(p=>mx(p[1])*QQ/u),Y=r.pts.map(p=>my(p[0])*QQ/u),n=X.length,at=[0],up=[],near=new Map(),need=new Set(),hits=[],key=(x,y)=>Math.floor(x/50)*1e7+Math.floor(y/50);/* metres */
+ for(const [s] of r.path)for(let i=up.length?1:0;i<s.pts.length;i++)up.push(s.up);
+ for(let i=0;i<n;i++){need.add('t'+Math.floor(X[i]*u/Q)+','+Math.floor(Y[i]*u/Q));if(!i)continue;at.push(at[i-1]+Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]));for(const k of new Set([key(X[i-1],Y[i-1]),key(X[i],Y[i])]))(near.get(k)||near.set(k,[]).get(k)).push(i)}
+ const spot=d=>{let a=0,b=n-1;while(b-a>1){const m=(a+b)>>1;if(at[m]<=d)a=m;else b=m}const w=Math.max(0,Math.min(1,(d-at[a])/((at[b]-at[a])||1)));return [X[a]+(X[b]-X[a])*w,Y[a]+(Y[b]-Y[a])*w]};
+ for(const k of need){const t=cstore.get(k);if(!t||!t.s)return null;
+  for(const [kd,lay,p,wd] of t.L.concat(t.X)){if(kd!=='s'&&!(kd==='r'&&wd>=34)||/^[bt]/.test(lay))continue;
+   for(let j=2;j<p.length;j+=2){const ax=p[j-2]/u,ay=p[j-1]/u,bx=p[j]/u,by=p[j+1]/u,ex=bx-ax,ey=by-ay,L=Math.hypot(ex,ey)||1,did=new Set();
+    for(let a=Math.floor(Math.min(ax,bx)/50);a<=Math.max(ax,bx)/50;a++)for(let b=Math.floor(Math.min(ay,by)/50);b<=Math.max(ay,by)/50;b++)for(const i of near.get(a*1e7+b)||[]){if(did.has(i)||up[i])continue;did.add(i);
+     const dx=X[i]-X[i-1],dy=Y[i]-Y[i-1],q=dx*ey-dy*ex,l=1/(Math.hypot(dx,dy)||1);if(Math.abs(q)<1e-9)continue;
+     const f=((ax-X[i-1])*ey-(ay-Y[i-1])*ex)/q,g=((ax-X[i-1])*dy-(ay-Y[i-1])*dx)/q;if(f<-l||f>1+l||g<-1/L||g>1+1/L)continue;
+     /* touching a road isn't crossing it: 10 m before and after, the route has to be on different sides */
+     const m=at[i-1]+f*(at[i]-at[i-1]),side=d=>{const [x,y]=spot(d);return ((x-ax)*ey-(y-ay)*ex)/L},v=side(m-10),w=side(m+10);if(v*w<0&&Math.min(Math.abs(v),Math.abs(w))>3)hits.push(m)}}}}
+ hits.sort((a,b)=>a-b);let c=0,was=-99;for(const h of hits){if(h-was>=25)c++;was=h}return r.xn=c}
+/* whole percents; the biggest part takes what's left, so they add up */
+const pct=v=>{const n=v.map(q=>q<.0005?0:Math.max(1,Math.round(q*100))),b=v.indexOf(mxv(v));n[b]-=n[0]+n[1]+n[2]-100;return n};
+function surface(r){const v=surfOf(r);if(!v)return '';const x=crossings(r),T=['paved','unpaved','not mapped'],i=v.findIndex(q=>q>.9995),o=[],on=Math.round(r.trail*100);let bar='';
+ if(i>=0)o.push(['All paved.','All unpaved, like dirt or gravel.','The map doesn’t say if this route is paved.'][i]);
+ else{const n=pct(v),l=(v[1]>v[0]?[1,0,2]:[0,1,2]).filter(j=>n[j]);o.push('About '+l.map(j=>`<span class="k${j}">${v[j]<.01?'under 1':n[j]}% ${T[j]}${j===1?' (like dirt or gravel)':''}</span>`).join(', ')+'.');
+  bar=`<div class="sfb" aria-hidden="true">${l.map(j=>`<i class="k${j}" style="flex:${n[j]}"></i>`).join('')}</div>`}
+ if(r.path.some(p=>p[0].st))o.push(on<1?'All on streets.':on>99?'Nearly all on paths.':`${100-on}% on streets, ${on}% on paths.`);
+ if(x!==null)o.push((x?x>1?`Crosses roads about ${x} times`:'Crosses a road once':'Crosses no roads on the map')+', not counting driveways and service roads.');
+ return `<div class="sf"><h3>Surface${x===null?'':' and road crossings'}</h3>${bar}<p class="under">${o.join(' ')}</p></div>`}
 function detail(){
  const el=$('detail');hoverPt=null;el.className='card';
  if(showing==='trail'&&selT){const g=selT,K='trail:'+(g.name||g.segs[0].id);
@@ -1377,7 +1447,7 @@ function detail(){
  const r=routes[sel];
  if(!r){const gs=G?G.groups.filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,3):[];/* the longest named trails in the area shown */
   el.className='card welcome';el.innerHTML=`<h2>How Longrun works</h2>
-  <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see its hills, water stops and directions. Then follow it on your phone or send it to your watch.</span></li></ol>
+  <ol class="steps"><li><b class="n">1</b><span><b>Pick a place.</b> Search a city, park or trail, or press Near me.</span></li><li><b class="n">2</b><span><b>Set time or distance</b> and your pace.</span></li><li><b class="n">3</b><span><b>Choose a route</b> to see its hills, water stops and directions. Then follow it on your phone or send it to your watch. <button class="lnk" data-gh>How sending to a watch works</button></span></li></ol>
 `+(gs.length?`<p class="muted" style="margin:14px 0 8px">Trails here</p><div class="chips">${gs.map((g,i)=>`<button class="chip" data-t="${i}">${esc(g.name)}</button>`).join('')}</div>`:'');
   el.querySelectorAll('.chip[data-t]').forEach(b=>b.onclick=()=>pick(gs[+b.dataset.t],null,true));return}
  const K=keyOf(r),rt=routeTrails(r),est=r.dist*S.pace,min=targetMin(),notes=[];
@@ -1385,14 +1455,15 @@ function detail(){
  const fitTxt=S.mode==='time'?(e=>e?`${fmt(Math.abs(e))} ${e>0?'over':'under'} your ${fmt(min)}`:`Exactly your ${fmt(min)}`)(Math.round(est)-Math.round(min)):`At ${fpace()}`;
  el.innerHTML=bk()+`<div class="dh"><div><h2>Route ${sel+1} · ${r.laps>1?r.laps+' laps of a loop':kindTxt(r).replace('&','and').replace('+ loop','with a loop')}</h2><div class="muted">${fitTxt}${r.kind==='ob'?` · turn around at ${fd(r.dist/2)}`:r.laps>1?` · ${fd(r.dist/r.laps)} each lap`:''}</div></div></div>
  <div class="stats six"><div><span>Time</span><b>${fmt(est)}</b></div><div><span>Distance</span><b>${fd(r.dist)}</b></div><div><span>Climb</span><b id="dclimb">${r.el?elevU(r.el.gain):'…'}</b></div><div><span>Water stops</span><b style="color:var(--water)">${r.nw}</b></div><div><span>Bathrooms</span><b style="color:var(--wc)">${r.nt}</b></div><div><span>Dry stretch</span><b>${fd(r.maxW)}</b></div></div>
- <div class="actions">${canRun&&$('first').hidden?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun&&$('first').hidden?' sec':''}" id="gpx" title="For Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
+ <div class="actions">${canRun&&$('first').hidden?`<button class="btn" id="rgo">${IC.go}Start this run</button>`:''}<button class="btn${canRun&&$('first').hidden?' sec':''}" id="gpx" title="Makes a GPX file for Garmin, Coros, Apple Watch apps, Strava and more">${IC.dl}Send to watch</button><button class="btn sec" id="shr">${IC.share}Share</button><button class="btn sec" id="sv" aria-pressed="${!!savedOf(r)}">${savedOf(r)?IC.starF+'Saved':IC.star+'Save'}</button></div>
  <p class="under"><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${r.pts[0][0].toFixed(5)},${r.pts[0][1].toFixed(5)}">Directions to the start</a>${r.kind==='loop'?' · <button class="lnk" id="flip">Run it the other way</button>':''}</p>
  <p class="svm" id="shn">Anyone with a shared link can see this route and where it starts.</p>
- <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both on this route.'}</span></div>
- ${waterGaps(r)}<p class="svm">Stops and trails come from OpenStreetMap. Some may be closed, seasonal or out of date, and Longrun can’t see today’s trail conditions. Follow the signs, and carry water on long stretches.</p>
- <h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${offList()}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
+ <p class="svm">Send to watch makes a GPX file<span class="gxs"> and needs a free sign-in</span>. <button class="lnk" data-gh aria-label="How sending to a watch works">How it works</button></p>
+ <div class="callout${notes.length?'':' ok'}" id="fit2">${notes.length?IC.warn:IC.ok}<span>${notes.length?notes.join(' '):'Water and a bathroom are both mapped on this route.'}</span></div>
+ ${waterGaps(r)}<p class="svm">Stops and trails come from OpenStreetMap. ${r.anyW&&winterAt(r.pts[0][0])?'Some may be closed or out of date, and where it freezes, outdoor fountains are often shut off at this time of year. Longrun':'Some may be closed, seasonal or out of date, and Longrun'} can’t see today’s trail conditions. Follow the signs, and carry water on long stretches.</p>
+ ${surface(r)}<h3>Elevation</h3><div id="elev"></div><h3>Along the way</h3>${cues(r)}${nearList(r)}${offList()}${authOn&&rt.length?`<h3>Reviews and photos</h3><div class="chips">${rt.map((g,i)=>`<button class="chip" data-rt="${i}">${esc(g.name)}</button>`).join('')}</div>`:''}`+social(K);
  el.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>pick(rt[+b.dataset.rt],null,true,true));bindSocial(K);$('gpx').onclick=()=>{if(!needSignIn('gpx',r))gpx(r)};$('shr').onclick=()=>share(r);$('sv').onclick=()=>{if(!needSignIn('save',r))toggleSave(r)};if($('rgo'))$('rgo').onclick=()=>runStart(r);
- bindOff();tipAgain();el.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{const e=CUES[+b.dataset.am];askStop(e.k,e.s.ps,1)});
+ bindOff();bindNear(r);tipAgain();el.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{const e=CUES[+b.dataset.am];askStop(e.k,e.s.ps,1)});
  bindBk();if($('flip'))$('flip').onclick=()=>{const q=resolve(encPath({path:r.path.map(([s,f])=>[s,!f]).reverse()}));if(!q)return;q.best=r.best;routes[sel]=q;userPicked=true;refresh();schedElev(0);toast('Direction switched')};drawElev(r);
 }
 function sample(pts,all){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.length;i++){c+=hav(pts[i-1],pts[i]);if(c-l>=.05){o.push(pts[i]);d.push(c);l=c}}
@@ -1402,7 +1473,10 @@ function sample(pts,all){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.le
    Where a tile can't be read, Open-Meteo is the backup. It refuses requests when asked too often, so its points are remembered (also in
    this browser), sent up to 100 at a time, the selected route first, and refused ones are asked for again once it frees up. */
 const TZ2=13,TT=new Map();
-async function png(u){const v=new DataView(u.buffer),z=[];let o=8,w=0,h=0,ch=3;
+/* Safari before 16.4 can't unpack the file itself, so the picture is drawn and read back */
+async function pngOld(u){const i=new Image(),l=URL.createObjectURL(new Blob([u],{type:'image/png'}));try{i.src=l;await i.decode()}finally{URL.revokeObjectURL(l)}
+ const w=i.naturalWidth,h=i.naturalHeight,c=document.createElement('canvas'),out=new Float32Array(w*h);c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,w,h).data;for(let k=0;k<w*h;k++)out[k]=(d[k*4]*256+d[k*4+1]+d[k*4+2]/256-32768)*3.281;return out}
+async function png(u){if(!window.DecompressionStream)return pngOld(u);const v=new DataView(u.buffer),z=[];let o=8,w=0,h=0,ch=3;
  while(o<u.length){const n=v.getUint32(o),k=String.fromCharCode(...u.subarray(o+4,o+8));if(k==='IHDR'){w=v.getUint32(o+8);h=v.getUint32(o+12);const c=u[o+17];if(u[o+16]!==8||c!==2&&c!==6||u[o+20])throw new Error('png');ch=c===6?4:3}else if(k==='IDAT')z.push(u.subarray(o+8,o+8+n));o+=n+12}
  const d=new Uint8Array(await new Response(new Blob(z).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()),q=w*ch,out=new Float32Array(w*h);let pr=new Uint8Array(q);
  for(let y=0,i=0;y<h;y++){const f=d[i++],c=d.subarray(i,i+q);i+=q;for(let x=0;x<q;x++){const A=x>=ch?c[x-ch]:0,B=pr[x],D=x>=ch?pr[x-ch]:0;let e=0;
@@ -1410,7 +1484,7 @@ async function png(u){const v=new DataView(u.buffer),z=[];let o=8,w=0,h=0,ch=3;
   for(let x=0;x<w;x++)out[y*w+x]=(c[x*ch]*256+c[x*ch+1]+c[x*ch+2]/256-32768)*3.281;pr=c}
  return out}
 const tcell=p=>{const n=2**TZ2;return [mx(p[1])*n,my(p[0])*n]};
-async function terrain(pts){if(!window.DecompressionStream)return;const ks=[...new Set(pts.map(p=>tcell(p).map(Math.floor).join('/')))];
+async function terrain(pts){const ks=[...new Set(pts.map(p=>tcell(p).map(Math.floor).join('/')))];
  await Promise.all(ks.map(k=>{let e=TT.get(k);if(!e||e.bad&&Date.now()-e.bad>15000){e={};TT.set(k,e);if(TT.size>60)TT.delete(TT.keys().next().value);
   e.p=fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${TZ2}/${k}.png`,{signal:AbortSignal.timeout(12000)}).then(async x=>{if(!x.ok)throw 0;const g=await png(new Uint8Array(await x.arrayBuffer()));if(g.length!==65536)throw 0;e.g=g}).catch(()=>{e.bad=Date.now()})}return e.p}))}
 /* height in feet at a point, blended from the four nearest samples; undefined if its tile isn't here */
@@ -1439,7 +1513,7 @@ function setEl(r){if(r.shown)return true;if(!calcEl(r))return false;r.shown=1;co
  for(const b of document.querySelectorAll(`.facts .e[data-k="${r.key}"]`)){b.innerHTML=climbTxt(r);b.classList.remove('pend');b.title='Total climb'}
  if(routes[sel]===r&&showing!=='trail'){if($('dclimb'))$('dclimb').textContent=elevU(gain);drawElev(r)}climbTags();return true}
 const schedElev=(ms=800)=>{clearTimeout(et);et=setTimeout(runElev,ms)};
-async function runElev(){if(active&&!RUN){schedElev(1000);return}/* routes shown while loading are temporary: don't spend the free quota on them */
+async function runElev(){if(waiting()&&!RUN){schedElev(1000);return}/* routes shown while loading are temporary: don't spend the free quota on them */
  const set=routes;if(set!==eSet){eSet=set;eTry=0}
  const todo=[set[sel],...set.filter((_,i)=>i!==sel)].filter(r=>r&&!setEl(r));if(!todo.length)return;
  await terrain(todo.flatMap(r=>smpAll(r)[0]));if(routes!==set)return;await fill(smp(todo[0])[0],set);setEl(todo[0]);
@@ -1476,13 +1550,27 @@ function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
  svg.onpointerleave=svg.onblur=hide;svg.onfocus=()=>show(0);
  svg.onkeydown=ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;ev.preventDefault();show(Math.max(0,Math.min(e.d.length-1,(cur<0?0:cur)+(ev.key==='ArrowRight'?1:-1))))};
 }
-function gpx(r){const nm=`Longrun ${r.kind==='ob'?'out and back':'loop'} ${fd(r.dist)}`,seen=new Set();
+function gpx(r){const nm=`Longrun ${fd(r.dist)} ${r.kind==='ob'?'out and back':'loop'}`/* Garmin watches show about 15 letters, so the distance comes first */,seen=new Set();
  const w=r.stops.filter(s=>{const k=s.k+s.p.join();if(seen.has(k))return false;seen.add(k);return true}).map(s=>`<wpt lat="${s.p[0].toFixed(6)}" lon="${s.p[1].toFixed(6)}"><name>${s.k==='w'?'Water':'Bathroom'}</name><sym>${s.k==='w'?'Drinking Water':'Restroom'}</sym></wpt>`).join('\n');
  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Longrun" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(nm)}</name></metadata>\n${w}\n<trk><name>${esc(nm)}</name><type>running</type><trkseg>\n${r.pts.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
  saveGpx(x,`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`,INAPP?`No file? ${OUT} and download it there.`:'GPX downloaded. Import it into your watch app.')}
 /* iPhones: the share sheet can hand the file straight to Garmin Connect, WorkOutDoors or Strava. Everywhere else (and if that fails): a download */
 async function saveGpx(x,name,msg){const type='application/gpx+xml';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)try{const f=new File([x],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(msg)toast(msg)}
+/* What Send to watch does and what to do with the file, from each company's own help pages (December 2026). The steps for this device come first */
+function watchHelp(){const ua=navigator.userAgent,and=/Android/.test(ua),ios=/iPhone|iPad/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,mob=and||ios,open=a=>ios?`Choose ${a} in the share menu`:`Open the file with ${a}`,
+  two=(ph,pc)=>{const a=[`<p><b>On ${mob?'this device':'your phone'}:</b> ${ph}</p>`,`<p><b>On ${mob?'a':'this'} computer:</b> ${pc}</p>`];return (mob?a:a.reverse()).join('')},
+  L=[['Garmin',two(`${open('Garmin Connect')}${ios?' (it may be under More)':''}, pick a course type and save.`,'In Garmin Connect on the web, open Training & Planning, then Courses, then Import.')+'<p>Then send the course to your watch from the Garmin Connect app or Garmin Express. The watch has to support courses.</p>'],
+   ['Coros',`<p>${open('COROS')}${mob?'':' on your phone'} and save. In the COROS app, find the route in the library on the Explore page and sync it to your watch. The watch has to support navigation.</p>`],
+   ['Suunto',`<p>${and?'':'Save the file on your phone. '}In the Suunto app, open the map, tap +, then Import route (.gpx). Save the route and sync your watch.</p>`],
+   ['Polar',`<p>${mob?'You need a computer for this. ':''}In Polar Flow on the web, open Favorites, then Import route. Then sync your watch with Polar FlowSync. The watch has to support route guidance.</p>`],
+   ['Strava',`<p>${mob?'You need a computer for this. ':''}On strava.com, open Dashboard, then My Routes, then Create New Route, and use the upload button. A route you star there can sync to a Garmin that supports courses.</p>`]],
+  apple=['Apple Watch','<p>Apple’s guides show no way to open a GPX file in its own Workout or Maps apps, so you need another app. WorkOutDoors (paid) can import GPX routes: open the file with it on your iPhone.</p>'],
+  sam=['Samsung Galaxy Watch','<p>Samsung lists only the Galaxy Watch5 Pro and Galaxy Watch Ultra for this. In Samsung Health on your phone, go to Exercise, choose a workout, tap Route target, then Select route, then Import GPX files.</p>'];
+ if(!and)L.splice(ios?0:1,0,apple);if(!ios)L.splice(and?1:5,0,sam);
+ $('gwt').textContent=ios?'Send to watch opens the share menu, where you can pick your watch’s app or save the file.':and?'Send to watch downloads the file to this device. Then open it with your watch’s app.':'Send to watch downloads the file to this computer. If your watch only works with a phone app, open Longrun on your phone instead.';
+ $('gwl').innerHTML=L.map(([n,h])=>`<details name="gw"><summary>${n}</summary>${h}</details>`).join('');$('gwd').showModal();$('gwd').scrollTop=0}
+$('detail').addEventListener('click',e=>{if(e.target.closest('[data-gh]'))watchHelp()});$('gwx').onclick=()=>$('gwd').close();$('gwd').onclick=e=>{if(e.target===$('gwd'))$('gwd').close()};
 /* Saved routes: kept in this browser (no account needed). Each one stores the same data as a share link, so it opens exactly. */
 const SV={all(){try{return JSON.parse(localStorage.getItem('lr:saved'))||[]}catch(e){return []}},
  put(a){try{localStorage.setItem('lr:saved',JSON.stringify(a));return true}catch(e){toast('Browser storage is full, so this couldn’t be saved.');return false}}};
@@ -1538,9 +1626,10 @@ function drawWx(){const el=$('wx');el.hidden=!WX||!$('first').hidden;if(el.hidde
  const day=D.sunset.findIndex(s=>s>now),up=D.sunrise.find(s=>s>now),di=Math.max(0,D.time.filter(t=>t<=now).length-1),pol=D.sunrise[di]>=D.sunset[di]?'night':D.sunset[di]-D.sunrise[di]>=86400?'day':'',/* the sun doesn't rise, or doesn't set */light=pol?pol==='day':day>=0&&D.sunrise[day]<=now,feel=c.apparent_temperature,hr=(now+(WX.utc_offset_seconds||0))/3600%24,bad=[];
  if(pol==='night')bad.push('The sun doesn’t rise there today. Bring a light and wear something bright.');else if(!light)bad.push(`It’s dark there now${up?` until about ${tm(up)}`:''}. Bring a light and wear something bright.`);
  else if(!pol&&end>D.sunset[day])bad.push(`That’s after sunset. Bring a light, or plan a shorter run.`);
+ if(bad[0])bad[0]+=' Longrun can’t tell which paths are lit.';
  const wet=Math.max(0,...WX.hourly.time.map((h,i)=>h+3600>now&&h<end?WX.hourly.precipitation_probability[i]||0:0));if(wet>=50)bad.push(`${wet}% chance of rain or snow while you’re out.`);
  if(feel>=32)bad.push(`It feels like ${deg(feel)}. Take water and slow down.`);else if(feel<=-10)bad.push(`It feels like ${deg(feel)}. Cover your hands and ears.`);
- el.innerHTML=`<span><b>${deg(c.temperature_2m)}</b> and ${WC(c.weather_code)} at the start</span>${light&&!pol?`<span>Sunset <b>${tm(D.sunset[day])}</b></span>`:''}${hr>=4&&hr<22?`<span>Leave now, back by <b>${tm(end)}</b></span>`:''}${bad.map(b=>`<span class="bad">${b}</span>`).join('')}`}
+ el.innerHTML=`<span><b>${deg(c.temperature_2m)}</b> and ${WC(c.weather_code)}</span>${light&&!pol?`<span>Sunset <b>${tm(D.sunset[day])}</b></span>`:''}${hr>=4&&hr<22?`<span>Back by <b>${tm(end)}</b></span>`:''}${bad.map(b=>`<span class="bad">${b}</span>`).join('')}`}
 
 /* ---------- Run mode: follow the route live on a phone ----------
    The position stays on this device. A route can pass the same spot twice (out and back, laps), so the place along it is the
@@ -1597,7 +1686,7 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   if(a.on>thr&&a.d<=thr&&q.off>=2)a=along(q.r,p,0,q.at,1e9);/* on another part of the route: they took a shortcut */
   /* out and back uses the same path twice: 400 ft the other way means they turned around */
   let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075){a={...a,s:q.r.dist-a.s};flip=true;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
-  q.d=a.d;q.np=a.m;const off=a.on>thr;
+  const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
   /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
   const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts};let more=0;
   if(!q.rp)mark(off?null:a.s);
@@ -1609,18 +1698,19 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
    if(-d>.06+q.acc/1609*3){if(flip||a.co*q.dir<-.3){q.dir=-q.dir;d=-d;q.hs=q.ho=0}else{const u=Math.min(q.hs,-d);q.hs-=u;q.cnt=Math.max(0,q.cnt+d+u);q.ho-=d+u;q.ht=ts;mark(a.s);d=0}}
    if(d>.03){const ok=d<far(q.rts),g=ok?d:Math.min(d,Math.max(line(),q.ho));if(!ok){q.ho=Math.max(0,q.ho-g);q.hs+=d-g;q.ht=ts}q.cnt+=g;mark(a.s)}else more=Math.max(0,d)}
   q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
-  if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else{q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
+  if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else{q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
    else if(q.fix&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
-  else{if(q.off>=3)speak(q.fix?'Back on the route.':'You’re at the route.');q.off=0;q.fix=1;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
+  else{if(q.off>=3)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    if(q.hb){q.hb=0;goHome(homeWay())}/* a continued run that was already on its way home */
    else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609));if(!q.ww)runTalk(q);runDone(q,ts)}}
   split(q);saveCur(1)}
  else if(!q.t&&q.acc<=60){/* paused, but running again */if(!q.pp)q.pp=p;else if(!q.pn&&!q.done&&hav(q.pp,p)>.06){q.pn=1;speak('Your run is still paused. Tap Resume to keep counting.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
  if(q.fol)runView();runDraw();redraw()}
-/* the map while following: centred on the runner; before they've reached the route, the runner and the start together, unless they zoom themselves */
+/* the map while following: centred on the runner; before they've reached the route, the runner and the start together until they set off, unless they zoom themselves */
 function runView(){const q=RUN,p=q.pos,x=mx(p[1]),y=my(p[0]),a=q.r.pts[0];land();
- if(!q.fix&&q.off>=3&&q.wide!==2&&hav(p,a)<20){q.wide=1;const X=mx(a[1]),Y=my(a[0]),t=90,b=50;V.z=Math.max(9,Math.min(16.3,Math.log2(Math.min((W-130)/Math.max(1e-9,Math.abs(X-x)),(H-t-b)/Math.max(1e-9,Math.abs(Y-y)))/256)));V.x=(x+X)/2;V.y=(y+Y)/2-(t-b)/2/sc()}
- else{if(q.wide===1)V.z=16.3;if(q.fix)q.wide=0;V.x=x;V.y=y}}
+ if(!q.fix&&q.off>=3&&q.wide!==2&&!q.lmv&&hav(p,a)<20){q.wide=1;const b=q.lead?q.lead.r.bb:[x,y,x,y],X=mx(a[1]),Y=my(a[0]),x0=Math.min(b[0],x,X),x1=Math.max(b[2],x,X),y0=Math.min(b[1],y,Y),y1=Math.max(b[3],y,Y),t=$('rcue').offsetHeight+60,lo=40,l=35,r=80;/* all of the way there, clear of the turn box and the buttons */
+  V.z=Math.max(9,Math.min(16.3,Math.log2(Math.min((W-l-r)/Math.max(1e-9,x1-x0),Math.max(80,H-t-lo)/Math.max(1e-9,y1-y0))/256)));V.x=(x0+x1)/2+(r-l)/2/sc();V.y=(y0+y1)/2-(t-lo)/2/sc()}
+ else{if(q.wide===1)V.z=16.3;if(q.fix||q.lmv)q.wide=0;V.x=x;V.y=y}}
 /* the numbers at the finish count, however long it takes to press Finish; running on for a while counts again */
 const runFin=()=>RUN.fin&&RUN.gd-RUN.fin.d<.1?RUN.fin:null;
 const runRec=()=>{const f=runFin();return {t:RUN.began,d:+(f?f.d:RUN.gd).toFixed(3),s:Math.round(f?f.s:runSec()),n:RUN.place}};
@@ -1640,7 +1730,13 @@ function runDraw(){const q=RUN;if(!q)return;const c=runRec(),s=runFin()?c.s:runS
  else if(q.back1)a='Finding your place on the route…';
  else if(q.weak){ic=IC.warn;a='Weak GPS signal';b=q.fix?'Follow the orange line for now. Turns come back with the signal.':'Turns start when it’s better.'}
  else if(q.done){ic=IC.flag;a='You’re back at the start';b='Nice run! Tap Finish to save it.'}
- else if(q.off>=3){off=!!q.fix;ic=q.fix?IC.warn:IC.flag;a=q.fix?'You’re off the route':'Head to the start';b=q.fix?`It’s ${runWhere()}. Follow the dotted line.`:`It is ${near2(hav(q.pos,q.r.pts[0]))} away`;if(!q.fix&&hav(q.pos,q.r.pts[0])>.2)b+=` · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q.r.pts[0].map(v=>v.toFixed(5)).join()}">Directions</a>`}
+ else if(q.off>=3&&!q.fix){const L=q.lead,go=`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q.r.pts[0].map(v=>v.toFixed(5)).join()}&travelmode=walking">Google Maps</a>`,far=hav(q.pos,q.r.pts[0]);
+  if(!L){ic=IC.flag;a='Head to the start';b=`It is ${near2(far)} away`+(q.lb?'. Finding the way…':'')+(far>.1?' · '+go:'')}
+  else{const x=runNext(L);b=`${near2(Math.max(0,L.r.dist-L.at))} to the start · ${go}`;
+   if(!L.on&&L.gap>.03)a=`Follow the dotted line to <b>${esc(L.nm)}</b>`;
+   else if(L.at<.012&&!(x.n&&x.n.at-L.at<.02))a=L.ev[0].h;
+   else if(x.n){q.nt=x.n;ic=x.n.d||IC.go;a=x.n.h;d=x.n.at-L.at<.008?'Now':near2(x.n.at-L.at);if(x.n.k==='e')b=go;else if(x.m)b='Then '+low(x.m.h)+' · '+b}}}
+ else if(q.off>=3){off=true;ic=IC.warn;a='You’re off the route';b=`It’s ${runWhere()}. Follow the dotted line.`}
  else if(q.ww){off=true;ic=IC.warn;a='You’re going the wrong way';b='Turn around to follow the route.'+(q.back?'':'<button data-r="home">Back to the start</button>')}
  else if(n){q.nt=n;ic=n.d&&n.d!=='WC'?n.d:n.k==='t'?IC.wc:IC.go;a=n.h;d=n.at-q.at<.008?'Now':near2(n.at-q.at);if(m)b='Then '+low(m.h)}
  const h=ic+`<span>${d?`<b class="far">${d}</b>`:''}${a}${b?`<small>${b}</small>`:''}</span>`;if(q.h!==h){q.h=h;el.innerHTML=h}el.classList.toggle('off',off);el.classList.toggle('wn',!off&&ic===IC.warn)}
@@ -1715,6 +1811,51 @@ function runWhere(){const q=RUN,h=q.head!=null?q.head:q.hdg,d=near2(q.d);if(h==n
 /* every second: a silent or rough GPS must not leave an old turn on the screen. Some phones stop sending positions until asked again. */
 function runHealth(){const q=RUN,n=Date.now();if(!q||document.visibilityState!=='visible')return;const a=n-(q.gt||q.wt0);if(a>15e3&&!q.err&&n-q.wt>2e4)runWatch();
  if(q.gt&&q.t&&!q.weak&&a>25e3){q.weak=1;if(!q.done)speak('Weak GPS signal. Follow the map for now.')}}
+/* ---- Directions to the start: along streets and paths, whether or not the route uses streets. Worked out on the phone from the same map pieces.
+   q.lead: r the way, ev its turns, at how far along it they are, hw the furthest they got, on: they have reached it, gap: how far away it began */
+const LEADMAX=4;/* miles; further away it's a drive, and too much map to load */
+async function leadWay(q){const p=q.pos,s=q.r.pts[0],d=hav(p,s),now=Date.now(),again=!!q.lead;if(q.lb||d>LEADMAX||now-(q.lt||0)<(again?8e3:2e4))return;q.lt=now;q.lb=1;
+ try{const inside=(b,m)=>p[0]>b[0]+m&&p[0]<b[2]-m&&p[1]>b[1]+m&&p[1]<b[3]-m;
+  if(!q.lg||!inside(q.lgb,.002)){const m=Math.max(.3,d*.25)/69,k=m/Math.cos(s[0]*rd),b=[Math.min(p[0],s[0])-m,Math.min(p[1],s[1])-k,Math.max(p[0],s[0])+m,Math.max(p[1],s[1])+k],cells=cellsIn(b);if(cells.length>MAXC)return;
+   runDraw();await pull(cells,0,()=>{},()=>RUN===q&&!q.fix);if(RUN!==q||q.fix)return;
+   const D=await bySlices(gatherBits(cells.map(keyOf2),true),LG);if(!D||RUN!==q||q.fix)return;await breathe();const g=await bySlices(leadJoin(build(D),p,s),LG);if(!g||RUN!==q||q.fix)return;q.lg=g;q.lgb=cells.every(c=>cstore.has(ckey(c)))?b:[0,0,0,0]/* something is missing: load again next time */}
+  const L=leadFind(q.lg,q.pos,s);if(L){q.lead=L;speak((again?'New way to the start. ':'')+L.ev[0].tx+'.',true)}else if(again)q.lead=null}
+ catch(e){console.warn(e)}finally{q.lb=0;if(RUN===q){runDraw();if(q.fol&&!q.fix)runView();redraw()}}}
+/* Paths often stop at a sidewalk, and sidewalks are left out, so they look cut off from the street next to them. For walking to the start, join every
+   loose end to the closest street or path within 35 m (never to or from a bridge or tunnel). */
+function* leadJoin(g,p,s){const own=G,D=hav(p,s)*1.5+.5,CZ=.05/(2*Math.PI*R*Math.cos(s[0]*rd)),grid=new Map(),gk=(x,y)=>Math.floor(x/CZ)*1e7+Math.floor(y/CZ),ends=[];
+ const put=v=>{for(let a=Math.floor(v.b[0]/CZ);a<=Math.floor(v.b[2]/CZ);a++)for(let b=Math.floor(v.b[1]/CZ);b<=Math.floor(v.b[3]/CZ);b++){const k=a*1e7+b;(grid.get(k)||grid.set(k,[]).get(k)).push(v)}};
+ /* only what a sensible way there could use */
+ for(const v of g.segs)if(!v.up&&hav(v.pts[0],p)+hav(v.pts[0],s)<D+v.len)put(v);yield;
+ for(const n of Object.keys(g.adj)){const e=g.adj[n],q=g.P[n];if(e.length===1&&!e[0][1].up&&hav(q,p)+hav(q,s)<D)ends.push(n)}
+ let c=0;for(const n of ends){if(++c%25===0)yield;const e=g.adj[n];if(!e||e.length!==1)continue;const q=g.P[n],x=mx(q[1]),y=my(q[0]),near=new Set();
+  for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const v of grid.get(gk(x+a*CZ,y+b*CZ))||[])if(!v.gone&&v!==e[0][1]&&v.a!==+n&&v.bn!==+n)near.add(v);
+  G=g;try{const h=nearestOn(q,near);if(!h||h.d>.022)continue;const m=splitAt(q,[h.s]);if(m===null||m===+n||m===+e[0][0])continue;
+   if(m!==h.s.a&&m!==h.s.bn&&!h.s.gone&&!g.adj[h.s.a].some(v=>v[1]===h.s)){h.s.gone=1;for(const v of g.adj[m])put(v[1])}
+   const o=g.P[m],len=Math.max(.0005,hav(q,o)),X=[x,mx(o[1])],Y=[y,my(o[0])],l={id:'j'+n+'_'+m,a:+n,bn:+m,pts:[q,o],cum:[0,len],len,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name:'',st:0,sf:0};
+   l.g={segs:[l]};g.segs.push(l);g.segById.set(l.id,l);g.adj[n].push([+m,l,1]);g.adj[m].push([+n,l,0])}finally{G=own}}
+ yield;g.net=null;const co={};let id=0;for(const n in g.adj){if(co[n]!==undefined)continue;const k=[n];co[n]=id;while(k.length)for(const [w] of g.adj[k.pop()])if(co[w]===undefined){co[w]=id;k.push(w)}id++}g.comp=co;return g}
+const WIND=['north','northeast','east','southeast','south','southwest','west','northwest'];
+/* the shortest way from p to s on network g, which stands in for the map's own network meanwhile */
+function leadFind(g,p,s){const own=G;G=g;try{
+ const of=c=>G.segs.filter(x=>G.comp[x.a]===c),x0=mx(s[1]),y0=my(s[0]),u=2*Math.PI*R*Math.cos(s[0]*rd),z=.06/u;let best=null;
+ for(const c of new Set(G.segs.filter(x=>x0>x.b[0]-z&&x0<x.b[2]+z&&y0>x.b[1]-z&&y0<x.b[3]+z).map(x=>G.comp[x.a]))){const l=of(c),e=nearestOn(s,l),a=nearestOn(p,l),v=e.d*3+a.d;if(e.d<.06&&a.d<.3&&(!best||v<best.v))best={v,c}}
+ if(!best)return null;const e=splitAt(s,of(best.c)),a=splitAt(p,of(best.c)),path=e!==null&&a!==null&&astar(a,e);if(!path||!path.length)return null;
+ const r=measure(path,'lead');if(r.dist>hav(p,s)*3+1)return null;/* a huge detour: something is missing from the map */
+ ensureXY(r);let i=1;while(i<r.pts.length-1&&r.pd[i]<.025)i++;const nm=r.legs[0].name||(path[0][0].st?'the street':'the path');
+ const ev=runCues(r).filter(v=>v.k!=='w'&&v.k!=='t').map(v=>v.k==='e'?{...v,h:'The start of your route',tx:'The start of your route'}:v),dir=WIND[Math.round((bear(r.pts[0],r.pts[i])+360)/45)%8];
+ ev[0]={...ev[0],h:`Head ${dir} on <b>${esc(nm)}</b>`,tx:`Head ${dir} on ${nm}`};return {r,ev,nm,at:0,hw:0,cnt:0,miss:0,on:0,gap:hav(p,r.pts[0])}}finally{G=own}}
+/* a new position on the way there: how far along, the next turn, or a new way when they left this one */
+function leadFix(q,p,thr){const L=q.lead;if(!L)return void leadWay(q);const l=along(L.r,p,L.hw,L.hw,1e9,q.head??q.hdg);
+ if(l.on<=thr){L.on=1;L.miss=0;L.at=l.s;L.hw=Math.max(L.hw,l.s);if(L.hw>.02)q.lmv=1;runTalk(L)}
+ else if((L.on||hav(p,L.r.pts[0])>L.gap+.03)&&++L.miss>=3)leadWay(q)}
+/* The way to the start often follows part of the route, or crosses it. That isn't the start of the run yet, unless they leave the way there and
+   run on along the route (js: where on it they were first seen) */
+function leadHolds(q,p,s,thr){const L=q.lead;if(!L||s<.03||hav(p,q.r.pts[0])<=thr)return false;
+ if(along(L.r,p,L.hw,L.hw,1e9).d<=thr){if(L.hw>.03)q.js=null;return true}if(q.js==null||s<q.js)q.js=s;return s-q.js<.06}
+function leadPaint(q,L,SX,SY){const r=L.r,at=L.at,dots=(a,b)=>{ctx.beginPath();ctx.moveTo(SX(mx(a[1])),SY(my(a[0])));ctx.lineTo(SX(mx(b[1])),SY(my(b[0])));ctx.strokeStyle='#1b7be0';ctx.lineWidth=5;ctx.setLineDash([1,10]);ctx.stroke();ctx.setLineDash([])};
+ ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();let on=0;for(let i=1;i<r.pd.length;i++){if(r.pd[i]<=at)continue;if(!on){const t=(at-r.pd[i-1])/((r.pd[i]-r.pd[i-1])||1);ctx.moveTo(SX(r.X[i-1]+(r.X[i]-r.X[i-1])*t),SY(r.Y[i-1]+(r.Y[i]-r.Y[i-1])*t));on=1}ctx.lineTo(SX(r.X[i]),SY(r.Y[i]))}
+ for(const [c,w] of [['#fff',9],['#1b7be0',5.5]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}if(!L.on&&L.gap>.01)dots(q.pos,r.pts[0])}
 /* the shortest way back to the start along the paths on the map, from where they are now */
 function homeWay(){const q=RUN;if(!q||!q.pos||!G||start===null||!G.adj[start])return null;const n=nearestOn(q.pos,G.segs.filter(s=>G.comp[s.a]===G.comp[start]));if(!n||n.d>.2)return null;
  const w=[true,false].map(f=>{const p=astar(f?n.s.a:n.s.bn,start);return p&&measure([[partial(n.s,f,f?n.off:n.s.len-n.off),0],...p],'loop')}).filter(Boolean).sort((a,b)=>a.dist-b.dist)[0];if(w)ensureXY(w);return w||null}
@@ -1731,7 +1872,7 @@ $('fit').addEventListener('click',()=>{if(RUN){RUN.fol=false;runDraw()}});
 /* turning the phone changes the height of the numbers */
 if(window.ResizeObserver)new ResizeObserver(()=>{const h=$('run').offsetHeight+'px',d=document.documentElement.style;if(RUN&&d.getPropertyValue('--rh')!==h){d.setProperty('--rh',h);resize()}}).observe($('run'));
 /* on the map: an arrow through the next turn, and off the route a dotted line to its closest point */
-function runPaint(SX,SY){const q=RUN,r=q.r;if(!q.pos)return;
+function runPaint(SX,SY){const q=RUN,L=!q.fix&&q.lead,r=L?L.r:q.r;if(!q.pos)return;if(L)leadPaint(q,L,SX,SY);
  if(q.fix&&q.off>=3&&q.np){ctx.beginPath();ctx.moveTo(SX(mx(q.pos[1])),SY(my(q.pos[0])));ctx.lineTo(SX(mx(q.np[1])),SY(my(q.np[0])));ctx.strokeStyle='#1b7be0';ctx.lineWidth=5;ctx.lineCap='round';ctx.setLineDash([1,10]);ctx.stroke();ctx.setLineDash([]);return}
  const n=q.nt&&isTurn(q.nt)?q.nt:null;if(!n||n.k==='u'||V.z<14.5||!r.X)return;const k=2*Math.PI*R*Math.cos(q.pos[0]*rd)/sc(),a=Math.max(0,n.at-26*k),b=Math.min(r.dist,n.at+34*k),P=[];
  for(let i=1;i<r.pd.length&&r.pd[i-1]<b;i++){if(r.pd[i]<=a)continue;const L=r.pd[i]-r.pd[i-1]||1,at=s=>{const t=(s-r.pd[i-1])/L;return [SX(r.X[i-1]+(r.X[i]-r.X[i-1])*t),SY(r.Y[i-1]+(r.Y[i]-r.Y[i-1])*t)]};if(!P.length)P.push(at(Math.max(a,r.pd[i-1])));P.push(at(Math.min(b,r.pd[i])))}
@@ -1758,12 +1899,14 @@ const authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady
 function takePend(){try{const p=JSON.parse(localStorage.getItem('lr:pend'));localStorage.removeItem('lr:pend');return p&&Date.now()-p.t<36e5?p:null}catch(e){return null}}
 function needSignIn(act,r){if(!authOn||user)return false;doing={act,r};
  try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r),place:C.label,t:Date.now()}))}catch(e){}
- $('sit').textContent=act==='gpx'?'Sign in to send this route to your watch. Your saved routes will be on all your devices too.':'Sign in to save routes. They’ll be on all your devices.';
+ $('sit').textContent=act==='gpx'?'Sign in to get this route as a GPX file for your watch. It’s free, and your saved routes will be on all your devices too.':'Sign in to save routes. They’ll be on all your devices.';
  openAcct();return true}
 function openAcct(){if(user)return openSet();const d=$('signin');$('sim').textContent='';
- authInit();d.showModal();if(!user){if(INAPP)$('sim').textContent=`Google sign-in doesn’t work inside ${INNAME}. ${OUT}, or use an email link here.`;gsi()}}
+ authInit();if(!d.open)d.showModal();if(!user){if(INAPP)$('sim').textContent=`Google sign-in doesn’t work inside ${INNAME}. ${OUT}, or use an email link here.`;gsi()}}
 /* the sign-in library is there, or gets loaded now */
-const needSb=async()=>{if(!sb){$('sim').textContent='One moment…';await Promise.race([authInit(),sleep(15000)]);$('sim').textContent=sb?'':'Sign-in couldn’t load. Check your connection and try again.'}return !!sb};
+const needSb=async()=>{if(!sb){$('sim').textContent='One moment…';await Promise.race([authInit(),sleep(15000)]);$('sim').textContent=sb?'':'Sign-in couldn’t load. Check your connection and try again.'}if(user)$('signin').close();return !!sb&&!user};
+/* a request that never answers counts as failed */
+const lim=p=>Promise.race([p,sleep(20000).then(()=>({data:{},error:{message:'network',slow:1}}))]).catch(error=>({data:{},error}));
 const back=()=>location.origin+location.pathname;
 /* Google's own button: sign-in happens on this page, so Google shows this site's address and nobody is sent away and back.
    If its script can't load, the plain button (which goes through Supabase) stays. */
@@ -1773,8 +1916,8 @@ function gsi(){if(INAPP||!gOn||!GOOGLE||!window.crypto||!crypto.subtle)return;re
  const hex=u=>[...u].map(b=>b.toString(16).padStart(2,'0')).join(''),nonce=hex(crypto.getRandomValues(new Uint8Array(16))),
   hashed=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce))));
  google.accounts.id.initialize({client_id:GOOGLE,nonce:hashed,callback:async c=>{if(!await needSb())return;$('sim').textContent='Signing in…';
-  const {data,error}=await sb.auth.signInWithIdToken({provider:'google',token:c.credential,nonce});
-  if(error||!data.user){$('sim').textContent='Couldn’t sign in: '+(error?error.message:'please try again');return}
+  const {data,error}=await lim(sb.auth.signInWithIdToken({provider:'google',token:c.credential,nonce}));
+  if(error||!data.user){$('sim').textContent='Couldn’t sign in. '+siErr(error);return}
   user=data.user;acctBtn();$('signin').close();toast('You’re signed in.',null,true);const d=doing;doing=null;takePend();if(d)afterSignIn(d.act,d.r)}});
  google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'continue_with',logo_alignment:'center',width:Math.min(316,innerWidth-76)});
  $('gbtn').hidden=false;document.querySelector('#signin [data-p=google]').hidden=true})().catch(()=>{gsiP=null})}
@@ -1783,7 +1926,7 @@ function showProviders(on){let any=false;document.querySelectorAll('#signin [dat
 showProviders({});if(authOn)fetch(AUTH.url+'/auth/v1/settings',{headers:{apikey:AUTH.key}}).then(r=>r.json()).then(d=>showProviders(d.external||{})).catch(()=>{});
 document.querySelectorAll('#signin [data-p]').forEach(b=>b.onclick=async()=>{if(!await needSb())return;$('sim').textContent='Opening '+(b.dataset.p==='google'?'Google':'Apple')+'…';
  const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.p,options:{redirectTo:back()}});if(error)$('sim').textContent='Sign-in didn’t open. '+siErr(error)});
-const siErr=e=>{const t=e&&e.message||'';return /security purposes|rate limit|too many/i.test(t)?'Too many sign-in emails were sent. Wait a minute, then try again.':/fetch|network|load failed/i.test(t)?'Check your connection and try again.':/invalid/i.test(t)?'Check the address. It should look like name@example.com.':t||'Please try again.'};
+const siErr=e=>{const t=e&&e.message||'';return /security purposes|rate limit|too many/i.test(t)?'Too many sign-in emails were sent. Wait a minute, then try again.':e&&e.status>=500?'The sign-in service isn’t working right now. Try again in a minute.':/fetch|network|load failed/i.test(t)?'Check your connection and try again.':/invalid/i.test(t)?'Check the address. It should look like name@example.com.':t||'Please try again.'};
 let siT=0;const siMail=()=>$('siem').value.trim().replace(/^mailto:/i,'').replace(/[.,;]+$/,'').replace(/@.*$/,d=>d.toLowerCase());
 /* what's wrong with the address, in words that say how to fix it ('' when it looks right) */
 function siCheck(){const v=siMail(),near=v.match(/^(.+)@(g(?:mial|mai|mal|nail|amil|mail)\.(?:com|con|co|cmo)|gmailcom|hotmial\.com|yaho\.com|outlok\.com|iclod\.com)$/),fix=near&&near[2]!=='gmail.com'&&near[1]+'@'+({h:'hotmail.com',y:'yahoo.com',o:'outlook.com',i:'icloud.com'}[near[2][0]]||'gmail.com'),
@@ -1793,14 +1936,14 @@ function siCheck(){const v=siMail(),near=v.match(/^(.+)@(g(?:mial|mai|mal|nail|a
 function siStep(n){clearInterval(siT);const b=$('sigo');b.disabled=false;b.textContent=n===2?'Send it again':'Email me a sign-in link';$('sistep').textContent=n===2?'Step 2 of 2: open the link in your email':'Step 1 of 2: enter your email'}
 $('siem').onblur=()=>{if($('siem').value.trim())siCheck()};
 $('siem').oninput=()=>{siStep(1);const v=siMail();if($('siemm').textContent)siCheck();else $('siem').classList.toggle('ok',/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(v))};
-$('siform').onsubmit=async e=>{e.preventDefault();if(!siCheck()){$('siem').focus();return}if(!await needSb())return;const email=siMail(),b=$('sigo');$('siem').value=email;b.disabled=true;b.textContent='Sending…';$('sim').textContent='';
- let error;try{error=(await Promise.race([sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}}),sleep(20000).then(()=>({error:{message:'network'}}))])).error}catch(x){error=x}
- if(error){siStep(1);$('sim').textContent='The link wasn’t sent. '+siErr(error);return}
+$('siform').onsubmit=async e=>{e.preventDefault();if(!siCheck()){$('siem').focus();return}const email=siMail(),b=$('sigo');b.disabled=true;/* one tap, one email */if(!await needSb()){b.disabled=false;b.focus();return}$('siem').value=email;b.textContent='Sending…';$('sim').textContent='';
+ const {error}=await lim(sb.auth.signInWithOtp({email,options:{emailRedirectTo:back()}}));
+ if(error){siStep(1);$('sim').textContent=error.slow?'No answer yet, so the link may not have been sent. Check your email, or try again.':'The link wasn’t sent. '+siErr(error);return}
  siStep(2);$('sim').textContent='Check '+email+' for a sign-in link, and your spam folder too. Use the newest email: each link works once.';
  let n=60;const w=()=>{b.disabled=n>0;b.textContent=n>0?'Send it again in '+n+' s':'Send it again';if(n--<=0)clearInterval(siT)};w();siT=setInterval(w,1000)};
 $('six').onclick=()=>$('signin').close();$('signin').onclick=e=>{if(e.target===$('signin'))$('signin').close()};
 $('acct').onclick=()=>{doing=null;try{localStorage.removeItem('lr:pend')}catch(e){}$('sit').textContent='Sign in to send routes to your watch and keep your saved routes on all your devices.';openAcct()};/* sign in any time from the header */
-$('sigout').onclick=async()=>{$('setm').textContent='Signing out…';try{if(sb)await sb.auth.signOut({scope:'local'})/* here only: their other devices stay signed in */}catch(e){}try{localStorage.removeItem(SBK)}catch(e){}user=null;acctBtn();SV.gone([]);/* signs out on this device even with no signal */SV.put(SV.all().filter(x=>!x.up));RL.put(RL.all().filter(x=>!x.up));RL.gone([]);runList();dropProf();savedList();detail();$('settings').close();toast('Signed out. Your saved routes stay in your account.')};
+$('sigout').onclick=async()=>{$('setm').textContent='Signing out…';try{if(sb)await Promise.race([sb.auth.signOut({scope:'local'}),sleep(5000)])/* here only: their other devices stay signed in */}catch(e){}try{localStorage.removeItem(SBK)}catch(e){}user=null;acctBtn();SV.gone([]);/* signs out on this device even with no signal */SV.put(SV.all().filter(x=>!x.up));RL.put(RL.all().filter(x=>!x.up));RL.gone([]);runList();dropProf();savedList();detail();$('settings').close();toast('Signed out. Your saved routes stay in your account.')};
 /* ---------- Profile and settings: username, picture, look, units and map style. Kept in the account as one row of the "routes"
    table (h = PROF) and remembered here, so the look is right from the first paint. ---------- */
 const PROF='~profile',COLS=[['','Sand','#f3f1eb'],['#ffffff','White','#ffffff'],['#9fd0ae','Sage','#dcefe1'],['#8fc3ee','Sky','#d8eafa'],['#b9a5ee','Lavender','#e6defa'],['#f0a3b8','Rose','#fadfe6'],['#f2b184','Peach','#fbe5d6']];
@@ -1856,13 +1999,16 @@ $('setx').onclick=()=>{$('settings').close();usualDone()};$('settings').onclick=
 const SBK=authOn?'sb-'+new URL(AUTH.url).hostname.split('.')[0]+'-auth-token':'',keptUser=()=>{try{return JSON.parse(localStorage.getItem(SBK)).user||null}catch(e){return null}};
 let authP=null;const authInit=()=>authP=authP||authGo().finally(()=>{if(!sb)authP=null});/* never two at once; if it couldn't load, the next call tries again */
 async function authGo(){if(!authOn)return authOk();if(!user&&!FROMAUTH)user=keptUser();acctBtn();if(user){savedList();runList()}
- if(!window.supabase)await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';s.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';s.crossOrigin='anonymous';/* this exact file only */s.onload=s.onerror=r;document.head.append(s)});
- if(!window.supabase||sb){authOk();return}
+ if(!window.supabase)await new Promise(r=>{setTimeout(r,14000);/* then the next try asks for it afresh */const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';s.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';s.crossOrigin='anonymous';/* this exact file only */s.onload=s.onerror=r;document.head.append(s)});
+ if(!window.supabase||sb){authOk();if(FROMAUTH&&!sb)siBack(1);return}
  sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
  sb.auth.onAuthStateChange((ev,se)=>{if(!se&&keptUser())return;/* only unreachable, not signed out */const was=user;user=se&&se.user||null;acctBtn();if(was&&!user)dropProf();if(user&&!was){setTimeout(syncSaved);setTimeout(loadQueue);if($('signin').open&&!PND)$('signin').close()}else if(user&&!profOk)setTimeout(syncSaved)});
- try{const {data}=await sb.auth.getSession();user=data.session&&data.session.user||keptUser()}catch(e){}
- if(FROMAUTH)history.replaceState(null,'',location.pathname);acctBtn();if(user){syncSaved();setTimeout(loadQueue)}else dropProf();authOk();
- if(FROMAUTH){if(user){if(!PND&&!/error_code=/.test(BACK))toast('You’re signed in.',null,true)}else{openAcct();$('sim').textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.'}}}
+ let bad=0;try{const q=await Promise.race([sb.auth.initialize().then(q=>{const e=q.error;bad=e&&!/error_code=/.test(BACK)&&(e.status>=500||/fetch|network|load failed/i.test(e.message))}).then(()=>sb.auth.getSession()),sleep(15000)]);bad=bad||!q;user=q&&q.data.session&&q.data.session.user||keptUser()}catch(e){}
+ if(FROMAUTH&&(user||!bad))history.replaceState(null,'',location.pathname);acctBtn();if(user){syncSaved();setTimeout(loadQueue)}else dropProf();authOk();
+ if(FROMAUTH){if(user){if(!PND&&!/error_code=/.test(BACK))toast('You’re signed in.',null,true)}else siBack(bad)}}
+/* back from a sign-in link or from Google, but not signed in. When only the connection was the problem, the link's own data is still in the address, so a reload tries it again */
+function siBack(net){openAcct();const m=$('sim');if(!net||/error_code=/.test(BACK)){m.textContent=/otp_expired/.test(BACK)?'That sign-in link has expired or was already used. Enter your email to get a new one.':'That sign-in didn’t work. Please try again.';return}
+ m.innerHTML='Sign-in couldn’t finish. Check your connection, then <button type="button" class="lnk">try again</button>.';m.lastElementChild.onclick=()=>location.reload()}
 /* what they were doing when asked to sign in */
 async function afterSignIn(act,r){await authReady;/* the session can arrive a moment after the page loads */
  for(let i=0;i<30&&!user;i++)await new Promise(r=>setTimeout(r,200));if(!user){say('Sign-in didn’t finish, so you’re not signed in. Tap the button again to retry.');return}
@@ -2089,7 +2235,7 @@ function paint(){
  if(showing==='trail'&&selT&&lastClick){const x=SX(mx(lastClick[1])),y=SY(my(lastClick[0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#e9572d';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#fff';ctx.fill();label(x,y,13,'Start here?',MC.lab,'#fff')}
  if(RUN&&r)runPaint(SX,SY);
- if(RUN&&RUN.pos&&!RUN.fix&&start!==null&&r){ctx.beginPath();ctx.moveTo(SX(mx(RUN.pos[1])),SY(my(RUN.pos[0])));ctx.lineTo(SX(r.X[0]),SY(r.Y[0]));ctx.strokeStyle='#1b7be0';ctx.lineWidth=4;ctx.lineCap='round';ctx.setLineDash([1,9]);ctx.stroke();ctx.setLineDash([])}/* the way to the start */
+ if(RUN&&RUN.pos&&!RUN.fix&&!RUN.lead&&start!==null&&r){ctx.beginPath();ctx.moveTo(SX(mx(RUN.pos[1])),SY(my(RUN.pos[0])));ctx.lineTo(SX(r.X[0]),SY(r.Y[0]));ctx.strokeStyle='#1b7be0';ctx.lineWidth=4;ctx.lineCap='round';ctx.setLineDash([1,9]);ctx.stroke();ctx.setLineDash([])}/* straight to the start, until the way there is known */
  if(RUN&&RUN.pos){const x=SX(mx(RUN.pos[1])),y=SY(my(RUN.pos[0])),a=RUN.acc/1609.344/(2*Math.PI*R*Math.cos(RUN.pos[0]*rd))*s;if(a>14&&a<400){ctx.beginPath();ctx.arc(x,y,a,0,7);ctx.fillStyle='rgba(27,123,224,.14)';ctx.fill()}
   if(RUN.head!=null){ctx.save();ctx.translate(x,y);ctx.rotate(RUN.head*rd);ctx.beginPath();ctx.moveTo(0,-23);ctx.lineTo(8,-10);ctx.lineTo(-8,-10);ctx.closePath();ctx.fillStyle='#1b7be0';ctx.fill();ctx.restore()}
   ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.fillStyle='#1b7be0';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()}
@@ -2163,7 +2309,7 @@ cv.addEventListener('dblclick',e=>{if(lastTap)return;clearTimeout(clickT);tapAt=
 cv.addEventListener('keydown',e=>{const k=e.key,d=80/sc();if(k==='+'||k==='='){e.preventDefault();return zoomTo(W/2,H/2,1)}if(k==='-'){e.preventDefault();return zoomTo(W/2,H/2,-1)}if(/^Arrow/.test(k))land();if(k==='ArrowLeft')V.x-=d;else if(k==='ArrowRight')V.x+=d;else if(k==='ArrowUp')V.y-=d;else if(k==='ArrowDown')V.y+=d;else return;e.preventDefault();moved=true;showSA();redraw()});
 $('zi').onclick=()=>zoomTo(W/2,H/2,1);$('zo').onclick=()=>zoomTo(W/2,H/2,-1);
 $('fit').onclick=()=>fly(()=>{const r=routes[sel];if(r&&showing!=='trail')fitRoute(r);else if(G)fitBox(G.box)});
-function lgst(){$('lgst').hidden=!S.streets;obst()}
+function lgst(){$('lgst').hidden=!S.streets;optSum();obst()}
 function setBg(){lgst();const b=$('bg'),t='Map style: '+STY[S.bg].n+'. Click for '+STY[nextBg()].n+'.';b.title=t;b.setAttribute('aria-label',t);$('attr').innerHTML=credit(STY[S.bg].a);redraw()}
 $('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();pushProf();toast('Map style: '+STY[S.bg].n)};
 new ResizeObserver(resize).observe(cv);
@@ -2278,8 +2424,8 @@ let pkS=S.streets,pkT=0,pkI=0,pkV=null,pkW=[],pkN=0,pkQ=[],pkR=0;
 function peek(){clearTimeout(pkI);const n=performance.now(),dt=n-pkT;if(dt<100){pkI=setTimeout(peek,100-dt);return}pkT=n;
  const s=sc(),v=pkV&&dt<400?[(V.x-pkV[0])/dt,(V.y-pkV[1])/dt]:[0,0],hw=W/2/s,hh=H/2/s,go=(q,h)=>Math.max(-2*h,Math.min(2*h,q*500)),dx=go(v[0],hw),dy=go(v[1],hh);pkV=[V.x,V.y];
  const box=(m,ax,ay)=>[ilat(V.y+hh*m+Math.max(0,ay)),ilon(V.x-hw*m+Math.min(0,ax)),ilat(V.y-hh*m+Math.min(0,ay)),ilon(V.x+hw*m+Math.max(0,ax))],
-  now=cellsIn(box(1,0,0)),todo=c=>{const k=keyOf2(c);return !ACTIVE.has(k)&&!PEEK.has(k)&&!FAILED.has(k)};if(now.length>MAXC)return;
- const next=cellsIn(box(1.3,dx,dy));pkW=now.filter(todo);if(next.length<=MAXC){const own=new Set(now.map(keyOf2));pkW.push(...next.filter(c=>!own.has(keyOf2(c))&&todo(c)))}/* what's on screen first */
+  now=cellsIn(box(1,0,0)),todo=c=>{const k=keyOf2(c);return !ACTIVE.has(k)&&!PEEK.has(k)&&!FAILED.has(k)};if(now.length>MAXC)return;const wait=waiting();if(wait&&!moved){pkW=[];return}/* routes are on their way: nothing may slow down the area they need, except what someone moves the map to see. The rest comes right after */
+ const next=cellsIn(box(1.3,dx,dy));pkW=now.filter(todo);if(!wait&&next.length<=MAXC){const own=new Set(now.map(keyOf2));pkW.push(...next.filter(c=>!own.has(keyOf2(c))&&todo(c)))}/* what's on screen first */
  while(pkN<6&&pkW.length)peekOne()}
 async function peekOne(){pkN++;const c=pkW.shift(),k=ckey(c);PEEK.set(keyOf2(c),null);let d=cstore.get(k);
  try{if(!d){await idbReady;d=await idbGet('mt3:'+keyOf2(c))||await getTile(c,true)}if(!cstore.has(k))hold(k,d);else d=cstore.get(k);
@@ -2319,8 +2465,8 @@ async function runArea(b,fit,stay){
  if(all.length>KEEP){all.slice(KEEP).forEach(c=>ACTIVE.delete(keyOf2(c)));all.length=KEEP}
  if(!stay)busy(true);lastErr='';MS.forEach(m=>{if(m.fail>2){m.fail=0;m.until=0}});const t0=performance.now();
  /* a partial map is built while loading only when loading is slow: on a quick load each extra build just delays the finished one */
- PG={n:0,t:all.length,t0};
- let grown=0;const upd=(n,t,c)=>{if(gen===LG)Object.assign(PG,{n,t});drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?'Loading trails · '+n+' of '+t+' map areas':'Building routes…');if(c&&!PEEK.has(keyOf2(c))&&performance.now()-t0>600){PEEK.set(keyOf2(c),null);pkQ.push([keyOf2(c),cstore.get(ckey(c))]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}/* a slow line: draw each piece as it comes */
+ const q=PG={n:0,t:all.length,t0,got:0};let had=0;/* pieces from before a second round (below) */
+ let grown=0;const upd=(n,t,c)=>{if(gen!==LG)return;q.n=had+n;q.t=had+t;if(c){q.got++;q.at=performance.now()-t0}const pc=Math.floor(pcOf(q)*100);drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?(stay?'Loading more trails':'Finding trails')+(pc?' · '+pc+'%':'…'):stay?'Adding the new trails…':'Building routes…');if(c&&!PEEK.has(keyOf2(c))&&performance.now()-t0>600){PEEK.set(keyOf2(c),null);pkQ.push([keyOf2(c),cstore.get(ckey(c))]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}/* a slow line: draw each piece as it comes */
   const el=performance.now()-t0;if(stay||n<2*grown||el<1200||el*(t-n)<3000*n)return;later(()=>{if(gen!==LG||n>=t)return;grown=n;const g=build(gather());if(g.segs.length)useGraph(g)})};/* joining them all takes long, so only with a while to go, and each time the map has doubled */
  upd(0,all.length);list();
  const failed=await pullOr(all,gen,upd);if(gen!==LG)return;clearTimeout(rt);let D=await bySlices(gatherBits(),gen);if(!D)return;
@@ -2328,13 +2474,13 @@ async function runArea(b,fit,stay){
     so the routes don't change again a moment after the list looks done */
  let g=build(D),picked=false;
  if(g.segs.length&&!stay){useGraph(g,true);picked=true;const need=needCells();
-  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;const f2=await pullOr(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=build(D)}}
+  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;had=all.length-failed.length;const f2=await pullOr(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=build(D)}}
  await breathe();if(gen!==LG)return;/* let the finished map show before the routes are worked out */
  clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');
  if(!g.segs.length){if(failed.length&&navigator.onLine===false){G=null;why='offline';refresh();say('You’re offline. Trails load by themselves when the signal is back.')}else if(failed.length){G=null;why='down';refresh();say('The trail map couldn’t be loaded. '+TAP+' “Try again” on the map.',1)}else{G=null;why='empty';refresh();say(S.streets?'No trails or streets are mapped there. Try a park or town nearby.':'No trails are mapped there. Include streets, or try another place.')}if(failed.length)runStuck();return}
  useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
- const bad=failed.length&&navigator.onLine===false?' You’re offline and part of this map isn’t saved here, so some trails, water or bathrooms may be missing. The rest loads by itself when the signal is back.':failed.length?' '+plural(failed.length,'map area')+' didn’t load, so some trails, water or bathrooms may be missing. '+TAP+' “Retry missing areas” on the map.':'',pics=noPics();
+ const bad=failed.length&&navigator.onLine===false?' You’re offline and part of this map isn’t saved here, so some trails, water or bathrooms may be missing. The rest loads by itself when the signal is back.':failed.length?' Part of the map didn’t load, so some trails, water or bathrooms may be missing. '+TAP+' “Retry missing areas” on the map.':'',pics=noPics();
  let lost=null;/* a saved or shared route whose paths changed in the map data since: say so, rather than quietly showing others */
  if(SHARED&&SHARED.late&&userPicked)SHARED=null;/* they chose something else meanwhile */
  if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
@@ -2342,14 +2488,14 @@ async function runArea(b,fit,stay){
   if(sh.run){if(bad){SHARED=sh;runStuck()}else runBack(null)}else if(sh.r){if(bad){SHARED={...sh,late:1};lost=sh.label||''}/* its paths may be in what's missing: Retry opens it */else if(!sh.back)lost=sh.label||''}}
  findRoutes(stay?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
- here1=(GUESS||'Showing '+C.label+'. ')+(start!==null&&startAuto&&hav(G.P[start],[C.lat,C.lon])>.5?'The closest good trails start '+fd(hav(G.P[start],[C.lat,C.lon]))+' away. ':'')+TAP+' the map to move the start.';
+ here1=(GUESS.c===C&&GUESS.t||'Showing '+C.label+'. ')+(start!==null&&startAuto&&hav(G.P[start],[C.lat,C.lon])>.5?'The closest good trails start '+fd(hav(G.P[start],[C.lat,C.lon]))+' away. ':'')+TAP+' the map to move the start.';
  if(!stay||bad||MISS)say($('first').hidden?here1+bad+pics:(bad+pics).trim(),!!bad);MISS=!!bad;/* the first-visit card already says where this is */
  if(lost!==null&&bad)say('Part of the map didn’t load, so '+(lost?'your saved route “'+lost+'”':'that route')+' can’t be shown yet. '+TAP+' “Retry missing areas” on the map to open it. Until then, these are other routes from the same start.',1);
  else if(lost!==null)say((lost?'Your saved route “'+lost+'”':'That shared route')+' couldn’t be rebuilt exactly (the map data for its paths has changed), so these are fresh routes from the same start.');
  if(failed.length)return;
- /* quietly fetch the closest neighbouring cells so the next pan is instant */
+ /* quietly fetch the closest neighbouring cells (more of them on a fast line), so the next pan is instant and they're saved for later */
  const ring=new Map();for(const c of cells)for(let di=-1;di<2;di++)for(let dj=-1;dj<2;dj++){const n=[c[0]+di,c[1]+dj];if(!ACTIVE.has(keyOf2(n)))ring.set(keyOf2(n),n)}
- pull([...ring.values()].sort((a,c)=>dist(a)-dist(c)).slice(0,3),gen,()=>{});
+ pull([...ring.values()].sort((a,c)=>dist(a)-dist(c)).slice(0,dlMax>7&&!stay?14:3),gen,()=>{});
 }
 /* asked to try again: nobody is still counted as down */
 function again(){TPP=null;tBad=0;MS.forEach(m=>{m.fail=0;m.until=0});FAILED.clear()}
@@ -2362,10 +2508,10 @@ if(FIRST&&!SEEN&&(!SHARED||SHARED.card)){say('');$('first').hidden=false;$('ft')
 const RC={all(){try{return JSON.parse(localStorage.getItem('lr:recent'))||[]}catch(e){return []}},put(a){try{localStorage.setItem('lr:recent',JSON.stringify(a))}catch(e){}},
  add(x){this.put([x,...this.all().filter(v=>v.name+v.sub!==x.name+x.sub)].slice(0,5))}};
 function drawRecent(){const a=RC.all().filter(x=>x&&okLL(x.lat,x.lon));sugI=-1;sugs=[{name:'Use my location',sub:'',kind:'',act:()=>$('here').click()},...a.map(x=>({...x,name:String(x.name),sub:String(x.sub||''),kind:'Recent'})),...(a.length?[{name:'Clear recent places',sub:'',kind:'',act:()=>RC.put([])}]:[])];drawSug()}
-let GUESS='';/* set when a search only found something similar */
+let GUESS={};/* set when a search only found something similar; counts only while that place is the one shown */
 /* a hotel or an office is rarely where a run starts: those go below parks, trails and towns, unless that's what was typed */
 const farK=k=>/^(place|highway|route|leisure|waterway|boundary|natural)$/.test(k)?0:1;
-function goTo(c){firstOff();GUESS='';if(phone())$('q').blur();/* closes the keyboard, which covers half the screen */SHARED=null;findT++;C={lat:c.lat,lon:c.lon,label:c.label};TRAIL=c.trail||null;S.last=C;saveS();$('alts').hidden=true;loadArea(areaFor(C),true)}
+function goTo(c){firstOff();if(phone())$('q').blur();/* closes the keyboard, which covers half the screen */SHARED=null;findT++;C={lat:c.lat,lon:c.lon,label:c.label};TRAIL=c.trail||null;S.last=C;saveS();$('alts').hidden=true;loadArea(areaFor(C),true)}
 /* Coordinates, a map link or a Longrun link typed or pasted into the search box all work too */
 let findT=0;
 function openLink(h){if(RUN||!readHash(h))return false;firstOff();findT++;renderInputs();lgst();$('alts').hidden=true;say('Opening the route…');loadArea(areaFor(C),true);return true}
@@ -2381,7 +2527,7 @@ async function find(){
    while(active)await sleep(100);if(tk!==findT)return;/* whatever was loading carries on, and doesn't cover this message */busy(false);say(t,1);return}
   const lab=x=>x.display_name.split(',').filter((v,i)=>!i||!/ County$/.test(v)).slice(0,2).join(','),guess=!g.place_id,/* only the backup search, which forgives typos, knew it */tr=x=>(x.class==='highway'||x.class==='route'||/trail|path|greenway/i.test(x.name||''))?(x.name||q):null;
   qWas=$('q').value.trim();{const [nm,...su]=lab(g).split(',');RC.add({lat:+g.lat,lon:+g.lon,name:nm,sub:su.join(',').trim(),trail:!!tr(g)})}
-  goTo({lat:+g.lat,lon:+g.lon,label:lab(g),trail:tr(g)});if(guess)GUESS='Closest match for “'+q+'”: '+lab(g)+'. ';
+  goTo({lat:+g.lat,lon:+g.lon,label:lab(g),trail:tr(g)});if(guess)GUESS={c:C,t:'Closest match for “'+q+'”: '+lab(g)+'. '};
   const seen=new Set([lab(g)]),alts=j.slice(1).filter(a=>{const l=lab(a);if(seen.has(l)||l.startsWith(lab(g).split(',')[0]+' County')||!guess&&hav([+a.lat,+a.lon],[+g.lat,+g.lon])<3)return false;seen.add(l);return true}).slice(0,3),el=$('alts');el.hidden=true;
   if(alts.length){el.hidden=false;el.innerHTML='<span>Not the right place?</span>'+alts.map((a,i)=>`<button class="chip" data-i="${i}">${esc(lab(a))}</button>`).join('');
    el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=alts[+b.dataset.i];goTo({lat:+a.lat,lon:+a.lon,label:lab(a),trail:tr(a)})})}
@@ -2440,10 +2586,12 @@ function renderInputs(){
  const t=$('tgt');
  if(S.mode==='time'){t.min=15;t.max=300;t.step=5;t.value=S.min;$('tlab').textContent='Total time';t.setAttribute('aria-label','Total time in minutes')}
  else{t.min=1;t.max=isKm()?50:31;t.step=.5;t.value=(Math.round(du(S.dist)*2)/2).toFixed(1);$('tlab').textContent='Total distance';t.setAttribute('aria-label','Distance in '+(isKm()?'kilometers':'miles'))}
- const p=paceU();let m=Math.floor(p),s=Math.round((p-m)*60);if(s===60){m++;s=0}$('pm').value=m;$('ps').value=String(s).padStart(2,'0');$('pu').textContent=isKm()?'per km':'per mile';pmsg(S.pace);
+ const p=paceU();let m=Math.floor(p),s=Math.round((p-m)*60);if(s===60){m++;s=0}$('pm').value=m;$('ps').value=String(s).padStart(2,'0');pmsg(S.pace);
  document.querySelectorAll('.chip[data-p]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.p-S.pace)<.01));
  const go=$('gap').options;go[1].textContent=fd(2.5);go[2].textContent=fd(1.5);$('gap').value=String(S.gap);
- $('needwc').checked=S.needwc;$('streets').checked=S.streets;$('pref').value=S.pref;renderTarget()}
+ $('needwc').checked=S.needwc;$('streets').checked=S.streets;$('pref').value=S.pref;optSum();renderTarget()}
+/* the closed "More options" line names every choice in there that isn't the usual one, so none of them works unseen */
+function optSum(){const t=[S.gap<99&&`up to ${fd(S.gap)} without water`,{water:'most water stops',trail:'least time on roads',flat:'flattest',hilly:'hilliest'}[S.pref],S.needwc&&'past a bathroom',S.streets&&'streets included'].filter(Boolean).join(', ');$('osum').textContent=t&&t[0].toUpperCase()+t.slice(1)}
 function renderTarget(){drawWx();roll($('tv'),S.mode==='time'?fmt(S.min):fd(S.dist));$('tsum').innerHTML='about <b>'+(S.mode==='time'?fd(targetMi()):fmt(targetMin()))+'</b>';paceSum();sliderFill()}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(S.mode===b.dataset.mode)return;
  if(b.dataset.mode==='dist')S.dist=Math.max(.5,Math.round(du(targetMi())*2)/2/(isKm()?KM:1));else S.min=Math.max(15,Math.round(targetMin()/5)*5);
@@ -2456,9 +2604,9 @@ const typedPace=()=>{const a=$('pm').value.trim(),x=a.match(/^(\d{1,2})\s*[:.,�
 const readPace=()=>{const v=typedPace()*(isKm()?KM:1);if(v>=3&&v<=45){pmsg(v);S.pace=v;saveS();renderTarget();document.querySelectorAll('.chip[data-p]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.p-S.pace)<.01));schedRoutes()}};
 ['pm','ps'].forEach(id=>{$(id).addEventListener('input',readPace);$(id).addEventListener('change',()=>{const v=typedPace()*(isKm()?KM:1);if(pmsg(v))renderInputs()});$(id).addEventListener('focus',()=>$(id).select())});
 document.querySelectorAll('.chip[data-p]').forEach(b=>b.onclick=()=>{S.pace=+b.dataset.p;saveS();renderInputs();schedRoutes()});
-$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;saveS();schedRoutes()});
-$('needwc').addEventListener('input',()=>{S.needwc=$('needwc').checked;saveS();schedRoutes()});
-$('pref').addEventListener('input',()=>{S.pref=$('pref').value;saveS();schedRoutes()});
+$('gap').addEventListener('input',()=>{S.gap=+$('gap').value;saveS();optSum();schedRoutes()});
+$('needwc').addEventListener('input',()=>{S.needwc=$('needwc').checked;saveS();optSum();schedRoutes()});
+$('pref').addEventListener('input',()=>{S.pref=$('pref').value;saveS();optSum();schedRoutes()});
 $('streets').addEventListener('input',()=>{S.streets=$('streets').checked;saveS();lgst();userPicked=false;loadArea(areaFor(C),false)});
 /* small steps for thumbs, and the pace in one line until someone wants to change it */
 for(const [id,f] of [['tless','stepDown'],['tmore','stepUp']])$(id).onclick=()=>{const t=$('tgt');t[f]();t.dispatchEvent(new Event('input'))};
@@ -2473,5 +2621,6 @@ if(FROMAUTH||keptUser())authInit();else{acctBtn();const t0=Date.now(),au=()=>act
 /* opens without a signal, and can be put on the home screen */
 if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')if(navigator.serviceWorker){const t0=Date.now(),reg=()=>active&&!navigator.serviceWorker.controller&&Date.now()-t0<12000?setTimeout(reg,600):navigator.serviceWorker.register('sw.js').catch(()=>{});reg()}/* on a first visit it downloads the page once more, so the routes go first */
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eabd1c738660457caa95c310c176ab07"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
