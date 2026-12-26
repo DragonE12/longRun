@@ -21,6 +21,7 @@ Plan a run by time or distance. Longrun finds loops and out-and-backs from your 
 - **Run with your phone:** on a phone or tablet, "Start this run" follows you on the map with the next turn (spoken too), distance left, time and pace, and tells you your time for each mile or kilometer. Until you reach the start, it gives turn-by-turn directions there along streets and paths (blue on the map, up to 4 miles away, even when the route itself leaves streets out), and finds a new way if you leave them. Crossing your route on the way doesn't start it; running along it does. Further away, or without the map, it shows the distance and a Google Maps link. Each turn is said twice (about 250 ft ahead, then at the turn) and stays on the screen until you've taken it. It also shows how far the next water and bathroom are, and says so when you leave the route, go the wrong way round, forget to resume, or the GPS signal is too weak for turns. "End run" asks first and can take you back to the start the shortest way along the paths; after ending, "Continue this run" undoes a mistake. Finished runs are listed under **Your runs**, in this browser only unless a signed-in person turns on "Keep my past runs in my account" (stored as one `~runs` row in `routes`). Right after a run you can download its track as GPX for Strava; the track and the mile times aren't kept after the page closes. If the phone closes the page in the middle of a run, opening Longrun again within 3 hours offers to continue it (`lr:cur` and `lr:tr` in the browser's storage, removed when the run ends).
 - **Sort by:** best match, most water stops, most bathrooms, least road running, flattest, hilliest, most paved, or most dirt or gravel. The choice also counts when the routes are picked from everything that was found (`RANK` and `RANKW`), so it isn't only a new order for the same three. It never picks a poor route just to win: dead ends and a distance far from the goal still count against it. For the surface orders, a line says how much the map doesn't know.
 - **Hills:** "Run it the other way" flips a loop.
+- **How Longrun works:** a short manual (`#how`) that opens by itself once, on someone's very first visit (`lr:how`), and any time from the logo or name in the header. It doesn't open over a shared route or a sign-in; it waits for the next visit.
 - **First visit:** a short card says what Longrun does, with “Use my location” and “Search a place”. The map opens on a park in the biggest city of the visitor's time zone (`ZONE` in `index.html`) as an example, and on a phone it is a little shorter while the card shows. "Start this run" and the weather appear once you’ve picked a place or closed the card. Closing it is remembered in the browser (`lr:seen`).
 - **Search engines and link previews:** the description, canonical address and preview picture (`share.png`) are in the page's `<head>`; `robots.txt` and `sitemap.xml` point to the Cloudflare address. Change all of them if the address changes.
 - **Weather and daylight:** the plan shows the weather and sunset at the start and when you'd be back if you left now, and warns you if you'd finish in the dark, get rained on, or run in extreme heat or cold. The dark warning also says that Longrun can't tell which paths are lit.
@@ -70,7 +71,7 @@ Overpass is still the **backup**: if the tile server can't be reached, each miss
 
 ## Accounts (sign in with Google, Apple or email)
 
-Sign-in is off until it's set up, and until then the site works as before. Once it's on, people must sign in to use **Send to watch** and **Save**. They can also sign in any time from the header, and their saved routes then sync to every device. Clicking their picture in the header opens **Settings**: username, picture (their Google one by default), light or dark, background color, text size, contrast, motion, units, map style, voice, usual run, and downloading or deleting their data. A change made without a signal is sent the next time the account can be reached. These are kept in the same `routes` table, in one row per person.
+Sign-in is off until it's set up, and until then the site works as before. Once it's on, people must sign in to **Save** and to warn other runners about a broken stop. **Send to watch** (the GPX file) never needs an account. They can also sign in any time from the header, and their saved routes then sync to every device. Clicking their picture in the header opens **Settings**: username, picture (their Google one by default), light or dark, background color, text size, contrast, motion, units, map style, voice, usual run, and downloading or deleting their data. A change made without a signal is sent the next time the account can be reached. These are kept in the same `routes` table, in one row per person.
 
 1. Create a free project at [supabase.com](https://supabase.com). Copy the Project URL (**Connect**) and the publishable key (**Project Settings → API Keys**; never the secret key) into `const AUTH={url:'',key:''}` in `index.html`.
 2. In **Authentication → URL Configuration**, set the Site URL to your site's address, and add it under Redirect URLs.
@@ -85,6 +86,13 @@ create table routes (
 alter table routes enable row level security;
 create policy "own routes" on routes for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 ```
+
+### Shared stop reports and account deletion
+
+Run `supabase/reviews.sql` (below) first. Then paste all of `supabase/stops-and-account.sql` into the **SQL Editor** and run it (safe to run again). Until then the app keeps working: marks stay on each device, and "Delete my account" says it isn't possible yet and deletes nothing.
+
+- **Stop reports:** anyone sees them, signed-in people add them, and nobody is told who did. One report shows a warning. Once two people report a stop, and more say it's broken than working, routes stop counting it. Reports wear off after 30 days. Limit: 40 per person per day.
+- **Delete my account** (in Settings) removes the sign-in and everything that belongs to it.
 
 ### Public trail reviews and photos
 
