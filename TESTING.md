@@ -5,6 +5,9 @@
 ## On a phone, outside (20 minutes)
 - [ ] Start a run of about a mile. The blue dot follows you, and the dot on the hills moves along.
 - [ ] Each turn is said in time, and matches the street. The next turn's distance goes down as you get closer.
+- [ ] The map turns with you, so the way ahead is up, without shaking on a straight street. It stays put when you stop. Tap the compass to keep north at the top, and again to turn with you.
+- [ ] After each turn, the phone's voice says the street name. Music keeps playing (dimmed on Android), also with headphones.
+- [ ] At a road with a divider in the middle, one turn is said once. Tried and wrong before: Bernal Road and Heaton Moor Drive, San Jose.
 - [ ] Tap Directions while running. The coming step is marked, and the mark moves on by itself. Tap another step, then Re-center.
 - [ ] Compare the distance at the end with a watch or another app. Within about 3% is normal for GPS.
 - [ ] In a private window, take the whole tour on a phone, with your real location. Does each step point at the right thing? Does the home screen step match what your phone shows?

@@ -235,6 +235,31 @@ def test_garmin_note():
                 if opened: p.click('#gwx')
                 p.evaluate("detail(routes[sel])" if p.evaluate("typeof detail==='function'") else "refresh()"); assert not p.query_selector('#gnew') and p.query_selector('#gpx') and 'turn alerts' in p.inner_text('#detail')
 
+def test_map_turns():
+    """during a run the way ahead is up, the map follows a finger the right way round, and north can be kept at the top"""
+    with site() as u, browser() as b, page(b, u, link('park', 3), phone=True, init=RUN) as p:
+        J = p.evaluate; J("S.mute=true;runStart(routes[0]);window.jog=(a,b)=>{for(let d=a;d<b;d+=4/540)go(spotAt(RUN.r,d),4)};window.on=q=>{const s=sc(),a=(mx(q[1])-V.x)*s,b=(my(q[0])-V.y)*s,c=Math.cos(RT),k=Math.sin(RT);return [W/2+a*c+b*k,H/2-a*k+b*c]};window.still=()=>!rtF")
+        for a, z in ((0, .3), (.3, .9), (.9, 1.5)):
+            J(f"jog({a},{z})"); p.wait_for_timeout(100); p.wait_for_function("still()"); x, y, ax, ay = J("[...on(RUN.pos),...on(spotAt(RUN.r,RUN.at+.006))]"); w, h = J("[W,H]")
+            assert abs(x - w / 2) < 2 and h * .55 < y < h * .75, f'the runner is at {x:.0f},{y:.0f} of {w:.0f}x{h:.0f}'; assert ay < y - 5 and abs(ax - x) < abs(ay - y), f'the way ahead is not up at {z} miles: {ax - x:.0f},{ay - y:.0f}'
+        p.wait_for_function("!!RUN.rd", timeout=20000); assert J("ownNames()&&RUN.rd.G.length>5&&(paint(),NAMES.L.some(o=>o.rd))"), 'the street names are missing'
+        c = J("(()=>{window.M=[ilat(V.y),ilon(V.x)];const b=cv.getBoundingClientRect();return [b.left+W/2,b.top+H/2]})()"); p.mouse.move(*c); p.mouse.down(); p.mouse.move(c[0] + 20, c[1] - 50, steps=4); p.mouse.move(c[0] + 30, c[1] - 80, steps=4); p.wait_for_timeout(200); p.mouse.up(); p.wait_for_timeout(200)
+        x, y = J("on(M)"); assert abs(x - w / 2 - 30) < 2 and abs(y - h / 2 + 80) < 2 and not J("RUN.fol"), 'the map does not follow the finger'
+        p.click('#rfol'); p.click('#cps'); p.wait_for_function("still()&&RT===0"); assert J("S.nup&&V.x===mx(RUN.pos[1])&&V.y===my(RUN.pos[0])"); J("jog(1.5,1.7)"); p.wait_for_timeout(300); assert J("RT") == 0
+        p.click('#cps'); p.wait_for_function("still()&&RT!==0"); J("runEnd(false)"); assert J("RT") == 0 and not p.is_visible('#cps')
+
+def test_one_turn():
+    """crossing a divided road is one turn, a real U-turn stays, and the street is named once by the phone's voice"""
+    with site() as u, browser() as b, page(b, u, 'll=37.2208,-121.7826&m=dist&t=45&d=3&p=9&u=mi&st=1') as p:
+        J = p.evaluate
+        turns = J("""(()=>{const X=[37.220769,-121.782578],o=[],ns=Object.keys(G.adj).filter(n=>{const d=hav(G.P[n],X);return d>.08&&d<.2}),is=(n,s)=>G.adj[n].some(e=>e[1].name===s),H=ns.filter(n=>is(n,'Heaton Moor Drive')),B=ns.filter(n=>is(n,'Bernal Road'));
+          for(const [f,t,to] of [[H,B,'Bernal Road'],[B,H,'Heaton Moor Drive']])for(const a of f)for(const z of t){const w=astar(+a||a,+z||z);if(!w||!w.length)continue;const r=measure(w,'lead');ensureXY(r);let m=1e9,at=0;r.pts.forEach((q,i)=>{const d=hav(q,X);if(d<m){m=d;at=r.pd[i]}});if(m<.03)o.push([to,runCues(r).filter(e=>e.k==='g'&&Math.abs(e.at-at)<.04).map(e=>e.tx)])}return o})()""")
+        assert len(turns) >= 2 and all(len(t) == 1 and t[0].startswith('Turn ') and t[0].endswith(' onto ' + to) for to, t in turns), turns
+        J("""RUN={r:{legs:[{name:'Bernal Road'},{name:'Oak Street'}]}};window.SAY=t=>[voxText(t),voxName(t)];0""")
+        for t, want in (('Turn left onto Bernal Road in 250 ft', ['Turn left in 250 feet', 'onto Bernal Road']), ('Turn left onto Bernal Road in 100 ft, then turn right onto Oak Street', ['Turn left in 100 feet, then turn right', 'onto Bernal Road, then onto Oak Street']), ('Turn right in 100 ft, then turn left onto Oak Street', ['Turn right in 100 feet, then turn left', 'then onto Oak Street']), ('Turn left to stay on Oak Street in 250 ft', ['Turn left in 250 feet', 'to stay on Oak Street']), ('Turn left now', ['Turn left now', ''])):
+            assert J("t=>SAY(t)", t) == want, (t, J("t=>SAY(t)", t))
+        said = J("""(()=>{const o=[],k=speak;const r=routes[0],T=[{at:1,k:'g',tx:'Turn left onto Bernal Road'}];RUN={t:0,sec:600,cnt:1};S.mute=true;for(const at of [.96,.995]){runTalk({ev:T,at,cnt:1});o.push($('rsay').textContent)}RUN=null;return o})()"""); assert 'onto Bernal Road in' in said[0] and said[1] == 'Turn left now', said
+
 def test_shuffle():
     """Shuffle brings different routes, and Previous brings the old ones back"""
     with site() as u, browser() as b, page(b, u, link('city', 4)) as p:
