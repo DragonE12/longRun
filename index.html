@@ -552,6 +552,16 @@ let G=null,start=null,startAuto=true,routes=[],sel=0,mem={},showing='loop',selT=
 let startPt=null,userPicked=false,preview=-1,hoverPt=null,pin=null,why='';
 let C={lat:37.252,lon:-121.8,label:'south San Jose'};
 /* First visit: open on a park in the biggest city of the visitor's time zone, which the browser knows without asking for a location */
+/* Totals for the owner (supabase/counts.sql): how many visits, routes, downloads and so on in each hour. Only a name from that list and a number
+   are sent, never who, where or which route. Nothing is counted for browsers that ask not to be tracked, or on a copy of the site. */
+const TLY={on:location.hostname==='longrun.ethanwong12.workers.dev'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'&&!navigator.webdriver,q:{},t:0,key:'',kt:0,wait:0,used:false,ran:0};
+function tally(k,n=1){if(!TLY.on)return;TLY.q[k]=(TLY.q[k]||0)+n;if(!TLY.t)TLY.t=setTimeout(tallySend,4000)}
+function tallySend(){clearTimeout(TLY.t);TLY.t=0;const q=TLY.q;if(!TLY.on||!Object.keys(q).length)return;TLY.q={};
+ try{fetch(AUTH.url+'/rest/v1/rpc/count_add',{method:'POST',keepalive:true,headers:{apikey:AUTH.key,'Content-Type':'application/json'},body:JSON.stringify({p:q})}).then(r=>{if(r.status===404)TLY.on=false}).catch(()=>{})}catch(e){}}
+/* routes someone asked for: not the ones shown when the page opens, and a slider being dragged counts once, where it stops */
+function tallySet(shuf){if(!TLY.on)return;const n=routes.length,k=shufKey();clearTimeout(TLY.kt);if(shuf){if(TLY.wait)tally('routes',TLY.wait);TLY.wait=0;TLY.key=k;tally('routes',n);return}
+ TLY.wait=0;if(!TLY.used){TLY.key=k;return}if(k!==TLY.key){TLY.wait=n;TLY.kt=setTimeout(()=>{TLY.wait=0;TLY.key=k;tally('routes',n)},2500)}}
+if(TLY.on){for(const e of ['pointerdown','keydown'])addEventListener(e,()=>TLY.used=true,{once:true,capture:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')tallySend()});addEventListener('pagehide',tallySend)}
 const FIRST=!S.last,TZN=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
 const ZONE={'America/New_York':[40.7812,-73.9665,'Central Park, New York'],'America/Detroit':[42.3400,-82.9850,'Belle Isle, Detroit'],'America/Chicago':[41.9214,-87.6338,'Lincoln Park, Chicago'],'America/Denver':[39.7000,-104.9700,'Washington Park, Denver'],'America/Phoenix':[33.4550,-111.9480,'Papago Park, Phoenix'],'Pacific/Honolulu':[21.2690,-157.8180,'Kapiolani Park, Honolulu'],
  'America/Toronto':[43.6465,-79.4637,'High Park, Toronto'],'America/Vancouver':[49.3010,-123.1410,'Stanley Park, Vancouver'],'America/Mexico_City':[19.4200,-99.1900,'Chapultepec, Mexico City'],'America/Sao_Paulo':[-23.5874,-46.6576,'Ibirapuera, São Paulo'],
@@ -1192,7 +1202,7 @@ function preShuf(ms){clearTimeout(preI);const me=++preT;PRE=null;let tries=0;if(
   if(l.length<3&&tries<3){tries++;POOL.todo=moreSteps();return again(40)}
   l.key=HS.key+S.pref;PRE=l;terrain(l.flatMap(r=>r.pts.filter((_,i)=>i%12===0))).catch(()=>{})/* and their hills */};again(ms)}
 const setsTxt=()=>ENDSET==='only'?`These are the only clearly different ${fd(targetMi())} routes from this start.`:ENDSET?'You’ve now seen every clearly different route found here, so they start over.':'';
-function shuffle(){if(!routes.length||active&&!calm||RUN)return;userPicked=false;selT=null;pin=null;showing='loop';HS[HP]=routes;HS.key=shufKey();HP=HS.length;findRoutes({shuf:1});showSet(ENDSET?setsTxt()+(S.streets?' Try another distance or start.':' “Include streets” gives more.'):routes.length>1?routes.length+' new routes.':'One new route.')}
+function shuffle(){if(!routes.length||active&&!calm||RUN)return;userPicked=false;selT=null;pin=null;showing='loop';HS[HP]=routes;HS.key=shufKey();HP=HS.length;tally('shuffle');findRoutes({shuf:1});showSet(ENDSET?setsTxt()+(S.streets?' Try another distance or start.':' “Include streets” gives more.'):routes.length>1?routes.length+' new routes.':'One new route.')}
 /* show a set already in HS: after a shuffle, or going back to an earlier one */
 function showSet(t){NEWSET=1;refresh();NEWSET=0;say(t);if(routes[sel]){reveal(routes[sel]);fly(()=>showRoute(routes[sel]))}}
 function toSet(i){if(!HS[i]||RUN)return;HS[HP]=routes;HP=i;routes=HS[i];sel=0;userPicked=false;ENDSET='';selT=null;pin=null;showing='loop';preview=-1;showSet(i?'Back to earlier routes.':'Back to the first routes.');schedElev();preShuf(600)}
@@ -1245,7 +1255,7 @@ function findRoutes(o={}){
   if(!routes.length)why=G.clen[G.comp[start]]<target*.5?'small':'none';
  }
  rng=Math.random;
- if(!selT&&showing!=='pin')showing='loop';refresh();if(!o.quick&&!o.shuf&&!moved&&!RUN&&showing==='loop')showRoute(routes[sel]);/* only until someone moves the map themselves */schedElev();if(!active&&!o.quick)schedEnsure();weather();if(!o.quick){loadReps();preShuf(o.shuf?250:1200)}
+ if(!selT&&showing!=='pin')showing='loop';refresh();if(!o.quick&&!o.shuf&&!moved&&!RUN&&showing==='loop')showRoute(routes[sel]);/* only until someone moves the map themselves */schedElev();if(!active&&!o.quick)schedEnsure();weather();if(!o.quick){loadReps();preShuf(o.shuf?250:1200);if(routes.length&&!(o.shuf&&ENDSET==='only'))tallySet(o.shuf)}
 }
 let frT=0;const schedRoutes=()=>{clearTimeout(frT);$('list').classList.add('stale');frT=setTimeout(()=>{noShuf();userPicked=false;findRoutes()},150)};
 /* The map in words. A canvas is just a picture to a screen reader or an AI helper, so this says what is on it and how to do the same things
@@ -1321,7 +1331,7 @@ function drawList(){
  el.querySelectorAll('.route,.cr').forEach(b=>{const i=+(b.dataset.i||b.dataset.c);
   b.onclick=()=>{const again=showing==='loop'&&sel===i&&!phone();BKY=phone()||again?panel().y():null;sel=i;showing='loop';selT=null;pin=null;userPicked=true;refresh();if(!again)reveal(routes[i]);fly(()=>showRoute(routes[i]));toDetail(again)};
   b.onmouseenter=b.onfocus=()=>{if(i!==sel){preview=i;redraw()}};b.onmouseleave=b.onblur=()=>{preview=-1;redraw()}});
- if($('cmpb'))$('cmpb').onclick=()=>{CMP=!CMP;list()};
+ if($('cmpb'))$('cmpb').onclick=()=>{CMP=!CMP;if(CMP)tally('compare');list()};
  $('more').onclick=shuffle;if($('prv'))$('prv').onclick=()=>toSet(HP-1);if($('nxs'))$('nxs').onclick=()=>toSet(HP+1);
  bindFx();
 }
@@ -1760,8 +1770,8 @@ function gpx(r){const nm=`Longrun ${fd(r.dist)} ${r.kind==='ob'?'out and back':'
  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Longrun" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${esc(nm)}</name></metadata>\n${w}\n<trk><name>${esc(nm)}</name><type>running</type><trkseg>\n${r.pts.map(p=>`<trkpt lat="${p[0].toFixed(6)}" lon="${p[1].toFixed(6)}"/>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
  saveGpx(x,`longrun-${du(r.dist).toFixed(1)}${S.units}.gpx`,INAPP?`No file? ${OUT} and download it there.`:'GPX file downloaded. Next, open it with your watch’s app.')}
 /* iPhones: the share sheet can hand the file straight to Garmin Connect, WorkOutDoors or Strava. Everywhere else (and if that fails): a download */
-async function saveGpx(x,name,msg){const type='application/gpx+xml';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)try{const f=new File([x],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});if(msg)toast('File shared. Save the route in that app, then sync your watch.',watchHelp,0,'Show steps');return}}catch(e){if(e.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(msg)toast(msg,INAPP?null:watchHelp,0,'Show steps')}
+async function saveGpx(x,name,msg){const type='application/gpx+xml';if(matchMedia('(pointer:coarse)').matches&&navigator.canShare)try{const f=new File([x],name,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});if(msg)tally('gpx'),toast('File shared. Save the route in that app, then sync your watch.',watchHelp,0,'Show steps');return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(msg)tally('gpx'),toast(msg,INAPP?null:watchHelp,0,'Show steps')}
 /* What Send to watch does and what to do with the file, based on each company's help pages (December 2026), not tested on real watches. The steps for this device come first */
 function watchHelp(){const ua=navigator.userAgent,and=/Android/.test(ua),ios=/iPhone|iPad/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,mob=and||ios,open=a=>ios?`Choose ${a} in the share menu`:`Open the file with ${a}`,
   two=(ph,pc)=>{const a=[`<p><b>On ${mob?'this device':'your phone'}:</b> ${ph}</p>`,`<p><b>On ${mob?'a':'this'} computer:</b> ${pc}</p>`];return (mob?a:a.reverse()).join('')},
@@ -1788,7 +1798,7 @@ const routeName=r=>{const l=r.legs.filter(x=>x.name).sort((a,b)=>b.len-a.len)[0]
 function savedOf(r){if(!G||start===null||!G.P[start])return null;const h=routeHash(r);return SV.all().find(x=>x.h===h)||null}
 function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>x.h===h);
  if(i>=0)unsave(all[i])
- else{all.unshift({h,name:routeName(r),place:C.label,dist:r.dist,kind:r.kind,laps:r.laps,nw:r.nw,nt:r.nt,...(r.el?{cl:Math.round(r.el.gain)}:{}),at:Date.now()});if(SV.put(all.slice(0,200))){toast(KEEPS||user?'Saved. Find it under Saved routes.':'Saved for this visit only: your browser blocks this site’s storage.',null,true);cloud('put',all[0])}}
+ else{all.unshift({h,name:routeName(r),place:C.label,dist:r.dist,kind:r.kind,laps:r.laps,nw:r.nw,nt:r.nt,...(r.el?{cl:Math.round(r.el.gain)}:{}),at:Date.now()});if(SV.put(all.slice(0,200))){tally('save');toast(KEEPS||user?'Saved. Find it under Saved routes.':'Saved for this visit only: your browser blocks this site’s storage.',null,true);cloud('put',all[0])}}
  detail();savedList()}
 /* the list in the order someone picked. By place: grouped under the place names, the one with the newest route first */
 const SORTS={new:'Newest first',place:'By place',short:'Shortest first',long:'Longest first',water:'Most water first',name:'By name'},
@@ -1914,7 +1924,7 @@ function runStart(r,c){if(RUN)return;voxWake();ensureXY(r);const ev=runCues(r);
  RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units,dir:1,g0:0,hi:0,hs:0,ho:0,ht:0};
  RUN.link=routeHash(r);RUN.pl=C.label;
  if(c)Object.assign(RUN,{hb:c.hb,hi:c.at,sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
- if(c&&!c.go)RUN.cnt=c.d;runShow();speak(c?'Run continued.':'Run started. '+ev[0].tx)}
+ if(c&&!c.go)RUN.cnt=c.d;if(!c)tally('run');runShow();speak(c?'Run continued.':'Run started. '+ev[0].tx)}
 /* the run screen, for a new run, a continued one, or one ended by mistake */
 function runShow(){const r=RUN.r;RUN.wt0=Date.now();if(location.hash!=='#run')history.pushState(null,'','#run');/* the phone's Back button leaves run mode instead of the page */
  land();document.body.classList.add('run');$('run').hidden=$('rcue').hidden=false;RUN.h='';runDraw();document.documentElement.style.setProperty('--rh',$('run').offsetHeight+'px');resize();V.z=16.3;V.x=r.X[0];V.y=r.Y[0];moved=true;
@@ -1990,7 +2000,7 @@ function runEnd(ask){const q=RUN;if(!q)return;if(ask&&!q.done){runStop();return 
  if(location.hash==='#run')history.replaceState(null,'',location.pathname+location.search);
  document.body.classList.remove('run');$('run').hidden=$('rcue').hidden=true;document.documentElement.style.removeProperty('--rh');$('rstop').close();
  if(q.back){routes[sel]=q.back.r;refresh()}resize();fitRoute((q.back||q).r);ENDED={q,old,rec};
- if(rec.d>=.05){const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr,sp:q.sp,su:q.su};runList();runSum(rec,fin,ok)}else toast('That run was too short to keep.',runUndo);return true}
+ if(rec.d>=.05){if(TLY.ran!==rec.t){TLY.ran=rec.t;tally('ran')}/* once, even if it's continued and ended again */const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr,sp:q.sp,su:q.su};runList();runSum(rec,fin,ok)}else toast('That run was too short to keep.',runUndo);return true}
 $('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute)hush();else{voxWake();speak('Voice on.')}runDraw()};
 $('rfol').onclick=()=>{land();RUN.fol=true;if(RUN.wide)RUN.wide=1;else V.z=Math.max(V.z,16);if(RUN.pos)runView();runDraw();redraw()};
 $('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0;q.pp=null;q.pn=0}else{q.t=Date.now();q.last=q.rp=q.ref=null;q.cnt=q.gd}runDraw();saveCur(1)};
@@ -2315,8 +2325,8 @@ function shTxt(){const h=$('shh1').checked&&hideStart(SHR);$('shw').innerHTML=IC
 $('shh1').onchange=shTxt;
 $('shx').onclick=()=>$('shd').close();$('shd').onclick=e=>{if(e.target===$('shd'))$('shd').close()};
 $('shgo').onclick=async()=>{const r=SHR,h=$('shh1').checked&&hideStart(r),url=shareUrl(r,h);$('shd').close();
- if(canShare()){try{await navigator.share({title:'Longrun route',text:h?`A ${fd(h.dist)} run`:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast(h?'Link copied, without your start.':'Link copied.')}catch(e){prompt('Copy this link.',url)}};
+ if(canShare()){try{await navigator.share({title:'Longrun route',text:h?`A ${fd(h.dist)} run`:`A ${fd(r.dist)} run with ${plural(r.nw,'water stop')}`,url});tally('share');return}catch(e){if(e.name==='AbortError')return}}
+ tally('share');try{await navigator.clipboard.writeText(url);toast(h?'Link copied, without your start.':'Link copied.')}catch(e){prompt('Copy this link.',url)}};
 $('shmv').onclick=()=>{$('shd').close();const p=G.P[start],t=`${TAP} the map where you want to start instead. You’ll get new routes from there.`;fly(()=>{V.x=mx(p[1]);V.y=my(p[0]);V.z=Math.max(V.z,16);moved=true});if(phone())scrollTo({top:0,behavior:'smooth'});say(t);toast(t)};
 
 /* ---------- Settings page: what it holds besides the profile ----------
@@ -2334,6 +2344,8 @@ addEventListener('online',()=>{if(user&&profOk&&unsent())pushProf()});
 function okUsual(u){if(!u||typeof u!=='object')return null;const was=S;S={...DEF,...u};fixS();const {mode,min,dist,pace,gap,pref,needwc,streets}=S;S=was;return {mode,min,dist,pace,gap,pref,needwc:!!needwc,streets:!!streets}}
 /* only at the start of a visit: a reload, or coming back from signing in, keeps the plan on screen */
 function startUsual(){S.usual=okUsual(S.usual);try{const t=+sessionStorage.getItem('lr:vis')||0;if(Date.now()-t<432e5)return;sessionStorage.setItem('lr:vis',Date.now())}catch(e){}if(S.usual)Object.assign(S,S.usual)}
+/* one visit is one tab, until it's closed */
+if(TLY.on)try{if(!sessionStorage.getItem('lr:tly')){sessionStorage.setItem('lr:tly','1');tally('visit');if(FIRST)tally('new')}if(LINK)tally('link')}catch(e){}
 const PLAN0=SHARED?'':JSON.stringify(okUsual(S));let USD=false;/* the usual run was changed, and the plan follows when Settings closes */
 function usePlan(){const st=S.streets;if(!S.usual||same(okUsual(S),S.usual))return;Object.assign(S,S.usual);saveS();renderInputs();lgst();if(S.streets!==st)setStreets(S.streets);else schedRoutes()}
 function usualDone(){if(USD){USD=false;if(!RUN)usePlan()}}
@@ -2835,7 +2847,7 @@ const farK=k=>/^(place|highway|route|leisure|waterway|boundary|natural)$/.test(k
 function goTo(c){firstOff();if(phone())$('q').blur();/* closes the keyboard, which covers half the screen */SHARED=null;findT++;asked=null;C={lat:c.lat,lon:c.lon,label:c.label,...(c.pt?{pt:1}:{})};TRAIL=c.trail||null;S.last=C;saveS();$('alts').hidden=true;loadArea(areaFor(C),true)}
 /* Coordinates, a map link or a Longrun link typed or pasted into the search box all work too */
 let findT=0;
-function openLink(h){if(RUN||!readHash(h))return false;firstOff();findT++;asked=null;renderInputs();lgst();$('alts').hidden=true;say('Opening the route…');loadArea(areaFor(C),true);return true}
+function openLink(h){if(RUN||!readHash(h))return false;tally('link');firstOff();findT++;asked=null;renderInputs();lgst();$('alts').hidden=true;say('Opening the route…');loadArea(areaFor(C),true);return true}
 function typed(q){const h=q.match(/#(ll=\S+)$/),sv=q.match(/#saved=([jz][\w-]+)$/);if(h&&openLink(h[1])){$('q').value='';return true}if(sv){$('q').value='';takeSaved(sv[1]);return true}
  const N='(-?\\d{1,3}(?:\\.\\d+)?)',m=q.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||q.match(new RegExp('[?&](?:q|query|ll|center|destination)='+N+'(?:,|%2C)(?:\\+|%20)?'+N,'i')),
   t=!m&&q.includes('.')&&q.match(new RegExp('^'+N+'\\s*°?\\s*([NS])?\\s*[,;\\s]\\s*'+N+'\\s*°?\\s*([EW])?$','i'));if(!m&&!t)return false;
