@@ -134,11 +134,71 @@ def test_voice():
         J("""()=>{window.LIFE=0;window.PLAIN=[];phoneSay=t=>PLAIN.push(t);const o=AudioContext.prototype.createBufferSource;AudioContext.prototype.createBufferSource=function(){LIFE++;const s=o.call(this),c=s.connect;s.connect=()=>{const g=this.createGain();g.gain.value=0;c.call(s,g);g.connect(this.destination);return g};return s};
             Object.defineProperty(navigator,'audioSession',{value:{type:'auto'},configurable:true});S.phv=true;S.mute=false;RUN={r:routes[0]}}""")
         say = lambda: (J("hush();speak.t=0;speak('Turn left in 250 ft.')"), p.wait_for_timeout(900), J("[LIFE,PLAIN.length]"))[2]
-        J("voxWake()"); n = say(); assert n[0] > 0 and n[1] == 0, f'the lifelike voice was not used {n}'; assert J("navigator.audioSession.type") == 'playback', 'silent on an iPhone on silent'
+        J("voxWake()"); n = say(); assert n[0] > 0 and n[1] == 0, f'the lifelike voice was not used {n}'; assert J("navigator.audioSession.type") == 'transient', 'music from other apps would pause on an iPhone'
+        J("S.sil=true;voxWake()"); assert J("navigator.audioSession.type") == 'playback', 'silent on an iPhone on silent, though the runner asked for sound'; J("S.sil=false;voxWake()")
         J("()=>{window.REAL=voxKeys;voxKeys=()=>{throw 0};VOX.bad=0}"); m = say(); assert m == [n[0], 1], f'no plain voice when it broke {m}'
         J("()=>{voxKeys=REAL}"); k = say(); assert k[0] > m[0] and k[1] == 1, f'it stayed on the plain voice {k}'
         J("()=>{VOX.c.resume=()=>Promise.reject(1);VOX.bad=0}"); assert say()[1] == 2 and J("VOX.bad>Date.now()") and say()[1] == 3; J("()=>{delete VOX.c.resume;VOX.bad=Date.now()-1}"); assert say()[1] == 3, 'not tried again after a minute'
         J("RUN=null;hush();voxRest()"); p.wait_for_timeout(700); assert J("navigator.audioSession.type") == 'auto'
+
+def test_voice_dims_music():
+    """Chrome on Android turns music down for an <audio> of at most 5 seconds, so messages are played as short files there"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        J = p.evaluate; J("""()=>{window.LEN=[];window.PLAIN=[];window.CTX=0;window.HOLD=false;phoneSay=t=>PLAIN.push(t);AudioContext.prototype.createBufferSource=()=>{CTX++;return {connect(){},start(){},stop(){}}};
+            HTMLMediaElement.prototype.play=async function(){const x=await VOX.c.decodeAudioData(await(await fetch(this.src)).arrayBuffer()),d=x.getChannelData(0);LEN.push([x.duration,d.reduce((m,y)=>Math.max(m,y),0)]);if(!HOLD)setTimeout(()=>this.onended&&this.onended(),30)};
+            VOX.duck=true;S.mute=false;RUN={r:routes[0]};voxWake()}""")
+        rest = lambda k: (p.wait_for_function(f"LEN.length>={k}&&!VOX.src.size&&!VOX.busy", timeout=15000), J("LEN"))[1]
+        J("speak('Turn left in 250 ft.')"); n = rest(1); assert len(n) == 1 and .5 < n[0][0] <= 5 and n[0][1] > .05, n
+        J("LEN=[];speak('Mile 3. 9 minutes 42 seconds. 2.1 mi to go.',true);speak('Mile 4. 9 minutes 42 seconds.',true)"); n = rest(3); assert all(x[0] <= 5 for x in n), f'too long: the music would pause {n}'; assert J("[CTX,PLAIN.length,VOX.src.size]") == [0, 0, 0]
+        J("LEN=[];HOLD=true;speak.t=0;speak('Turn left in 250 ft.')"); p.wait_for_function("VOX.src.size===1&&LEN.length===1", timeout=15000); J("hush()"); p.wait_for_timeout(100); assert J("VOX.src.size+VOX.busy") == 0, 'a stopped message keeps the music down'
+        J("HTMLMediaElement.prototype.play=()=>Promise.reject(1);speak.t=0;speak('Turn left in 250 ft.')"); p.wait_for_function("CTX>0||PLAIN.length", timeout=15000); assert J("CTX") > 0 and J("PLAIN.length") == 0, 'nothing was said when the file could not play'
+
+def test_silent_choice():
+    """only iPhones get the choice between sound on silent and music that keeps playing; music is the default"""
+    with site() as u, browser() as b, page(b, u, link(), phone=True) as p:
+        J = p.evaluate; J("drawSetV()"); assert J("$('setslr').hidden") == J("!IOS||!navigator.audioSession")
+        J("Object.defineProperty(navigator,'audioSession',{value:{type:'auto'},configurable:true})"); J("drawSetV()"); assert not J("$('setsl').checked")
+        if J("IOS"):
+            assert 'keeps playing' in J("$('setvn').textContent"); J("$('setsl').click()"); assert J("S.sil===true&&JSON.parse(localStorage.getItem('lr:settings')).sil") and 'silent mode off' not in J("$('setvn').textContent")
+
+def test_run_on():
+    """all trail has no streets and all road has no trails, also in a link and in a saved usual run"""
+    with site() as u, browser() as b:
+        with page(b, u, link('city')) as p:
+            J = p.evaluate; pick = lambda g: (p.click(f'[data-g="{g}"]'), p.wait_for_timeout(300), p.wait_for_function("!active&&routes.length>0", timeout=60000))
+            assert J("routes.every(r=>r.path.every(([s])=>!s.st))"); pick(2); assert J("routes.every(r=>r.path.every(([s])=>s.st))"), 'a trail on an all-road route'; assert 'All on roads' in p.inner_text('#list')
+            h, k = J("[routeHash(routes[0]),keyOf(routes[0])]"); assert J("okUsual(S).road===true&&okUsual({streets:false,road:true}).road===false")
+            pick(1); assert J("S.streets&&!S.road&&routes.some(r=>r.trail>0)"); pick(0); assert J("!S.streets&&!S.road&&routes.every(r=>r.trail>.99)")
+        with page(b, u, h) as p: assert p.evaluate("[S.road,keyOf(routes[0])]") == [True, k], 'the shared link opened another route'
+
+def test_tour():
+    """a first visit gets the tour: every step points at something real, choices count, and it ends with their own route"""
+    new = "localStorage.removeItem('lr:how')"; pr = "Object.defineProperty(navigator,'userAgent',{value:navigator.userAgent+' iPhone'});"
+    with site() as u, browser() as b:
+        for ph, size in ((True, (320, 640)), (True, (740, 360)), (False, None)):
+            with page(b, u, phone=ph, size=size, init=new + ';' + (pr if ph else ''), wait=False) as p:
+                J = p.evaluate; p.wait_for_selector('#tour:not([hidden])'); seen = []; assert J("document.querySelector('main.app').inert")
+                while True:
+                    p.wait_for_function("!$('tnx').disabled", timeout=60000); p.wait_for_timeout(700); i = J("tourS().id+($('settings').open?'+':'')"); seen.append(i); assert len(seen) < 16, seen
+                    assert J("(()=>{const r=$('tour').getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth})()"), f'{i}: the card runs off the screen'
+                    if i not in ('hi', 'end', 'home'):
+                        see = lambda: J("tourS().at().some(e=>{if(!e||!e.getClientRects().length)return false;const r=e.getBoundingClientRect(),t=$('tour').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&(r.top<t.top-20||r.right<=t.left+4||r.left>=t.right-4||r.top>=t.bottom-4)})")
+                        for _ in range(20):
+                            if see(): break
+                            p.wait_for_timeout(150)  # still gliding there
+                        else: raise AssertionError(f'{i}: nothing to see at {size}')
+                    if i == 'gnd': p.evaluate("document.querySelector('[data-g=\"2\"]').click()"); p.wait_for_function("S.road&&!active&&routes.length>0", timeout=60000)
+                    if i == 'plan': p.evaluate("$('tmore').click()"); p.wait_for_function("$('tst').textContent.includes('50 min')", timeout=5000)
+                    if i == 'home' and ph: assert 'Add to Home Screen' in p.inner_text('#tbd')
+                    if i == 'end': break
+                    p.evaluate("$('tnx').focus()"); p.keyboard.press('Enter')
+                assert seen == ['hi', 'place', 'gnd', 'plan', 'stops', 'kind', 'pick', 'map', 'way', 'take', 'set', 'set+', 'home', 'end'], seen
+                assert J("[S.min,S.road,routes.every(r=>r.trail===0),C.label]") == [50, True, True, 'your location'] and 'near your location' in p.inner_text('#tbd')
+                p.click('#tot'); p.wait_for_timeout(300); assert J("!TOUR&&$('tour').hidden&&!document.querySelector('main.app').inert&&!!localStorage.getItem('lr:how')")
+        with page(b, u, init="if(!sessionStorage.x){sessionStorage.x=1;" + new + "}", wait=False) as p:
+            p.wait_for_selector('#tour:not([hidden])'); p.keyboard.press('Escape'); assert p.is_hidden('#tour'); p.reload(); ready(p); assert p.is_hidden('#tour'), 'it came back after Skip'
+            p.click('#hwb'); p.click('#hwt'); p.click('#tnx'); p.wait_for_timeout(300); assert p.evaluate("tourS().id") == 'place'; p.click('#tot'); assert p.evaluate("tourS().id") == 'gnd' and p.is_hidden('#first')
+        with page(b, u, link(), init=new) as p: assert p.is_hidden('#tour'), 'the tour opened over a shared route'
 
 def test_shuffle():
     """Shuffle brings different routes, and Previous brings the old ones back"""

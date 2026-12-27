@@ -12,7 +12,7 @@ https://longrun.ethanwong12.workers.dev/?place=PLACE&miles=DISTANCE
 
 - place (required): a park, trail, city, address, or coordinates like 47.68,-122.335. Encode spaces as + or %20.
 - One of: miles (0.5 to 62), km, or minutes (5 to 600)
-- streets=1 (optional): also use streets, for places with few trails or to start at a door. streets=0 keeps to trails and paths.
+- streets=1 (optional): also use streets, for places with few trails or to start at a door. streets=only uses only streets. streets=0 keeps to trails and paths.
 
 Examples:
 - 5 miles at Green Lake, Seattle: https://longrun.ethanwong12.workers.dev/?place=Green+Lake,+Seattle&miles=5
@@ -24,7 +24,7 @@ Examples:
 - The map is a canvas. A text version of it is in the element with the id "mapd": the start, every route, and where the chosen route's water and bathrooms are.
 - Search box (id "q"): type a place or coordinates and press Enter to move the start.
 - Routes are buttons in the list (id "list"). Each shows distance, time, water stops, bathrooms, climb, difficulty and surface. "Shuffle" shows different ones, "Compare" puts them side by side.
-- "More options" has the longest stretch without water, must pass a bathroom, and include streets. "Sort by" changes which routes come first.
+- "More options" has the longest stretch without water, and must pass a bathroom. "Run on" chooses all trail, both, or all road. "Sort by" changes which routes come first.
 - The first visit opens a short guide. Close it with "Got it".
 
 ## Good to know
