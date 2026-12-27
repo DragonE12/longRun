@@ -225,6 +225,16 @@ def test_turn_files():
             with p.expect_download() as g: p.click(f'[data-tf="{k}"]')
             assert g.value.suggested_filename.endswith('-turns.' + k) and 'downloaded' in p.inner_text('#gwm')
 
+def test_garmin_note():
+    """the note about turn alerts opens the Garmin steps, and stays away once it has been closed or used"""
+    with site() as u, browser() as b:
+        for how in ('[data-gh="1"]', '#gnx'):
+            with page(b, u, link()) as p:
+                assert 'turn alerts' in p.inner_text('#gnew'); p.click('#gnew ' + how); assert not p.query_selector('#gnew')
+                opened = p.evaluate("$('gwd').open&&!!$('gwl').querySelector('details[open] [data-tf]')"); assert opened == (how != '#gnx')
+                if opened: p.click('#gwx')
+                p.evaluate("detail(routes[sel])" if p.evaluate("typeof detail==='function'") else "refresh()"); assert not p.query_selector('#gnew') and p.query_selector('#gpx') and 'turn alerts' in p.inner_text('#detail')
+
 def test_shuffle():
     """Shuffle brings different routes, and Previous brings the old ones back"""
     with site() as u, browser() as b, page(b, u, link('city', 4)) as p:
