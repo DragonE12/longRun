@@ -194,7 +194,9 @@ def test_tour():
                     p.evaluate("$('tnx').focus()"); p.keyboard.press('Enter')
                 assert seen == ['hi', 'place', 'gnd', 'plan', 'stops', 'kind', 'pick', 'map', 'way', 'take', 'set', 'set+', 'home', 'end'], seen
                 assert J("[S.min,S.road,routes.every(r=>r.trail===0),C.label]") == [50, True, True, 'your location'] and 'near your location' in p.inner_text('#tbd')
-                p.click('#tot'); p.wait_for_timeout(300); assert J("!TOUR&&$('tour').hidden&&!document.querySelector('main.app').inert&&!!localStorage.getItem('lr:how')")
+                p.click('#tot'); p.wait_for_timeout(500); assert J("tourS().id") == 'keep' and p.inner_text('#tnx') == 'Sign in and save' and J("(()=>{const r=$('tour').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()")
+                k = J("routeHash(routes[sel])"); p.click('#tnx'); p.wait_for_timeout(300); assert J("$('signin').open&&!TOUR") and J("[doing.act,JSON.parse(localStorage.getItem('lr:pend')).h]") == ['save', k], 'signing in would not save this route'; p.click('#six')
+                p.wait_for_timeout(300); assert J("!TOUR&&$('tour').hidden&&!document.querySelector('main.app').inert&&!!localStorage.getItem('lr:how')")
         with page(b, u, init="if(!sessionStorage.x){sessionStorage.x=1;" + new + "}", wait=False) as p:
             p.wait_for_selector('#tour:not([hidden])'); p.keyboard.press('Escape'); assert p.is_hidden('#tour'); p.reload(); ready(p); assert p.is_hidden('#tour'), 'it came back after Skip'
             p.click('#hwb'); p.click('#hwt'); p.click('#tnx'); p.wait_for_timeout(300); assert p.evaluate("tourS().id") == 'place'; p.click('#tot'); assert p.evaluate("tourS().id") == 'gnd' and p.is_hidden('#first')
