@@ -23,13 +23,14 @@ Examples:
 
 - The map is a canvas. A text version of it is in the element with the id "mapd": the start, every route, and where the chosen route's water and bathrooms are.
 - Search box (id "q"): type a place or coordinates and press Enter to move the start.
-- Routes are buttons in the list (id "list"). "Shuffle" shows different ones, "Compare" puts them side by side.
+- Routes are buttons in the list (id "list"). Each shows distance, time, water stops, bathrooms, climb, difficulty and surface. "Shuffle" shows different ones, "Compare" puts them side by side.
 - "More options" has the longest stretch without water, must pass a bathroom, and include streets. "Sort by" changes which routes come first.
 - The first visit opens a short guide. Close it with "Got it".
 
 ## Good to know
 
 - Water and bathrooms come from OpenStreetMap. They can be missing, closed, or off in winter, so tell people to check first.
+- Difficulty (beginner-friendly, moderate, challenging) comes from distance and climb only.
 - Longrun does not know which paths are lit, shaded or safe.
 
 ## More
