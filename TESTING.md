@@ -8,6 +8,7 @@
 - [ ] Tap Directions while running. The coming step is marked, and the mark moves on by itself. Tap another step, then Re-center.
 - [ ] Compare the distance at the end with a watch or another app. Within about 3% is normal for GPS.
 - [ ] In a private window, take the whole tour on a phone, with your real location. Does each step point at the right thing? Does the home screen step match what your phone shows?
+- [ ] On a Garmin that supports courses, load a file with turns (Steps for your watch, then Garmin). Does the course open, and does the watch alert you at each turn? Try the TCX file through Garmin Connect and the FIT file over USB. Compare with the usual file.
 - [ ] On an iPhone with silent off, play music and tap Play a sample in Settings. The voice should be heard over the music, and the music shouldn't stop. Is the voice loud enough?
 - [ ] On an iPhone on silent, turn on “Speak when my iPhone is on silent” and tap Play a sample. It should be heard.
 - [ ] On an Android phone in Chrome, play music and tap Play a sample. The music should get quieter, then go back to normal.

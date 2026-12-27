@@ -202,6 +202,29 @@ def test_tour():
             p.click('#hwb'); p.click('#hwt'); p.click('#tnx'); p.wait_for_timeout(300); assert p.evaluate("tourS().id") == 'place'; p.click('#tot'); assert p.evaluate("tourS().id") == 'gnd' and p.is_hidden('#first')
         with page(b, u, link(), init=new) as p: assert p.is_hidden('#tour'), 'the tour opened over a shared route'
 
+def test_turn_files():
+    """the Garmin files with turns hold the whole route in order, and Send to watch still makes the same GPX file"""
+    import struct, xml.etree.ElementTree as ET
+    N = '{http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2}'
+    def crc(d):
+        c = 0
+        for x in d:
+            c ^= x
+            for _ in range(8): c = c >> 1 ^ 0xA001 if c & 1 else c >> 1
+        return c
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        for i in range(p.evaluate("routes.length")):
+            t, f, want, dist = p.evaluate(f"(()=>{{const c=course(routes[{i}]);return [tcxOf(c),Array.from(fitOf(c)),runCues(routes[{i}]).filter(e=>isTurn(e)||e.k==='w'||e.k==='t').length,routes[{i}].dist]}})()")
+            c = ET.fromstring(t).find(f'.//{N}Course'); tp = c.findall(f'{N}Track/{N}Trackpoint'); d = [float(x.find(N + 'DistanceMeters').text) for x in tp]; at = [x.find(N + 'Time').text for x in tp]; cp = c.findall(N + 'CoursePoint')
+            assert d == sorted(d) and at == sorted(set(at)) and abs(d[-1] / 1609.344 - dist) < .01 and len(cp) == want and all(x.find(N + 'Time').text in at and len(x.find(N + 'Name').text) <= 10 for x in cp)
+            r = bytes(f); assert r[8:12] == b'.FIT' and struct.unpack('<I', r[4:8])[0] == len(r) - 16 and crc(r[:12]) == struct.unpack('<H', r[12:14])[0] and crc(r[:-2]) == struct.unpack('<H', r[-2:])[0]
+        with p.expect_download() as g: p.click('#gpx')
+        x = open(g.value.path()).read(); assert g.value.suggested_filename.endswith('.gpx') and x.count('<trkpt') == p.evaluate("routes[sel].pts.length")
+        p.evaluate("watchHelp();document.querySelector('[data-tf]').closest('details').open=true")
+        for k in ('tcx', 'fit'):
+            with p.expect_download() as g: p.click(f'[data-tf="{k}"]')
+            assert g.value.suggested_filename.endswith('-turns.' + k) and 'downloaded' in p.inner_text('#gwm')
+
 def test_shuffle():
     """Shuffle brings different routes, and Previous brings the old ones back"""
     with site() as u, browser() as b, page(b, u, link('city', 4)) as p:
