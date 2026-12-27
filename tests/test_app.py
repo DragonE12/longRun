@@ -127,6 +127,19 @@ def test_run_directions():
         for at in (.3, 1.2, 2.2, 4): assert J(f"RUN.at=RUN.hw={at};RUN.pos=spotAt(RUN.r,{at});runDraw();[{on},RUN.ev.indexOf(runNext(RUN).n)]") in ([i, i] for i in range(200)), at
         i = J(on); assert J("[...document.querySelectorAll('#rdb li')].every((l,k)=>!l.classList.contains('past')||k<=%d)" % i); p.locator('#rdb [data-rs="2"]').click(); assert J("!!RUN.look&&!RUN.fol") and p.is_visible('#rfol'); p.click('#rfol'); assert J("RUN.fol&&!RUN.look"); J("runEnd(false)")
 
+def test_voice():
+    """the lifelike voice comes first, the phone's own voice steps in when something is wrong, and it goes back by itself"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        J = p.evaluate; assert J("!$('setvx')&&!!$('setvo')&&!!$('setsay')")
+        J("""()=>{window.LIFE=0;window.PLAIN=[];phoneSay=t=>PLAIN.push(t);const o=AudioContext.prototype.createBufferSource;AudioContext.prototype.createBufferSource=function(){LIFE++;const s=o.call(this),c=s.connect;s.connect=()=>{const g=this.createGain();g.gain.value=0;c.call(s,g);g.connect(this.destination);return g};return s};
+            Object.defineProperty(navigator,'audioSession',{value:{type:'auto'},configurable:true});S.phv=true;S.mute=false;RUN={r:routes[0]}}""")
+        say = lambda: (J("hush();speak.t=0;speak('Turn left in 250 ft.')"), p.wait_for_timeout(900), J("[LIFE,PLAIN.length]"))[2]
+        J("voxWake()"); n = say(); assert n[0] > 0 and n[1] == 0, f'the lifelike voice was not used {n}'; assert J("navigator.audioSession.type") == 'playback', 'silent on an iPhone on silent'
+        J("()=>{window.REAL=voxKeys;voxKeys=()=>{throw 0};VOX.bad=0}"); m = say(); assert m == [n[0], 1], f'no plain voice when it broke {m}'
+        J("()=>{voxKeys=REAL}"); k = say(); assert k[0] > m[0] and k[1] == 1, f'it stayed on the plain voice {k}'
+        J("()=>{VOX.c.resume=()=>Promise.reject(1);VOX.bad=0}"); assert say()[1] == 2 and J("VOX.bad>Date.now()") and say()[1] == 3; J("()=>{delete VOX.c.resume;VOX.bad=Date.now()-1}"); assert say()[1] == 3, 'not tried again after a minute'
+        J("RUN=null;hush();voxRest()"); p.wait_for_timeout(700); assert J("navigator.audioSession.type") == 'auto'
+
 def test_shuffle():
     """Shuffle brings different routes, and Previous brings the old ones back"""
     with site() as u, browser() as b, page(b, u, link('city', 4)) as p:

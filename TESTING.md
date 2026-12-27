@@ -7,6 +7,7 @@
 - [ ] Each turn is said in time, and matches the street. The next turn's distance goes down as you get closer.
 - [ ] Tap Directions while running. The coming step is marked, and the mark moves on by itself. Tap another step, then Re-center.
 - [ ] Compare the distance at the end with a watch or another app. Within about 3% is normal for GPS.
+- [ ] On an iPhone, switch it to silent and tap Play a sample in Settings, then start a run. Both should be heard. Try it with music playing too, and note whether the music goes on by itself.
 - [ ] Pause for a minute, then resume. Time and distance shouldn't have moved.
 - [ ] Leave the route on purpose for about 200 ft. It should tell you, and tell you when you're back.
 - [ ] Lock the phone for a minute, then unlock it. It should find you again.
