@@ -1,0 +1,28 @@
+# What needs a person
+
+`python3 tests/run.py` checks everything a computer can. These can't be done that way. Tick them off on a real phone, with a separate test account, and on a safe route you know. For a problem, write down what you did, what you expected and what happened, with a screenshot. Never include passwords or sign-in links.
+
+## On a phone, outside (20 minutes)
+- [ ] Start a run of about a mile. The blue dot follows you, and the dot on the hills moves along.
+- [ ] Each turn is said in time, and matches the street. The next turn's distance goes down as you get closer.
+- [ ] Tap Directions while running. The coming step is marked, and the mark moves on by itself. Tap another step, then Re-center.
+- [ ] Compare the distance at the end with a watch or another app. Within about 3% is normal for GPS.
+- [ ] Pause for a minute, then resume. Time and distance shouldn't have moved.
+- [ ] Leave the route on purpose for about 200 ft. It should tell you, and tell you when you're back.
+- [ ] Lock the phone for a minute, then unlock it. It should find you again.
+- [ ] Note the battery before and after, and whether the screen stayed on.
+- [ ] Turn on airplane mode after a route has loaded. The route and its directions should still work.
+
+## With a watch
+- [ ] Send a route to your watch and open it there. The path, start and finish are right.
+
+## With a test account
+- [ ] Sign in with Google, and with an email link. Save a route, reload, sign out and in. It's still there.
+- [ ] Rename it on one device and open Longrun on another. The new name shows up.
+- [ ] Post a review, change it, delete it. Add a photo: others don't see it until you approve it under Posts to check.
+- [ ] Report a fountain with “Warn other runners too”, then take it back.
+- [ ] Delete the test account. Signing in again starts empty.
+
+## With your own eyes
+- [ ] Look up three places you know well: a park, a suburb and a trail in the hills. Are the fountains, bathrooms and “% paved” right?
+- [ ] Share a route with “Hide where I start” on, and open the link in a private window. Would a stranger find your door?

@@ -1,0 +1,12 @@
+.git
+.gitignore
+.assetsignore
+.cache
+.claude
+.github
+__pycache__
+server.py
+supabase
+tests
+README.md
+TESTING.md

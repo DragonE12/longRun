@@ -16,7 +16,7 @@ begin
       select e.key as k, case when json_typeof(e.value) = 'number' and length(e.value::text) < 6 and e.value::text ~ '^[0-9]+$' then e.value::text end as v from json_each(p) e) x
     where v is not null and v::numeric >= 1 and k in ('visit', 'new', 'link', 'routes', 'shuffle', 'compare', 'gpx', 'share', 'save', 'run', 'ran')
     group by k order by k
-  on conflict (hour, what) do update set n = c.n + excluded.n;
+  on conflict (hour, what) do update set n = least(c.n + excluded.n, 20000); -- someone sending made-up counts can't push an hour past this
 end $$;
 
 -- the totals for a stretch of time, only for whoever has the key (this is just its fingerprint; the key can't be worked out from it)

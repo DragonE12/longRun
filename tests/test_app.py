@@ -1,0 +1,202 @@
+"""The numbers, and the things people do most, in a real browser."""
+import math, os, sys, xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import PLACES, READY, browser, link, main, page, ready, site
+
+def miles(a, b):
+    la, lb = math.radians(a[0]), math.radians(b[0]); x = math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2
+    return 2 * 3958.8 * math.asin(math.sqrt(x))
+def length(pts): return sum(miles(a, b) for a, b in zip(pts, pts[1:]))
+ALL = "routes.map(r=>({d:r.dist,kind:r.kind,laps:r.laps,pts:r.pts,nw:r.nw,nt:r.nt,maxW:r.maxW,anyW:r.anyW,trail:r.trail,sf:surfOf(r),stops:r.stops.map(s=>({k:s.k,p:s.p,at:s.at})),key:keyOf(r)}))"
+
+def test_words():
+    """distances, times, paces and difficulty are worked out right"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        J = p.evaluate
+        assert abs(J("hav([0,0],[0,1])") - 69.1) < .15 and J("hav([47,-122],[47,-122])") == 0
+        assert [J(f"fmt({m})") for m in (45, 60, 95, 119.6)] == ['45 min', '1 h', '1 h 35 min', '2 h']
+        assert J("(()=>{const u=S.units,o=[];for(const x of ['mi','km']){S.units=x;o.push(fd(5),elevU(100))}S.units=u;return o})()") == ['5.0 mi', '100 ft', '8.0 km', '30 m']
+        assert J("[clock(59),clock(605),clock(3725)]") == ['0:59', '10:05', '1:02:05']
+        lv = lambda d, g: J(f"level({{dist:{d},el:{{gain:{g}}},path:[]}})")
+        assert [lv(3, 50), lv(3, 300), lv(6, 200), lv(10.4, 20), lv(10.4, 300), lv(13, 100)] == [0, 1, 1, 1, 2, 2]
+
+def test_routes():
+    """routes add up: length, start and finish, stops, longest dry stretch (park, city, suburb, hills)"""
+    seen = 0
+    with site() as u, browser() as b:
+        for place in PLACES:
+            for m in (3, 7):
+                with page(b, u, link(place, m), wait=False) as p:
+                    p.wait_for_function("typeof G!=='undefined'&&G&&!active&&(routes.length||why)", timeout=60000); p.wait_for_timeout(400)
+                    for r in p.evaluate(ALL):
+                        seen += 1; w = f'{place} {m} mi: '
+                        assert abs(length(r['pts']) - r['d']) < .02 * r['d'] + .01, w + f"says {r['d']:.2f}, the line is {length(r['pts']):.2f}"
+                        assert miles(r['pts'][0], r['pts'][-1]) < .01, w + 'does not end where it starts'
+                        assert abs(r['d'] - m) <= max(.3, m * .25), w + f"{r['d']:.2f} mi is far from what was asked"
+                        at = [0]; [at.append(at[-1] + miles(x, y)) for x, y in zip(r['pts'], r['pts'][1:])]
+                        for s in r['stops']:
+                            near = min(miles(s['p'], q) for q, t in zip(r['pts'], at) if abs(t - s['at']) < .12)
+                            assert near < .06, w + f"a stop at {s['at']:.2f} mi is {near:.2f} mi from the route there"
+                        water = sorted(s['at'] for s in r['stops'] if s['k'] == 'w'); assert bool(water) == bool(r['nw']), w + 'water count'
+                        if water:
+                            gaps = [y - x for x, y in zip([0] + water, water + [r['d']])]; assert abs(max(gaps) - r['maxW']) < .05, w + f"dry stretch {r['maxW']:.2f}, worked out {max(gaps):.2f}"
+                        if r['sf']: assert abs(sum(r['sf']) - 1) < .02, w + 'surface does not add up'
+    assert seen >= 15, f'only {seen} routes to check'; return f'{seen} routes'
+
+def test_links():
+    """a link opens the same route, and hiding the start really hides it"""
+    n = 0
+    with site() as u, browser() as b:
+        for place in ('park', 'city'):
+            with page(b, u, link(place)) as p:
+                for i in range(p.evaluate("routes.length")):
+                    a, home, full, hid = p.evaluate("i=>{const r=routes[i],h=hideStart(r);return [r.dist,G.P[start],shareUrl(r),h&&shareUrl(r,h)]}", i)
+                    with page(b, u, full.split('#')[1]) as q: assert abs(q.evaluate("routes[0].dist") - a) < .01 and miles(q.evaluate("G.P[start]"), home) < .01, 'a plain link changed the route'
+                    if not hid: continue
+                    n += 1; assert f'{home[0]:.5f}' not in hid or f'{home[1]:.5f}' not in hid, 'the hidden start is in the link'
+                    with page(b, u, hid.split('#')[1]) as q:
+                        far = miles(q.evaluate("G.P[start]"), home); assert far > .05, f'the hidden link starts {far:.2f} mi from the real start'
+                        assert 'shared route' in q.evaluate("$('msg').textContent"), 'the hidden link did not open its route'
+    assert n >= 3; return f'{n} hidden'
+
+def test_compare():
+    """Compare says the same as each route's own details"""
+    with site() as u, browser() as b, page(b, u, link('suburb', 6)) as p:
+        p.wait_for_function("routes.every(r=>r.el)", timeout=30000); p.click('#cmpb'); n = p.evaluate("routes.length"); assert n > 1
+        rows = p.evaluate("Object.fromEntries([...document.querySelectorAll('#cmp tbody tr')].map(t=>[t.querySelector('th').firstChild.textContent,[...t.querySelectorAll('td')].map(d=>[...d.childNodes].map(x=>x.textContent)[0].trim())]))")
+        for i in range(n):
+            p.click(f'#cmp{i}'); p.wait_for_timeout(250); d = p.evaluate("Object.fromEntries([...document.querySelectorAll('#detail .stats div')].map(x=>[x.children[0].textContent,x.children[1].textContent]))")
+            for k in ('Time', 'Distance', 'Climb'): assert rows[k][i] == d[k], f'{k}: compare {rows[k][i]}, details {d[k]}'
+            for k in ('Water stops', 'Bathrooms'): assert (rows[k][i] if rows[k][i] != 'None' else '0') == d[k], k
+            assert rows['Longest stretch without water'][i] in (d['Dry stretch'], 'Whole run')
+            assert p.evaluate("$('ddif').textContent").startswith(rows['Difficulty'][i])
+
+def test_hard():
+    """How hard: the filter keeps its word or says why not, and counts hills and dirt"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6)) as p:
+        J = p.evaluate; pave = J("[0,1].map(d=>effort({dist:6,el:{gain:528,st:0},path:[[{sf:d+1,len:6}]]}))"); assert abs(pave[0] - 7) < .01 and abs(pave[1] - 7.6) < .01, pave
+        assert J("level({dist:3,el:{gain:100,st:.1},path:[]})") == 1, 'a steep short run was called easy'
+        for lv in (0, 1, 2):
+            p.select_option('#lvl', str(lv)); p.wait_for_timeout(700); ready(p); got = J("[near,routes.map(level)]")
+            assert got[0] or all(x == lv for x in got[1]), f'asked for {lv}, got {got}'
+            if got[0]: assert 'route here is' in p.inner_text('#list .hint')
+        p.click('#fx-l'); p.wait_for_timeout(700); ready(p); assert J("S.dist") > 10
+        p.select_option('#lvl', '-1'); p.evaluate("S.dist=6;renderInputs();schedRoutes()"); p.wait_for_timeout(700); ready(p); f = {}
+        for k in ('easy', 'hard'): p.select_option('#pref', k); p.wait_for_timeout(700); ready(p); f[k] = J("routes.map(r=>effort(r)/r.dist)")
+        assert f['easy'] == sorted(f['easy']) and f['hard'] == sorted(f['hard'], reverse=True) and f['easy'][0] < f['hard'][0]
+
+def test_daylight():
+    """the daylight warning fits the place and the time someone leaves"""
+    import datetime as dt
+    utc = lambda *a: int(dt.datetime(*a, tzinfo=dt.timezone.utc).timestamp()); sea, syd, tro = [47.68, -122.33], [-33.87, 151.21], [69.65, 18.96]
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        say = lambda pl, t, mins=45: p.evaluate("([p,s,e])=>dayTxt(p,s,e,t=>new Date(t*1000).toISOString().slice(11,16))", [pl, t, t + mins * 60])
+        # published times: Seattle, June 21, 2027: up 12:11, down 04:11 the next day (UTC). December 21: up 15:55, down 00:20
+        for t, h in ((utc(2027, 6, 21, 12, 11), .4), (utc(2027, 6, 22, 4, 11), .4), (utc(2026, 12, 21, 15, 55), .4), (utc(2026, 12, 22, 0, 20), .4)): assert abs(p.evaluate("([p,t])=>sunAt(p,t)", [sea, t]) + .83) < h
+        noon, dusk, night, dawn = utc(2026, 12, 21, 20), utc(2026, 12, 21, 23, 50), utc(2026, 12, 22, 8), utc(2026, 12, 21, 15, 35)
+        assert say(sea, noon) == '' and 'The sun sets at 00:2' in say(sea, dusk) and 'dark there' in say(sea, night) and 'before sunrise' in say(sea, dawn)
+        assert say(syd, dusk) == '' and 'dark there' in say(syd, utc(2026, 12, 21, 14)), 'the warning ignored the place'
+        assert 'dark by then' in say(sea, noon, 300) and say(sea, noon, 60) == '', 'the warning ignored how long the run takes'
+        assert 'twilight' in say(tro, utc(2026, 12, 21, 11)) and say(tro, utc(2027, 6, 21, 23)) == ''
+
+def test_steps():
+    """directions say how far to each step, and the elevation figures fit the route"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6)) as p:
+        p.wait_for_function("routes[sel].el", timeout=30000); p.wait_for_timeout(400); J = p.evaluate; e = J("(()=>{const e=routes[sel].el;return [elevU(e.hi),elevU(e.lo),elevU(e.gain)]})()")
+        assert p.locator('.es3 b').all_inner_texts() == e, 'elevation figures'; n = J("CUES.length"); assert p.locator('.tl .in').count() == n - 1
+        assert J("CUES.every((c,i)=>!i||c.at>=CUES[i-1].at-.03)") and p.locator('.tl .in').nth(0).text_content() == J("(d=>d<.015?'Right there':'In '+gapU(d))(CUES[1].at)")
+
+def test_one_step():
+    """choosing a direction, without GPS: the list, the card and the map agree, also with Previous, Next and the keyboard"""
+    with site() as u, browser() as b, page(b, u, link(), phone=True) as p:
+        J = p.evaluate; n = J("CUES.length")
+        def same(i):
+            p.wait_for_timeout(450); assert J("STEP.i") == i and J("[...document.querySelectorAll('.tl li')].findIndex(l=>l.classList.contains('on'))") == i and p.locator('.tl [aria-current=step]').count() == 1
+            assert f'Step {i + 1} of {n}' in p.inner_text('#spt'); x, y, w, h, top = J("(()=>{const q=spotAt(STEP.r,CUES[STEP.i].at),s=sc(),c=$('step');return [(mx(q[1])-V.x)*s+W/2,(my(q[0])-V.y)*s+H/2,W,H,c.offsetTop+c.offsetHeight]})()"); assert 0 < x < w and top < y < h, 'the card covers the spot, or it is off the map'
+            li, m, go = J("['.tl li.on','.mapcol','#go'].map(q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.top,r.bottom]})"); assert li[0] >= m[1] - 1 and li[1] <= go[0] + 1, 'the step is hidden on the list'
+        p.locator('[data-st="1"]').click(); same(1); p.click('#snx'); same(2); p.click('#spv'); p.click('#spv'); same(0); assert p.is_disabled('#spv')
+        for _ in range(n - 1): p.click('#snx')
+        same(n - 1); assert p.is_disabled('#snx'); p.keyboard.press('ArrowLeft'); same(n - 2)
+        k, got = J("(()=>{const i=CUES.findIndex((e,i)=>isTurn(e)&&i>2);goStep(i-1);land(true);const e=CUES[i],q=spotAt(STEP.r,e.at);V.x=mx(q[1]);V.y=my(q[0]);onClick(W/2,H/2,true);return [CUES.findIndex(c=>isTurn(c)&&c.at===CUES[STEP.i].at),STEP.i]})()"); assert k == got, 'tapping a turn on the map'
+        p.click('#spx'); p.wait_for_timeout(300); assert p.is_hidden('#step') and J("STEP") is None and p.locator('.tl li.on').count() == 0 and J("RUN") is None
+
+def test_run_directions():
+    """during a run the coming direction is marked by itself, and another one can be looked at"""
+    with site() as u, browser() as b, page(b, u, link(), phone=True) as p:
+        J = p.evaluate; J("S.mute=true;runStart(routes[0]);RUN.pos=RUN.r.pts[0];RUN.fix=1;RUN.gt=Date.now();runDraw()"); p.click('#rall'); on = "[...document.querySelectorAll('#rdb li')].findIndex(l=>l.classList.contains('on'))"
+        for at in (.3, 1.2, 2.2, 4): assert J(f"RUN.at=RUN.hw={at};RUN.pos=spotAt(RUN.r,{at});runDraw();[{on},RUN.ev.indexOf(runNext(RUN).n)]") in ([i, i] for i in range(200)), at
+        i = J(on); assert J("[...document.querySelectorAll('#rdb li')].every((l,k)=>!l.classList.contains('past')||k<=%d)" % i); p.locator('#rdb [data-rs="2"]').click(); assert J("!!RUN.look&&!RUN.fol") and p.is_visible('#rfol'); p.click('#rfol'); assert J("RUN.fol&&!RUN.look"); J("runEnd(false)")
+
+def test_shuffle():
+    """Shuffle brings different routes, and Previous brings the old ones back"""
+    with site() as u, browser() as b, page(b, u, link('city', 4)) as p:
+        sets = [p.evaluate("routes.map(keyOf)")]
+        for _ in range(3): p.click('#more'); p.wait_for_timeout(1500); sets.append(p.evaluate("routes.map(keyOf)"))
+        flat = sum(sets, []); assert len(set(flat)) == len(flat), 'a route came back within three shuffles'
+        for old in reversed(sets[:-1]): p.click('#prv'); p.wait_for_timeout(700); assert p.evaluate("routes.map(keyOf)") == old, 'Previous showed other routes'
+
+def test_options():
+    """the water and bathroom limits are kept, or the page says they can't be"""
+    with site() as u, browser() as b, page(b, u, link('city', 5)) as p:
+        p.evaluate("S.gap=1.5;S.needwc=true;saveS();renderInputs();schedRoutes()"); p.wait_for_timeout(700); ready(p)
+        ok = p.evaluate("routes.every(r=>r.anyW&&r.maxW<=1.5+.05&&r.nt>0)"); assert ok or p.evaluate("near") or p.evaluate("!!$('fx-f')"), 'a limit was broken without a word'
+
+def test_gpx():
+    """the GPX file is valid, starts and ends in the right place, and has the stops"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        with p.expect_download() as d: p.click('#gpx')
+        t = ET.parse(d.value.path()).getroot(); ns = {'g': 'http://www.topografix.com/GPX/1/1'}; at = lambda e: (float(e.get('lat')), float(e.get('lon')))
+        pts = [at(e) for e in t.findall('.//g:trkpt', ns)]; r = p.evaluate(ALL)[p.evaluate("sel")]
+        assert miles(pts[0], r['pts'][0]) < .005 and miles(pts[-1], r['pts'][-1]) < .005 and abs(length(pts) - r['d']) < .02 * r['d']
+        w = t.findall('g:wpt', ns); assert (len(w) > 0) == (r['nw'] + r['nt'] > 0) and all(min(miles(at(e), q) for q in pts) < .06 for e in w); return f'{len(pts)} points, {len(w)} stops'
+
+def test_saved():
+    """a saved route survives a reload, opens again, and can be removed"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        d = p.evaluate("toggleSave(routes[1]||routes[0]),(routes[1]||routes[0]).dist"); p.goto('about:blank'); p.goto(u); ready(p)
+        assert p.locator('#saved .sv').count() == 1; p.click('#saved .tr'); p.wait_for_timeout(500); ready(p); assert abs(p.evaluate("routes[0].dist") - d) < .01
+        p.click('#saved [data-x]'); p.wait_for_timeout(900); assert p.evaluate("SV.all().length") == 0
+
+RUN = """window.SKEW=0;const now0=Date.now;Date.now=()=>now0()+SKEW;window.SAID=[];
+Object.defineProperty(navigator,'geolocation',{value:{watchPosition:ok=>{window.FIX=ok;return 1},clearWatch(){},getCurrentPosition(){}},configurable:true});
+window.go=(p,s,acc=6)=>{SKEW+=s*1000;FIX({coords:{latitude:p[0],longitude:p[1],accuracy:acc,speed:null,heading:null},timestamp:Date.now()})};
+addEventListener('DOMContentLoaded',()=>new MutationObserver(()=>SAID.push(document.getElementById('rsay').textContent)).observe(document.getElementById('rsay'),{childList:true,characterData:true,subtree:true}));"""
+def test_run():
+    """a pretend run: distance, pace, turns, a pause, weak signal, leaving the route, and the finish"""
+    with site() as u, browser() as b, page(b, u, link('park', 3), phone=True, init=RUN) as p:
+        J = p.evaluate; J("S.mute=true;runStart(routes[0])"); p.wait_for_timeout(300)
+        # one position every 4 seconds at 9 minutes a mile, with a few feet of error, like a real phone
+        J("""()=>{const r=RUN.r;window.posAt=d=>{let i=1;while(i<r.pts.length-1&&r.pd[i]<d)i++;const f=Math.min(1,Math.max(0,(d-r.pd[i-1])/((r.pd[i]-r.pd[i-1])||1)));return [0,1].map(j=>r.pts[i-1][j]+(r.pts[i][j]-r.pts[i-1][j])*f)};
+          window.nFix=0;window.jog=(a,b)=>{for(let d=a;d<b;d+=4/540){nFix++;const p=posAt(d),e=3e-5;go([p[0]+Math.sin(nFix*2.1)*e,p[1]+Math.cos(nFix*1.3)*e],4)}}}""")
+        J("jog(0,1)"); one = J("RUN.gd"); assert abs(one - 1) < .04, f'1 mile was measured as {one:.3f}'
+        sec = J("runSec()"); assert abs(sec - 540) < 25, f'the clock says {sec:.0f} s for a 9-minute mile'
+        J("runDraw()"); assert p.is_visible('#rhl') and abs(float(J("document.querySelector('#rhl i').style.left")[:-1]) - 100 * J("RUN.at/RUN.r.dist")) < 1.5, 'the dot on the hills is in the wrong place'
+        assert J("$('rcue').textContent").startswith(('In ', 'Now')) or 'Turn' not in J("$('rcue').textContent")
+        turns = J("SAID.length"); assert turns >= 1, 'nothing was said in the first mile'
+        J("$('rpause').click()"); J("SKEW+=300000"); assert abs(J("runSec()") - sec) < 5 and abs(J("RUN.gd") - one) < .001, 'the pause was counted'
+        J("$('rpause').click();go(posAt(1),1)"); J("for(let i=0;i<6;i++)go([posAt(1)[0]+.004,posAt(1)[1]+.004],3,300)"); assert abs(J("RUN.gd") - one) < .03 and J("RUN.off") == 0, 'a weak signal moved the run'
+        J("for(let i=1;i<=6;i++)go([posAt(1)[0],posAt(1)[1]+(i*.0004)],12)"); off = J("SAID.slice()"); left = J("RUN.off"); assert left >= 3 and any('off the route' in s for s in off), 'leaving the route went unnoticed'
+        J("for(let i=5;i>=0;i--)go([posAt(1)[0],posAt(1)[1]+(i*.0004)],12)"); before = J("RUN.gd"); J("jog(1,RUN.r.dist)"); J("for(let i=0;i<3;i++)go(posAt(RUN.r.dist),4)")
+        want = J("RUN.r.dist") - 1; got = J("RUN.gd") - before; assert abs(got - want) < .05 * want + .03, f'the rest measured {got:.2f} instead of {want:.2f}'
+        assert J("!!RUN.done"), 'the finish was not noticed'; J("runEnd(false)"); p.wait_for_timeout(200); assert J("RL.all().length") == 1; return f"{len(J('SAID'))} messages"
+
+def test_offline():
+    """an area seen before still works without a signal"""
+    with site() as u, browser() as b, page(b, u, link(), worker=True) as p:
+        p.evaluate("navigator.serviceWorker.ready.then(()=>1)"); p.goto('about:blank'); p.goto(u); ready(p); p.wait_for_timeout(1500); keys = p.evaluate("routes.map(keyOf)")
+        p.context.set_offline(True); p.goto('about:blank'); p.goto(u); ready(p); assert p.evaluate("routes.map(keyOf)") == keys, 'other routes without a signal'
+
+def test_small():
+    """nothing runs off the side, down to 320 px and with the largest text"""
+    with site() as u, browser() as b:
+        for size, big in (((390, 844), 0), ((320, 568), 0), ((390, 844), 1), ((820, 1180), 0)):
+            with page(b, u, link(), phone=True, size=size) as p:
+                if big: p.evaluate("P.size=2;try{applyLook()}catch(e){};document.documentElement.style.fontSize='150%'"); p.wait_for_timeout(300)
+                p.evaluate("$('cmpb')&&$('cmpb').click()"); assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{size} scrolls sideways'
+
+def test_safari():
+    """the basics in Safari's engine too"""
+    with site() as u, browser('webkit') as b, page(b, u, link(), phone=True) as p:
+        a = p.evaluate("routes.map(keyOf)"); p.evaluate("shuffle()"); p.wait_for_timeout(1200); assert p.evaluate("routes.map(keyOf)") != a; p.evaluate("toSet(0)"); assert p.evaluate("routes.map(keyOf)") == a
+
+if __name__ == '__main__': main(globals())

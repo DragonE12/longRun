@@ -30,7 +30,8 @@ Examples:
 ## Good to know
 
 - Water and bathrooms come from OpenStreetMap. They can be missing, closed, or off in winter, so tell people to check first.
-- Difficulty (beginner-friendly, moderate, challenging) comes from distance and climb only.
+- Every direction under "Along the way" is a button that shows it on the map. "Previous" (id "spv"), "Next" (id "snx") and "Close" (id "spx") move through them.
+- Difficulty (beginner-friendly, moderate, challenging) comes from distance, climb, steepness and surface. "How hard" (id "lvl") shows only one of them, and "Leaving" (id "lv") sets the hour for the weather and daylight.
 - Longrun does not know which paths are lit, shaded or safe.
 
 ## More
