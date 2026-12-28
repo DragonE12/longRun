@@ -2136,7 +2136,7 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
    else if(q.fix&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
   else{if(q.off>=3)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    if(q.hb){q.hb=0;goHome(homeWay())}/* a continued run that was already on its way home */
-   else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609));if(!q.ww)runTalk(q);runDone(q,ts)}}
+   else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609),p,a.co);if(!q.ww)runTalk(q);runDone(q,ts)}}
   split(q);saveCur(1)}
  else if(!q.t&&q.acc<=60){/* paused, but running again */if(!q.pp)q.pp=p;else if(!q.pn&&!q.done&&hav(q.pp,p)>.06){q.pn=1;speak('Your run is still paused. Tap Resume to keep counting.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
  if(q.fol)runView();runDraw();redraw()}
@@ -2277,9 +2277,17 @@ function runTalk(q){for(const e of q.ev)if(e.said&&e.at>q.at+.1)e.said=e.now=0;/
   else if(d<.045&&!n.said){speak(n.tx+' in '+near2(d)+then);n.said=1;if(then)x.said=1}}
  const w=q.ev.filter(e=>(e.k==='w'||e.k==='t')&&!e.said&&e.at>q.at&&e.at-q.at<.075);if(w.length&&w[0].at-q.at<.055){w.forEach(e=>e.said=1);speak([...new Set(w.map(e=>e.tx))].map((x,i)=>i?low(x):x).join(' and ')+' in '+near2(w[0].at-q.at),true)}}
 /* a loop has a direction: say so when someone goes back the way they came (easy to do after a stop at a fountain) */
-function runWay(q,s,jump,ts,back){if(q.r.kind==='ob'||jump){q.hi=s;q.ww=q.wt1=0;return}
- if(q.ww){q.lo=Math.min(q.lo,s);if(s>q.lo+.02){q.ww=0;q.hi=s;speak('That’s the right way.')}}
- else{q.hi=Math.max(q.hi,s);if(!back||q.hi-s<.035+q.acc/1609*2)q.wt1=0;else if(!q.wt1)q.wt1=ts;else if(ts-q.wt1>1e4){/* for 10 seconds: paths side by side look like this for a moment */q.ww=1;q.lo=s;speak('You’re going the wrong way. Turn around to follow the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
+/* "That's the right way" only when they really turned around. Running a loop backwards can look like progress for a moment: at a dead end the route
+   takes in and out again, or where the path bends back on itself. So they have to be coming back over ground they just covered (or, if they cut
+   across instead, to have gone on the right way for a good while). Turning at one of the route's own dead ends (tipsOf) doesn't count.
+   bothWays: where else along the route this spot is, going the other way. cameBack: where they turned around */
+const tipsOf=r=>{if(r.tips)return r.tips;const o=[];for(let s=.01;s<r.dist-.01;s+=.004){const c=spotAt(r,s);if(adiff(bear(spotAt(r,s-.01),c),bear(c,spotAt(r,s+.01)))>125)o.push(c)}return r.tips=o},
+ bothWays=(q,s,p)=>{const r=q.r,u=2*Math.PI*R*Math.cos(p[0]*rd),x=mx(p[1]),y=my(p[0]),w=(.012+q.acc/1609)/u,a=spotAt(r,s-.004),b=spotAt(r,s+.004),hx=mx(b[1])-mx(a[1]),hy=my(b[0])-my(a[0]);
+ for(let i=1;i<r.X.length;i++){if(Math.abs(r.pd[i]-s)<.012)continue;const ax=r.X[i-1],ay=r.Y[i-1],dx=r.X[i]-ax,dy=r.Y[i]-ay,l=dx*dx+dy*dy;if(!l||(dx*hx+dy*hy)/Math.sqrt(l*(hx*hx+hy*hy)||1)>-.5)continue;const k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l));if(Math.hypot(ax+dx*k-x,ay+dy*k-y)<w)return r.pd[i-1]+(r.pd[i]-r.pd[i-1])*k}return null},
+ cameBack=(q,p,ts,ms)=>{const T=q.tr[q.tr.length-1]||[],n=T.length;if(n<4)return null;const h=bear(T[n-3],p),w=.012+q.acc/1609*.5;for(let i=n-4;i>0&&T[i][2]>=q.ws;i--)if(ts-T[i][2]>ms&&hav(T[i],p)<w&&adiff(bear(T[i-1],T[i+1]),h)>120){const k=n-1-i>>2;/* the same ground half way too, so not a round trip */if(hav(T[i+k],T[n-1-k])<w*1.5)return T[i+n-1>>1]}return null};
+function runWay(q,s,jump,ts,back,p,co){if(q.r.kind==='ob'||jump){q.hi=s;q.ww=q.wt1=0;return}
+ if(q.ww){const o=bothWays(q,s,p),c=cameBack(q,p,ts,o===null?12e3:24e3);if(o===null)q.lo=Math.min(q.lo,s);const real=c&&!tipsOf(q.r).some(v=>hav(v,c)<.012+q.acc/1609)&&(o===null||hav(c,spotAt(q.r,(s+o)/2))>.025+q.acc/1609);if(o===null?s>q.lo+.02&&(real||s>q.lo+.12&&co>.3):real){q.ww=0;q.hi=s;speak('That’s the right way.')}}
+ else{q.hi=Math.max(q.hi,s);if(!back||q.hi-s<.035+q.acc/1609*2)q.wt1=0;else if(!q.wt1)q.wt1=ts;else if(ts-q.wt1>1e4){/* for 10 seconds: paths side by side look like this for a moment */q.ww=1;q.ws=q.wt1;q.lo=s;speak('You’re going the wrong way. Turn around to follow the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
 /* the finish: at the start again, or stopped just short of it */
 function runDone(q,ts){const l=q.r.dist-q.at;if(q.done&&l>.1&&q.gd-q.fin.d>.1){q.g0=q.fin.d;q.done=0;q.fin=q.nr=null}if(q.done||l>.025||q.gd-q.g0<(q.r.kind==='ob'?.25:q.r.dist*.6))return;
  if(!q.nr||l<q.nr.l-.002)q.nr={l,t:ts,s:runSec()};if(l>.003&&ts-q.nr.t<15e3)return;

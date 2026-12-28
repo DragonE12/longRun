@@ -404,6 +404,16 @@ def test_opened_route_stays():
         with page(b, u, cut) as p:
             assert p.evaluate("routes.every(r=>r.dist>0&&hav(r.pts[0],r.pts[r.pts.length-1])<.03)"), 'a link cut short opened as a route that ends somewhere else'; assert 'rebuilt' in p.evaluate("$('msg').textContent")
 
+def test_right_way():
+    """a loop run backwards is never called the right way, and really turning around is noticed"""
+    with site() as u, browser() as b, page(b, u, link('city', 4), phone=True, init=RUN) as p:
+        J = p.evaluate; n = J("routes.findIndex(r=>r.kind==='loop')"); assert n >= 0
+        J("""n=>{S.mute=true;window.SAY=[];const o=speak;speak=(t,w)=>{SAY.push([POS,t]);return o(t,w)};window.POS=0;let k=0;
+          window.jog=(a,b)=>{const s=b>a?1:-1;for(let d=a;s*(b-d)>0;d+=s*2/540){k++;POS=d;const q=spotAt(RUN.r,d);go([q[0]+Math.sin(k*.7)*2e-5,q[1]+Math.cos(k*.45)*2e-5],2)}};runStart(routes[n])}""", n)
+        J("jog(RUN.r.dist,RUN.r.dist-2.5)"); said = J("SAY.map(s=>s[1])"); assert any('wrong way' in s for s in said), 'running a loop backwards went unnoticed'; assert not any('right way' in s for s in said), 'it said "right way" to someone running backwards'
+        J("n=>{runEnd(false);document.querySelectorAll('dialog[open]').forEach(d=>d.close());runStart(routes[n]);jog(0,1.1);jog(1.1,.7);SAY=[];jog(.7,1.1)}", n)
+        at = J("(SAY.find(s=>/right way/.test(s[1]))||[9])[0]"); assert at - .7 < .06, 'really turning around was noticed late or never'; return f'noticed after {(at - .7) * 5280:.0f} ft'
+
 def test_offline():
     """an area seen before still works without a signal"""
     with site() as u, browser() as b, page(b, u, link(), worker=True) as p:
