@@ -313,6 +313,15 @@ def test_run():
         want = J("RUN.r.dist") - 1; got = J("RUN.gd") - before; assert abs(got - want) < .05 * want + .03, f'the rest measured {got:.2f} instead of {want:.2f}'
         assert J("!!RUN.done"), 'the finish was not noticed'; J("runEnd(false)"); p.wait_for_timeout(200); assert J("RL.all().length") == 1; return f"{len(J('SAID'))} messages"
 
+def test_miles_not_early():
+    """a runner who cuts the corners of the drawn line isn't told a mile before they've run it"""
+    with site() as u, browser() as b, page(b, u, link('city', 4), phone=True, init=RUN) as p:
+        p.evaluate("S.mute=true;runStart(routes[0])")
+        ran, at = p.evaluate("""()=>{const r=RUN.r,on=d=>{d=Math.max(0,Math.min(r.dist,d));let i=1;while(i<r.pts.length-1&&r.pd[i]<d)i++;const f=Math.min(1,Math.max(0,(d-r.pd[i-1])/((r.pd[i]-r.pd[i-1])||1)));return [0,1].map(j=>r.pts[i-1][j]+(r.pts[i][j]-r.pts[i-1][j])*f)};
+          let was=null,ran=0,n=0;const at=[];for(let d=0;d<r.dist-.1;d+=1/540){let a=0,b=0;for(let k=-4;k<=4;k++){const q=on(d+k*.00375);a+=q[0]/9;b+=q[1]/9}const q=[a,b];if(was)ran+=hav(was,q);was=q;n++;go([a+Math.sin(n*.7)*2e-5,b+Math.cos(n*.45)*2e-5],1);if(RUN.gd>=at.length+1)at.push(ran)}return [ran,at]}""")
+        assert len(at) == 3 and all(abs(x - i - 1) < .035 * (i + 1) for i, x in enumerate(at)), f'the miles were called after {at} miles'
+        return 'called after ' + ', '.join(f'{x:.2f}' for x in at)
+
 def test_offline():
     """an area seen before still works without a signal"""
     with site() as u, browser() as b, page(b, u, link(), worker=True) as p:

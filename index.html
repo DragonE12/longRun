@@ -2105,7 +2105,10 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075){a={...a,s:q.r.dist-a.s};flip=true;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
   const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
   /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
-  const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts};let more=0;
+  const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts;q.ln={p,t:ts,d:0}};let more=0;
+  /* ran: the ground covered since the last mark, in steps longer than the GPS error, the way a watch measures. The drawn line is longer than that
+     where a corner is cut, so the shorter of the two counts. After a gap in the signal only the line is known. */
+  const L=q.ln;if(L){if(ts-L.t>15e3)L.gap=1;L.t=ts;const h=hav(L.p,p);if(h>Math.max(.006,q.acc/1609)){L.d+=h;L.p=p}}const ran=L&&!L.gap?L.d+hav(L.p,p):1e9;
   if(!q.rp)mark(off?null:a.s);
   else if(off){if(q.ref!==null||hav(q.rp,p)>Math.max(.01,q.acc/1609*1.5)){q.cnt+=line();mark(null)}}
   else if(q.ref===null){q.cnt+=line();mark(a.s)}
@@ -2113,7 +2116,7 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
     or a mix-up between two paths side by side: then the hop there and the hop back must cancel out (hs: skipped, ho: taken off) */
    let d=(a.s-q.ref)*q.dir;if(ts-q.ht>9e4)q.hs=q.ho=0;
    if(-d>.06+q.acc/1609*3){if(flip||a.co*q.dir<-.3){q.dir=-q.dir;d=-d;q.hs=q.ho=0}else{const u=Math.min(q.hs,-d);q.hs-=u;q.cnt=Math.max(0,q.cnt+d+u);q.ho-=d+u;q.ht=ts;mark(a.s);d=0}}
-   if(d>.03){const ok=d<far(q.rts),g=ok?d:Math.min(d,Math.max(line(),q.ho));if(!ok){q.ho=Math.max(0,q.ho-g);q.hs+=d-g;q.ht=ts}q.cnt+=g;mark(a.s)}else more=Math.max(0,d)}
+   if(d>.03){const ok=d<far(q.rts),g=ok?q.ho>0?d:Math.min(d,ran):Math.min(d,Math.max(line(),q.ho));if(!ok||d-g>.03){if(!ok)q.ho=Math.max(0,q.ho-g);q.hs+=d-g;q.ht=ts}q.cnt+=g;mark(a.s)}else more=Math.max(0,Math.min(d,ran))}
   q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
   if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else{q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
    else if(q.fix&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
