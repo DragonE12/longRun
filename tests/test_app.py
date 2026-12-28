@@ -385,6 +385,25 @@ def test_back_for_a_bottle():
         J("RUN.hp=null;window.H0=RUN.hdg;for(let i=0;i<60;i++){SKEW+=2000;const q=spotAt(RUN.r,1);FIX({coords:{latitude:q[0]+Math.sin(i*.35)*1.3e-4,longitude:q[1]+Math.cos(i*.23)*1.3e-4,accuracy:6,speed:0,heading:null},timestamp:Date.now()})}")
         assert J("RUN.hdg===H0"), 'standing still turned the map'
 
+def test_start_stays_real():
+    """from a street start to All trail: no straight line through buildings, and the list says the start moved"""
+    with site() as u, browser() as b, page(b, u, link('city', 4).replace('st=0', 'st=1')) as p:
+        J = p.evaluate; q = J("""()=>{const tr=G.segs.filter(s=>!s.st),c=[C.lat,C.lon];let best=null;for(const s of G.segs){if(!s.st||s.len<.05)continue;const m=s.pts[s.pts.length>>1];if(hav(m,c)>1.2)continue;const h=nearestOn(m,tr);if(h.off<.05||h.s.len-h.off<.05)continue;if(h.d<.35&&(!best||h.d>best[1]))best=[m,h.d]}return best[0]}""")
+        J("p=>{lastClick=null;pick(nearestOn(p,G.segs).s.g,p);startHere(selT)}", q); p.wait_for_function("!active&&routes.length", timeout=60000); p.wait_for_timeout(500); p.click('[data-g="0"]'); p.wait_for_function("!active&&routes.length", timeout=60000); p.wait_for_timeout(500)
+        gap = J("Math.max(...routes.flatMap(r=>r.pts.slice(1).map((q,i)=>hav(r.pts[i],q))))"); assert gap < .08, f'a route has a straight line of {gap:.2f} mi in it'
+        assert J("offSpot()") > .1 and 'from your spot' in J("$('list').textContent"), "the list doesn't say the start is somewhere else"
+
+def test_opened_route_stays():
+    """a shared link opens its own route with any order chosen, and one that was cut short says so"""
+    with site() as u, browser() as b:
+        with page(b, u, link()) as p: full = p.evaluate("shareUrl(routes[1]||routes[0])").split('#')[1]; key = p.evaluate("keyOf(routes[1]||routes[0])")
+        for set_ in ('S.pref="flat"', 'S.pref="hard"', 'S.lvl=2'):
+            with page(b, u, full, init="try{const S={};%s;localStorage.setItem('lr:settings',JSON.stringify(S))}catch(e){}" % set_) as p:
+                p.wait_for_timeout(2500); p.wait_for_function("!active&&routes.length"); assert p.evaluate("keyOf(routes[sel])") == key, f'another route opened with {set_}'
+        cut = full[:full.rindex('~', 0, len(full) * 3 // 4)]
+        with page(b, u, cut) as p:
+            assert p.evaluate("routes.every(r=>r.dist>0&&hav(r.pts[0],r.pts[r.pts.length-1])<.03)"), 'a link cut short opened as a route that ends somewhere else'; assert 'rebuilt' in p.evaluate("$('msg').textContent")
+
 def test_offline():
     """an area seen before still works without a signal"""
     with site() as u, browser() as b, page(b, u, link(), worker=True) as p:

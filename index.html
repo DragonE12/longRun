@@ -897,6 +897,8 @@ function dlTurn(first,k){return new Promise(ok=>{const go=()=>{dlNow++;const t0=
 function build(D){
  const {P,ams}=D,road=S.streets&&S.road,ways=road?D.ways.filter(w=>w[3]):D.ways;/* all road: trails aren't part of the network, so no route can use one */
  const use={};for(const w of ways){const ns=w[1];ns.forEach((n,i)=>use[n]=(use[n]||0)+(i===0||i===ns.length-1?2:1))}
+ /* a trail that leaves a junction and comes back to the same one: cut in the middle, or it would be left out as a piece going nowhere */
+ for(const w of ways){const ns=w[1];let f=0;for(let i=1;i<ns.length;i++){if(use[ns[i]]<2&&i<ns.length-1)continue;if(ns[i]===ns[f]&&i-f>2)use[ns[f+i>>1]]=2;f=i}}
  const dense=(a,b)=>{const n=Math.max(1,Math.ceil(hav(a,b)/.0125)),o=[];for(let i=1;i<=n;i++)o.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return o};
  const segs=[],adj={},grid={},gk=p=>Math.floor(p[0]/.0006)+','+Math.floor(p[1]/.0007),segById=new Map();
  for(const [wid,nodes,name,street,sf,up] of ways){let from=0;
@@ -1134,7 +1136,7 @@ function rebuild(enc){const path=[];let ob=false;
  for(const t of enc.split('~')){const f=t.endsWith('r')?0:1,id=f?t:t.slice(0,-1),at=id.indexOf('@');let s;
   if(at>0){const base=G.segById.get(id.slice(0,at));if(!base)return null;s=partial(base,id[at+1]==='a',+id.slice(at+2));ob=true}else s=G.segById.get(id);
   if(!s)return null;path.push([s,f])}
- if(!path.length)return null;const e=path.length-1;ob=ob&&path.every(([s,f],i)=>path[e-i][0].id===s.id&&path[e-i][1]!==f);/* a loop with a short dead end isn't one */const r=measure(path,ob?'ob':'loop');if(ob){const pc=path.find(x=>x[0].id.includes('@'))[0];r.turn=pc.pts[pc.pts.length-1]}
+ if(!path.length)return null;const tip=([s,f],z)=>s.pts[!f===!z?s.pts.length-1:0];for(let i=0;i<path.length;i++)if(!(path[i][0].len>0&&hav(tip(path[i],1),tip(path[(i+1)%path.length],0))<.02))return null;/* a link cut short, or edited: not a route that leads back to its start */const e=path.length-1;ob=ob&&path.every(([s,f],i)=>path[e-i][0].id===s.id&&path[e-i][1]!==f);/* a loop with a short dead end isn't one */const r=measure(path,ob?'ob':'loop');if(ob){const pc=path.find(x=>x[0].id.includes('@'))[0];r.turn=pc.pts[pc.pts.length-1]}
  r.key=keyOf(r);return r}
 /* Loops joined from shortest paths pick up needless bits: down a side path and straight back, or a small circle to the same junction.
    Cut those out. wet: leave the ones that reach water (or a required bathroom) the route wouldn't pass otherwise */
@@ -1166,7 +1168,7 @@ function reach(s,lim){const {ix,off,to,ln,ids,ok}=net(),g=new Float64Array(ids.l
  while(HK.length){const k=HK[0],u=hget();if(k>g[u])continue;for(let e=off[u];e<off[u+1];e++){const d=k+ln[e],v=to[e];if(d<=lim&&d<g[v]&&(!ok||ok[v])){g[v]=d;hput(d,v)}}}return g}
 /* Look only in the map area this run needs: whatever else is loaded (a longer run before, looking around) must not change the routes */
 function areaOnly(all){const N=net();if(all){N.ok=null;return}const T=2**TZ,c=new Set(cellsIn(startBox()).map(k=>k[0]*T+k[1]));N.ok=Uint8Array.from(N.ids,v=>{const q=G.P[v];return c.has(tX(q[1])*T+tY(q[0]))?1:0});N.ok[N.ix.get(+start)]=1}
-let UNTIDY=[];/* loops with dead ends in them, only offered when there aren't enough clean ones */
+let SHAKY=false;/* the last load was missing pieces, so its start and routes are chosen again when they arrive */let UNTIDY=[];/* loops with dead ends in them, only offered when there aren't enough clean ones */
 const plen=p=>p.reduce((a,x)=>a+x[0].len,0),repOf=p=>{const seen=new Set();let l=0;for(const [s] of p){if(seen.has(s))l+=s.len;seen.add(s)}return l};
 /* the tidied versions of a loop that have the right length and repeat little (out), the loop as it was if that fits (raw), and how long it really is (d) */
 function neat(path,target,tol,max){const l0=plen(path),out=[];let d=0,last=0;
@@ -1257,11 +1259,11 @@ function findRoutes(o={}){
  if(o.stay&&routes.length&&G){const k=STEP?routes.indexOf(STEP.r):-1,e=k<0?null:CUES[STEP.i];routes=routes.map(again1);if(e){const i=cueList(routes[k]).findIndex(c=>c.k===e.k&&Math.abs(c.at-e.at)<.01);if(i>=0)STEP={r:routes[k],i}}refresh();return}
  /* the run needs map area that isn't loaded yet: load it first, so routes don't change again a moment later */
  if(!o.quick&&!active&&G&&start!==null&&needCells().length){routes=[];refresh();loadArea(startBox(),false);return}
- const target=targetMi(),tol=Math.max(.25,target*.12),pref=S.pref,hills=!o.quick&&hillPref(),tok=++hillT;
+ const target=targetMi(),tol=Math.max(.25,target*.12),pref=S.pref,hills=!o.quick&&hillPref(),tok=++hillT,kp=o.kp||(o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null);
  /* sorting by climb needs the heights first: wait for them, so the list doesn't change after it appears */
  if(hills&&!o.hill&&G&&start!==null){const b=startBox(),g=[];for(let i=0;i<=12;i++)for(let j=0;j<=12;j++)g.push([b[0]+(b[2]-b[0])*i/12,b[1]+(b[3]-b[1])*j/12]);
-  if(g.some(p=>hgt(p)===undefined)){routes=[];active++;PG={hill:1,t0:performance.now()-450};refresh();terrain(g).then(()=>{active--;if(tok===hillT){findRoutes({...o,hill:1});if(g.every(p=>hgt(p)===undefined))say('Hill data isn’t loading right now, so '+(S.lvl>=0?'the difficulty of these routes can’t be checked.':'these routes may not be the '+{flat:'flattest',hilly:'hilliest',easy:'easiest',hard:'hardest'}[S.pref]+' ones.'),1)}else list();if(!active)schedEnsure()});return}}
- const keep=o.keep&&userPicked&&routes[sel]?encPath(routes[sel]):null;
+  if(g.some(p=>hgt(p)===undefined)){routes=[];active++;PG={hill:1,t0:performance.now()-450};refresh();terrain(g).then(()=>{active--;if(tok===hillT){findRoutes({...o,hill:1,kp});if(g.every(p=>hgt(p)===undefined))say('Hill data isn’t loading right now, so '+(S.lvl>=0?'the difficulty of these routes can’t be checked.':'these routes may not be the '+{flat:'flattest',hilly:'hilliest',easy:'easiest',hard:'hardest'}[S.pref]+' ones.'),1)}else list();if(!active)schedEnsure()});return}}
+ const keep=kp;
  preT++;if(HS.length&&HS.key!==shufKey())noShuf();/* another start or length: what was shown before doesn't count */
  const last=routes;routes=[];sel=0;preview=-1;why='';near=false;
  if(G&&start!==null&&G.adj[start]){
@@ -2985,8 +2987,10 @@ function drawNames(r,SX,SY,dark){if(V.z<13.75)return;const L=names(r).L;ctx.font
 /* ---------- Search and load ---------- */
 function busy(on){$('mw').classList.toggle('busy',on)}
 function stat(t){const e=$('st');e.textContent=t;e.hidden=!t}
+/* the start they chose, on the paths there are now. When its own path isn't one of them (the street, after All trail), the nearest good one, and the list says how far that is */
+function putStart(p){const h=nearestOn(p,G.segs);if(!h)return null;if(h.d<.03)return splitAt(p,[h.s],0,true);if(!asked)asked=p;return splitAt(h.p,[h.s])}
 function useGraph(g,final){const key=selT&&(selT.name||selT.segs[0].id);G=g;for(const k of PEEK.keys())if(ACTIVE.has(k)&&cstore.has('t'+k))PEEK.delete(k);
- if(!startAuto&&startPt){const k=splitAt(startPt,null,0,true);if(k!==null)start=k}/* a start the person chose stays put as more map loads */
+ if(!startAuto&&startPt){const k=putStart(startPt);if(k!==null)start=k}/* a start the person chose stays put as more map loads */
  if(start===null||!G.adj[start]||(final&&startAuto&&!userPicked)){const c=[C.lat,C.lon],T=targetMi(),x=C.pt&&nearestOn(c,G.segs,Math.min(1,T*.5)),y=x&&nearestOn(c,G.segs,T*.6),z=y&&G.clen[G.comp[y.s.a]]>=T*.6&&y.d<x.d+.4?y:x,e=z?splitAt(z.p,[z.s]):null;/* an exact spot starts at the closest point, not at the next corner */
   if(e!==null)start=e;else{const n=nearestNode(c,Math.min(1,targetMi()*.5)),m=nearestNode(c,targetMi()*.6);
   start=m!==null&&G.clen[G.comp[m]]>=targetMi()*.6&&hav(G.P[m],c)<hav(G.P[n],c)+.4?m:n}}/* a big network a little further away beats a cut-off path right here */
@@ -3031,6 +3035,7 @@ const needCells=()=>{const cells=cellsIn(startBox());return cells.length>MAXC?[]
 function ensureArea(){if(!G||active)return;if(needCells().length)loadArea(startBox(),false)}
 async function runArea(b,fit,stay){
  if(pkS!==S.streets){pkS=S.streets;PEEK.clear()}
+ const sp=fit&&SHARED&&SHARED.start;if(sp&&okLL(sp[0],sp[1])&&hav(sp,[C.lat,C.lon])<60)b=areaFor({lat:sp[0],lon:sp[1]});/* a route is opened around its own start, which can be far from the place it was planned from */
  const gen=++LG,cells=cellsIn(b);lastB=b;
  if(cells.length>MAXC){say('That’s a big area. Zoom in a little, then search again.');return}
  if(fit){ACTIVE.clear();FAILED.clear();noShuf();start=null;startAuto=true;asked=null;userPicked=false;selT=null;pin=null;showing='loop';routes=[];G=null;why='';refresh();fitBox([mx(b[1]),my(b[2]),mx(b[3]),my(b[0])],.95)}
@@ -3057,14 +3062,14 @@ async function runArea(b,fit,stay){
  clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');
  if(!g.segs.length){if(failed.length&&navigator.onLine===false){G=null;why='offline';refresh();say('You’re offline. Trails load by themselves when the signal is back.')}else if(failed.length){G=null;why='down';refresh();say('The trail map couldn’t be loaded. '+TAP+' “Try again” on the map.',1)}else{G=null;why='empty';refresh();say(S.streets?'No trails or streets are mapped there. Try a park or town nearby.':'No trails are mapped there. Include streets, or try another place.')}if(failed.length)runStuck();return}
- useGraph(g,!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
+ const redo=SHAKY&&startAuto&&!userPicked;SHAKY=failed.length>0;if(redo)noShuf();useGraph(g,redo||!stay&&!picked);/* the start is chosen once (before loading the area around it), and panning never moves it */
  const bad=failed.length&&navigator.onLine===false?' You’re offline and part of this map isn’t saved here, so some trails, water or bathrooms may be missing. The rest loads by itself when the signal is back.':failed.length?' Part of the map didn’t load, so some trails, water or bathrooms may be missing. '+TAP+' “Retry missing areas” on the map.':'',pics=noPics();
  let lost=null;/* a saved or shared route whose paths changed in the map data since: say so, rather than quietly showing others */
  if(SHARED&&SHARED.late&&userPicked)SHARED=null;/* they chose something else meanwhile */
- if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){const k=splitAt(sh.start,null,0,true);if(k!==null){start=k;startPt=G.P[k];startAuto=false;asked=null}}
-  const r=resolve(sh.r);if(r){findRoutes();routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();if(sh.run){say('Showing the route you were running.');runBack(r);return}say((sh.back?'Showing '+C.label+', with the route you had open.':sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.')+bad+pics,!!bad);MISS=!!bad;if(sh.after)afterSignIn(sh.after,r);return}
+ if(SHARED){const sh=SHARED;SHARED=null;if(sh.start){asked=null;const k=putStart(sh.start);if(k!==null){start=k;startPt=G.P[k];startAuto=false}}
+  const r=resolve(sh.r);if(r){routes=[r];sel=0;userPicked=true;findRoutes({keep:true});routes=[r,...routes.filter(x=>x.key!==r.key)].slice(0,3);sel=0;userPicked=true;refresh();showRoute(r);schedElev();if(sh.run){say('Showing the route you were running.');runBack(r);return}say((sh.back?'Showing '+C.label+', with the route you had open.':sh.label?'Showing your saved route “'+sh.label+'”.':'Showing a shared route. Change anything to plan your own.')+bad+pics,!!bad);MISS=!!bad;if(sh.after)afterSignIn(sh.after,r);return}
   if(sh.run){if(bad){SHARED=sh;runStuck()}else runBack(null)}else if(sh.r){if(bad){SHARED={...sh,late:1};lost=sh.label||''}/* its paths may be in what's missing: Retry opens it */else if(!sh.back)lost=sh.label||''}}
- findRoutes(stay?{stay:true}:{keep:true});
+ findRoutes(stay&&!redo?{stay:true}:{keep:true});
  if(TRAIL){const t=TRAIL.toLowerCase(),m=G.groups.find(x=>x.name&&(x.name.toLowerCase().includes(t)||t.includes(x.name.toLowerCase())));if(m)pick(m,null,true);TRAIL=null}
  here1=(GUESS.c===C&&GUESS.t||'Showing '+C.label+'. ')+(start!==null&&startAuto&&(!C.pt||S.streets)&&hav(G.P[start],[C.lat,C.lon])>.5?'The closest good trails start '+fd(hav(G.P[start],[C.lat,C.lon]))+' away. ':'')+TAP+' the map to move the start.';
  if(!stay||bad||MISS)say($('first').hidden?here1+bad+pics:(bad+pics).trim(),!!bad);MISS=!!bad;/* the first-visit card already says where this is */
