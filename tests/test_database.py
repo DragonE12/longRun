@@ -59,10 +59,11 @@ def test_reviews():
 def test_photos():
     """photos: seen by others only once approved, and nobody can add to or remove from someone else's folder"""
     with DB() as d:
-        f = f"{A}/{B}.jpg"; put = lambda n: f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{n}')"; see = "select count(*) from storage.objects"
-        d.sql(put(f), B, may=False); d.sql(put(f), '', may=False); d.sql(put(f"{A}/x.html"), A, may=False); d.sql(put(f), A); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", B, may=False); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", A)
+        f, g = d.sql('select trail_file()', A), d.sql('select trail_file()', A); assert A not in f; d.sql('select trail_file()', '', may=False); put = lambda n: f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{n}')"; see = "select count(*) from storage.objects"
+        d.sql(put(f), B, may=False); d.sql(put(f), '', may=False); d.sql(put(f"{A}/{C}.jpg"), A, may=False); d.sql(put(f), A); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", B, may=False); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", A)
         assert [d.sql(see, w) for w in ('', B, A, ADMIN)] == ['0', '0', '1', '1'] and json.loads(d.sql(POSTS, B))['photos'] == []
-        d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{A}/{C}.jpg')", A, may=False)  # there's no such file
+        d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{g}')", A, may=False)  # that file was never sent
+        assert json.loads(d.sql('select trail_files_mine()', A)) == [f] and json.loads(d.sql('select trail_files_mine()', B)) == []
         d.sql("delete from storage.objects", B); assert d.sql(see) == '1'; i = d.sql('select id from trail_photos'); d.sql(f"select trail_moderate('photo', '{i}', true)", ADMIN); assert d.sql(see, '') == '1' and len(json.loads(d.sql(POSTS, ''))['photos']) == 1
 
 def test_stops():
@@ -77,7 +78,7 @@ def test_leaving():
     """Delete my account removes everything of that person and nothing of anyone else"""
     with DB() as d:
         for w in (A, B): d.sql("insert into routes (h, data) values ('one', '{}');" + REVIEW() + ";select stop_report('w', '[[47.68, -122.33]]', false, 0)", w)
-        d.sql('select account_delete()', '', may=False); f = f'{A}/{B}.jpg'; d.sql(f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{f}')", A); assert 'photos' in d.sql('select account_delete()', A, may=False); d.sql('delete from storage.objects', A); d.sql('select account_delete()', A)
+        d.sql('select account_delete()', '', may=False); f = d.sql('select trail_file()', A); d.sql(f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{A}/{B}.jpg')"); d.sql(f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{f}')", A); assert 'photos' in d.sql('select account_delete()', A, may=False); d.sql('delete from storage.objects', A); d.sql('select account_delete()', A)
         for t in ('routes', 'trail_reviews', 'stop_reports'): assert d.sql(f"select count(*) from {t} where user_id = '{A}'") == '0' and d.sql(f"select count(*) from {t} where user_id = '{B}'") == '1', t
         assert d.sql('select count(*) from auth.users') == '3'
 

@@ -54,7 +54,7 @@ create or replace function public.account_delete() returns void language plpgsql
 declare me uuid := auth.uid();
 begin
   if me is null then raise exception 'Sign in first, then delete your account.'; end if;
-  if exists (select 1 from storage.objects where bucket_id = 'trail-photos' and name like me || '/%') then raise exception 'Your photos couldn''t be deleted yet, so your account is still here. Please try again.'; end if;
+  if exists (select 1 from storage.objects where bucket_id = 'trail-photos' and public.trail_file_own(name)) then raise exception 'Your photos couldn''t be deleted yet, so your account is still here. Please try again.'; end if;
   delete from public.trail_reports where target like 'review:' || me || ':%'; -- reports about their reviews hold their id
   delete from public.trail_reports r using public.trail_photos p where p.user_id = me and r.target = 'photo:' || p.id;
   delete from auth.users where id = me;

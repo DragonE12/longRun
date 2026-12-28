@@ -1572,14 +1572,15 @@ async function sharePost(g,why,f,done,opt){if(!canPost(why))return;const n=$('cn
  if(opt&&c0&&c0.d){POSTS.set(k,{...c0,d:opt(c0.d,n)});drawPosts(g)}lock(true);cmsg('Sending…');
  try{await f(n);if(!P.name&&profOk)edit(()=>{P.name=n});draft.own=true;await loadPosts(g,true);cmsg(done);loadQueue()}catch(e){if(opt&&c0&&c0.d){POSTS.set(k,c0);if(showing==='trail'&&selT&&postKey(selT)===k)drawPosts(selT)}cmsg(e.message)}finally{lock(false)}}
 const dropFile=async p=>{const {error}=await sb.storage.from(BUCKET).remove([p]);if(error)throw new Error('The photo couldn’t be deleted. Try again.')},
- /* every photo file in someone's own folder, also ones no post belongs to */
- dropFiles=async id=>{const B=sb.storage.from(BUCKET);for(let i=0;i<20;i++){const l=await B.list(id,{limit:100});if(l.error)throw l.error;if(!l.data.length)break;const x=await B.remove(l.data.map(o=>id+'/'+o.name));if(x.error)throw x.error}};
+ /* every photo file someone sent, also ones no post belongs to */
+ dropFiles=async id=>{const B=sb.storage.from(BUCKET);try{const l=await rpc('trail_files_mine');for(let i=0;i<l.length;i+=100){const x=await B.remove(l.slice(i,i+100));if(x.error)throw x.error}return}catch(e){if(e.code!==NOFN)throw e}/* reviews.sql from before that: */for(let i=0;i<20;i++){const l=await B.list(id,{limit:100});if(l.error)throw l.error;if(!l.data.length)break;const x=await B.remove(l.data.map(o=>id+'/'+o.name));if(x.error)throw x.error}};
 /* redrawn smaller before it's sent, which also drops the hidden location and camera details in the file */
 async function sendPhoto(g,f,n){const u=URL.createObjectURL(f);let blob;
  try{const i=new Image();i.src=u;await i.decode();for(const [max,ql] of [[1280,.82],[1100,.7],[800,.6]]){const z=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*z));c.height=Math.max(1,Math.round(i.naturalHeight*z));
    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',ql));if(blob&&blob.size<1e6)break}}
  catch(e){throw new Error('That photo couldn’t be opened. Try a JPG or PNG.')}finally{URL.revokeObjectURL(u)}
- if(!blob)throw new Error('That photo couldn’t be opened. Try a JPG or PNG.');const path=user.id+'/'+crypto.randomUUID()+'.jpg',b=sb.storage.from(BUCKET),{error}=await b.upload(path,blob,{contentType:'image/jpeg'});
+ if(!blob)throw new Error('That photo couldn’t be opened. Try a JPG or PNG.');let path;/* a random name from the database, so the address of a photo doesn't say whose it is */
+ try{path=await rpc('trail_file')}catch(e){if(e.code!==NOFN)throw e;path=user.id+'/'+crypto.randomUUID()+'.jpg'}/* reviews.sql from before that */const b=sb.storage.from(BUCKET),{error}=await b.upload(path,blob,{contentType:'image/jpeg'});
  if(error)throw new Error('The photo couldn’t be sent. You can add up to 10 a day.');try{await rpc('trail_photo',{...trailAt(g),p_author:n,p_path:path})}catch(e){b.remove([path]);throw e}}
 /* admins only: photos waiting and reported posts, in Settings (the database gives everyone else nothing) */
 async function loadQueue(){if(!user)return;let q=null;try{q=await rpc('trail_queue');if(q)await photoUrls(q.photos)}catch(e){}queue=q;const n=q?q.photos.length+q.reviews.length:0;$('acct').classList.toggle('dot',n>0);
@@ -1934,7 +1935,10 @@ function unsave(x){if(user||x.up)SV.gone([...SV.gone().filter(h=>h!==x.h),x.h]);
 addEventListener('storage',e=>{if(e.key==='lr:saved')savedList();else if(e.key==='lr:runs')runList()});/* changed in another tab */
 const routeName=r=>{const l=r.legs.filter(x=>x.name).sort((a,b)=>b.len-a.len)[0];return kindTxt(r)+(l?' on '+l.name:' near '+C.label)};
 /* the same route, whatever place it was found from */
-const hkey=h=>h.replace(/^ll=[^&]*/,'');
+const hkey=h=>h.replace(/^ll=[^&]*/,''),
+ /* routes saved before December 28, 2026 can still hold the place they were found from (Near me). The start takes its place */
+ startOnly=h=>{const s=(new URLSearchParams(h).get('s')||'').split(',').map(Number);return s.length===2&&okLL(s[0],s[1])?h.replace(/^ll=[^&]*/,'ll='+s.map(v=>v.toFixed(5)).join(',')):h};
+{const a=SV.all(),seen=new Set(),b=a.map(x=>x&&typeof x.h==='string'&&!x.up?{...x,h:startOnly(x.h)}:x).filter(x=>!x||!x.h||!seen.has(x.h)&&seen.add(x.h));if(a.some((x,i)=>!b[i]||x.h!==b[i].h))SV.put(b)}/* those in the account: see syncSaved */
 function savedOf(r){if(!G||start===null||!G.P[start])return null;const h=hkey(routeHash(r));return SV.all().find(x=>hkey(x.h)===h)||null}
 function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>hkey(x.h)===hkey(h));
  if(i>=0)unsave(all[i])
@@ -1966,7 +1970,7 @@ function openSaved(x){if(!readHash(x.h,x.name))return;C.label=x.place||C.label;S
 const b64=u=>btoa(Array.from(u,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
  unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
  pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
-async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new TextEncoder().encode(JSON.stringify(all.map(x=>{const s=(new URLSearchParams(x.h).get('s')||'').split(',').map(Number);return s.length===2&&okLL(s[0],s[1])?{...x,h:x.h.replace(/^ll=[^&]*/,'ll='+s.map(v=>v.toFixed(5)).join(','))}:x}))),z='j';
+async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new TextEncoder().encode(JSON.stringify(all.map(x=>({...x,h:startOnly(x.h)})))),z='j';
  if(window.CompressionStream)try{u=await pipe(u,CompressionStream);z='z'}catch(e){}
  const url=location.origin+location.pathname+'#saved='+z+b64(u),text=`${plural(all.length,'saved route')} from Longrun`;
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun saved routes',text,url});return}catch(e){if(e.name==='AbortError')return}}
@@ -2551,8 +2555,16 @@ async function keepRuns(on){if(!profOk){toast('Your account is still loading. Tr
   freeRuns();edit(()=>{delete P.runs},'Removed from your account. They stay in this browser.')}
  runList()}
 $('setruns').onchange=()=>keepRuns($('setruns').checked);
+/* takes the place a route was found from out of the account (see startOnly): the same route goes in without it first, and only then the old one goes */
+async function cleanSaved(data,me){const bin=new Set(SV.gone()),has=new Set(data.map(r=>r.h)),old=data.filter(r=>r.h[0]!=='~'&&!bin.has(r.h)&&startOnly(r.h)!==r.h);if(!old.length)return;
+ const add=new Map();for(const r of old){const h=startOnly(r.h);if(!has.has(h)&&!add.has(h))add.set(h,{user_id:me,h,data:{...r.data,h}})}
+ if(add.size&&(await lim(sb.from('routes').upsert([...add.values()]))).error)return;/* next time */
+ for(const r of old){if(!user||user.id!==me)return;await lim(sb.from('routes').delete().eq('h',r.h))}
+ const now=new Map(old.map(r=>[r.h,startOnly(r.h)])),seen=new Set();for(const r of old){r.h=now.get(r.h);r.data={...r.data,h:r.h}}
+ SV.gone(SV.gone().map(h=>now.get(h)||h));SV.put(SV.all().map(x=>now.has(x.h)?{...x,h:now.get(x.h)}:x).filter(x=>!seen.has(x.h)&&seen.add(x.h)))}
 async function syncSaved(){if(!sb||!user)return;if(RQ.all().length)sendReps();return inLine(async()=>{if(!await live())return;const me=user.id,{data,error}=await lim(sb.from('routes').select('h,data').order('created_at',{ascending:false}));if(error||!user||user.id!==me)return;
  if(!profOk){const p=data.find(r=>r.h===PROF);takeProf(p?p.data:null)}
+ await cleanSaved(data,me);if(!user||user.id!==me)return;
  syncRuns();const has=new Set(data.map(r=>r.h)),gone=new Set(SV.gone().filter(h=>has.has(h)));SV.gone([...gone]);gone.forEach(h=>cloud('del',{h}));
  const remote=new Map(data.filter(r=>r.h[0]!=='~'&&!gone.has(r.h)).map(r=>[r.h,r.data])),local=SV.all().filter(x=>x.h[0]!=='~'),out=[],seen=new Set();
  for(const x of local){if(remote.has(x.h)&&x.up){out.push({...remote.get(x.h),h:x.h,up:1});seen.add(x.h)}/* the account's copy, which may have been renamed on another device */else if(!x.up){out.push(x);seen.add(x.h);cloud('put',x)}}

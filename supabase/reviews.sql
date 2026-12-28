@@ -22,12 +22,16 @@ create table if not exists public.trail_reports (
   reporter uuid not null references auth.users on delete cascade, target text not null,
   weight int not null default 1, created_at timestamptz not null default now(), primary key (reporter, target));
 create table if not exists public.trail_admins (user_id uuid primary key references auth.users on delete cascade);
+-- whose photo file is whose. The file's own name is random, so its address doesn't say who sent it
+create table if not exists public.trail_files (name text primary key, user_id uuid not null references auth.users on delete cascade, created_at timestamptz not null default now());
+create index if not exists trail_files_user on public.trail_files (user_id);
 
 alter table public.trail_reviews enable row level security;
 alter table public.trail_photos enable row level security;
 alter table public.trail_reports enable row level security;
 alter table public.trail_admins enable row level security;
-revoke all on public.trail_reviews, public.trail_photos, public.trail_reports, public.trail_admins from public, anon, authenticated;
+alter table public.trail_files enable row level security;
+revoke all on public.trail_reviews, public.trail_photos, public.trail_reports, public.trail_admins, public.trail_files from public, anon, authenticated;
 
 create or replace function public.trail_is_admin() returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.trail_admins where user_id = auth.uid()) $$;
@@ -72,6 +76,20 @@ begin
   end if;
 end $$;
 
+-- photo files. Ones from before December 28, 2026 are in a folder named after the person
+create or replace function public.trail_file_own(p_name text) returns boolean language sql stable security definer set search_path = '' as $$
+  select auth.uid() is not null and (split_part(p_name, '/', 1) = auth.uid()::text or exists (select 1 from public.trail_files where name = p_name and user_id = auth.uid())) $$;
+create or replace function public.trail_files_mine() returns json language sql stable security definer set search_path = '' as $$
+  select coalesce(json_agg(name), '[]'::json) from storage.objects where bucket_id = 'trail-photos' and public.trail_file_own(name) $$;
+-- a name for a photo that's about to be sent
+create or replace function public.trail_file() returns text language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); n text := 'p/' || gen_random_uuid() || '.jpg';
+begin
+  if me is null then raise exception 'Sign in to add a photo.'; end if;
+  perform pg_advisory_xact_lock(hashtext(me::text));
+  if (select count(*) from public.trail_files where user_id = me and created_at > now() - interval '1 day') >= 30 then raise exception 'You can add up to 10 photos a day.'; end if;
+  insert into public.trail_files (name, user_id) values (n, me); return n;
+end $$;
 create or replace function public.trail_photo(p_trail text, p_lat float8, p_lon float8, p_author text, p_path text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); key text := lower(trim(p_trail));
@@ -80,7 +98,7 @@ begin
   if key is null or char_length(key) not between 1 and 150 or p_lat is null or p_lon is null or abs(p_lat) > 90 or abs(p_lon) > 180 then raise exception 'Photos can''t be added to that trail.'; end if;
   p_author := trim(p_author);
   if coalesce(char_length(p_author), 0) not between 1 and 30 then raise exception 'Names can be up to 30 characters.'; end if;
-  if p_path is null or p_path !~ ('^' || me || '/[0-9a-f-]{36}\.jpg$') then raise exception 'That photo can''t be added.'; end if;
+  if p_path is null or not exists (select 1 from public.trail_files where name = p_path and user_id = me) then raise exception 'That photo can''t be added.'; end if;
   -- the file has to be there, and 10 a day at most, so nobody can fill the list of photos to check
   if not exists (select 1 from storage.objects where bucket_id = 'trail-photos' and name = p_path) then raise exception 'That photo can''t be added.'; end if;
   if (select count(*) from public.trail_photos where user_id = me and created_at > now() - interval '1 day') >= 10 then raise exception 'You can add up to 10 photos a day.'; end if;
@@ -113,7 +131,10 @@ create or replace function public.trail_mine() returns json language sql stable 
   select json_build_object('reviews', coalesce((select json_agg(json_build_object('trail', trail_name, 'stars', stars, 'body', body, 'author', author, 'at', created_at)) from public.trail_reviews where user_id = auth.uid()), '[]'::json),
     'photos', coalesce((select json_agg(json_build_object('trail', trail_name, 'path', path, 'approved', approved, 'at', created_at)) from public.trail_photos where user_id = auth.uid()), '[]'::json)) $$;
 create or replace function public.trail_delete_mine() returns void language plpgsql security definer set search_path = '' as $$
-begin delete from public.trail_reviews where user_id = auth.uid(); delete from public.trail_photos where user_id = auth.uid(); end $$;
+begin
+  delete from public.trail_reviews where user_id = auth.uid(); delete from public.trail_photos where user_id = auth.uid();
+  delete from public.trail_files f where user_id = auth.uid() and not exists (select 1 from storage.objects where bucket_id = 'trail-photos' and name = f.name);
+end $$;
 
 -- for admins: photos waiting, and anything reported. Everyone else gets null.
 create or replace function public.trail_queue() returns json language sql stable security definer set search_path = '' as $$
@@ -142,22 +163,24 @@ end $$;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('trail-photos', 'trail-photos', false, 1048576, array['image/jpeg'])
   on conflict (id) do update set public = false, file_size_limit = 1048576, allowed_mime_types = array['image/jpeg'];
 create or replace function public.trail_file_ok(p_name text) returns boolean language sql stable security definer set search_path = '' as $$
-  select public.trail_is_admin() or split_part(p_name, '/', 1) = auth.uid()::text or exists (select 1 from public.trail_photos where path = p_name and approved) $$;
+  select public.trail_is_admin() or public.trail_file_own(p_name) or exists (select 1 from public.trail_photos where path = p_name and approved) $$;
 create or replace function public.trail_can_upload(p_name text) returns boolean language sql stable security definer set search_path = '' as $$
-  select auth.uid() is not null and p_name ~ ('^' || auth.uid() || '/[0-9a-f-]{36}\.jpg$')
+  select exists (select 1 from public.trail_files where name = p_name and user_id = auth.uid())
     and not exists (select 1 from public.trail_photos where path = p_name) -- no swapping the file behind an approved photo
-    and (select count(*) from storage.objects where bucket_id = 'trail-photos' and name like auth.uid() || '/%' and created_at > now() - interval '1 day') < 10 $$;
+    and (select count(*) from storage.objects where bucket_id = 'trail-photos' and public.trail_file_own(name) and created_at > now() - interval '1 day') < 10 $$;
 drop policy if exists "trail photos: see" on storage.objects;
 create policy "trail photos: see" on storage.objects for select to anon, authenticated using (bucket_id = 'trail-photos' and public.trail_file_ok(name));
 drop policy if exists "trail photos: add" on storage.objects;
 create policy "trail photos: add" on storage.objects for insert to authenticated with check (bucket_id = 'trail-photos' and public.trail_can_upload(name));
 drop policy if exists "trail photos: remove" on storage.objects;
-create policy "trail photos: remove" on storage.objects for delete to authenticated using (bucket_id = 'trail-photos' and (split_part(name, '/', 1) = auth.uid()::text or public.trail_is_admin()));
+create policy "trail photos: remove" on storage.objects for delete to authenticated using (bucket_id = 'trail-photos' and (public.trail_file_own(name) or public.trail_is_admin()));
 
 revoke all on function public.trail_is_admin(), public.trail_near(float8, float8, float8, float8), public.trail_reported(text), public.trail_posts(text, float8, float8),
   public.trail_review(text, float8, float8, int, text, text, text), public.trail_photo(text, float8, float8, text, text), public.trail_delete(text, uuid), public.trail_report(text, uuid),
-  public.trail_mine(), public.trail_delete_mine(), public.trail_queue(), public.trail_moderate(text, uuid, boolean), public.trail_file_ok(text), public.trail_can_upload(text) from public, anon, authenticated;
+  public.trail_mine(), public.trail_delete_mine(), public.trail_queue(), public.trail_moderate(text, uuid, boolean), public.trail_file_ok(text), public.trail_can_upload(text),
+  public.trail_file_own(text), public.trail_files_mine(), public.trail_file() from public, anon, authenticated;
 grant execute on function public.trail_posts(text, float8, float8), public.trail_file_ok(text), public.trail_is_admin() to anon, authenticated;
 grant execute on function public.trail_review(text, float8, float8, int, text, text, text), public.trail_photo(text, float8, float8, text, text), public.trail_delete(text, uuid), public.trail_report(text, uuid),
-  public.trail_mine(), public.trail_delete_mine(), public.trail_queue(), public.trail_moderate(text, uuid, boolean), public.trail_can_upload(text) to authenticated;
+  public.trail_mine(), public.trail_delete_mine(), public.trail_queue(), public.trail_moderate(text, uuid, boolean), public.trail_can_upload(text),
+  public.trail_file_own(text), public.trail_files_mine(), public.trail_file() to authenticated;
 notify pgrst, 'reload schema';

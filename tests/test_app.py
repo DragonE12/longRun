@@ -326,7 +326,7 @@ ACCOUNT = """window.DB={rows:{},ok:true,put:true};const U=i=>({id:i,email:i+'@ex
 window.supabase={createClient(){const T=()=>{let op='get',arg,f={};const q={select(){op='get';return q},upsert(x){op='put';arg=x;return q},delete(){op='del';return q},order(){return q},eq(k,v){f[k]=[v];return q},in(k,v){f[k]=v;return q},
   then(y,n){const who=DB.ok?DB.who:'',hit=k=>k.startsWith(who+'|')&&who&&(!f.h||f.h.includes(k.slice(who.length+1)));return new Promise(r=>setTimeout(r,20)).then(()=>{
     if(op==='get')return {data:Object.keys(DB.rows).filter(hit).map(k=>({h:k.slice(who.length+1),data:JSON.parse(JSON.stringify(DB.rows[k]))}))};
-    if(op==='put'){if(!DB.put||arg.user_id!==who)return {error:{message:'no'}};DB.rows[who+'|'+arg.h]=JSON.parse(JSON.stringify(arg.data));return {}}
+    if(op==='put'){for(const a of [arg].flat()){if(!DB.put||a.user_id!==who)return {error:{message:'no'}};DB.rows[who+'|'+a.h]=JSON.parse(JSON.stringify(a.data))}return {}}
     for(const k of Object.keys(DB.rows).filter(hit))delete DB.rows[k];return {}}).then(y,n)}};return q};
  return {from:T,rpc:async()=>({data:null,error:{code:'x',message:'no'}}),storage:{from:()=>({remove:async()=>({data:[]}),list:async()=>({data:[]})})},
   auth:{initialize:async()=>({}),getSession:async()=>({data:{session:DB.ok&&DB.who?{user:U(DB.who)}:null}}),onAuthStateChange(f){window.AUTHEV=f},signOut:async()=>({})}}}};
@@ -346,6 +346,24 @@ def test_account():
         J("delete DB.rows['anna|~runs'];delete DB.rows['anna|~profile'].runs;RL.add({t:2,d:3,s:1500,n:'y'});void syncRuns()"); p.wait_for_timeout(300); assert not J("'anna|~runs' in DB.rows") and J("RL.all().length") == 2, 'past runs went back into the account after being turned off'
         J("C={lat:1.23456,lon:2.34567,label:'your location'}"); assert '1.23456' not in J("routeHash(routes[2]||routes[0])"), 'the place found with Near me would be kept in the account'
         J("LOGIN('ben')"); settle(); assert J("SV.all().length") == 0 and J("P.name") is None and not J("Object.keys(DB.rows).filter(k=>k.startsWith('ben|')&&!k.endsWith('~profile')).length")
+
+def test_old_saves_cleaned():
+    """routes saved before hold the place found with Near me: it's taken out of the account, and no route is lost on the way"""
+    with site() as u, browser() as b, page(b, u, link(), init=ACCOUNT) as p:
+        J = p.evaluate; settle = lambda: (p.wait_for_function("ACN===0"), p.wait_for_timeout(500)); p.wait_for_function("!!user&&profOk"); settle()
+        J("""()=>{window.OLD=[0,1,2].map(i=>routeHash(routes[i%routes.length]).replace(/^ll=[^&]*/,'ll=1.23456,2.34567')+(i>=routes.length?'&x='+i:''));OLD.forEach((h,i)=>DB.rows['anna|'+h]={h,name:'Old '+i,dist:5,kind:'loop',at:10+i});
+          SV.put([{...DB.rows['anna|'+OLD[0]],up:1},{...DB.rows['anna|'+OLD[1]],name:'Renamed here'}]);DB.put=false;void syncSaved()}"""); settle()
+        assert J("OLD.every(h=>'anna|'+h in DB.rows)") and J("SV.all().length") == 3, 'a route went missing when the account said no'
+        J("DB.put=true;void syncSaved()"); settle(); assert '1.23456' not in J("JSON.stringify(DB.rows)+localStorage.getItem('lr:saved')"), 'the old place is still kept'
+        want = ['Old 0', 'Old 2', 'Renamed here']; assert J("SV.all().map(x=>x.name).sort()") == want and J("Object.keys(DB.rows).filter(k=>!k.includes('|~')).map(k=>DB.rows[k].name).sort()") == want, 'a route or its name got lost'
+        J("unsave(SV.all()[0])"); settle(); J("void syncSaved()"); settle(); assert J("SV.all().length") == 2, 'a removed route came back'
+
+def test_photo_address():
+    """a photo's address is the random name from the database, never the sender's account"""
+    with site() as u, browser() as b, page(b, u, link(), init=ACCOUNT) as p:
+        J = p.evaluate; p.wait_for_function("!!user&&!!sb"); got = J("""async()=>{const c=document.createElement('canvas');c.width=c.height=40;const f=await new Promise(r=>c.toBlob(r)),o={},g=G.groups.find(g=>g.name);
+          sb.rpc=async(n,a)=>{if(n==='trail_file')return {data:'p/random.jpg'};o[n]=a;return {data:null}};sb.storage={from:()=>({upload:async n=>{o.sent=n;return {}},remove:async()=>({})})};await sendPhoto(g,f,'Anna');return o}""")
+        assert got['sent'] == got['trail_photo']['p_path'] == 'p/random.jpg'
 
 def test_shuffle_keeps_warnings():
     """after a shuffle and going back: "no route is this easy" still shows, and a fountain marked as off isn't counted again"""
