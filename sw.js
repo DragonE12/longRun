@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
     const late = new Promise(ok => setTimeout(ok, saved ? (app ? 700 : 150) : 4000));
     let res;
     try { res = await Promise.race([saved ? whole : net, late]); } catch (err) { /* offline */ }
-    if (res && res.status < 500) return res;
+    if (res && res.status < (app && saved ? 400 : 500)) return res;
     shownOld = true;
     return saved || (r.mode === 'navigate' && await c.match('./')) || res || net;
   })());

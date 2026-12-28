@@ -37,7 +37,7 @@ POSTS = "select trail_posts('green trail', 47.6, -122.3)"
 def test_private():
     """people can't read or change each other's saved routes, or open any table directly"""
     with DB() as d:
-        d.sql("insert into routes (h, data) values ('one', '{\"n\":1}')", A); assert d.sql("select count(*) from routes", A) == '1' and d.sql("select count(*) from routes", B) == '0' and d.sql("select count(*) from routes", '') == '0'
+        d.sql("insert into routes (h, data) values ('one', '{\"n\":1}')", A); assert d.sql("select count(*) from routes", A) == '1' and d.sql("select count(*) from routes", B) == '0'; d.sql("select count(*) from routes", '', may=False)  # a refusal, not an empty list
         d.sql(f"insert into routes (user_id, h, data) values ('{A}', 'two', '{{}}')", B, may=False); d.sql("update routes set data = '{}'; delete from routes", B); assert d.sql("select data->>'n' from routes", A) == '1'
         for t in ('trail_reviews', 'trail_photos', 'trail_reports', 'trail_admins', 'stop_reports', 'site_counts', 'trail_alerts'):
             for who in ('', A): d.sql(f'select * from {t}', who, may=False); d.sql(f'delete from {t}', who, may=False)
@@ -62,6 +62,7 @@ def test_photos():
         f = f"{A}/{B}.jpg"; put = lambda n: f"insert into storage.objects (bucket_id, name) values ('trail-photos', '{n}')"; see = "select count(*) from storage.objects"
         d.sql(put(f), B, may=False); d.sql(put(f), '', may=False); d.sql(put(f"{A}/x.html"), A, may=False); d.sql(put(f), A); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", B, may=False); d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{f}')", A)
         assert [d.sql(see, w) for w in ('', B, A, ADMIN)] == ['0', '0', '1', '1'] and json.loads(d.sql(POSTS, B))['photos'] == []
+        d.sql(f"select trail_photo('Green Trail', 47.6, -122.3, 'N', '{A}/{C}.jpg')", A, may=False)  # there's no such file
         d.sql("delete from storage.objects", B); assert d.sql(see) == '1'; i = d.sql('select id from trail_photos'); d.sql(f"select trail_moderate('photo', '{i}', true)", ADMIN); assert d.sql(see, '') == '1' and len(json.loads(d.sql(POSTS, ''))['photos']) == 1
 
 def test_stops():

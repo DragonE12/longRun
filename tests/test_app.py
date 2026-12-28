@@ -195,7 +195,7 @@ def test_tour():
                 assert seen == ['hi', 'place', 'gnd', 'plan', 'stops', 'kind', 'pick', 'map', 'way', 'take', 'set', 'set+', 'home', 'end'], seen
                 assert J("[S.min,S.road,routes.every(r=>r.trail===0),C.label]") == [50, True, True, 'your location'] and 'near your location' in p.inner_text('#tbd')
                 p.click('#tot'); p.wait_for_timeout(500); assert J("tourS().id") == 'keep' and p.inner_text('#tnx') == 'Sign in and save' and J("(()=>{const r=$('tour').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()")
-                k = J("routeHash(routes[sel])"); p.click('#tnx'); p.wait_for_timeout(300); assert J("$('signin').open&&!TOUR") and J("[doing.act,JSON.parse(localStorage.getItem('lr:pend')).h]") == ['save', k], 'signing in would not save this route'; p.click('#six')
+                k = J("routeHash(routes[sel],1)"); p.click('#tnx'); p.wait_for_timeout(300); assert J("$('signin').open&&!TOUR") and J("[doing.act,JSON.parse(localStorage.getItem('lr:pend')).h]") == ['save', k], 'signing in would not save this route'; p.click('#six')
                 p.wait_for_timeout(300); assert J("!TOUR&&$('tour').hidden&&!document.querySelector('main.app').inert&&!!localStorage.getItem('lr:how')")
         with page(b, u, init="if(!sessionStorage.x){sessionStorage.x=1;" + new + "}", wait=False) as p:
             p.wait_for_selector('#tour:not([hidden])'); p.keyboard.press('Escape'); assert p.is_hidden('#tour'); p.reload(); ready(p); assert p.is_hidden('#tour'), 'it came back after Skip'
@@ -321,6 +321,69 @@ def test_miles_not_early():
           let was=null,ran=0,n=0;const at=[];for(let d=0;d<r.dist-.1;d+=1/540){let a=0,b=0;for(let k=-4;k<=4;k++){const q=on(d+k*.00375);a+=q[0]/9;b+=q[1]/9}const q=[a,b];if(was)ran+=hav(was,q);was=q;n++;go([a+Math.sin(n*.7)*2e-5,b+Math.cos(n*.45)*2e-5],1);if(RUN.gd>=at.length+1)at.push(ran)}return [ran,at]}""")
         assert len(at) == 3 and all(abs(x - i - 1) < .035 * (i + 1) for i, x in enumerate(at)), f'the miles were called after {at} miles'
         return 'called after ' + ', '.join(f'{x:.2f}' for x in at)
+
+ACCOUNT = """window.DB={rows:{},ok:true,put:true};const U=i=>({id:i,email:i+'@example.com',user_metadata:{}});
+window.supabase={createClient(){const T=()=>{let op='get',arg,f={};const q={select(){op='get';return q},upsert(x){op='put';arg=x;return q},delete(){op='del';return q},order(){return q},eq(k,v){f[k]=[v];return q},in(k,v){f[k]=v;return q},
+  then(y,n){const who=DB.ok?DB.who:'',hit=k=>k.startsWith(who+'|')&&who&&(!f.h||f.h.includes(k.slice(who.length+1)));return new Promise(r=>setTimeout(r,20)).then(()=>{
+    if(op==='get')return {data:Object.keys(DB.rows).filter(hit).map(k=>({h:k.slice(who.length+1),data:JSON.parse(JSON.stringify(DB.rows[k]))}))};
+    if(op==='put'){if(!DB.put||arg.user_id!==who)return {error:{message:'no'}};DB.rows[who+'|'+arg.h]=JSON.parse(JSON.stringify(arg.data));return {}}
+    for(const k of Object.keys(DB.rows).filter(hit))delete DB.rows[k];return {}}).then(y,n)}};return q};
+ return {from:T,rpc:async()=>({data:null,error:{code:'x',message:'no'}}),storage:{from:()=>({remove:async()=>({data:[]}),list:async()=>({data:[]})})},
+  auth:{initialize:async()=>({}),getSession:async()=>({data:{session:DB.ok&&DB.who?{user:U(DB.who)}:null}}),onAuthStateChange(f){window.AUTHEV=f},signOut:async()=>({})}}}};
+DB.who='anna';DB.rows['anna|~profile']={name:'Anna',units:'mi',runs:1};window.LOGIN=i=>{DB.who=i;AUTHEV('SIGNED_IN',{user:U(i)})};"""
+def test_account():
+    """saved routes with an account: nothing vanishes without a sign-in, other devices' changes stay, and a second person gets nothing of the first"""
+    with site() as u, browser() as b, page(b, u, link(), init=ACCOUNT) as p:
+        J = p.evaluate; settle = lambda: (p.wait_for_function("ACN===0"), p.wait_for_timeout(700)); p.wait_for_function("!!user&&profOk"); settle()
+        J("toggleSave(routes[0])"); settle(); assert J("SV.all()[0].up") == 1 and J("$('svup').textContent") == 'Saved in your account.'; h = J("SV.all()[0].h")
+        J("DB.ok=false;void syncSaved()"); settle(); assert J("SV.all().length") == 1, 'a sign-in that stopped working emptied the saved routes'
+        J("unsave(SV.all()[0])"); settle(); assert J("SV.gone().length") == 1, 'a removal the account never heard about was forgotten'; J("DB.ok=true;void syncSaved()"); settle(); assert J("SV.gone().length") == 0 and not J("h=>'anna|'+h in DB.rows", h)
+        J("DB.put=false;toggleSave(routes[1])"); settle(); assert 'in your account yet' in J("$('svup').textContent"), 'a route the account refused is called saved there'
+        J("DB.put=true;void syncSaved()"); settle(); assert J("SV.all()[0].up") == 1
+        J("DB.rows['anna|'+SV.all()[0].h].name='Named on the laptop';void syncSaved()"); settle(); assert J("SV.all()[0].name") == 'Named on the laptop'
+        J("DB.rows['anna|~profile'].name='Anna B';S.bg=2;saveS();pushProf()"); p.wait_for_timeout(900); assert J("DB.rows['anna|~profile']")['name'] == 'Anna B' and J("DB.rows['anna|~profile'].map") == 2, "another device's change was undone"
+        J("RL.add({t:1,d:3,s:1500,n:'x'});void syncRuns()"); p.wait_for_timeout(300); assert J("DB.rows['anna|~runs'].runs.length") == 1
+        J("delete DB.rows['anna|~runs'];delete DB.rows['anna|~profile'].runs;RL.add({t:2,d:3,s:1500,n:'y'});void syncRuns()"); p.wait_for_timeout(300); assert not J("'anna|~runs' in DB.rows") and J("RL.all().length") == 2, 'past runs went back into the account after being turned off'
+        J("C={lat:1.23456,lon:2.34567,label:'your location'}"); assert '1.23456' not in J("routeHash(routes[2]||routes[0])"), 'the place found with Near me would be kept in the account'
+        J("LOGIN('ben')"); settle(); assert J("SV.all().length") == 0 and J("P.name") is None and not J("Object.keys(DB.rows).filter(k=>k.startsWith('ben|')&&!k.endsWith('~profile')).length")
+
+def test_shuffle_keeps_warnings():
+    """after a shuffle and going back: "no route is this easy" still shows, and a fountain marked as off isn't counted again"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6)) as p:
+        J = p.evaluate; J("S.lvl=0;findRoutes()"); p.wait_for_function("!active&&routes.length&&routes.every(r=>r.el)", timeout=60000); assert J("near") and J("NOT.l"), 'this place now has an easy route: the test needs another'
+        J("preShuf(0)"); p.wait_for_function("!!PRE", timeout=30000); J("shuffle()"); assert J("near") and J("NOT.l"), 'the warning went away after a shuffle'
+        J("toSet(0)"); assert J("near") and J("NOT.l"), 'the warning went away after going back'
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        J = p.evaluate; J("shuffle()"); p.wait_for_timeout(300); s = J("HS[0].flatMap(r=>r.stops).find(s=>s.k==='w').p"); J("p=>skipStop('w',[p],false,false)", s); J("toSet(0)")
+        assert not J("p=>routes.some(r=>r.stops.some(s=>s.k==='w'&&hav(s.p,p)<.005))", s), 'a fountain marked as not working came back with earlier routes'
+
+def test_turned():
+    """turning a big phone or tablet, or choosing a route twice on a computer, never scrolls the page out of view"""
+    with site() as u:
+        for name in ('chromium', 'webkit'):
+            with browser(name) as b:
+                with page(b, u, link(), phone=True, size=(430, 932)) as p:
+                    p.evaluate("scrollTo(0,1300)"); p.wait_for_timeout(200); p.set_viewport_size(dict(width=932, height=430)); p.wait_for_timeout(500)
+                    assert p.evaluate("scrollY") == 0 and p.evaluate("document.querySelector('.top').getBoundingClientRect().top") == 0, name + ': the page is out of view after turning the phone'
+                with page(b, u, link(), size=(1280, 720)) as p:
+                    p.evaluate("toDetail(true)"); p.wait_for_timeout(900); assert p.evaluate("scrollY") == 0, name + ': the top bar scrolled away'
+
+def test_map_hands():
+    """a tap then a drag isn't a choice, the right button isn't a click, and going around the world keeps real longitudes"""
+    with site() as u, browser() as b, page(b, u, link()) as p:
+        J = p.evaluate; x, y = J("(()=>{const r=cv.getBoundingClientRect();return [r.left+W*.3,r.top+H*.2]})()")
+        p.mouse.click(x, y, button='right'); p.wait_for_timeout(400); assert J("showing") == 'loop' and J("PT.size") == 0, 'the right button chose something'
+        p.mouse.click(x, y); p.mouse.move(x, y); p.mouse.down(); p.mouse.move(x + 60, y + 30, steps=4); p.mouse.up(); p.wait_for_timeout(500); assert J("showing") == 'loop', 'a tap just before a drag chose something'
+        J("V.z=5;V.x=.98"); p.mouse.move(x + 300, y); p.mouse.down(); p.mouse.move(x, y, steps=5); p.mouse.up(); p.wait_for_timeout(700); assert 0 <= J("V.x") < 1, 'the map went past the end of the world'
+
+def test_back_for_a_bottle():
+    """going back to the start early, then running on: the turns and End run come back, and the distance keeps what was run"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6), phone=True, init=RUN) as p:
+        J = p.evaluate; assert J("routes[0].kind") == 'ob'; J("S.mute=true;runStart(routes[0]);window.jog=(a,b)=>{const s=b>a?1:-1;for(let d=a;s*(b-d)>0;d+=s*3/540)go(spotAt(RUN.r,d),3)}")
+        J("jog(0,.3);jog(.3,0);go(spotAt(RUN.r,0),3)"); assert J("!!RUN.done"), 'back at the start went unnoticed'; J("jog(0,1)")
+        assert not J("!!RUN.done") and J("$('rend').textContent") == 'End run', 'it still says the run is over'; got = J("RUN.gd"); assert abs(got - 1.6) < .1, f'1.6 miles were measured as {got:.2f}'
+        J("RUN.hp=null;window.H0=RUN.hdg;for(let i=0;i<60;i++){SKEW+=2000;const q=spotAt(RUN.r,1);FIX({coords:{latitude:q[0]+Math.sin(i*.35)*1.3e-4,longitude:q[1]+Math.cos(i*.23)*1.3e-4,accuracy:6,speed:0,heading:null},timestamp:Date.now()})}")
+        assert J("RUN.hdg===H0"), 'standing still turned the map'
 
 def test_offline():
     """an area seen before still works without a signal"""

@@ -81,6 +81,9 @@ begin
   p_author := trim(p_author);
   if coalesce(char_length(p_author), 0) not between 1 and 30 then raise exception 'Names can be up to 30 characters.'; end if;
   if p_path is null or p_path !~ ('^' || me || '/[0-9a-f-]{36}\.jpg$') then raise exception 'That photo can''t be added.'; end if;
+  -- the file has to be there, and 10 a day at most, so nobody can fill the list of photos to check
+  if not exists (select 1 from storage.objects where bucket_id = 'trail-photos' and name = p_path) then raise exception 'That photo can''t be added.'; end if;
+  if (select count(*) from public.trail_photos where user_id = me and created_at > now() - interval '1 day') >= 10 then raise exception 'You can add up to 10 photos a day.'; end if;
   insert into public.trail_photos (user_id, trail, trail_name, lat, lon, path, author) values (me, key, trim(p_trail), p_lat, p_lon, p_path, p_author);
 end $$;
 

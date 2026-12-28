@@ -68,7 +68,8 @@ h3{font:600 .82rem/1 var(--display);color:var(--muted);margin:22px 0 10px}
 .app{flex:1;display:grid;grid-template-columns:minmax(360px,420px) 1fr;min-height:0}
 .side{overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);scrollbar-width:thin;padding-bottom:40px}
 .mapcol{position:relative;min-height:0}
-@media(min-width:901px){body{height:100vh;overflow:hidden}}
+@media(min-width:901px){body{height:100vh;overflow:hidden}.side{position:relative}}/* relative: or the hidden texts inside make the page itself taller than the screen, and it can scroll out of view */
+@media(orientation:landscape){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}#go{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}body.run .ctl{right:max(12px,env(safe-area-inset-right))}#run #rfol{left:max(12px,env(safe-area-inset-left))}#run #rall{right:calc(60px + max(12px,env(safe-area-inset-right)))}}/* a phone on its side: nothing under the notch */
 @media(max-width:900px){.app{display:flex;flex-direction:column}.mapcol{order:-1;height:46vh;min-height:300px;flex:none}.side{overflow:visible;border:0}
  .top{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}.logo small{display:none}.combo{order:3;flex-basis:100%;max-width:none}.top .tbtn{margin-left:auto;padding:6px 11px}}
 .card{padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -575,7 +576,7 @@ fixS();
    browsers outside the US are set to, so there the time zone has a say */
 if(!localStorage.getItem('lr:settings'))try{const c=new Intl.Locale(navigator.language).maximize().region,z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
  if(!/^(US|GB|LR|MM)$/.test(c)||c==='US'&&/^(Europe|Asia|Africa|Australia)\//.test(z)&&!/London|Belfast|Jersey|Guernsey|Isle_of_Man/.test(z))S.units='km'}catch(e){}
-const saveS=()=>{try{localStorage.setItem('lr:settings',JSON.stringify(S))}catch(e){}};
+const saveS=()=>{try{localStorage.setItem('lr:settings',JSON.stringify(S));return true}catch(e){return false}};
 startUsual();/* opens with their usual run, if they set one (see Settings page) */
 const isKm=()=>S.units==='km',du=mi=>isKm()?mi*KM:mi,fd=(mi,p=1)=>du(mi).toFixed(p)+' '+S.units;
 const fmt=m=>{const t=Math.round(m);return t<60?t+' min':Math.floor(t/60)+' h'+(t%60?' '+t%60+' min':'')};
@@ -1231,7 +1232,7 @@ function moreSteps(){poolFix();if(POOL.all.length>2000){POOL.all.sort((a,b)=>(b.
   ()=>{if(!few())return;seed(12);frEnd=performance.now()+400;add(tourLoops(target,T.ds,8))}]}
 function poolStep(){const f=POOL.todo.shift();areaOnly(POOL.o.all);PEN=POOL.pen;UNTIDY=[];try{f()}finally{PEN=null;UNTIDY=[];rng=Math.random}}
 /* the next set: the one made ahead of time, or made now. When nothing new is left, it starts over from the best ones and says so (ENDSET) */
-function freshSet(){const t=targetMi(),hl=hillPref(),old=HS.slice(0,HP).flat();ENDSET='';if(PRE&&PRE.length&&PRE.key===HS.key+S.pref){const l=PRE;PRE=null;return POOL.G===G?l:l.map(r=>resolve(encPath(r))||r)}
+function freshSet(){const t=targetMi(),hl=hillPref(),old=HS.slice(0,HP).flat();ENDSET='';if(PRE&&PRE.length&&PRE.key===HS.key+S.pref){const l=PRE;PRE=null;[near,NOT]=l.nr;return POOL.G===G?l:l.map(r=>resolve(encPath(r))||r)}
  const none=!!PRE&&PRE.key===HS.key+S.pref;/* looked already, and there was nothing */PRE=null;poolFix();const go=()=>{while(POOL.todo.length)poolStep();return bestOf(POOL.all,t,hl,old)};if(!POOL.todo.length&&!POOL.k)POOL.todo=moreSteps();
  let l=none?[]:go();for(let i=0;i<2&&!l.length&&!none;i++){POOL.todo=moreSteps();l=go()}if(l.length)return l;
  const last=HS[HP-1];HS=Object.assign([last],{key:HS.key});HP=1;l=bestOf(POOL.all,t,hl,last);ENDSET=l.length?'again':'only';if(!l.length){HP=0;return last}return l}
@@ -1239,19 +1240,21 @@ function freshSet(){const t=targetMi(),hl=hillPref(),old=HS.slice(0,HP).flat();E
 function preShuf(ms){clearTimeout(preI);const me=++preT;PRE=null;let tries=0;if(!routes.length||!POOL)return;
  const again=t=>preI=setTimeout(()=>me===preT&&(self.requestIdleCallback?requestIdleCallback(go,{timeout:400}):go()),t),go=()=>{if(me!==preT||RUN||!G||!POOL||!G.adj[start])return;if(POOL.G!==G&&!active){poolFix();tries=0}if(active||PT.size||FLY||document.hidden)return again(500);
   if(!POOL.todo.length&&!tries)POOL.todo=moreSteps(),tries=1;if(POOL.todo.length){poolStep();return again(40)}
-  areaOnly(POOL.o.all);const was=near,no=NOT,l=bestOf(POOL.all,targetMi(),hillPref(),[...shown(),...routes]);near=was;NOT=no;
+  areaOnly(POOL.o.all);const was=near,no=NOT,l=bestOf(POOL.all,targetMi(),hillPref(),[...shown(),...routes]);l.nr=[near,NOT];near=was;NOT=no;
   if(l.length<3&&tries<3){tries++;POOL.todo=moreSteps();return again(40)}
   l.key=HS.key+S.pref;PRE=l;terrain(l.flatMap(r=>r.pts.filter((_,i)=>i%12===0))).catch(()=>{})/* and their hills */};again(ms)}
 const setsTxt=()=>ENDSET==='only'?`These are the only clearly different ${fd(targetMi())} routes from this start.`:ENDSET?'You’ve now seen every clearly different route found here, so they start over.':'';
-function shuffle(){if(!routes.length||active&&!calm||RUN)return;userPicked=false;selT=null;pin=null;showing='loop';HS[HP]=routes;HS.key=shufKey();HP=HS.length;tally('shuffle');findRoutes({shuf:1});showSet(ENDSET?setsTxt()+(S.streets?' Try another distance or start.':' “Include streets” gives more.'):routes.length>1?routes.length+' new routes.':'One new route.')}
+function shuffle(){if(!routes.length||active&&!calm||RUN)return;userPicked=false;selT=null;pin=null;showing='loop';HS[HP]=routes;routes.nr=[near,NOT];HS.key=shufKey();HP=HS.length;tally('shuffle');findRoutes({shuf:1});showSet(ENDSET?setsTxt()+(S.streets?' Try another distance or start.':' “Include streets” gives more.'):routes.length>1?routes.length+' new routes.':'One new route.')}
 /* show a set already in HS: after a shuffle, or going back to an earlier one */
 function showSet(t){NEWSET=1;refresh();NEWSET=0;say(t);if(routes[sel]){reveal(routes[sel]);fly(()=>showRoute(routes[sel]))}}
-function toSet(i){if(!HS[i]||RUN)return;HS[HP]=routes;HP=i;routes=HS[i];sel=0;userPicked=false;ENDSET='';selT=null;pin=null;showing='loop';preview=-1;showSet(i?'Back to earlier routes.':'Back to the first routes.');schedElev();preShuf(600)}
+/* the same route on the map as it is now, so a fountain marked as off since then isn't counted */
+const again1=r=>{const n=G&&resolve(encPath(r));if(!n)return r;n.el=r.el;n.best=r.best;return n};
+function toSet(i){if(!HS[i]||RUN)return;HS[HP]=routes;routes.nr=[near,NOT];HP=i;[near,NOT]=HS[i].nr||[false,NOT];routes=HS[i].map(again1);sel=0;userPicked=false;ENDSET='';selT=null;pin=null;showing='loop';preview=-1;showSet(i?'Back to earlier routes.':'Back to the first routes.');schedElev();preShuf(600)}
 let frEnd=0;/* extra variety is only looked for while it's quick, so a very long run doesn't freeze a phone */
 function findRoutes(o={}){
  const fr0=performance.now();
  /* more map data arrived on its own (panning): keep the routes on screen if they still exist, so they don't change under you */
- if(o.stay&&routes.length&&G){routes=routes.map(r=>{const n=resolve(encPath(r));if(!n)return r;n.el=r.el;n.best=r.best;return n});refresh();return}
+ if(o.stay&&routes.length&&G){const k=STEP?routes.indexOf(STEP.r):-1,e=k<0?null:CUES[STEP.i];routes=routes.map(again1);if(e){const i=cueList(routes[k]).findIndex(c=>c.k===e.k&&Math.abs(c.at-e.at)<.01);if(i>=0)STEP={r:routes[k],i}}refresh();return}
  /* the run needs map area that isn't loaded yet: load it first, so routes don't change again a moment later */
  if(!o.quick&&!active&&G&&start!==null&&needCells().length){routes=[];refresh();loadArea(startBox(),false);return}
  const target=targetMi(),tol=Math.max(.25,target*.12),pref=S.pref,hills=!o.quick&&hillPref(),tok=++hillT;
@@ -1332,7 +1335,8 @@ function drawLp(){const el=$('lp'),q=PG;if(!el||!q)return;const el0=performance.
  put(c,w+t?`${plural(w,'water stop')} and ${plural(t,'bathroom')} found${done?'':' so far'}`:done?'No water stops or bathrooms are mapped here':'Looking for water stops and bathrooms');
  put(d,here?'Slow connection, but the map is coming in.':late?`Slow to load. Still trying, for up to ${Math.max(5,Math.ceil((q.lim-q.w)/5000)*5)} more seconds.`:'')}
 /* the climb never came: say so instead of dots that look like loading */
-const noClimb=()=>{if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .e.pend').forEach(e=>{e.innerHTML=IC.up+'Climb unknown';e.title='Elevation isn’t available right now';e.classList.remove('pend')});if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .dif').forEach(e=>{const r=routes.find(r=>r.key===e.dataset.l);if(r&&!r.el)e.innerHTML=bars(-1)+'Difficulty unknown'})};
+const noClimb=()=>{if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .e.pend').forEach(e=>{e.innerHTML=IC.up+'Climb unknown';e.title='Elevation isn’t available right now';e.classList.remove('pend')});if(eTry>6&&routes===eSet)document.querySelectorAll('.facts .dif').forEach(e=>{const r=routes.find(r=>r.key===e.dataset.l);if(r&&!r.el)e.innerHTML=bars(-1)+'Difficulty unknown'});
+ if(eTry>6&&routes===eSet)document.querySelectorAll('#cmp [data-ck],#cmp [data-l],#cmp [data-h]').forEach(e=>{const k=e.dataset.ck||e.dataset.l||e.dataset.h,r=routes.find(r=>r.key===k);if(r&&!r.el)e.textContent='Unknown'})};
 /* the first visit's example: the stops of the route on the map, in order, with how far apart they are */
 function example(){const el=$('fex'),r=routes[sel];if($('first').hidden)return;const a=[];if(r&&!waiting())for(const s of r.stops){const l=a[a.length-1];if(l&&s.at-l.at<.08)l.k.add(s.k);else a.push({at:s.at,k:new Set([s.k])})}
  el.hidden=!a.length;if(!a.length)return;const near=a.length>5?a.slice(0,4):a,ic=s=>(s.k.has('w')?IC.drop+'<span class="sr">Water</span>':'')+(s.k.has('t')?`<span class="wci">${IC.wc}</span><span class="sr">Bathroom</span>`:'');let p=0;
@@ -1427,7 +1431,7 @@ let BKY=null,BKF=null;/* where on the page, and which button */const phone=()=>i
 /* coming back from another page, or after a reload: the same place on the page once the routes are there again */
 let YB=null;try{if(/reload|back_forward/.test((performance.getEntriesByType('navigation')[0]||{}).type))YB=JSON.parse(sessionStorage.getItem('lr:y'))}catch(e){}
 const keepNow=()=>{try{if(RUN)return;if(SHARED){/* not open yet: a reload tries it again */if(SHARED.h&&!SHARED.run&&!SHARED.after)sessionStorage.setItem('lr:now',JSON.stringify({t:Date.now(),h:SHARED.h,l:C.label,c:!$('first').hidden}));return}sessionStorage.setItem('lr:y',JSON.stringify([scrollY,document.querySelector('.side').scrollTop]));
- const r=routes[sel];if(r&&G&&start!==null&&(startPt||userPicked||C.pt))sessionStorage.setItem('lr:now',JSON.stringify({t:Date.now(),h:routeHash(r),l:C.label,c:!$('first').hidden}));else sessionStorage.removeItem('lr:now')}catch(e){}};
+ const r=routes[sel];if(r&&G&&start!==null&&(startPt||userPicked||C.pt))sessionStorage.setItem('lr:now',JSON.stringify({t:Date.now(),h:routeHash(r,1),l:C.label,c:!$('first').hidden}));else sessionStorage.removeItem('lr:now')}catch(e){}};
 addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keepNow()});
 function backTo(){const y=YB;if(!y||!routes.length)return;YB=null;if(scrollY<5&&y[0])scrollTo(0,y[0]);const d=document.querySelector('.side');if(d.scrollTop<5&&y[1])d.scrollTop=y[1]}
 /* where a run from this spot would really start, and whether that's far enough away to offer the street instead */
@@ -1557,7 +1561,7 @@ function fillPosts(g,el){const k=postKey(g),c=POSTS.get(k),d=c&&c.d,mine=d&&d.re
  $('cph').onclick=()=>{if(canPost('to add a photo'))$('cpf').click()};
  $('cpf').onchange=()=>{const f=$('cpf').files[0];$('cpf').value='';if(f)sharePost(g,'to add a photo',n=>sendPhoto(g,f,n),'Photo sent. It shows here once it’s been checked.')};
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.del,id=b.dataset.id;if(!confirm('Delete your '+kind+'?'))return;
-  try{const x=kind==='photo'&&d.photos.find(p=>p.id===id);if(x)await sb.storage.from(BUCKET).remove([x.path]);await rpc('trail_delete',{p_kind:kind,p_id:id});if(kind==='review')draft={k:'',s:5,t:''};await loadPosts(g,true);cmsg('Deleted.')}catch(e){cmsg(e.message)}});
+  try{const x=kind==='photo'&&d.photos.find(p=>p.id===id);if(x)await dropFile(x.path);await rpc('trail_delete',{p_kind:kind,p_id:id});if(kind==='review')draft={k:'',s:5,t:''};await loadPosts(g,true);cmsg('Deleted.')}catch(e){cmsg(e.message)}});
  el.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{const kind=b.dataset.rep;if(!signFirst('to report a post')||!confirm('Report this '+kind+' as against the posting rules?'))return;try{await rpc('trail_report',{p_kind:kind,p_id:b.dataset.id});await loadPosts(g,true);cmsg('Thanks. We’ll take a look.')}catch(e){cmsg(e.message)}})}
 const cmsg=t=>{const m=$('cmsg');if(m)m.textContent=t};
 function signFirst(why){if(user)return true;$('acct').onclick();$('sit').textContent='Sign in '+why+'.';return false}
@@ -1565,6 +1569,9 @@ function canPost(why){if(!signFirst(why))return false;if($('cname').value.trim()
 async function sharePost(g,why,f,done,opt){if(!canPost(why))return;const n=$('cname').value.trim().replace(/\s+/g,' ').slice(0,30),k=postKey(g),c0=POSTS.get(k),lock=on=>document.querySelectorAll('#cform button').forEach(b=>b.disabled=on);
  if(opt&&c0&&c0.d){POSTS.set(k,{...c0,d:opt(c0.d,n)});drawPosts(g)}lock(true);cmsg('Sending…');
  try{await f(n);if(!P.name&&profOk)edit(()=>{P.name=n});draft.own=true;await loadPosts(g,true);cmsg(done);loadQueue()}catch(e){if(opt&&c0&&c0.d){POSTS.set(k,c0);if(showing==='trail'&&selT&&postKey(selT)===k)drawPosts(selT)}cmsg(e.message)}finally{lock(false)}}
+const dropFile=async p=>{const {error}=await sb.storage.from(BUCKET).remove([p]);if(error)throw new Error('The photo couldn’t be deleted. Try again.')},
+ /* every photo file in someone's own folder, also ones no post belongs to */
+ dropFiles=async id=>{const B=sb.storage.from(BUCKET);for(let i=0;i<20;i++){const l=await B.list(id,{limit:100});if(l.error)throw l.error;if(!l.data.length)break;const x=await B.remove(l.data.map(o=>id+'/'+o.name));if(x.error)throw x.error}};
 /* redrawn smaller before it's sent, which also drops the hidden location and camera details in the file */
 async function sendPhoto(g,f,n){const u=URL.createObjectURL(f);let blob;
  try{const i=new Image();i.src=u;await i.decode();for(const [max,ql] of [[1280,.82],[1100,.7],[800,.6]]){const z=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*z));c.height=Math.max(1,Math.round(i.naturalHeight*z));
@@ -1577,7 +1584,7 @@ async function loadQueue(){if(!user)return;let q=null;try{q=await rpc('trail_que
  $('modsec').hidden=!q;if(!q)return;$('modn').textContent=n?n+' to check':'Nothing to check right now.';const row=(kind,x)=>`<div class="mq">${kind==='photo'?`<a href="${esc(x.url||'')}" target="_blank" rel="noopener"><img src="${esc(x.url||'')}" alt="Photo to check"></a>`:''}<div><b>${esc(x.trail_name)}</b><br>${kind==='review'?stars(x.stars)+' '+esc(x.body)+'<br>':''}<span class="muted">${kind==='photo'?'Photo':'Review'} by ${esc(x.author)}${x.reports>0?' · reported':''}</span>
   <div class="bs"><button class="btn sec" data-ok="1" data-k="${kind}" data-id="${esc(x.id)}">${kind==='photo'?'Approve':'Keep'}</button><button class="btn sec bad" data-k="${kind}" data-id="${esc(x.id)}">${kind==='photo'?'Reject':'Remove'}</button></div></div></div>`;
  $('modl').innerHTML=q.photos.map(x=>row('photo',x)).join('')+q.reviews.map(x=>row('review',x)).join('');
- $('modl').querySelectorAll('button').forEach(b=>b.onclick=async()=>{const {k,id}=b.dataset,ok=!!b.dataset.ok;b.disabled=true;try{const x=k==='photo'&&!ok&&q.photos.find(p=>p.id===id);if(x)await sb.storage.from(BUCKET).remove([x.path]);
+ $('modl').querySelectorAll('button').forEach(b=>b.onclick=async()=>{const {k,id}=b.dataset,ok=!!b.dataset.ok;b.disabled=true;try{const x=k==='photo'&&!ok&&q.photos.find(p=>p.id===id);if(x)await dropFile(x.path);
   await rpc('trail_moderate',{p_kind:k,p_id:id,p_ok:ok});POSTS.clear();if(showing==='trail'&&selT)loadPosts(selT,true);await loadQueue();$('setm').textContent=ok?'Approved.':'Removed.'}catch(e){b.disabled=false;$('setm').textContent=e.message}})}
 /* on a route: links to the trails it uses, where their reviews are */
 const routeTrails=r=>{const m=new Map();for(const l of r.legs)if(l.name)m.set(l.name,(m.get(l.name)||0)+l.len);return [...m].sort((a,b)=>b[1]-a[1]).map(([n])=>G.groups.find(g=>g.name===n&&!g.st)).filter(Boolean).slice(0,4)};
@@ -1670,15 +1677,15 @@ async function loadReps(){if(!authOn||repNo||!G||start===null||RUN)return;const 
 /* reports on their way to the account: kept until they arrive, so a dead spot or a sign-in in between doesn't lose them. w: works, doesn't (false) or taken back (null) */
 const RQ={all(){try{return JSON.parse(localStorage.getItem('lr:rq')||'[]').filter(x=>x&&Date.now()-x.t<2592e5)}catch(e){return []}},put(a){try{localStorage.setItem('lr:rq',JSON.stringify(a))}catch(e){}},
  add(k,ps,w,y=0){this.put([...this.all().filter(x=>x.k!==k||x.ps[0].join()!==ps[0].join()),{k,ps:ps.slice(0,8),w,y,t:Date.now()+Math.random()}])}};
-let rqP=null;const sendReps=()=>rqP=(rqP||Promise.resolve()).then(async()=>{let sent=0;for(const x of RQ.all()){if(!user)return false;try{await rpc('stop_report',{p_kind:x.k,p_pts:x.ps,p_works:x.w,p_why:x.y})}catch(e){if(e.code!=='P0001')return false;toast(e.message)}RQ.put(RQ.all().filter(v=>v.t!==x.t));sent++}
- if(sent){repSeen=[];loadReps()}return true}).catch(()=>false);
+let rqP=null;const sendReps=()=>rqP=(rqP||Promise.resolve()).then(async()=>{let sent=0,no=0;for(const x of RQ.all()){if(!user)return false;try{await rpc('stop_report',{p_kind:x.k,p_pts:x.ps,p_works:x.w,p_why:x.y})}catch(e){if(e.code!=='P0001')return false;no=1;toast(e.message)}RQ.put(RQ.all().filter(v=>v.t!==x.t));sent++}
+ if(sent){repSeen=[];loadReps()}return no?'no':true}).catch(()=>false);
 /* the map with the marks as they are now. The routes on screen stay, with new numbers; if one no longer meets the water options, others are found beside it */
 function recount(fresh){if(!G||RUN)return;$('tip').hidden=true;const g=build(gather());if(!g.segs.length)return;useGraph(g);if(fresh){findRoutes();return}/* the list has only just appeared: pick again */findRoutes({stay:true});
  if(!active&&routes[sel]&&routes.some(r=>r.maxW>S.gap||S.needwc&&!r.nt)){userPicked=true;findRoutes({keep:true})}}
 const offFocus=()=>{const n=document.querySelector('#ofl summary')||[...document.querySelectorAll('#detail [data-am]')].filter(b=>!b.closest('details:not([open])')).pop();if(n)n.focus({preventScroll:true})};
 function skipStop(k,ps,back,tell,y){ps=ps.map(p=>p.map(v=>+v.toFixed(6)));const h=nearestOn(ps[0],G.segs.filter(s=>s.name)),t=Date.now();if(!OFF.put([{k,ps,t,s:tell?1:0,n:h&&h.d<.06?h.s.name:''},...OFF.all()]))return;recount();if(back)offFocus();const un=()=>countAgain(t,true);toast(k==='w'?'No longer counted as water here.':'No longer counted as a bathroom here.',un);if(!tell)return;
  RQ.add(k,ps,false,y);if(!user){doing=null;$('sit').textContent='Sign in to warn other runners. Your report is sent once you’re in.';openAcct();return}
- sendReps().then(ok=>{if(OFF.all().some(x=>x.t===t))toast(ok?'No longer counted here, and other runners are warned.':'No longer counted here. Other runners are warned once Longrun can reach your account.',un)})}
+ sendReps().then(ok=>{if(ok!=='no'&&OFF.all().some(x=>x.t===t))toast(ok?'No longer counted here, and other runners are warned.':'No longer counted here. Other runners are warned once Longrun can reach your account.',un)})}
 /* someone else reported it, but it works */
 function worksHere(k,ps){ps=ps.map(p=>p.map(v=>+v.toFixed(6)));try{localStorage.setItem('lr:on',JSON.stringify([{k,ps,t:Date.now()},...ONS()].slice(0,100)))}catch(e){}recount();toast(k==='w'?'Counted as water again.':'Counted as a bathroom again.',null,true);RQ.add(k,ps,true);if(user)sendReps();else RQ.put(RQ.all().filter(x=>x.w!==true))}
 function countAgain(t,quiet){const all=OFF.all(),x=all.find(v=>v.t===t);if(!x||!OFF.put(all.filter(v=>v!==x)))return;recount();if(x.s){RQ.add(x.k,x.ps,null);if(user)sendReps()}if(!quiet)toast(amName(x.k)+' counted again.',null,true)}
@@ -1776,7 +1783,7 @@ function detail(){
  bindBk();if($('flip'))$('flip').onclick=()=>{const q=resolve(encPath({path:r.path.map(([s,f])=>[s,!f]).reverse()}));if(!q)return;q.best=r.best;routes[sel]=q;userPicked=true;refresh();schedElev(0);toast('Direction switched')};drawElev(r);
 }
 function sample(pts,all){const o=[pts[0]],d=[0];let c=0,l=0;for(let i=1;i<pts.length;i++){c+=hav(pts[i-1],pts[i]);if(c-l>=.05){o.push(pts[i]);d.push(c);l=c}}
- if(c-l>.005){o.push(pts[pts.length-1]);d.push(c)}/* the finish too */if(!all&&o.length>100){const k=Math.ceil(o.length/100);return [o.filter((_,i)=>i%k==0),d.filter((_,i)=>i%k==0)]}return [o,d]}
+ if(c-l>.005){o.push(pts[pts.length-1]);d.push(c)}/* the finish too */if(!all&&o.length>100){const k=Math.ceil(o.length/100);const q=(_,i)=>i%k===0||i===o.length-1;return [o.filter(q),d.filter(q)]}return [o,d]}
 /* Elevation comes from the open Terrain Tiles on AWS: plain image files (about 15 m detail in the US) with no key and no request limit.
    Their colors hold the height, so the PNG is read byte by byte (a canvas may change colors, and some privacy browsers do on purpose).
    Where a tile can't be read, Open-Meteo is the backup. It refuses requests when asked too often, so its points are remembered (also in
@@ -1853,7 +1860,7 @@ function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
   <text x="44" y="152" font-size="11" font-family="inherit" fill="var(--muted)">0</text><text x="${RX}" y="152" font-size="11" font-family="inherit" text-anchor="end" fill="var(--muted)">${fd(tot)}</text>
   ${spot(iH,1)}${spot(iL)}${drops.map(x=>`<path transform="translate(${x.toFixed(1)} 132)" d="M0-8C5.400-.5 5.400 5.400 0 5.400S-5.400-.5 0-8" fill="var(--water)" stroke="var(--surface)" stroke-width="1.500"/>`).join('')}
   <g id="ex" visibility="hidden"><line id="exl" y1="${(y0+22).toFixed(0)}" y2="132" stroke="var(--muted)"/><circle id="exc" r="5" fill="var(--green)" stroke="var(--surface2)" stroke-width="2"/></g>
-  <rect x="44" y="0" width="${RX-44}" height="160" fill="transparent"/></svg><div class="etip" id="etip" hidden></div></div>
+  <rect x="44" y="0" width="${RX-44}" height="160" fill="transparent"/></svg><div class="etip" id="etip" hidden></div><span class="sr" role="status" id="esr"></span></div>
   <p class="muted" style="margin:6px 2px 0">${kind[0].toUpperCase()+kind.slice(1)}, with about as much down as up${kind==='hilly'&&targetMin()>=60?', so pace yourself':''}${wat.length?` · <span class="nx">${IC.drop}</span> marks water`:''}</p>`;
  const svg=$('es'),tip=$('etip');let cur=-1;
  const show=i=>{cur=i;const x=X(i),y=Y(e.sm[i]);$('exl').setAttribute('x1',x);$('exl').setAttribute('x2',x);$('exc').setAttribute('cx',x);$('exc').setAttribute('cy',y);$('ex').setAttribute('visibility','visible');
@@ -1861,7 +1868,7 @@ function drawElev(r){const box=$('elev');if(!box)return;const e=r.el;
  const hide=()=>{cur=-1;$('ex').setAttribute('visibility','hidden');tip.hidden=true;hoverPt=null;redraw()};
  svg.onpointermove=ev=>{const b=svg.getBoundingClientRect(),vx=(ev.clientX-b.left)/b.width*VW;let bi=0,bd=1e9;for(let i=0;i<e.d.length;i++){const d=Math.abs(X(i)-vx);if(d<bd){bd=d;bi=i}}show(bi)};
  svg.onpointerleave=svg.onblur=hide;svg.onfocus=()=>show(0);
- svg.onkeydown=ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;ev.preventDefault();show(Math.max(0,Math.min(e.d.length-1,(cur<0?0:cur)+(ev.key==='ArrowRight'?1:-1))))};
+ svg.onkeydown=ev=>{if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft')return;ev.preventDefault();show(Math.max(0,Math.min(e.d.length-1,(cur<0?0:cur)+(ev.key==='ArrowRight'?1:-1))));$('esr').textContent=tip.textContent};
 }
 function gpx(r){const nm=`Longrun ${fd(r.dist)} ${r.kind==='ob'?'out and back':'loop'}`/* Garmin watches show about 15 letters, so the distance comes first */,seen=new Set();
  const w=r.stops.filter(s=>{const k=s.k+s.p.join();if(seen.has(k))return false;seen.add(k);return true}).map(s=>`<wpt lat="${s.p[0].toFixed(6)}" lon="${s.p[1].toFixed(6)}"><name>${s.k==='w'?'Water':'Bathroom'}</name><sym>${s.k==='w'?'Drinking Water':'Restroom'}</sym></wpt>`).join('\n');
@@ -1924,8 +1931,10 @@ function unsave(x){if(user||x.up)SV.gone([...SV.gone().filter(h=>h!==x.h),x.h]);
  toast('Removed from saved routes',()=>{const {up,...y}=x;SV.put([y,...SV.all().filter(v=>v.h!==y.h)].sort((a,b)=>(b.at||0)-(a.at||0)));cloud('put',y);savedList();detail()})}
 addEventListener('storage',e=>{if(e.key==='lr:saved')savedList();else if(e.key==='lr:runs')runList()});/* changed in another tab */
 const routeName=r=>{const l=r.legs.filter(x=>x.name).sort((a,b)=>b.len-a.len)[0];return kindTxt(r)+(l?' on '+l.name:' near '+C.label)};
-function savedOf(r){if(!G||start===null||!G.P[start])return null;const h=routeHash(r);return SV.all().find(x=>x.h===h)||null}
-function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>x.h===h);
+/* the same route, whatever place it was found from */
+const hkey=h=>h.replace(/^ll=[^&]*/,'');
+function savedOf(r){if(!G||start===null||!G.P[start])return null;const h=hkey(routeHash(r));return SV.all().find(x=>hkey(x.h)===h)||null}
+function toggleSave(r){const all=SV.all(),h=routeHash(r),i=all.findIndex(x=>hkey(x.h)===hkey(h));
  if(i>=0)unsave(all[i])
  else{all.unshift({h,name:routeName(r),place:C.label,dist:r.dist,kind:r.kind,laps:r.laps,nw:r.nw,nt:r.nt,...(r.el?{cl:Math.round(r.el.gain)}:{}),at:Date.now()});if(SV.put(all.slice(0,200))){tally('save');toast(KEEPS||user?'Saved. Find it under Saved routes.':'Saved for this visit only: your browser blocks this site’s storage.',null,true);cloud('put',all[0])}}
  detail();savedList()}
@@ -1937,13 +1946,15 @@ function savedList(){const el=$('saved'),all=sortSaved(SV.all());el.hidden=!all.
  const pl=S.ss==='place',few=savedList.all?all:all.slice(0,4);let was=null;
  el.innerHTML=`<div class="ph" style="margin-bottom:4px"><h2>Saved routes</h2>${all.length>2?`<select id="svs" aria-label="Order of saved routes">${Object.entries(SORTS).map(([k,n])=>`<option value="${k}"${k===(S.ss||'new')?' selected':''}>${n}</option>`).join('')}</select>`:''}</div>`+few.map((x,i)=>{const g=x.place||'Other places',h=pl&&g!==was?`<h3 class="svg">${esc(g)}</h3>`:'';was=g;
   return h+`<div class="sv"><button class="tr" data-i="${i}"><b>${esc(x.name)}</b><span>${fd(x.dist)} · ${fmt(x.dist*S.pace)} · ${x.nw?plural(x.nw,'water stop'):'no water'} · ${x.nt?plural(x.nt,'bathroom'):'no bathroom'}${x.cl>=0?` · ${elevU(x.cl)} climb`:''}</span>${!pl&&x.place&&!x.name.includes(x.place)?`<span>${esc(x.place)}</span>`:''}</button><button class="svx svr" data-r="${i}" aria-label="Rename ${esc(x.name)}" title="Rename">${IC.pen}</button><button class="svx" data-x="${i}" aria-label="Remove ${esc(x.name)}" title="Remove">×</button></div>`}).join('')+
-  (all.length>4&&!savedList.all?`<button class="lnk" id="svall">Show all ${all.length}</button>`:'')+'<p class="svm">A saved route is a plan. It keeps the start point and the full path. '+(user?'Saved in your account.</p>':'Saved in this browser.</p><p class="svm"><button class="lnk" id="svsend">Open them on another device</button><br>This makes one link. Anyone who has it can see all your saved routes and where they start.</p>');
+  (all.length>4&&!savedList.all?`<button class="lnk" id="svall">Show all ${all.length}</button>`:'')+'<p class="svm">A saved route is a plan. It keeps the start point and the full path. '+(user?`<span id="svup">${svUp()}</span></p>`:'Saved in this browser.</p><p class="svm"><button class="lnk" id="svsend">Open them on another device</button><br>This makes one link. Anyone who has it can see all your saved routes and where they start.</p>');
  if($('svs'))$('svs').onchange=()=>{S.ss=$('svs').value;saveS();savedList();$('svs').focus({preventScroll:true})};
  if($('svall'))$('svall').onclick=()=>{savedList.all=true;savedList()};
  if($('svsend'))$('svsend').onclick=sendSaved;
  el.querySelectorAll('.tr').forEach(b=>b.onclick=()=>openSaved(all[+b.dataset.i]));
- el.querySelectorAll('.svr').forEach(b=>b.onclick=()=>{const x=all[+b.dataset.r],n=(prompt('Name this route',x.name)||'').trim().slice(0,120);if(!n||n===x.name)return;const l=SV.all(),y=l.find(v=>v.h===x.h);if(!y)return;y.name=n;if(!SV.put(l))return;cloud('put',y);savedList();const k=sortSaved(SV.all()).findIndex(v=>v.h===x.h),f=el.querySelector(`[data-r="${k}"]`);if(f)f.focus({preventScroll:true});toast('Renamed.',null,true)});
+ el.querySelectorAll('.svr').forEach(b=>b.onclick=()=>{const x=all[+b.dataset.r],n=(prompt('Name this route',x.name)||'').trim().slice(0,120);if(!n||n===x.name)return;const l=SV.all(),y=l.find(v=>v.h===x.h);if(!y)return;y.name=n;delete y.up;if(!SV.put(l))return;cloud('put',y);savedList();const k=sortSaved(SV.all()).findIndex(v=>v.h===x.h),f=el.querySelector(`[data-r="${k}"]`);if(f)f.focus({preventScroll:true});toast('Renamed.',null,true)});
  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>fold(b.parentNode,()=>{unsave(all[+b.dataset.x]);savedList();detail();nextX(el,+b.dataset.x)}));swipe(el)}
+/* the account has them all, or not yet */
+const svWait=()=>SV.all().filter(x=>!x.up).length,svUp=()=>{const n=svWait();return !n?'Saved in your account.':ACN?'Saving to your account…':(n===1?'One route isn’t':n+' routes aren’t')+' in your account yet. Longrun will try again.'};
 /* after a row is removed, the keyboard goes on from the next one */
 const nextX=(el,i)=>{if(document.activeElement!==document.body)return;const x=el.querySelectorAll('[data-x]'),b=x[Math.min(i,x.length-1)]||$('list');b.focus({preventScroll:true})};
 function openSaved(x){if(!readHash(x.h,x.name))return;C.label=x.place||C.label;S.last=C;saveS();renderInputs();lgst();$('alts').hidden=true;
@@ -1953,14 +1964,14 @@ function openSaved(x){if(!readHash(x.h,x.name))return;C.label=x.place||C.label;S
 const b64=u=>btoa(Array.from(u,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
  unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
  pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
-async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new TextEncoder().encode(JSON.stringify(all)),z='j';
+async function sendSaved(){const all=SV.all();if(!all.length)return;let u=new TextEncoder().encode(JSON.stringify(all.map(x=>{const s=(new URLSearchParams(x.h).get('s')||'').split(',').map(Number);return s.length===2&&okLL(s[0],s[1])?{...x,h:x.h.replace(/^ll=[^&]*/,'ll='+s.map(v=>v.toFixed(5)).join(','))}:x}))),z='j';
  if(window.CompressionStream)try{u=await pipe(u,CompressionStream);z='z'}catch(e){}
  const url=location.origin+location.pathname+'#saved='+z+b64(u),text=`${plural(all.length,'saved route')} from Longrun`;
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Longrun saved routes',text,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied. Open it on your other device. Anyone who has it can see your saved routes.')}catch(e){prompt('Open this link on your other device. Anyone who has it can see your saved routes.',url)}}
 async function takeSaved(t){if(t[0]==='z'&&!window.DecompressionStream)return toast('This browser is too old to open that link. Update it and try again.');try{let u=unb64(t.slice(1));if(t[0]==='z')u=await pipe(u,DecompressionStream);
-  const got=JSON.parse(new TextDecoder().decode(u)).filter(x=>x&&typeof x.h==='string'&&x.h.includes('ll=')&&typeof x.name==='string'),all=SV.all(),have=new Set(all.map(x=>x.h));
-  const add=got.filter(x=>!have.has(x.h)).map(x=>({h:x.h,name:x.name.slice(0,120),place:String(x.place||'').slice(0,120),dist:+x.dist||0,kind:x.kind,laps:+x.laps||1,nw:+x.nw||0,nt:+x.nt||0,...(+x.cl>=0?{cl:+x.cl}:{}),at:+x.at||Date.now()}));
+  const got=JSON.parse(new TextDecoder().decode(u)).filter(x=>x&&typeof x.h==='string'&&x.h.includes('ll=')&&typeof x.name==='string'),all=SV.all(),have=new Set(all.map(x=>hkey(x.h)));
+  const add=got.filter(x=>!have.has(hkey(x.h))).map(x=>({h:x.h,name:x.name.slice(0,120),place:String(x.place||'').slice(0,120),dist:+x.dist||0,kind:x.kind,laps:+x.laps||1,nw:+x.nw||0,nt:+x.nt||0,...(+x.cl>=0?{cl:+x.cl}:{}),at:+x.at||Date.now()}));
   if(add.length&&!SV.put(add.concat(all).slice(0,200)))return;savedList();detail();if(user)syncSaved();
   toast(add.length?`Added ${plural(add.length,'saved route')}.`:'You already have these routes saved.');if(add.length&&innerWidth<=900)$('saved').scrollIntoView({behavior:'smooth'})}
  catch(e){toast('That saved-routes link looks damaged, so nothing was added.')}}
@@ -1988,7 +1999,7 @@ async function weather(){const p=start!==null&&G&&G.P[start]?G.P[start]:[C.lat,C
   if(!q.ok)throw 0;const j=await q.json();if(k===wxK){if(j.timezone!==wxZ){wxZ=j.timezone;LEAVE=0}/* somewhere with other clocks: the hour chosen for the last place means nothing there */WX=j;drawWx()}}catch(e){if(k===wxK){wxNo=!WX;drawWx()}if(k===wxK)wxT=Date.now()-11e5/* try again in under two minutes */}}
 /* the hours they can choose, on the clocks at the start of the run */
 function leaveList(now){const s=$('lv'),o=WX.utc_offset_seconds||0,h0=Math.floor((now+o)/3600),k=[wxZ,h0,LEAVE].join();if(s.dataset.k===k||document.activeElement===s&&s.dataset.k&&s.dataset.k.split(',')[2]==LEAVE)return;s.dataset.k=k;
- const day=t=>Math.floor((t+o)/86400),d0=day(now),f=t=>(d=>d===d0?'':d===d0+1?'Tomorrow, ':new Date(t*1000).toLocaleDateString([],{weekday:'long',timeZone:wxZ})+', ')(day(t))+new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZone:wxZ});
+ const day=t=>Date.parse(new Date(t*1000).toLocaleDateString('en-CA',{timeZone:wxZ}))/864e5,d0=day(now),f=t=>(d=>d===d0?'':d===d0+1?'Tomorrow, ':new Date(t*1000).toLocaleDateString([],{weekday:'long',timeZone:wxZ})+', ')(day(t))+new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZone:wxZ});
  s.innerHTML='<option value="0">Now</option>'+Array.from({length:36},(_,i)=>(h0+i+1)*3600-o).map(t=>`<option value="${t}">${esc(f(t))}</option>`).join('');s.value=String(LEAVE);if(s.selectedIndex<0){LEAVE=0;s.value='0'}}
 $('lv').onchange=()=>{LEAVE=+$('lv').value;drawWx()};
 function drawWx(){const el=$('wx'),hid=!$('first').hidden,now=Date.now()/1000,p=start!==null&&G&&G.P[start]?G.P[start]:[C.lat,C.lon];if(LEAVE&&LEAVE<now)LEAVE=0;$('lvr').hidden=hid||!WX;
@@ -1996,7 +2007,7 @@ function drawWx(){const el=$('wx'),hid=!$('first').hidden,now=Date.now()/1000,p=
  if(!WX){const d=!hid&&wxNo&&!active?dayTxt(p,st,end):'';el.hidden=!d;el.innerHTML=d?`<span class="bad">${d}</span>`:'';return}
  el.hidden=hid;if(hid)return;leaveList(now);
  const H=WX.hourly,D=WX.daily,i=mxv([0,...H.time.map((h,i)=>h<=st?i:0)]),c=LEAVE?{temperature_2m:H.temperature_2m[i],apparent_temperature:H.apparent_temperature[i],weather_code:H.weather_code[i]}:WX.current,deg=v=>Math.round(isKm()?v:v*1.8+32)+'°',tm=s=>new Date(s*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',timeZone:wxZ});
- const feel=c.apparent_temperature,hr=(st+(WX.utc_offset_seconds||0))/3600%24,sets=sunAt(p,st)>-.83&&D.sunset.find(s=>s>st&&s-st<86400),bad=[dayTxt(p,st,end,tm)].filter(Boolean),far=(WX.utc_offset_seconds||0)!==-new Date().getTimezoneOffset()*60;
+ const feel=c.apparent_temperature,hr=(st+(WX.utc_offset_seconds||0))/3600%24,sets=sunAt(p,st)>-.83&&sunWhen(p,st,-.83,false),bad=[dayTxt(p,st,end,tm)].filter(Boolean),far=(WX.utc_offset_seconds||0)!==-new Date().getTimezoneOffset()*60;
  const wet=Math.max(0,...H.time.map((h,i)=>h+3600>st&&h<end?H.precipitation_probability[i]||0:0));if(wet>=50)bad.push(`${wet}% chance of rain or snow while you’re out.`);
  if(feel>=32)bad.push(`It feels like ${deg(feel)}. Take water and slow down.`.replace('feels',LEAVE?'will feel':'feels'));else if(feel<=-10)bad.push(`It feels like ${deg(feel)}. Cover your hands and ears.`.replace('feels',LEAVE?'will feel':'feels'));
  el.innerHTML=`<span><b>${deg(c.temperature_2m)}</b> and ${WC(c.weather_code)}</span>${sets?`<span>Sunset <b>${tm(sets)}</b></span>`:''}${LEAVE||hr>=4&&hr<22?`<span>Back by <b>${tm(end)}</b></span>`:''}${far?`<span>It’s <b>${tm(now)}</b> there now</span>`:''}${bad.map(b=>`<span class="bad">${b}</span>`).join('')}`}
@@ -2084,8 +2095,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* back after the phone was locked: some phones quietly stop sending positions, so ask again */
 document.addEventListener('visibilitychange',()=>{if(!RUN)return;if(document.visibilityState!=='visible'){RUN.hid=Date.now();return}if(Date.now()-(RUN.hid||Date.now())>2e4)RUN.back1=1;/* until a new position arrives, the turn shown would be an old one */RUN.gt=RUN.gt&&Date.now();wake();runWatch();runDraw()});
 function runStart(r,c){if(RUN)return;stepOff();voxWake();ensureXY(r);const ev=runCues(r);
- RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units,dir:1,g0:0,hi:0,hs:0,ho:0,ht:0};
- RUN.link=routeHash(r);RUN.pl=C.label;
+ RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units,dir:1,g0:0,hi:0};
+ RUN.link=routeHash(r,1);RUN.pl=C.label;
  if(c)Object.assign(RUN,{hb:c.hb,hi:c.at,sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
  if(c&&!c.go)RUN.cnt=c.d;if(!c)tally('run');runShow();speak(c?'Run continued.':'Run started. '+ev[0].tx)}
 /* the run screen, for a new run, a continued one, or one ended by mistake */
@@ -2094,7 +2105,7 @@ function runShow(){const r=RUN.r;RUN.wt0=Date.now();if(location.hash!=='#run')hi
  runWatch();RUN.iv=setInterval(()=>{runHealth();runDraw();saveCur(1)},1000);wake();drawCps();runRoads(RUN);redraw()}
 function runErr(e){if(!RUN)return;if(e.code===1){RUN.err=1;runDraw()}}/* anything else is a passing gap in the signal: see runHealth */
 function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=RUN;q.err=0;q.pos=p;q.acc=c.accuracy||0;q.head=c.speed>.6&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;
- if(q.acc<=60)runSeen(q,p);
+ q.slow=c.speed!=null&&c.speed<.5;if(q.acc<=60)runSeen(q,p);
  if(q.t&&q.acc<=60){/* rough fixes only move the dot */
   const ts=g.timestamp,far=t=>.02+(ts-t)/1000*.0056;/* nobody runs faster than 20 mph */
   if(!q.last){q.last={p,t:ts};q.tr.push([[...p,ts]])}else{const d=hav(q.last.p,p);if(d>.004&&d>q.acc/1609*.4){if(d<far(q.last.t))q.tr[q.tr.length-1].push([...p,ts]);q.last={p,t:ts}}}
@@ -2103,24 +2114,25 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   if(a.on>thr&&a.d<=thr&&q.off>=2)a=along(q.r,p,0,q.at,1e9);/* on another part of the route: they took a shortcut */
   /* out and back uses the same path twice: 400 ft the other way means they turned around */
   let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075){a={...a,s:q.r.dist-a.s};flip=true;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
-  const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
+  if(!q.fix&&a.on<=thr&&a.s>q.r.dist/2&&hav(p,q.r.pts[0])<=thr)a=along(q.r,p,0,0,.1);const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
   /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
   const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts;q.ln={p,t:ts,d:0}};let more=0;
   /* ran: the ground covered since the last mark, in steps longer than the GPS error, the way a watch measures. The drawn line is longer than that
-     where a corner is cut, so the shorter of the two counts. After a gap in the signal only the line is known. */
-  const L=q.ln;if(L){if(ts-L.t>15e3)L.gap=1;L.t=ts;const h=hav(L.p,p);if(h>Math.max(.006,q.acc/1609)){L.d+=h;L.p=p}}const ran=L&&!L.gap?L.d+hav(L.p,p):1e9;
+     where a corner is cut, so the shorter of the two counts. bk: a little of what GPS measured beyond the line is kept, up to 50 ft, so wobble evens out
+     instead of always taking away. After a gap in the signal only the line is known. */
+  const L=q.ln;if(L){if(ts-L.t>15e3)L.gap=1;L.t=ts;const h=hav(L.p,p);if(h>Math.max(.006,q.acc/1609*.4)){L.d+=h;L.p=p}}const ran=L&&!L.gap?L.d+hav(L.p,p):1e9;
   if(!q.rp)mark(off?null:a.s);
   else if(off){if(q.ref!==null||hav(q.rp,p)>Math.max(.01,q.acc/1609*1.5)){q.cnt+=line();mark(null)}}
   else if(q.ref===null){q.cnt+=line();mark(a.s)}
-  else{/* only the way they're running counts: small steps back are GPS wobble. A bigger one is either a real turn-around (heading back too),
-    or a mix-up between two paths side by side: then the hop there and the hop back must cancel out (hs: skipped, ho: taken off) */
-   let d=(a.s-q.ref)*q.dir;if(ts-q.ht>9e4)q.hs=q.ho=0;
-   if(-d>.06+q.acc/1609*3){if(flip||a.co*q.dir<-.3){q.dir=-q.dir;d=-d;q.hs=q.ho=0}else{const u=Math.min(q.hs,-d);q.hs-=u;q.cnt=Math.max(0,q.cnt+d+u);q.ho-=d+u;q.ht=ts;mark(a.s);d=0}}
-   if(d>.03){const ok=d<far(q.rts),g=ok?q.ho>0?d:Math.min(d,ran):Math.min(d,Math.max(line(),q.ho));if(!ok||d-g>.03){if(!ok)q.ho=Math.max(0,q.ho-g);q.hs+=d-g;q.ht=ts}q.cnt+=g;mark(a.s)}else more=Math.max(0,Math.min(d,ran))}
+  else{/* only the way they're running counts: small steps back are GPS wobble. A bigger one is either a real turn-around, or a mix-up between two
+    paths side by side. Either way it counts for no more than the ground covered, so a mix-up adds nothing */
+   let d=(a.s-q.ref)*q.dir;
+   if(-d>.06+q.acc/1609*3){if(flip||a.co*q.dir<-.3){q.dir=-q.dir;d=-d}else{q.cnt+=Math.min(-d,L&&!L.gap?ran:line());mark(a.s);d=0}}
+   if(d>.03){const ok=d<far(q.rts),g=ok?Math.min(d,ran+(q.bk||0)):Math.min(d,line());if(ok&&ran<1e8)q.bk=Math.max(0,Math.min(.01,(q.bk||0)+ran-g));q.cnt+=g;mark(a.s)}else more=Math.max(0,Math.min(d,ran+(q.bk||0)))}
   q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
   if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else{q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
    else if(q.fix&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
-  else{if(q.off>=3)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
+  else{if(q.off>=3)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    if(q.hb){q.hb=0;goHome(homeWay())}/* a continued run that was already on its way home */
    else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609));if(!q.ww)runTalk(q);runDone(q,ts)}}
   split(q);saveCur(1)}
@@ -2267,14 +2279,14 @@ function runWay(q,s,jump,ts,back){if(q.r.kind==='ob'||jump){q.hi=s;q.ww=q.wt1=0;
  if(q.ww){q.lo=Math.min(q.lo,s);if(s>q.lo+.02){q.ww=0;q.hi=s;speak('That’s the right way.')}}
  else{q.hi=Math.max(q.hi,s);if(!back||q.hi-s<.035+q.acc/1609*2)q.wt1=0;else if(!q.wt1)q.wt1=ts;else if(ts-q.wt1>1e4){/* for 10 seconds: paths side by side look like this for a moment */q.ww=1;q.lo=s;speak('You’re going the wrong way. Turn around to follow the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
 /* the finish: at the start again, or stopped just short of it */
-function runDone(q,ts){const l=q.r.dist-q.at;if(q.done||l>.025||q.gd-q.g0<(q.r.kind==='ob'?.25:q.r.dist*.6))return;
+function runDone(q,ts){const l=q.r.dist-q.at;if(q.done&&l>.1&&q.gd-q.fin.d>.1){q.g0=q.fin.d;q.done=0;q.fin=q.nr=null}if(q.done||l>.025||q.gd-q.g0<(q.r.kind==='ob'?.25:q.r.dist*.6))return;
  if(!q.nr||l<q.nr.l-.002)q.nr={l,t:ts,s:runSec()};if(l>.003&&ts-q.nr.t<15e3)return;
  q.done=1;q.fin={d:q.gd,s:l>.003?q.nr.s:runSec()};const c=runRec();speak('You’re back at the start. '+fd(c.d)+' in '+sayTime(c.s)+'. Nice run.',true);navigator.vibrate&&navigator.vibrate(400)}
 /* a good position came in: note it, and which way they're heading (phones often don't say) */
-function runSeen(q,p){q.gt=Date.now();q.back1=0;if(q.weak){q.weak=0;speak('GPS is back.')}if(!q.hp)q.hp=p;else if(hav(q.hp,p)>Math.max(.006,q.acc/1609)){q.hdg=(bear(q.hp,p)+360)%360;q.hp=p}}
+function runSeen(q,p){q.gt=Date.now();q.back1=0;if(q.weak){q.weak=0;speak('GPS is back.')}if(!q.hp||q.slow)q.hp=p;else if(hav(q.hp,p)>Math.max(.006,q.acc/1609)){q.hdg=(bear(q.hp,p)+360)%360;q.hp=p}}
 function runWhere(){const q=RUN,h=q.head!=null?q.head:q.hdg,d=near2(q.d);if(h==null||!q.np)return d+' away';const a=(bear(q.pos,q.np)-h+720)%360;return d+(a<45||a>315?' ahead':a<135?' to your right':a<225?' behind you':' to your left')}
 /* every second: a silent or rough GPS must not leave an old turn on the screen. Some phones stop sending positions until asked again. */
-function runHealth(){const q=RUN,n=Date.now();if(!q||document.visibilityState!=='visible')return;const a=n-(q.gt||q.wt0);if(a>15e3&&!q.err&&n-q.wt>2e4)runWatch();
+function runHealth(){const q=RUN,n=Date.now();if(!q||document.visibilityState!=='visible')return;const a=n-(q.gt||q.wt0);if(a>15e3&&!q.err&&n-q.wt>2e4)runWatch();if(q.lock&&q.lock.released&&n-(q.lt0||0)>3e4){q.lt0=n;wake()}
  if(q.gt&&q.t&&!q.weak&&a>25e3){q.weak=1;if(!q.done)speak('Weak GPS signal. Follow the map for now.')}}
 /* ---- Directions to the start: along streets and paths, whether or not the route uses streets. Worked out on the phone from the same map pieces.
    q.lead: r the way, ev its turns, at how far along it they are, hw the furthest they got, on: they have reached it, gap: how far away it began */
@@ -2366,7 +2378,7 @@ const GOOGLE='730394470054-gfbeg3v14qsvr452vor1hh72fato242a.apps.googleuserconte
 const authOn=!!(AUTH.url&&AUTH.key);let sb=null,user=null,authOk;const authReady=new Promise(r=>authOk=r);
 function takePend(){try{const p=JSON.parse(localStorage.getItem('lr:pend'));localStorage.removeItem('lr:pend');return p&&Date.now()-p.t<36e5?p:null}catch(e){return null}}
 function needSignIn(act,r){if(!authOn||user)return false;doing={act,r};
- try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r),place:C.label,t:Date.now()}))}catch(e){}
+ try{localStorage.setItem('lr:pend',JSON.stringify({act,h:routeHash(r,1),place:C.label,t:Date.now()}))}catch(e){}
  $('sit').textContent='Sign in to save routes. They’ll be on all your devices.';
  openAcct();return true}
 function openAcct(){if(user)return openSet();const d=$('signin');$('sim').textContent='';
@@ -2386,7 +2398,7 @@ function gsi(){if(INAPP||!gOn||!GOOGLE||!window.crypto||!crypto.subtle)return;re
  google.accounts.id.initialize({client_id:GOOGLE,nonce:hashed,callback:async c=>{if(!await needSb())return;$('sim').textContent='Signing in…';
   const {data,error}=await lim(sb.auth.signInWithIdToken({provider:'google',token:c.credential,nonce}));
   if(error||!data.user){$('sim').textContent='Couldn’t sign in. '+siErr(error);return}
-  user=data.user;acctBtn();$('signin').close();toast('You’re signed in.',null,true);const d=doing;doing=null;takePend();if(d)afterSignIn(d.act,d.r)}});
+  setWho(data.user);acctBtn();$('signin').close();toast('You’re signed in.',null,true);const d=doing;doing=null;takePend();if(d)afterSignIn(d.act,d.r)}});
  google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',text:'continue_with',logo_alignment:'center',width:Math.min(316,innerWidth-76)});
  $('gbtn').hidden=false;document.querySelector('#signin [data-p=google]').hidden=true})().catch(()=>{gsiP=null})}
 /* the Google and Apple buttons show once each is turned on in Supabase, with no change needed here */
@@ -2431,10 +2443,16 @@ function dropProf(){P={};profOk=false;if(S.syn||S.pd){delete S.syn;delete S.pd;s
 /* what the account has (null: nothing yet) */
 function takeProf(d){const late=unsent();if(d&&typeof d==='object'){for(const k of S.pd||[])if(k in P)d[k]=P[k];else delete d[k];P=d}profOk=true;if(!P.runs)freeRuns();setTimeout(runList);keepProf();applyLook();acctBtn();
  if(d){takeSet(d);saveS();renderInputs();refresh();setBg()}if(late)pushProf();else if(d)agreed();if($('settings').open)drawSet()}
-function pushProf(msg){const m=t=>{if($('settings').open)$('setm').textContent=t};if($('settings').open)drawSet();if(!user){if(!authOn)keepProf();return m('Saved in this browser.')}keepProf();
+function pushProf(msg){const m=t=>{if($('settings').open)$('setm').textContent=t};if($('settings').open)drawSet();if(!user){if(!authOn)keepProf();return m(saveS()?'Saved in this browser.':'Your browser couldn’t store this, so it only lasts for this visit.')}keepProf();
  if(!sb||!profOk){m('Saved on this device. Your account gets it once it has loaded.');return}/* takeProf sends it */
  for(const k in SYNC)P[SYNC[k]]=S[k]===undefined?null:S[k];keepProf();clearTimeout(profT);
- profT=setTimeout(async()=>{if(!user)return;let bad;const sent=JSON.stringify(P);try{bad=(await sb.from('routes').upsert({user_id:user.id,h:PROF,data:P})).error}catch(e){bad=e}if(!bad&&user&&sent===JSON.stringify(P)){delete S.pd;agreed()}m(bad?'Saved on this device. It goes to your account when the connection is back.':msg||'Saved.')},400)}
+ profT=setTimeout(async()=>{if(!user)return;const me=user.id,p0=JSON.stringify(P);let bad,now;
+  try{if(!await live())throw 1;const T=()=>sb.from('routes'),q=await lim(T().select('data').eq('user_id',me).eq('h',PROF));if(q.error)throw q.error;if(!user||user.id!==me)return;
+   /* another device may have changed other things since this page opened: only what was changed here goes over the account's copy */
+   const had=q.data[0]&&q.data[0].data;now=had?{...had}:{...P};if(had){for(const k of S.pd||[])if(k in P)now[k]=P[k];else delete now[k];for(const k in SYNC){const n=SYNC[k];if(!S.syn||differs(k)||!(n in had))now[n]=P[n]}}
+   bad=(await lim(T().upsert({user_id:me,h:PROF,data:now}))).error}catch(e){bad=e}
+  if(!user||user.id!==me)return;if(!bad&&p0===JSON.stringify(P)){const off=P.runs&&!now.runs;P=now;delete S.pd;agreed();keepProf();if(off){freeRuns();runList()}applyLook();acctBtn();if($('settings').open)drawSet()}
+  m(bad?'Saved on this device. It goes to your account when the connection is back.':msg||'Saved.')},400)}
 const edit=(f,msg)=>{if(authOn&&!user)return;/* the look can only be changed by signed-in people */const a={...P};f();S.pd=[...new Set([...(S.pd||[]),...Object.keys({...a,...P}).filter(k=>a[k]!==P[k])])];saveS();applyLook();acctBtn();pushProf(msg)};
 function drawSet(){if(!$('setmap').length)$('setmap').innerHTML=ORD.map(i=>`<option value="${i}">${STY[i].n}</option>`).join('');
  avatar($('setav'));$('siwho').textContent=user?'Signed in as '+(user.email||'your account')+'.':'';$('picno').hidden=!P.pic;$('picno').textContent=gpic()?'Use Google picture':'Remove picture';
@@ -2442,7 +2460,7 @@ function drawSet(){if(!$('setmap').length)$('setmap').innerHTML=ORD.map(i=>`<opt
  document.querySelectorAll('#setmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(P.mode||'')));
  const own=P.col&&!COLS.some(c=>c[0]===P.col);document.querySelectorAll('#sws button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(P.col||'')));
  const c=document.querySelector('#sws label');c.toggleAttribute('data-on',!!own);$('swc').setAttribute('aria-label','Custom background color'+(own?', in use':''));c.firstChild.style.background=own?P.col:'conic-gradient(#f0a3b8,#f2b184,#e9d98a,#9fd0ae,#8fc3ee,#b9a5ee,#f0a3b8)';drawMore()}
-function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();$('settings').scrollTop=0;drawLoc();drawMaps();if(!profOk)syncSaved();loadQueue()}
+function openSet(){$('setm').textContent='';drawSet();$('settings').showModal();$('settings').scrollTop=0;drawLoc();drawMaps();if(!profOk||svWait())syncSaved();loadQueue()}
 $('sws').innerHTML=COLS.map(c=>`<button class="sw" data-c="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')+'<label class="sw"><i></i>Custom<input type="color" id="swc" value="#8fc3ee" aria-label="Custom background color"></label>';
 $('sws').querySelectorAll('button').forEach(b=>b.onclick=()=>edit(()=>{P.col=b.dataset.c}));
 $('swc').oninput=()=>edit(()=>{P.col=$('swc').value},'Saved. The color is softened so text stays easy to read.');
@@ -2459,27 +2477,30 @@ $('picf').onchange=async()=>{const f=$('picf').files[0];$('picf').value='';if(!f
  catch(e){$('setm').textContent='That picture couldn’t be opened. Try a JPG or PNG.'}finally{URL.revokeObjectURL(u)}};
 $('setdl').onclick=async()=>{let posts=null;try{posts=await rpc('trail_mine')}catch(e){$('setm').textContent=e.message;return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({email:user.email,username:uname(),profile:P,posts,stopReports:await rpc('stops_mine').catch(()=>[]),runs:RL.all().map(({up,...x})=>x),savedRoutes:SV.all().map(({up,...x})=>({...x,link:location.origin+location.pathname+'#'+x.h}))},null,1)],{type:'application/json'}));
  a.download='longrun-my-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('setm').textContent='Downloaded.'};
-$('setdel').onclick=async()=>{if(!confirm('Delete all your saved routes, past runs, trail reviews and photos, username, picture and settings? This can’t be undone.'))return;clearTimeout(profT);let bad;try{const m=await rpc('trail_mine');if(m.photos.length){const {error}=await sb.storage.from(BUCKET).remove(m.photos.map(p=>p.path));if(error)throw error}await rpc('trail_delete_mine');await rpc('stops_delete_mine').catch(e=>{if(e.code!==NOFN)throw e});bad=(await sb.from('routes').delete().eq('user_id',user.id)).error}catch(e){bad=e}
+$('setdel').onclick=async()=>{if(!confirm('Delete all your saved routes, past runs, trail reviews and photos, username, picture and settings? This can’t be undone.'))return;clearTimeout(profT);RQ.put([]);let bad;try{if(!await live())throw 1;await ACQ;await dropFiles(user.id);await rpc('trail_delete_mine');await rpc('stops_delete_mine').catch(e=>{if(e.code!==NOFN)throw e});bad=(await sb.from('routes').delete().eq('user_id',user.id)).error}catch(e){bad=e}
  if(bad){$('setm').textContent='Not everything could be deleted. Check your connection and try again.';return}
  SV.put([]);RL.put([]);RL.gone([]);SV.gone([]);RC.put([]);if(!RUN)dropCur();dropProf();runList();profOk=true;savedList();detail();drawSet();$('setm').textContent='Deleted. Your sign-in still exists. “Delete my account” removes that too.'};
 /* the whole account: the database deletes the sign-in, and everything that belongs to it goes along. It refuses while photo files are left, so those go first */
 $('setacc').onclick=async()=>{if(!confirm('Delete your account? This deletes your sign-in and everything in your account: saved routes, past runs, reviews, photos, reports and settings. This can’t be undone.'))return;
  const b=$('setacc'),m=t=>$('setm').textContent=t;b.disabled=true;clearTimeout(profT);m('Deleting your account…');
  try{const id=user.id,go=()=>rpc('account_delete');try{await go()}catch(e){if(e.code!=='P0001')throw e;
-   const B=sb.storage.from(BUCKET);for(let i=0;i<20;i++){const l=await B.list(id,{limit:100});if(l.error)throw l.error;if(!l.data.length)break;const x=await B.remove(l.data.map(o=>id+'/'+o.name));if(x.error)throw x.error}await go()}}
+   await dropFiles(id);await go()}}
  catch(e){b.disabled=false;m(e.code===NOFN?'Accounts can’t be deleted here yet, so nothing was deleted. Please try again later.':e.code==='P0001'?e.message:'Your account couldn’t be deleted. Check your connection and try again.');return}
  b.disabled=false;try{await Promise.race([sb.auth.signOut({scope:'local'}),sleep(5000)])}catch(e){}try{localStorage.removeItem(SBK);localStorage.removeItem('lr:rq')}catch(e){}
  user=null;acctBtn();SV.put([]);SV.gone([]);RL.put([]);RL.gone([]);RC.put([]);if(!RUN)dropCur();dropProf();runList();savedList();detail();$('settings').close();toast('Your account and everything in it was deleted.')};
 $('setx').onclick=()=>{$('settings').close();usualDone()};$('settings').onclick=e=>{if(e.target===$('settings'))$('settings').close()};
 /* who is signed in, from the saved sign-in: right away, and also when the sign-in service can't be reached */
 const SBK=authOn?'sb-'+new URL(AUTH.url).hostname.split('.')[0]+'-auth-token':'',keptUser=()=>{try{return JSON.parse(localStorage.getItem(SBK)).user||null}catch(e){return null}};
+/* whose things are on this device. When someone else signs in, what the first person has in their account leaves this device, as it does when they sign out */
+let whoId=(authOn&&keptUser()||{}).id||'';
+function setWho(u){if(u&&whoId&&u.id!==whoId){SV.gone([]);SV.put(SV.all().filter(x=>!x.up));RL.gone([]);RL.put(RL.all().filter(x=>!x.up));RQ.put([]);dropProf()}if(u)whoId=u.id;user=u||null}
 let authP=null;const authInit=()=>authP=authP||authGo().finally(()=>{if(!sb)authP=null});/* never two at once; if it couldn't load, the next call tries again */
 async function authGo(){if(!authOn)return authOk();if(!user&&!FROMAUTH)user=keptUser();acctBtn();if(user){savedList();runList()}
  if(!window.supabase)await new Promise(r=>{setTimeout(r,14000);/* then the next try asks for it afresh */const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';s.integrity='sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';s.crossOrigin='anonymous';/* this exact file only */s.onload=s.onerror=r;document.head.append(s)});
  if(!window.supabase||sb){authOk();if(FROMAUTH&&!sb)siBack(1);return}
  sb=supabase.createClient(AUTH.url,AUTH.key,{auth:{flowType:'implicit',/* so an emailed link also works in another browser than the one that asked for it */detectSessionInUrl:true,persistSession:true}});
- sb.auth.onAuthStateChange((ev,se)=>{if(!se&&keptUser())return;/* only unreachable, not signed out */const was=user;user=se&&se.user||null;acctBtn();if(was&&!user)dropProf();if(user&&!was){setTimeout(syncSaved);setTimeout(loadQueue);if($('signin').open&&!PND)$('signin').close()}else if(user&&!profOk)setTimeout(syncSaved)});
- let bad=0;try{const q=await Promise.race([sb.auth.initialize().then(q=>{const e=q.error;bad=e&&!/error_code=/.test(BACK)&&(e.status>=500||/fetch|network|load failed/i.test(e.message))}).then(()=>sb.auth.getSession()),sleep(15000)]);bad=bad||!q;user=q&&q.data.session&&q.data.session.user||keptUser()}catch(e){}
+ sb.auth.onAuthStateChange((ev,se)=>{if(!se&&keptUser())return;/* only unreachable, not signed out */const was=user;setWho(se&&se.user);acctBtn();if(was&&!user)dropProf();if(user&&(!was||was.id!==user.id)){savedList();runList();setTimeout(syncSaved);setTimeout(loadQueue);if($('signin').open&&!PND)$('signin').close()}else if(user&&(!profOk||svWait()&&!ACN))setTimeout(syncSaved)});
+ let bad=0;try{const q=await Promise.race([sb.auth.initialize().then(q=>{const e=q.error;bad=e&&!/error_code=/.test(BACK)&&(e.status>=500||/fetch|network|load failed/i.test(e.message))}).then(()=>sb.auth.getSession()),sleep(15000)]);bad=bad||!q;setWho(q&&q.data.session&&q.data.session.user||keptUser())}catch(e){}
  if(FROMAUTH&&(user||!bad))history.replaceState(null,'',location.pathname);acctBtn();if(user){syncSaved();setTimeout(loadQueue)}else dropProf();authOk();
  if(FROMAUTH){if(user){if(!PND&&!/error_code=/.test(BACK))toast('You’re signed in.',null,true)}else siBack(bad)}}
 /* back from a sign-in link or from Google, but not signed in. When only the connection was the problem, the link's own data is still in the address, so a reload tries it again */
@@ -2488,40 +2509,48 @@ function siBack(net){openAcct();const m=$('sim');if(!net||/error_code=/.test(BAC
 /* what they were doing when asked to sign in */
 async function afterSignIn(act,r){await authReady;/* the session can arrive a moment after the page loads */
  for(let i=0;i<30&&!user;i++)await new Promise(r=>setTimeout(r,200));if(!user){say('Sign-in didn’t finish, so you’re not signed in. Tap the button again to retry.');return}
- if(act==='save'){if(!savedOf(r))toggleSave(r);say('You’re signed in, and this route is saved to your account.')}
+ if(act==='save'){if(!savedOf(r))toggleSave(r);await ACQ;const x=savedOf(r);say(x&&x.up?'You’re signed in, and this route is saved to your account.':'You’re signed in, and this route is saved on this device. It goes to your account as soon as Longrun can reach it.')}
  else say('You’re signed in. Tap Send to watch to download this route.')}
 /* saved routes in the account (table "routes", one row per route). Rows uploaded before are marked up:1, so a route
    removed on another device is removed here too instead of being uploaded again. */
-async function cloud(op,x){if(!sb||!user||!x)return;try{
- if(op==='put'){SV.gone(SV.gone().filter(h=>h!==x.h));const {up,...data}=x,{error}=await sb.from('routes').upsert({user_id:user.id,h:x.h,data});if(!error){const a=SV.all(),y=a.find(v=>v.h===x.h);if(y){y.up=1;SV.put(a)}}}
- else{const {error}=await sb.from('routes').delete().eq('h',x.h);if(!error)SV.gone(SV.gone().filter(h=>h!==x.h))}}catch(e){}}
+/* One at a time, so an answer that's late can't undo something newer. And only with a sign-in that still works: without one the account
+   answers "nothing here" instead of an error, and everything on this device would look deleted. */
+let ACQ=Promise.resolve(),ACN=0;
+const inLine=f=>{ACN++;return ACQ=ACQ.then(f).catch(()=>{}).then(()=>{if(!--ACN&&$('svup'))$('svup').textContent=svUp()})},
+ live=async()=>{const me=user&&user.id;if(!sb||!me)return false;const q=await lim(sb.auth.getSession()),s=q.data&&q.data.session;return !!s&&!!user&&user.id===me&&s.user.id===me};
+function cloud(op,x){if(!user||!x)return;const me=user.id,h=x.h;if(op==='put')SV.gone(SV.gone().filter(v=>v!==h));if(!sb)return;
+ inLine(async()=>{if(!user||user.id!==me||!await live())return;
+  if(op==='put'){const it=SV.all().find(v=>v.h===h);if(!it)return;/* removed again */const {up,...data}=it,{error}=await lim(sb.from('routes').upsert({user_id:me,h,data}));if(!error){const a=SV.all(),y=a.find(v=>v.h===h);if(y&&y.name===data.name){y.up=1;SV.put(a)}}}
+  else if(SV.gone().includes(h)){/* not restored since */const {error}=await lim(sb.from('routes').delete().eq('h',h));if(!error)SV.gone(SV.gone().filter(v=>v!==h))}})}
 /* past runs, only for people who turned this on: one "~runs" row. Same up:1 idea as saved routes, so a run deleted on another
    device goes away here too. Runs deleted here are remembered until the account has heard about it. */
 const RUNS='~runs',runsOn=()=>!!(user&&profOk&&P.runs);let rq=Promise.resolve();
-const syncRuns=()=>rq=rq.then(async()=>{if(!runsOn()||!sb)return;const me=user.id,q=await sb.from('routes').select('data').eq('user_id',me).eq('h',RUNS);if(q.error||!runsOn()||user.id!==me)return;
- const has=(q.data[0]&&q.data[0].data.runs)||[],gone=new Set(RL.gone()),m=new Map(has.filter(x=>!gone.has(x.t)).map(x=>[x.t,x])),n0=m.size;
+const syncRuns=()=>rq=rq.then(async()=>{if(!runsOn()||!await live())return;const me=user.id,q=await lim(sb.from('routes').select('h,data').eq('user_id',me).in('h',[RUNS,PROF]));if(q.error||!runsOn()||user.id!==me)return;
+ const row=h=>(q.data.find(r=>r.h===h)||{}).data,pr=row(PROF);if(pr&&!pr.runs&&!(S.pd||[]).includes('runs')){/* turned off on another device */delete P.runs;freeRuns();keepProf();runList();if($('settings').open)drawSet();return}
+ const has=(row(RUNS)||{}).runs||[],gone=new Set(RL.gone()),m=new Map(has.filter(x=>!gone.has(x.t)).map(x=>[x.t,x])),n0=m.size;
  for(const x of RL.all())if(!x.up&&!m.has(x.t))m.set(x.t,x);
  const out=[...m.values()].sort((a,b)=>b.t-a.t).slice(0,1000).map(({up,...x})=>x);
- if(m.size!==n0||n0!==has.length){const {error}=await sb.from('routes').upsert({user_id:me,h:RUNS,data:{runs:out}});if(error||!runsOn()||user.id!==me)return}
+ if(m.size!==n0||n0!==has.length){const {error}=await lim(sb.from('routes').upsert({user_id:me,h:RUNS,data:{runs:out}}));if(error||!runsOn()||user.id!==me)return}
  const now=RL.gone(),add=RL.all().filter(x=>!x.up&&!m.has(x.t));/* finished or deleted while this was on its way */
  RL.put([...add,...out.filter(x=>gone.has(x.t)||!now.includes(x.t)).map(x=>({...x,up:1}))].sort((a,b)=>b.t-a.t));RL.gone(now.filter(t=>!gone.has(t)));runList();if(add.length||RL.gone().length)syncRuns()}).catch(()=>{});
 const freeRuns=()=>{RL.put(RL.all().map(({up,...x})=>x));RL.gone([])};
 async function keepRuns(on){if(!profOk){toast('Your account is still loading. Try again in a moment.');return}
  if(on){freeRuns();edit(()=>{P.runs=1},'Your past runs are now kept in your account.');await syncRuns();if(!$('settings').open)toast(RL.all().every(x=>x.up)?'Your runs are kept in your account':'Couldn’t reach your account. It will try again next time.')}
- else{await rq;let bad;try{bad=(await sb.from('routes').delete().eq('user_id',user.id).eq('h',RUNS)).error}catch(e){bad=e}
+ else{await rq;let bad;try{if(!await live())throw 1;bad=(await sb.from('routes').delete().eq('user_id',user.id).eq('h',RUNS)).error}catch(e){bad=e}
   if(bad){$('setruns').checked=true;$('setm').textContent='Couldn’t reach your account. Check your connection and try again.';return}
   freeRuns();edit(()=>{delete P.runs},'Removed from your account. They stay in this browser.')}
  runList()}
 $('setruns').onchange=()=>keepRuns($('setruns').checked);
-async function syncSaved(){if(!sb||!user)return;if(RQ.all().length)sendReps();const {data,error}=await sb.from('routes').select('h,data').order('created_at',{ascending:false});if(error||!user)return;
+async function syncSaved(){if(!sb||!user)return;if(RQ.all().length)sendReps();return inLine(async()=>{if(!await live())return;const me=user.id,{data,error}=await lim(sb.from('routes').select('h,data').order('created_at',{ascending:false}));if(error||!user||user.id!==me)return;
  if(!profOk){const p=data.find(r=>r.h===PROF);takeProf(p?p.data:null)}
  syncRuns();const has=new Set(data.map(r=>r.h)),gone=new Set(SV.gone().filter(h=>has.has(h)));SV.gone([...gone]);gone.forEach(h=>cloud('del',{h}));
  const remote=new Map(data.filter(r=>r.h[0]!=='~'&&!gone.has(r.h)).map(r=>[r.h,r.data])),local=SV.all().filter(x=>x.h[0]!=='~'),out=[],seen=new Set();
- for(const x of local){if(remote.has(x.h)){out.push({...x,up:1});seen.add(x.h)}else if(!x.up){out.push(x);seen.add(x.h);cloud('put',x)}}
+ for(const x of local){if(remote.has(x.h)&&x.up){out.push({...remote.get(x.h),h:x.h,up:1});seen.add(x.h)}/* the account's copy, which may have been renamed on another device */else if(!x.up){out.push(x);seen.add(x.h);cloud('put',x)}}
  for(const [h,d] of remote)if(!seen.has(h))out.push({...d,h,up:1});
- out.sort((a,b)=>(b.at||0)-(a.at||0));SV.put(out.slice(0,200));savedList();detail()}
+ out.sort((a,b)=>(b.at||0)-(a.at||0));SV.put(out.slice(0,200));savedList();detail()})}
 /* everything needed to rebuild this exact route: place, settings, start point and its path pieces */
-const routeHash=r=>new URLSearchParams({ll:C.lat.toFixed(5)+','+C.lon.toFixed(5),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?S.road?2:1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:plain(encPath(r))}).toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
+/* ll: the start, never the place found with Near me, since this goes into the account. here: the place itself, only for what stays in this browser */
+const routeHash=(r,here)=>new URLSearchParams({ll:(here?[C.lat,C.lon]:G.P[start]).map(v=>v.toFixed(5)).join(','),m:S.mode,t:S.min,d:S.dist.toFixed(2),p:S.pace.toFixed(3),u:S.units,st:S.streets?S.road?2:1:0,s:G.P[start].map(v=>v.toFixed(7)).join(','),r:plain(encPath(r))}).toString().replace(/%7E/gi,'~').replace(/%2C/gi,',');
 /* A link for other people is centred on the start, never on the place that was searched for or found with Near me: that can be someone's home, even after they moved the start */
 const shareUrl=(r,hide)=>{const h=new URLSearchParams(routeHash(r)),p=hide?hide.p:G.P[start];h.set('ll',p.map(v=>v.toFixed(5)).join(','));if(hide){h.set('s',p.map(v=>v.toFixed(7)).join(','));h.set('r',hide.r)}return location.origin+location.pathname+'#'+h.toString().replace(/%7E/gi,'~').replace(/%2C/gi,',')};
 const canShare=()=>navigator.share&&matchMedia('(pointer:coarse)').matches;let SHR=null;
@@ -2632,6 +2661,8 @@ if(!STY[S.bg])S.bg=0;
 const CR=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t}</a>`,OFM=CR('openfreemap.org','OpenFreeMap')+', '+CR('openmaptiles.org','OpenMapTiles');
 const credit=a=>`<span class="lg">${a?'Map © '+a+' · ':''}Trails © ${OFM} · ${CR('www.openstreetmap.org/copyright','© OpenStreetMap contributors')}</span><span class="sm">${CR('www.openstreetmap.org/copyright','© OpenStreetMap')}, ${OFM}${a?', Esri':''}</span>`;
 const sc=()=>256*2**V.z;
+/* the window went to a sharper or less sharp screen without changing size */
+const sharp=()=>{const m=matchMedia(`(resolution:${devicePixelRatio||1}dppx)`);if(m.addEventListener)m.addEventListener('change',()=>{resize();sharp()},{once:true})};sharp();
 function resize(){dpr=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);obst();cv.width=W*dpr;cv.height=H*dpr;if(LF&&!moved&&W>50)fitBox(LF[0],LF[1]);else redraw()}
 /* the buttons and the legend, which the labels drawn on the map keep clear of */
 document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>toast(b.dataset.lg));
@@ -2688,7 +2719,7 @@ function drawTiles(){tintN=0;const st=STY[S.bg],dk=DM.matches,own=ownNames();let
 /* the background map is only decoration for the trails, but say so once when none of it comes */
 let picOk=0,picErr=0;const noPics=()=>!picOk&&picErr>3&&navigator.onLine!==false?' The background map isn’t loading right now. Trails and routes still work.':'',picBad=()=>{if(++picErr===4&&G&&!active&&!RUN&&noPics())say(($('msg').textContent+noPics()).trim())};
 const WANT=[],NOPIC={ok:false};let picN=0,picZ=0,picZT=-1e9,picZR=0;
-function loadPics(){WANT.sort((a,b)=>a[0]-b[0]);while(picN<8&&WANT.length){const t=WANT.shift()[1];if(t.on||t.ok)continue;t.on=1;picN++;const f=()=>{picN--;loadPics()};t.img.addEventListener('load',f);t.img.addEventListener('error',f);t.img.src=t.src}}
+function loadPics(){WANT.sort((a,b)=>a[0]-b[0]);while(picN<8&&WANT.length){const t=WANT.shift()[1];if(t.on||t.ok)continue;t.on=1;picN++;/* one that never answers gives up its place after 12 s */let d=0;const f=()=>{if(d)return;d=1;clearTimeout(q);picN--;loadPics()},q=setTimeout(f,12000);t.img.addEventListener('load',f);t.img.addEventListener('error',f);t.img.src=t.src}}
 /* a zoom level reached less than 0.18 s ago: probably just passing through */
 function zoomPassing(z){const n=performance.now();if(z!==picZ){if(picZ)picZT=n;picZ=z}const w=picZT+180-n;if(w<=0)return false;clearTimeout(picZR);picZR=setTimeout(redraw,w+5);return true}
 /* zooming out: the sharper pictures already here, drawn small, until the right ones come */
@@ -2809,11 +2840,11 @@ function hit(px,py,touch){const s=sc(),wx=V.x+(px-W/2)/s,wy=V.y+(py-H/2)/s;
  if(am&&(!best||ad<(ROUTE&&am.some(m=>place(ROUTE.r).pos.has(m))?21:14)||ad<Math.sqrt(bd)*s+7))return {am};return best?{seg:best}:null}
 const PT=new Map();let tapAt=null,drag=null,pinch=0,hq=0,clickT=0,lastTap=null,tipT=0;
 const ptLL=(x,y)=>{const s=sc();return [ilat(V.y+(y-H/2)/s),ilon(V.x+(x-W/2)/s)]};
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}/* a click made by a program has no real pointer */land();$('tip').hidden=true;PT.set(e.pointerId,[e.offsetX,e.offsetY]);drag={x:e.offsetX,y:e.offsetY,vx:V.x,vy:V.y,m:false,h:[]};pinch=0;if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.q=[(a[0]+b[0])/2,(a[1]+b[1])/2]}cv.style.cursor='grabbing'});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&(e.button||e.ctrlKey))return;/* the right button opens the browser's menu */try{cv.setPointerCapture(e.pointerId)}catch(x){}/* a click made by a program has no real pointer */land();$('tip').hidden=true;PT.set(e.pointerId,[e.offsetX,e.offsetY]);drag={x:e.offsetX,y:e.offsetY,vx:V.x,vy:V.y,m:false,h:[]};pinch=0;if(PT.size===2){const [a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag.q=[(a[0]+b[0])/2,(a[1]+b[1])/2]}cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{
  if(PT.has(e.pointerId))PT.set(e.pointerId,[e.offsetX,e.offsetY]);
  if(PT.size===2){const [a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);const q=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pinch&&d&&drag&&drag.q){const [mx1,my1]=unturn(q[0]-drag.q[0],q[1]-drag.q[1]);V.x-=mx1/sc();V.y-=my1/sc();/* two fingers also drag */zoomAt(q[0],q[1],V.z+Math.log2(d/pinch))}pinch=d;if(!drag)drag={h:[]};drag.q=q;drag.m=true;drag.h=[];return}
- if(PT.size===1&&drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.m||Math.hypot(dx,dy)>(e.pointerType==='touch'?7:4)){drag.m=true;const n=e.timeStamp;drag.h.push([n,e.offsetX,e.offsetY]);while(n-drag.h[0][0]>90)drag.h.shift();if(RUN&&RUN.fol){RUN.fol=false;runDraw()}{const [a,b]=unturn(dx,dy);V.x=drag.vx-a/sc();V.y=drag.vy-b/sc()}moved=true;$('tip').hidden=true;showSA();redraw()}return}
+ if(PT.size===1&&drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(drag.m||Math.hypot(dx,dy)>(e.pointerType==='touch'?7:4)){if(!drag.m){clearTimeout(clickT);tapAt=null}/* a tap just before belongs to this drag */drag.m=true;const n=e.timeStamp;drag.h.push([n,e.offsetX,e.offsetY]);while(n-drag.h[0][0]>90)drag.h.shift();if(RUN&&RUN.fol){RUN.fol=false;runDraw()}{const [a,b]=unturn(dx,dy);V.x=drag.vx-a/sc();V.y=drag.vy-b/sc()}moved=true;$('tip').hidden=true;showSA();redraw()}return}
  if(!G||hq||e.pointerType==='touch')return;const x=e.offsetX,y=e.offsetY;
  hq=requestAnimationFrame(()=>{hq=0;const t=$('tip'),al=altAt(x,y),h=al>=0?null:hit(x,y),ln=al>=0?al:al===-2&&!(h&&h.am)?altLine(x,y):-1;if(ln>=0&&!pinned()){const q=routes[ln];cv.style.cursor='pointer';clearTimeout(tipT);unpin();t.hidden=false;t.innerHTML=`<b>Route ${ln+1}</b><br>${fd(q.dist)} · ${fmt(q.dist*S.pace)}<br><span class="muted">Click to choose</span>`;return putTip(x,y)}cv.style.cursor=h?'pointer':'grab';if(pinned())return;if(!h){t.hidden=true;return}
   clearTimeout(tipT);unpin();t.hidden=false;if(h.am)t.innerHTML=h.am.map(m=>amTxt(m)).join('<br>')+'<br><span class="muted">Click to report a problem</span>';
@@ -2843,7 +2874,7 @@ function onClick(x,y,touch){if(RUN)return;const sh=stepHit(x,y,touch);if(sh>=0)r
  if(showing==='trail'||showing==='pin'){selT=null;pin=null;showing='loop';refresh();return}
  pin=ptLL(x,y);showing='pin';refresh()}
 /* a click with no press before it (made by a program or an assistant) still counts */
-let pressed=false;cv.addEventListener('pointerdown',()=>{pressed=true},true);cv.addEventListener('click',e=>{if(pressed){pressed=false;return}if(e.clientX||e.clientY)onClick(e.offsetX,e.offsetY,false)});
+let pressed=false;cv.addEventListener('pointerdown',e=>{pressed=!e.button},true);cv.addEventListener('click',e=>{if(pressed){pressed=false;return}if(e.clientX||e.clientY)onClick(e.offsetX,e.offsetY,false)});
 cv.addEventListener('pointercancel',e=>{PT.delete(e.pointerId);drag=null});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!pinned())$('tip').hidden=true});
 /* a trackpad pinch arrives as a wheel with ctrlKey and small steps (Safari on a Mac sends gesture events instead) */
@@ -2989,7 +3020,7 @@ function peekLines(t){const on=tilesOn(),D=fromTiles([t],upmOf(on.length?on:[t])
  for(const s of L){const e=m.get(s.c);s.minor=!e.edge&&(e.l<.3||!e.nm&&(e.l<1.2||e.l/e.n<.022))}
  return {L,A:D.ams.map(a=>({k:a[0],x:mx(a[2]),y:my(a[1])}))}}
 let idle=0;
-function showSA(){clearTimeout(idle);if(RUN)return;peek();
+function showSA(){V.x-=Math.floor(V.x);/* once around the world: the same place again */clearTimeout(idle);if(RUN)return;peek();
  idle=setTimeout(()=>{if(active)return;if(PT.size)return showSA();/* a finger is still on the map */const sa=$('sa'),b=viewBounds(),cells=cellsIn(b),big=cells.length>MAXC,miss=cells.filter(c=>!ACTIVE.has(keyOf2(c))&&!FAILED.has(keyOf2(c)));
   if(!big&&miss.length){sa.hidden=true;if(!G)C={lat:(b[0]+b[2])/2,lon:(b[1]+b[3])/2,label:'this area'};loadArea(b,false,!!G);return}
   sa.hidden=!(big&&miss.length)&&!FAILED.size;sa.textContent=big&&miss.length?'Zoom in to load '+(G&&G.segs.length?'more ':'')+'trails here':G?'Retry missing areas':'Try again'},300)}
@@ -3076,7 +3107,7 @@ let TOUR=null;const tourR=()=>routes[sel]||routes[0],tourOk=()=>routes.length>0&
  {id:'take',needs:1,at:()=>phone()&&!$('go').hidden?[$('go')]:[$('detail').querySelector('.actions')],h:()=>'Take it with you',p:()=>`${phone()?'<p>You’ll find these with your route:</p>':''}<ul><li>${canRun?'<b>Start this run</b> leads you to the start and says each turn.':'<b>On your phone,</b> Longrun leads you to the start and says each turn.'}</li><li><b>Send to watch</b> makes a file for Garmin, Coros and others. Garmin owners can also get one with turn alerts, under Steps for your watch.</li><li><b>Share</b> sends the route as a link${canRun?'':', to a friend or your own phone'}. <b>Save</b> keeps it for next time.</li></ul>`},
  {id:'set',at:()=>$('settings').open?[$('setnav')]:[$('gear').hidden?$('acct'):$('gear')],h:()=>$('settings').open?'These are your settings':'Make it yours',
   p:()=>$('settings').open?`<ul><li><b>Planning:</b> miles or kilometers, and your usual run.</li><li><b>Voice:</b> what’s said during a run.</li><li><b>Map:</b> map style, location, offline trails.</li><li><b>Look:</b> colors and text size, with a free sign-in.</li></ul>`:'<p>Units, your usual run, the voice, map style and offline trails are all in Settings.</p>',
-  nx:()=>$('settings').open?'Done':'Open Settings',go:()=>{if($('settings').open){$('settings').close();return}openSet();TOUR.set=1;$('settings').append($('tsp'),$('tour'));tourDraw(true)},alt:()=>$('settings').open?'':'Not now',altGo:()=>tourTo(1),off:()=>{if($('settings').open)$('settings').close()}},
+  nx:()=>$('settings').open?'Done':'Open Settings',go:()=>{if($('settings').open){$('settings').close();return}openSet();TOUR.set=1;$('settings').append($('tsp'),$('tour'));tourDraw(true)},alt:()=>$('settings').open?'':'Not now',altGo:()=>tourTo(1),off:()=>{TOUR.set=0;if($('settings').open)$('settings').close()}},
  {id:'home',ok:()=>!APPED(),at:()=>[],h:()=>IOS||/Android/.test(UA)?'Put Longrun on your home screen':INST?'Keep Longrun as an app':'Put Longrun on your phone',
   p:()=>'<div class="tr2"><img src="icon-192.png" alt="" width="52" height="52" style="border-radius:12px"><div><b>One tap away</b><span>It’s there when you feel like a run.</span></div></div>'+(INST||IOS||/Android/.test(UA)?$('inst').innerHTML:`<p>Longrun follows your run on your phone. Open <b>${esc(location.host)}</b> there, and Settings shows how to add it to the home screen.</p>`),
   nx:()=>INST?'Add Longrun':INAPP||!IOS&&!/Android/.test(UA)?'Next':'I’ve added it',go:async()=>{const e=INST;if(e){INST=null;try{await e.prompt()}catch(x){}drawInst()}if(TOUR&&tourS().id==='home')tourTo(1)},alt:()=>INST||!INAPP&&(IOS||/Android/.test(UA))?'Not now':'',altGo:()=>tourTo(1)},
@@ -3100,6 +3131,8 @@ function tourDraw(fresh){const s=tourS(),wait=s.needs&&!tourOk(),none=wait&&!act
 /* bring the part it is about into view, above the card */
 function tourShow(){const s=tourS(),L=s.mid?[]:(s.needs&&!tourOk()?[$('list')]:s.at()).filter(e=>e&&e.offsetParent),e=L[0];if(!e||s.id==='take'&&e===$('go')||s.id==='set'&&$('settings').open)return;const how=STILL.matches?'auto':'smooth';
  if(phone())scrollTo({top:s.id==='place'||s.id==='set'?0:Math.max(0,scrollY+e.getBoundingClientRect().top-(innerHeight<500?8:14)),behavior:how});else{const d=document.querySelector('.side');if(d.contains(e))d.scrollTo({top:d.scrollTop+e.getBoundingClientRect().top-d.getBoundingClientRect().top-24,behavior:how})}}
+/* the phone was turned or the window resized: what's being explained may have moved out of view */
+let tourW=innerWidth;addEventListener('resize',()=>{if(TOUR&&innerWidth!==tourW)setTimeout(()=>TOUR&&tourShow(),250);tourW=innerWidth});
 /* follows the page: things load, scroll and change size while it is open */
 function tourTick(){if(!TOUR)return;const s=tourS();if(s.id==='place'&&C!==TOUR.c&&mine0()){tourTo(1);return tourTick()}if(s.id==='set'&&TOUR.set&&!$('settings').open){TOUR.set=0;tourTo(1);return tourTick()}
  if(RUN)return tourEnd();if(!TOUR.f++||TOUR.f%12===0){tourDraw();const ok=!s.needs||tourOk();if(TOUR.was===false&&ok)tourShow();TOUR.was=ok}
