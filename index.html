@@ -1098,7 +1098,7 @@ function measure(path,kind){
   const am=f?s.am:s.am.map(a=>({...a,off:s.len-a.off})).reverse();
   for(const a of am){const at=cum+a.off;stops.push({k:a.k,at,p:a.p});const id=a.p.join();
    if(a.k==='w'){mw=Math.max(mw,at-lw);lw=at;nw++;one(uw,id,a.p)}else{mt=Math.max(mt,at-lt);lt=at;nt++;one(ut,id,a.p)}}
-  const L=legs[legs.length-1];if(L&&L.name===s.name)L.len+=s.len;else legs.push({name:s.name,at:cum,len:s.len});
+  const L=legs[legs.length-1];if(L&&L.name===s.name)L.len+=s.len;else legs.push({name:s.name,st:s.st,at:cum,len:s.len});
   cum+=s.len;if(!s.st)tr+=s.len;if(s.big)bg+=s.len;const sp=f?s.pts:s.pts.slice().reverse();pts.push(...(pts.length?sp.slice(1):sp));}
  return {kind,path,dist:cum,trail:tr/cum,big:bg/cum,maxW:Math.max(mw,cum-lw),maxT:Math.max(mt,cum-lt),nw:uw.n||0,nt:ut.n||0,anyW:nw,stops,legs,pts,laps:kind==='loop'?lapsOf(path):1};
 }
@@ -1621,9 +1621,10 @@ function waterGaps(r){const a=passes(r,'w'),n=a.length;if(!n)return '';const v=[
 /* One corner can be several turns on the map: a road with a divider is two lines, with a short link between them, so a left turn there read as "turn left"
    twice, or as "turn right, then turn left". Turns that close together become one, going by the way the route runs before the first and after the last.
    Up to 35 m apart when an unnamed link leads to a named street, otherwise 20 m; a real U-turn stays as it was. Back and back again is a kink in the path */
-function oneTurn(r,ev){const T=ev.filter(e=>e.k==='g').sort((a,b)=>a.at-b.at),cut=r.kind==='ob'?[r.dist/2]:Array.from({length:r.laps-1},(_,i)=>r.dist*(i+1)/r.laps),dir=(a,b)=>bear(spotAt(r,a),spotAt(r,b)),lim=(a,b)=>a.b&&b.b||!a.n&&b.n?.022:.0125;
+function oneTurn(r,ev){const T=ev.filter(e=>e.k==='g').sort((a,b)=>a.at-b.at),cut=r.kind==='ob'?[r.dist/2]:Array.from({length:r.laps-1},(_,i)=>r.dist*(i+1)/r.laps),dir=(a,b)=>bear(spotAt(r,a),spotAt(r,b)),lim=(a,b)=>a.b&&b.b||!a.n&&b.n&&(a.st||!b.d||r.kind==='lead')?.022:.0125;
  for(let i=0;i<T.length;){let j=i;while(j+1<T.length&&T[j+1].at-T[j].at<=lim(T[j],T[j+1])&&T[j+1].at-T[i].at<=.03&&!cut.some(c=>T[i].at<c+.02&&T[j+1].at>c-.02))j++;const g=T.slice(i,j+1);i=j+1;if(g.length<2)continue;
   const a=g[0],z=g[g.length-1],d=((dir(z.at,z.at+.016)-dir(a.at-.016,a.at)+540)%360)-180,v=Math.abs(d),w=v<35?'':d<0?'left':'right';if(v>=145)continue;
+  const f=((dir(a.at,a.at+.008)-dir(a.at-.016,a.at)+540)%360)-180;if(w&&a.st===0&&z.at-a.at>.0075&&f*d<0&&Math.abs(f)>35)continue;/* on a path, first the other way: two turns */
   const was=r.legs.filter(l=>l.name&&l.at<a.at-1e-6).pop(),n=z.n&&!(was&&was.name===z.n)?z.n:'';if(!w&&!n&&!z.n&&!(a.b&&z.b))continue;/* a real little zigzag */
   for(const e of g)ev.splice(ev.indexOf(e),1);if(!w&&!n)continue;/* straight on along the same street: nothing to say */
   ev.push({at:a.at,k:'g',n:z.n,x:n?0:1,d:w?IC[w]:'',h:w?BEND[w]+(n?` onto <b>${esc(n)}</b>`:z.n?` to stay on <b>${esc(z.n)}</b>`:''):`Continue onto <b>${esc(n)}</b>`})}}
@@ -1631,14 +1632,14 @@ function oneTurn(r,ev){const T=ev.filter(e=>e.k==='g').sort((a,b)=>a.at-b.at),cu
 function cueList(r,full){const ev=[];let last=null;
  r.legs.forEach((l,i)=>{if(i===0){ev.push({at:0,k:'s',d:IC.go,h:`Start on <b>${esc(l.name||'the path')}</b>`});last=l.name;return}
   if(!l.name&&l.len<.1||l.name===last||!full&&l.at>=r.dist/r.laps-1e-6)return;/* laps: directions for the first lap only */last=l.name;
-  const q=r.kind==='ob'?Math.abs(l.at-r.dist/2):1,w=q<.004?'':bend(r,l.at,Math.min(.016,q));/* beside the turnaround: look no further than that */ev.push({at:l.at,k:'g',n:l.name||'',d:w?IC[w]||IC.turn:'',h:w?BEND[w]+(l.name?` onto <b>${esc(l.name)}</b>`:' onto the connecting path'):l.name?`Continue onto <b>${esc(l.name)}</b>`:'Take the connecting path'})});
+  const q=r.kind==='ob'?Math.abs(l.at-r.dist/2):1,w=q<.004?'':bend(r,l.at,Math.min(.016,q));/* beside the turnaround: look no further than that */ev.push({at:l.at,k:'g',n:l.name||'',st:l.st,d:w?IC[w]||IC.turn:'',h:w?BEND[w]+(l.name?` onto <b>${esc(l.name)}</b>`:' onto the connecting path'):l.name?`Continue onto <b>${esc(l.name)}</b>`:'Take the connecting path'})});
  if(G){let c=0;for(let i=0;i<r.path.length;i++){const [s,f]=r.path[i],nx=r.path[i+1];c+=s.len;if(!full&&c>=r.dist/r.laps-1e-6)break;const n=G.adj[(f?s.bn:s.a)??(nx&&(nx[1]?nx[0].a:nx[0].bn))];/* the piece an out-and-back turns around on has no ends of its own */if(!n||n.length<3||c>r.dist-.02||r.kind==='ob'&&Math.abs(c-r.dist/2)<.03)continue;
-  const w=bend(r,c);if(BEND[w]&&!ev.some(e=>Math.abs(e.at-c)<.015))ev.push({at:c,k:'g',n:s.name&&nx&&nx[0].name===s.name?s.name:'',b:w==='back',x:1,d:IC[w]||IC.turn,h:BEND[w]+(s.name&&nx&&nx[0].name===s.name?` to stay on <b>${esc(s.name)}</b>`:'')})}}
+  const w=bend(r,c);if(BEND[w]&&!ev.some(e=>Math.abs(e.at-c)<.015))ev.push({at:c,k:'g',n:s.name&&nx&&nx[0].name===s.name?s.name:'',st:nx&&nx[0].st,b:w==='back',x:1,d:IC[w]||IC.turn,h:BEND[w]+(s.name&&nx&&nx[0].name===s.name?` to stay on <b>${esc(s.name)}</b>`:'')})}}
  oneTurn(r,ev);if(!full)for(let i=ev.length;i--;)if(ev[i].x)ev.splice(i,1);
  for(const s of passes(r,'w'))ev.push({at:s.at,k:'w',d:IC.drop,h:'Drinking water',s});for(const s of passes(r,'t'))ev.push({at:s.at,k:'t',d:'WC',h:'Bathroom',s});
  if(r.kind==='ob')ev.push({at:r.dist/2,k:'u',d:IC.turn,h:'<b>Turn around</b> and head back'});
  for(let i=1;i<r.laps;i++)ev.push({at:r.dist*i/r.laps,k:'u',d:IC.turn,h:`Back at the start: <b>lap ${i+1} of ${r.laps}</b>`});
- ev.push({at:r.dist,k:'e',d:IC.flag,h:'Finish back at the start'});const ko={s:0,g:1,w:2,t:2,u:3,e:4};ev.sort((a,b)=>(Math.abs(a.at-b.at)<.02?0:a.at-b.at)||ko[a.k]-ko[b.k]||a.at-b.at);/* a few steps apart: water before the turnaround */
+ ev.push({at:r.dist,k:'e',d:IC.flag,h:'Finish back at the start'});const ko={s:0,g:1,w:2,t:2,u:3,e:4};ev.sort((a,b)=>(Math.abs(a.at-b.at)<.02&&!(isTurn(a)&&isTurn(b))?0:a.at-b.at)||ko[a.k]-ko[b.k]||a.at-b.at);/* a few steps apart: water before the turnaround */
  return ev}
 let CUES=[];
 /* ---------- One direction at a time ----------
@@ -2108,9 +2109,9 @@ function voxSay(full){const c=VOX.c,g=VOX.g;if(!voxOn()||!c||VOX.bad>Date.now())
   if(!ok&&g===VOX.g){const w=VOX.end-c.currentTime;if(w>0&&c.state==='running')await sleep(w*1e3);if(g===VOX.g)phoneSay(full)}});return true}
 /* Where on the route is this position? A route can pass the same spot twice (out and back, crossings), so of the places close by,
    take the one that fits the run so far: hw is the furthest point reached, ex where the runner should be by now, lim how far they could have got. */
-function along(r,p,hw,ex,lim,hd){const hx=hd==null?0:Math.sin(hd*rd),hy=hd==null?0:-Math.cos(hd*rd),x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,bd=1e9,md=1e9,m=null,bo=0;
+function along(r,p,hw,ex,lim,hd,near,rch=1e9){const hx=hd==null?0:Math.sin(hd*rd),hy=hd==null?0:-Math.cos(hd*rd),x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd);let best=null,bc=1e9,bd=1e9,md=1e9,m=null,bo=0;
  for(let i=1;i<r.X.length;i++){const ax=r.X[i-1],ay=r.Y[i-1],dx=r.X[i]-ax,dy=r.Y[i]-ay,l=dx*dx+dy*dy;let t=l?((x-ax)*dx+(y-ay)*dy)/l:0;t=t<0?0:t>1?1:t;
-  const d=Math.hypot(ax+dx*t-x,ay+dy*t-y)*u,s=r.pd[i-1]+(r.pd[i]-r.pd[i-1])*t;if(d<md){md=d;m=[ilat(ay+dy*t),ilon(ax+dx*t)]}if(s>lim)continue;const co=l&&hd!=null?(dx*hx+dy*hy)/Math.sqrt(l):0,c=d-.01*co/* paths side by side: prefer the one that goes the way they're heading */+(s<hw?.1*(hw-s)+.02*(ex-hw):.02*Math.abs(s-ex));if(c<bc){bc=c;best=s;bd=d;bo=co}}
+  const d=Math.hypot(ax+dx*t-x,ay+dy*t-y)*u,s=r.pd[i-1]+(r.pd[i]-r.pd[i-1])*t;if(d<md){md=d;m=[ilat(ay+dy*t),ilon(ax+dx*t)]}if(s>lim||d>near)continue;const co=l&&hd!=null?(dx*hx+dy*hy)/Math.sqrt(l):0,c=d-.01*co/* paths side by side: prefer the one that goes the way they're heading */+(s<hw?.1*(hw-s)+.02*(ex-hw):.02*Math.abs(s-ex)+.08*Math.max(0,s-rch));if(c<bc){bc=c;best=s;bd=d;bo=co}}
  return {s:best,on:bd,d:md,m,co:bo}}/* m: the closest point of the route; co: 1 when heading along it, -1 when heading back */
 const runSec=()=>RUN.sec+(RUN.t?(Date.now()-RUN.t)/1000:0);
 async function wake(){if(!RUN||!navigator.wakeLock||document.visibilityState!=='visible')return;try{const l=await navigator.wakeLock.request('screen');if(RUN)RUN.lock=l;else l.release()}catch(e){if(RUN)RUN.nolock=1}}
@@ -2123,7 +2124,7 @@ document.addEventListener('visibilitychange',()=>{if(!RUN)return;if(document.vis
 function runStart(r,c){if(RUN)return;stepOff();voxWake();ensureXY(r);const ev=runCues(r);
  RUN={r,ev,at:0,gd:0,sec:0,t:Date.now(),pos:null,last:null,acc:0,fol:true,off:0,began:Date.now(),place:routeName(r),fix:0,tr:[],hw:0,cnt:0,ref:null,rp:null,rts:0,mt:0,sp:[],su:S.units,dir:1,g0:0,hi:0};
  RUN.link=routeHash(r,1);RUN.pl=C.label;
- if(c)Object.assign(RUN,{hb:c.hb,hi:c.at,sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
+ if(c)Object.assign(RUN,{hb:c.hb,hi:c.at,sec:c.s+(c.go?(Date.now()-c.now)/1000:0),t:c.go?Date.now():0,began:c.t,at:c.at,hw:c.hw,cnt:c.cnt,gd:c.d,mt:c.mt,m0:c.m0,pz:c.pz,ref:c.go?c.ref:null,rp:c.go?c.rp:null,rts:c.rts,fix:c.fix,tr:RL.track(),sp:c.sp&&c.su===S.units?c.sp:null,sq:[c.d,c.s]});
  if(c&&!c.go)RUN.cnt=c.d;if(!c)tally('run');runShow();speak(c?'Run continued.':'Run started. '+ev[0].tx)}
 /* the run screen, for a new run, a continued one, or one ended by mistake */
 function runShow(){const r=RUN.r;RUN.wt0=Date.now();if(location.hash!=='#run')history.pushState(null,'','#run');/* the phone's Back button leaves run mode instead of the page */
@@ -2136,10 +2137,12 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   const ts=g.timestamp,far=t=>.02+(ts-t)/1000*.0056;/* nobody runs faster than 20 mph */
   if(!q.last){q.last={p,t:ts};q.tr.push([[...p,ts]])}else{const d=hav(q.last.p,p);if(d>.004&&d>q.acc/1609*.4){if(d<far(q.last.t))q.tr[q.tr.length-1].push([...p,ts]);q.last={p,t:ts}}}
   /* after a gap (the phone was locked), expect the runner to have kept their pace */
-  const dt=q.mt?(ts-q.mt)/1000:0,v=Math.min(.0056,q.cnt>.2&&q.mt?q.cnt/((ts-q.m0)/1000-dt||1):1/S.pace/60);let a=along(q.r,p,q.hw,dt>30&&q.ref!==null?Math.min(q.r.dist,q.at+v*dt):q.hw,q.fix?Math.max(q.hw,q.at+.15+dt*.0056):1e9,q.head??q.hdg),jump=dt>30||q.off>=2;const thr=Math.max(.028,q.acc/1609*1.3);
-  if(a.on>thr&&a.d<=thr&&q.off>=2)a=along(q.r,p,0,q.at,1e9);/* on another part of the route: they took a shortcut */
+  const dt=q.mt?(ts-q.mt)/1000:0,v=Math.min(.0056,q.cnt>.2&&q.mt?q.cnt/((ts-q.m0)/1000-dt||1):1/S.pace/60);const ex=dt>30&&q.ref!==null?Math.min(q.r.dist,q.at+v*dt):q.hw,lim=q.fix?Math.max(q.hw,q.at+.15+dt*.0056):1e9;let a=along(q.r,p,q.hw,ex,lim,q.head??q.hdg,1e9,q.fix&&q.off<2&&dt<=30?Math.max(q.hw,q.at)+.03+dt*.0056:1e9),jump=dt>30||q.off>=2;const thr=Math.max(.028,q.acc/1609*1.8)/* a phone that says 100 ft can be 150 ft out for a few seconds */;
+  if(ex!==q.hw){const b=along(q.r,p,q.hw,q.hw,lim,q.head??q.hdg);if(b.on<=thr&&Math.abs(b.s-q.at)+(hav(q.ln?q.ln.p:q.rp,p)<.02?0:.1)<Math.abs(a.s-ex))a=b}/* or they stood still for most of it */
+  const nr=Math.max(.012,q.acc/1609);if(q.fix&&a.on>thr&&a.d<=nr&&q.off>=2){a=along(q.r,p,0,q.at,1e9,null,nr);if(Math.abs(a.s-q.at)>.2)q.jp=a.s}/* on another part of the route: they took a shortcut */
+  if(a.on<=thr){q.lh=Math.abs(a.s-q.ls)<.03+dt*.0056+q.acc/1609?Math.max(q.lh,a.s):a.s;q.ls=a.s}/* the furthest since the last jump along the route */
   /* out and back uses the same path twice: 400 ft the other way means they turned around */
-  let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075){a={...a,s:q.r.dist-a.s};flip=true;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
+  let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075&&a.co<.3&&q.lh-a.s>.03){a={...a,s:q.r.dist-a.s};flip=true;q.lh=q.ls=a.s;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
   if(!q.fix&&a.on<=thr&&a.s>q.r.dist/2&&hav(p,q.r.pts[0])<=thr)a=along(q.r,p,0,0,.1);const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
   /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
   const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts;q.ln={p,t:ts,d:0}};let more=0;
@@ -2156,9 +2159,9 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
    if(-d>.06+q.acc/1609*3){if(flip||a.co*q.dir<-.3){q.dir=-q.dir;d=-d}else{q.cnt+=Math.min(-d,L&&!L.gap?ran:line());mark(a.s);d=0}}
    if(d>.03){const ok=d<far(q.rts),g=ok?Math.min(d,ran+(q.bk||0)):Math.min(d,line());if(ok&&ran<1e8)q.bk=Math.max(0,Math.min(.01,(q.bk||0)+ran-g));q.cnt+=g;mark(a.s)}else more=Math.max(0,Math.min(d,ran+(q.bk||0)))}
   q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
-  if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else{q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
-   else if(q.fix&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
-  else{if(q.off>=3)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
+  if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else if(!q.done){q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
+   else if(q.fix&&!q.done&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
+  else{if(q.off>=3&&!q.done)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    if(q.hb){q.hb=0;goHome(homeWay())}/* a continued run that was already on its way home */
    else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609),p,a.co);if(!q.ww)runTalk(q);runDone(q,ts)}}
   split(q);saveCur(1)}
@@ -2196,7 +2199,7 @@ function runView(){const q=RUN,p=q.pos,x=mx(p[1]),y=my(p[0]),a=q.r.pts[0];land()
 const runFin=()=>RUN.fin&&RUN.gd-RUN.fin.d<.1?RUN.fin:null;
 const runRec=()=>{const f=runFin();return {t:RUN.began,d:+(f?f.d:RUN.gd).toFixed(3),s:Math.round(f?f.s:runSec()),n:RUN.place}};
 /* Phones often close the page when it's in the background, so the run is noted as it goes and can be continued (see BACKRUN) */
-function saveCur(open){const q=RUN;if(!q)return;q.sv=Date.now();const o=q.back||q;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,hb:q.back||q.hb?1:0,rd:o.r.dist,at:o.at,hw:o.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,ref:q.ref,rp:q.rp,rts:q.rts,sp:q.sp,su:q.su,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
+function saveCur(open){const q=RUN;if(!q)return;q.sv=Date.now();const o=q.back||q;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,hb:q.back||q.hb?1:0,rd:o.r.dist,at:o.at,hw:o.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,pz:q.t?0:q.pz,ref:q.ref,rp:q.rp,rts:q.rts,sp:q.sp,su:q.su,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
  if(!open||Date.now()-(q.trT||0)>15000){q.trT=Date.now();localStorage.setItem('lr:tr',JSON.stringify(q.tr.map(g=>g.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6),Math.round(p[2])]))))}}catch(e){}}
 addEventListener('pagehide',()=>saveCur(0));
 /* the hills of the route during a run: what's done is filled in, the dot is where they are now */
@@ -2245,7 +2248,7 @@ function runEnd(ask){const q=RUN;if(!q)return;if(ask&&!q.done){runStop();return 
  if(rec.d>=.05){if(TLY.ran!==rec.t){TLY.ran=rec.t;tally('ran')}/* once, even if it's continued and ended again */const ok=RL.add(rec);LASTTR={t:rec.t,s:q.tr,sp:q.sp,su:q.su};runList();runSum(rec,fin,ok)}else toast('That run was too short to keep.',runUndo);return true}
 $('rend').onclick=()=>runEnd(true);$('rmute').onclick=()=>{S.mute=!S.mute;saveS();if(S.mute)hush();else{voxWake();speak('Voice on.')}runDraw()};
 $('rfol').onclick=()=>{land();RUN.fol=true;if(RUN.wide)RUN.wide=1;else V.z=Math.max(V.z,16);if(RUN.pos)runView();runDraw();redraw()};
-$('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0;q.pp=null;q.pn=0}else{q.t=Date.now();q.last=q.rp=q.ref=null;q.cnt=q.gd}runDraw();saveCur(1)};
+$('rpause').onclick=()=>{const q=RUN;if(q.t){q.sec=runSec();q.t=0;q.pz=Date.now();q.pp=null;q.pn=0}else{q.t=Date.now();const d=q.pz?q.t-q.pz:0;if(q.mt){q.mt+=d;q.m0+=d}/* they weren't running meanwhile, and may have turned any way */q.last=q.rp=q.ref=q.hp=q.hdg=null;q.hi=q.ww=q.wt1=0;q.cnt=q.gd}runDraw();saveCur(1)};
 addEventListener('popstate',()=>{if($('rsum').hasAttribute('open'))$('rsum').close();if(RUN&&location.hash!=='#run'&&runEnd(true)===false)history.pushState(null,'','#run')});
 /* Past runs, kept in this browser: the last few in the side panel, and all of them by month in a window of their own */
 const runRow=(x,i)=>`<div class="sv"><div class="tr"><b>${esc(new Date(x.t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} · ${fd(x.d,2)}</b><span>${clock(x.s)} · ${rpace(x.s,x.d)} /${S.units} · ${esc(x.n||'')}</span>${LASTTR&&LASTTR.t===x.t?splHtml()+'<button class="lnk rgpx">Download this run for Strava (GPX)</button>':''}</div><button class="svx" data-x="${i}" aria-label="Delete the run on ${esc(new Date(x.t).toLocaleDateString(undefined,{month:'long',day:'numeric'}))}" title="Delete">×</button></div>`,
@@ -2311,13 +2314,14 @@ const tipsOf=r=>{if(r.tips)return r.tips;const o=[];for(let s=.01;s<r.dist-.01;s
  cameBack=(q,p,ts,ms)=>{const T=q.tr[q.tr.length-1]||[],n=T.length;if(n<4)return null;const h=bear(T[n-3],p),w=.012+q.acc/1609*.5;for(let i=n-4;i>0&&T[i][2]>=q.ws;i--)if(ts-T[i][2]>ms&&hav(T[i],p)<w&&adiff(bear(T[i-1],T[i+1]),h)>120){const k=n-1-i>>2;/* the same ground half way too, so not a round trip */if(hav(T[i+k],T[n-1-k])<w*1.5)return T[i+n-1>>1]}return null};
 function runWay(q,s,jump,ts,back,p,co){if(q.r.kind==='ob'||jump){q.hi=s;q.ww=q.wt1=0;return}
  if(q.ww){const o=bothWays(q,s,p),c=cameBack(q,p,ts,o===null?12e3:24e3);if(o===null)q.lo=Math.min(q.lo,s);const real=c&&!tipsOf(q.r).some(v=>hav(v,c)<.012+q.acc/1609)&&(o===null||hav(c,spotAt(q.r,(s+o)/2))>.025+q.acc/1609);if(o===null?s>q.lo+.02&&(real||s>q.lo+.12&&co>.3):real){q.ww=0;q.hi=s;speak('That’s the right way.')}}
- else{q.hi=Math.max(q.hi,s);if(!back||q.hi-s<.035+q.acc/1609*2)q.wt1=0;else if(!q.wt1)q.wt1=ts;else if(ts-q.wt1>1e4){/* for 10 seconds: paths side by side look like this for a moment */q.ww=1;q.ws=q.wt1;q.lo=s;speak('You’re going the wrong way. Turn around to follow the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
+ else{q.hi=Math.max(q.hi,s);if(!back||q.hi-s<.035+q.acc/1609*2)q.wt1=0;else if(!q.wt1)q.wt1=ts;else if(ts-q.wt1>1e4){const o=q.hi>q.r.dist-.03||q.jp!=null&&q.hi<q.jp+.1?bothWays(q,s,p):null;if(o!==null){q.at=q.hw=q.hi=o;q.wt1=0;q.jp=null;return}/* they came back somewhere the route passes both ways, and it was the other way; or they set off again after the finish */
+  /* for 10 seconds: paths side by side look like this for a moment */q.ww=1;q.ws=q.wt1;q.lo=s;speak('You’re going the wrong way. Turn around to follow the route.');navigator.vibrate&&navigator.vibrate([200,100,200])}}}
 /* the finish: at the start again, or stopped just short of it */
-function runDone(q,ts){const l=q.r.dist-q.at;if(q.done&&l>.1&&q.gd-q.fin.d>.1){q.g0=q.fin.d;q.done=0;q.fin=q.nr=null}if(q.done||l>.025||q.gd-q.g0<(q.r.kind==='ob'?.25:q.r.dist*.6))return;
+function runDone(q,ts){const l=q.r.dist-q.at;if(q.done&&l>.1&&q.gd-q.fin.d>.1&&(q.jp==null||q.hi>q.jp+.1)/* not just crossing it on the way home */){q.g0=q.fin.d;q.done=0;q.fin=q.nr=null}if(q.done||l>.025||q.gd-q.g0<(q.r.kind==='ob'?.25:q.r.dist*.6))return;
  if(!q.nr||l<q.nr.l-.002)q.nr={l,t:ts,s:runSec()};if(l>.003&&ts-q.nr.t<15e3)return;
  q.done=1;q.fin={d:q.gd,s:l>.003?q.nr.s:runSec()};const c=runRec();speak('You’re back at the start. '+fd(c.d)+' in '+sayTime(c.s)+'. Nice run.',true);navigator.vibrate&&navigator.vibrate(400)}
 /* a good position came in: note it, and which way they're heading (phones often don't say) */
-function runSeen(q,p){q.gt=Date.now();q.back1=0;if(q.weak){q.weak=0;speak('GPS is back.')}if(!q.hp||q.slow)q.hp=p;else if(hav(q.hp,p)>Math.max(.006,q.acc/1609)){q.hdg=(bear(q.hp,p)+360)%360;q.hp=p}}
+function runSeen(q,p){const n=Date.now();if(n-q.sn>3e4)q.hp=q.hdg=null;/* after a gap, the way they were heading before says nothing */q.sn=q.gt=n;q.back1=0;if(q.weak){q.weak=0;speak('GPS is back.')}if(!q.hp||q.slow)q.hp=p;else if(hav(q.hp,p)>Math.max(.006,q.acc/1609)){q.hdg=(bear(q.hp,p)+360)%360;q.hp=p}}
 function runWhere(){const q=RUN,h=q.head!=null?q.head:q.hdg,d=near2(q.d);if(h==null||!q.np)return d+' away';const a=(bear(q.pos,q.np)-h+720)%360;return d+(a<45||a>315?' ahead':a<135?' to your right':a<225?' behind you':' to your left')}
 /* every second: a silent or rough GPS must not leave an old turn on the screen. Some phones stop sending positions until asked again. */
 function runHealth(){const q=RUN,n=Date.now();if(!q||document.visibilityState!=='visible')return;const a=n-(q.gt||q.wt0);if(a>15e3&&!q.err&&n-q.wt>2e4)runWatch();if(q.lock&&q.lock.released&&n-(q.lt0||0)>3e4){q.lt0=n;wake()}
@@ -2368,9 +2372,10 @@ function leadPaint(q,L,SX,SY){const r=L.r,at=L.at,dots=(a,b)=>{ctx.beginPath();c
  ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();let on=0;for(let i=1;i<r.pd.length;i++){if(r.pd[i]<=at)continue;if(!on){const t=(at-r.pd[i-1])/((r.pd[i]-r.pd[i-1])||1);ctx.moveTo(SX(r.X[i-1]+(r.X[i]-r.X[i-1])*t),SY(r.Y[i-1]+(r.Y[i]-r.Y[i-1])*t));on=1}ctx.lineTo(SX(r.X[i]),SY(r.Y[i]))}
  for(const [c,w] of [['#fff',9],['#1b7be0',5.5]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}if(!L.on&&L.gap>.01)dots(q.pos,r.pts[0])}
 /* the shortest way back to the start along the paths on the map, from where they are now */
-function homeWay(){const q=RUN;if(!q||!q.pos||!G||start===null||!G.adj[start])return null;const n=nearestOn(q.pos,G.segs.filter(s=>G.comp[s.a]===G.comp[start]));if(!n||n.d>.2)return null;
- const w=[true,false].map(f=>{const p=astar(f?n.s.a:n.s.bn,start);return p&&measure([[partial(n.s,f,f?n.off:n.s.len-n.off),0],...p],'loop')}).filter(Boolean).sort((a,b)=>a.dist-b.dist)[0];if(w)ensureXY(w);return w||null}
-function runSwap(o){const q=RUN;routes[sel]=o.r;/* the one drawn on the map */Object.assign(q,o,{ref:null,rp:null,off:0,done:0,fin:null,nr:null,ww:0,dir:1,fix:1,hi:o.at,cnt:q.gd,g0:q.gd,h:''});runDraw();redraw();saveCur(1)}
+function homeWay(){const q=RUN;if(!q||!q.pos||!G||start===null||!G.adj[start])return null;let S=G.segs.filter(s=>G.comp[s.a]===G.comp[start]);const n=nearestOn(q.pos,S);if(!n||n.d>.2)return null;
+ /* with paths side by side, the closest one can be the long way round: look at up to 5 within 40 ft of it */const N=[n];for(let m=n;m&&N.length<5;){const o=m.s;S=S.filter(s=>s!==o&&!s.up);m=nearestOn(q.pos,S);if(!m||m.d>n.d+.0075)break;N.push(m)}
+ const w=N.flatMap(n=>[true,false].map(f=>{const p=astar(f?n.s.a:n.s.bn,start);return p&&measure([[partial(n.s,f,f?n.off:n.s.len-n.off),0],...p],'loop')})).filter(Boolean).sort((a,b)=>a.dist-b.dist)[0];if(w)ensureXY(w);return w||null}
+function runSwap(o){const q=RUN;routes[sel]=o.r;/* the one drawn on the map */Object.assign(q,o,{ref:null,rp:null,off:0,done:0,fin:null,nr:null,ww:0,jp:null,ls:null,lh:null,dir:1,fix:1,hi:o.at,cnt:q.gd,g0:q.gd,h:''});runDraw();redraw();saveCur(1)}
 function goHome(r){const q=RUN;if(!q||!r)return;runSwap({r,ev:runCues(r),at:0,hw:0,back:q.back||{r:q.r,ev:q.ev,at:q.at,hw:q.hw}});runRoads(q);speak('Taking you back to the start. '+near2(r.dist)+'.')}
 function runStop(){const q=RUN,c=runRec(),l=Math.max(0,q.r.dist-q.at),keep=c.d>=.05,w=q.back?null:homeWay();
  $('rtt').textContent=keep?`${fd(c.d,2)} in ${clock(c.s)} so far.${l>.05&&q.fix?` ${fd(l)} left on ${q.back?'the way back':'your route'}.`:''}`:'You’ve only just started, so this run won’t be saved.';$('rtgo').textContent=q.t?'Keep running':'Go back';

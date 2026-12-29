@@ -18,6 +18,9 @@
 - [ ] Pause for a minute, then resume. Time and distance shouldn't have moved.
 - [ ] Leave the route on purpose for about 200 ft. It should tell you, and tell you when you're back.
 - [ ] Lock the phone for a minute, then unlock it. It should find you again.
+- [ ] Take a shortcut to a later part of the route. The next turn and the distance left should fit where you are.
+- [ ] Pause, walk back a bit, then resume. It shouldn't think you're further along.
+- [ ] On the oldest phone you can find, look for a 20-mile route with streets and move the map while it loads. Does it stay usable? Does the phone get hot on a run?
 - [ ] Note the battery before and after, and whether the screen stayed on.
 - [ ] Turn on airplane mode after a route has loaded. The route and its directions should still work.
 
