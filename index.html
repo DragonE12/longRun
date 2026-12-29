@@ -761,7 +761,7 @@ function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
    if(skip&&skip(s))continue;const ex=s[2]-s[0],ey=s[3]-s[1],l2=ex*ex+ey*ey||1;let t=((x-s[0])*ex+(y-s[1])*ey)/l2;t=t<0?0:t>1?1:t;
    const d=Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y);if(d>=bd||lim&&d>lim(s))continue;if(ang&&Math.abs(dx*ex+dy*ey)/(l1*Math.sqrt(l2))<ca)continue;bd=d;best=s}}return best};
  const NG=new Map(),RG=new Map();
- const pre=[];for(const t of tl){pre.push(prep(t,upm,st));yield}for(const q of pre){for(const v of q.n)gadd(NG,v,v);for(const v of q.r)gadd(RG,v,v)}/* only what lies near a tile edge: prep() did the rest */
+ const pre=[];for(const t of tl){pre.push(prep(t,upm,st));yield}for(const q of pre){for(const v of q.n)gadd(NG,v,v);for(const v of q.r)gadd(RG,v,v);yield}/* only what lies near a tile edge: prep() did the rest */
  /* 2. name each stretch from the name layer, drop sidewalks, and split lines where the name changes */
  const runs=[];
  for(let ti=0;ti<tl.length;ti++){const t=tl[ti];yield;for(let li=0;li<t.L.length;li++){const [kd,lay,p,,m]=t.L[li],sf=t.s?m||0:-1,known=pre[ti].q[li];if(kd==='r'||(kd==='s'&&!st))continue;let cur=null;
@@ -894,14 +894,16 @@ function dlTurn(first,k){return new Promise(ok=>{const go=()=>{dlNow++;const t0=
  if(dlNow<dlMax)go();else(first?dlSoon:dlThen).push(go)})}
 
 /* ---------- Build the trail graph (spatial grids keep this fast) ---------- */
-function build(D){
+/* build() in slices (see bySlices), so joining a big area doesn't freeze an old phone. No pause after the stops are read: a mark made meanwhile would be lost */
+function build(D){return allAtOnce(buildBits(D))}
+function* buildBits(D){let bz=0;
  const {P,ams}=D,road=S.streets&&S.road,ways=road?D.ways.filter(w=>w[3]):D.ways;/* all road: trails aren't part of the network, so no route can use one */
  const use={};for(const w of ways){const ns=w[1];ns.forEach((n,i)=>use[n]=(use[n]||0)+(i===0||i===ns.length-1?2:1))}
  /* a trail that leaves a junction and comes back to the same one: cut in the middle, or it would be left out as a piece going nowhere */
  for(const w of ways){const ns=w[1];let f=0;for(let i=1;i<ns.length;i++){if(use[ns[i]]<2&&i<ns.length-1)continue;if(ns[i]===ns[f]&&i-f>2)use[ns[f+i>>1]]=2;f=i}}
  const dense=(a,b)=>{const n=Math.max(1,Math.ceil(hav(a,b)/.0125)),o=[];for(let i=1;i<=n;i++)o.push([a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);return o};
  const segs=[],adj={},grid={},gk=p=>Math.floor(p[0]/.0006)+','+Math.floor(p[1]/.0007),segById=new Map();
- for(const [wid,nodes,name,street,sf,up] of ways){let from=0;
+ yield;for(const [wid,nodes,name,street,sf,up] of ways){if(++bz%50===0)yield;let from=0;
   for(let i=1;i<nodes.length;i++){if(use[nodes[i]]<2&&i<nodes.length-1)continue;
    const ns=nodes.slice(from,i+1);
    if(ns.every(n=>P[n])){const pts=[P[ns[0]]];for(let j=1;j<ns.length;j++)pts.push(...dense(P[ns[j-1]],P[ns[j]]));
@@ -914,23 +916,23 @@ function build(D){
    from=i;}}
  /* Bridge short gaps (under ~35 m) between a dead end and another part of the network: trails are often split where they
     cross a road on a crosswalk or a bit of sidewalk, which are left out on purpose. Without this, long trails fall apart. */
- const par={},root=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};for(const n in adj)par[n]=n;
- for(const s of segs){const ra=root(String(s.a)),rb=root(String(s.bn));if(ra!==rb)par[ra]=rb}
- const NG={},gn=p=>Math.floor(p[0]/.0004)+','+Math.floor(p[1]/.0005);for(const n in adj){const k=gn(P[n]);(NG[k]||(NG[k]=[])).push(n)}
- if(!road)for(const n in adj){if(adj[n].length!==1)continue;const p=P[n],[ga,gb]=gn(p).split(',').map(Number);let best=null,bd=.022;
+ yield;const par={},root=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};for(const n in adj)par[n]=n;
+ for(const s of segs){if(++bz%200===0)yield;const ra=root(String(s.a)),rb=root(String(s.bn));if(ra!==rb)par[ra]=rb}
+ const NG={},gn=p=>Math.floor(p[0]/.0004)+','+Math.floor(p[1]/.0005);yield;for(const n in adj){if(++bz%200===0)yield;const k=gn(P[n]);(NG[k]||(NG[k]=[])).push(n)}
+ if(!road)for(const n in adj){if(adj[n].length!==1)continue;if(++bz%50===0)yield;const p=P[n],[ga,gb]=gn(p).split(',').map(Number);let best=null,bd=.022;
   for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const m of NG[(ga+i)+','+(gb+j)]||[]){if(root(m)===root(n))continue;const d=hav(p,P[m]);if(d<bd){bd=d;best=m}}
   if(best){const q=P[best],X=[mx(p[1]),mx(q[1])],Y=[my(p[0]),my(q[0])],s={id:'g'+n+'_'+best,a:+n,bn:+best,pts:[p,q],cum:[0,bd],len:bd,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name:'',st:0,sf:0};
    segs.push(s);segById.set(s.id,s);adj[n].push([+best,s,1]);adj[best].push([+n,s,0]);par[root(n)]=root(best)}}
  /* connected pieces of the network, so a start is never put on a tiny isolated path */
- const comp={},clen=[],cnam=[];for(const n in adj){if(comp[n]!==undefined)continue;const id=clen.length,stk=[n];comp[n]=id;let L=0,nm=0;
-  while(stk.length){const u=stk.pop();for(const [v,s] of adj[u]){L+=s.len/2;if(s.name||s.st)nm=1;if(comp[v]===undefined){comp[v]=id;stk.push(v)}}}clen.push(L);cnam.push(nm)}
+ yield;const comp={},clen=[],cnam=[];for(const n in adj){if(comp[n]!==undefined)continue;const id=clen.length,stk=[n];comp[n]=id;let L=0,nm=0;
+  while(stk.length){if(++bz%300===0)yield;const u=stk.pop();for(const [v,s] of adj[u]){L+=s.len/2;if(s.name||s.st)nm=1;if(comp[v]===undefined){comp[v]=id;stk.push(v)}}}clen.push(L);cnam.push(nm)}
  /* unnamed pieces under a quarter mile, even after joining gaps, are leftover sidewalk and crossing bits: too small to run, and noise on the map */
- const tiny=s=>!cnam[comp[s.a]]&&clen[comp[s.a]]<.25;
+ yield;const tiny=s=>!cnam[comp[s.a]]&&clen[comp[s.a]]<.25;
  if(segs.some(s=>!tiny(s))){for(let i=segs.length-1;i>=0;i--)if(tiny(segs[i])){const s=segs[i];s.drop=1;segs.splice(i,1);segById.delete(s.id)}
   for(const n in adj)if(adj[n].length&&adj[n][0][1].drop)delete adj[n]}
  /* Water and bathrooms count for every path that passes within ~35 m (parks often have several paths side by side), and
     for the nearest path within ~60 m. Every one is drawn on the map, even when no path passes close. */
- const keep=[],offs=OFF.all();
+ yield;const keep=[],offs=OFF.all();
  for(const [k,la,lo,id] of ams){const p=[la,lo],near=new Map();const dd=offOf(k,p,offs)?1:repDead(k,p)?2:0;if(dd){keep.dead=1;keep.push({k,p,x:mx(lo),y:my(la),dead:dd});continue}/* marked as not working here (1) or by other runners (2): drawn, but never counted */let best=null,bd=.037;const [ga,gb]=gk(p).split(',').map(Number);
   for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const [s,q] of grid[(ga+i)+','+(gb+j)]||[]){if(s.drop)continue;const d=hav(p,s.pts[q]);
    if(d<bd){bd=d;best=s}if(d<.022&&(!near.has(s)||d<near.get(s)[0]))near.set(s,[d,s.cum[q]])}
@@ -2112,7 +2114,7 @@ function runStart(r,c){if(RUN)return;stepOff();voxWake();ensureXY(r);const ev=ru
 /* the run screen, for a new run, a continued one, or one ended by mistake */
 function runShow(){const r=RUN.r;RUN.wt0=Date.now();if(location.hash!=='#run')history.pushState(null,'','#run');/* the phone's Back button leaves run mode instead of the page */
  land();document.body.classList.add('run');$('run').hidden=$('rcue').hidden=false;RUN.h='';runDraw();document.documentElement.style.setProperty('--rh',$('run').offsetHeight+'px');resize();V.z=16.3;V.x=r.X[0];V.y=r.Y[0];moved=true;
- runWatch();RUN.iv=setInterval(()=>{runHealth();runDraw();saveCur(1)},1000);wake();drawCps();runRoads(RUN);redraw()}
+ runWatch();RUN.iv=setInterval(()=>{runHealth();runDraw();if(!RUN||!(Math.abs(Date.now()-RUN.sv)<950))saveCur(1)/* a new position has just saved it */},1000);wake();drawCps();runRoads(RUN);redraw()}
 function runErr(e){if(!RUN)return;if(e.code===1){RUN.err=1;runDraw()}}/* anything else is a passing gap in the signal: see runHealth */
 function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=RUN;q.err=0;q.pos=p;q.acc=c.accuracy||0;q.head=c.speed>.6&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;
  q.slow=c.speed!=null&&c.speed<.5;if(q.acc<=60)runSeen(q,p);
@@ -2180,7 +2182,7 @@ function runView(){const q=RUN,p=q.pos,x=mx(p[1]),y=my(p[0]),a=q.r.pts[0];land()
 const runFin=()=>RUN.fin&&RUN.gd-RUN.fin.d<.1?RUN.fin:null;
 const runRec=()=>{const f=runFin();return {t:RUN.began,d:+(f?f.d:RUN.gd).toFixed(3),s:Math.round(f?f.s:runSec()),n:RUN.place}};
 /* Phones often close the page when it's in the background, so the run is noted as it goes and can be continued (see BACKRUN) */
-function saveCur(open){const q=RUN;if(!q)return;const o=q.back||q;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,hb:q.back||q.hb?1:0,rd:o.r.dist,at:o.at,hw:o.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,ref:q.ref,rp:q.rp,rts:q.rts,sp:q.sp,su:q.su,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
+function saveCur(open){const q=RUN;if(!q)return;q.sv=Date.now();const o=q.back||q;try{localStorage.setItem('lr:cur',JSON.stringify({...runRec(),h:q.link,pl:q.pl,hb:q.back||q.hb?1:0,rd:o.r.dist,at:o.at,hw:o.hw,cnt:q.cnt,mt:q.mt,m0:q.m0,ref:q.ref,rp:q.rp,rts:q.rts,sp:q.sp,su:q.su,fix:q.fix,done:q.done,go:!!q.t,now:Date.now(),open}));
  if(!open||Date.now()-(q.trT||0)>15000){q.trT=Date.now();localStorage.setItem('lr:tr',JSON.stringify(q.tr.map(g=>g.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6),Math.round(p[2])]))))}}catch(e){}}
 addEventListener('pagehide',()=>saveCur(0));
 /* the hills of the route during a run: what's done is filled in, the dot is where they are now */
@@ -2992,7 +2994,8 @@ function drawNearby(r,pk,SX,SY){const g=$('lgnr'),gx=$('lgx'),nox=!G.ams.dead;if
 function marksAt(px,py,lim){const o=[];if(V.z<10.5)return o;const s=sc(),pos=ROUTE&&place(ROUTE.r).pos;for(const m of G.ams){const q=pos&&pos.get(m),d=Math.hypot((m.x-V.x)*s+W/2+(q?q.ox:0)-px,(m.y-V.y)*s+H/2+(q?q.oy:0)-py);if(d<lim)o.push([d,m])}return o}
 const offRoute=(m,r)=>{let d=1e9;for(const p of r.pts)d=Math.min(d,hav(p,m.p));return d<.1?(isKm()?Math.max(10,Math.round(d*160.9344)*10)+' m':Math.max(50,Math.round(d*105.6)*50)+' ft'):fd(d)};
 /* how much of the route a label would cover */
-function onRoute(a,b,w,h){if(!ROUTE)return 0;const {r,SX,SY}=ROUTE,e=r.kind==='ob'?r.X.length>>1:lineOf(r).n;let n=0;for(let i=0;i<e&&n<9;i++){const [x,y]=scr(SX(r.X[i]),SY(r.Y[i]));if(x>a-4&&x<a+w+4&&y>b-4&&y<b+h+4)n++}return n*3}
+function onRoute(a,b,w,h){if(!ROUTE)return 0;let P=ROUTE.P,n=0;if(!P){/* where its points are on the screen: once a frame, for all labels */const {r,SX,SY}=ROUTE,e=r.kind==='ob'?r.X.length>>1:lineOf(r).n;P=ROUTE.P=new Float64Array(e*2);for(let i=0;i<e;i++){const [x,y]=scr(SX(r.X[i]),SY(r.Y[i]));P[2*i]=x;P[2*i+1]=y}}
+ for(let i=0;i<P.length&&n<9;i+=2){const x=P[i],y=P[i+1];if(x>a-4&&x<a+w+4&&y>b-4&&y<b+h+4)n++}return n*3}
 /* Trail names, written along the trail where it's straight enough and nothing is in the way */
 function chains(g){if(g.ch)return g.ch;const left=new Set(g.segs),out=[];
  for(const s0 of g.segs){if(!left.delete(s0))continue;let X=s0.X.slice(),Y=s0.Y.slice();const ends=[s0.a,s0.bn];
@@ -3082,15 +3085,15 @@ async function runArea(b,fit,stay){
  if(!stay)busy(true);lastErr='';MS.forEach(m=>{if(m.fail>2){m.fail=0;m.until=0}});const t0=performance.now();
  /* a partial map is built while loading only when loading is slow: on a quick load each extra build just delays the finished one */
  const q=PG={n:0,t:all.length,t0,got:0};let had=0;/* pieces from before a second round (below) */
- let grown=0;const upd=(n,t,c)=>{if(gen!==LG)return;q.n=had+n;q.t=had+t;if(c){q.got++;q.at=performance.now()-t0}const pc=Math.floor(pcOf(q)*100);drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?(stay?'Loading more trails':'Finding trails')+(pc?' · '+pc+'%':'…'):stay?'Adding the new trails…':'Building routes…');if(c&&!PEEK.has(keyOf2(c))&&performance.now()-t0>600){PEEK.set(keyOf2(c),null);pkQ.push([keyOf2(c),cstore.get(ckey(c))]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}/* a slow line: draw each piece as it comes */
-  const el=performance.now()-t0;if(stay||n<2*grown||el<1200||el*(t-n)<3000*n)return;later(()=>{if(gen!==LG||n>=t)return;grown=n;const g=build(gather());if(g.segs.length)useGraph(g)})};/* joining them all takes long, so only with a while to go, and each time the map has doubled */
+ let grown=0,over=0;/* over: everything is here, so a partial map would come too late */const upd=(n,t,c)=>{if(gen!==LG)return;q.n=had+n;q.t=had+t;if(c){q.got++;q.at=performance.now()-t0}const pc=Math.floor(pcOf(q)*100);drawLp();if(stay&&performance.now()-t0<700)return;stat(n<t?(stay?'Loading more trails':'Finding trails')+(pc?' · '+pc+'%':'…'):stay?'Adding the new trails…':'Building routes…');if(c&&!PEEK.has(keyOf2(c))&&performance.now()-t0>600){PEEK.set(keyOf2(c),null);pkQ.push([keyOf2(c),cstore.get(ckey(c))]);if(!pkR)pkR=requestAnimationFrame(peekDraw)}/* a slow line: draw each piece as it comes */
+  const el=performance.now()-t0;if(stay||n<2*grown||el<1200||el*(t-n)<3000*n)return;later(async()=>{if(gen!==LG||over||n>=t)return;grown=n;const D=await bySlices(gatherBits(),gen),g=D&&!over&&await bySlices(buildBits(D),gen);if(g&&!over&&g.segs.length)useGraph(g)})};/* joining them all takes long, so only with a while to go, and each time the map has doubled */
  upd(0,all.length);list();
- const failed=await pullOr(all,gen,upd);if(gen!==LG)return;clearTimeout(rt);let D=await bySlices(gatherBits(),gen);if(!D)return;
+ const failed=await pullOr(all,gen,upd);if(gen!==LG)return;clearTimeout(rt);over=1;let D=await bySlices(gatherBits(),gen);if(!D)return;
  /* The run must fit around the start, which may not be the middle of the search: load those cells too before finishing,
     so the routes don't change again a moment after the list looks done */
- let g=build(D),picked=false;
+ let g=await bySlices(buildBits(D),gen),picked=false;if(!g)return;
  if(g.segs.length&&!stay){useGraph(g,true);picked=true;const need=needCells();
-  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;had=all.length-failed.length;const f2=await pullOr(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=build(D)}}
+  if(need.length){need.forEach(c=>ACTIVE.add(keyOf2(c)));grown=1e9;had=all.length-failed.length;const f2=await pullOr(need,gen,upd);if(gen!==LG)return;D=await bySlices(gatherBits(),gen);if(!D)return;failed.push(...f2);g=await bySlices(buildBits(D),gen);if(!g)return}}
  await breathe();if(gen!==LG)return;/* let the finished map show before the routes are worked out */
  clearTimeout(rt);FAILED.clear();failed.forEach(c=>FAILED.add(keyOf2(c)));
  busy(false);stat('');

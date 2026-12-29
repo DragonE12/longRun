@@ -452,6 +452,12 @@ def test_right_way():
         J("n=>{runEnd(false);document.querySelectorAll('dialog[open]').forEach(d=>d.close());runStart(routes[n]);jog(0,1.1);jog(1.1,.7);SAY=[];jog(.7,1.1)}", n)
         at = J("(SAY.find(s=>/right way/.test(s[1]))||[9])[0]"); assert at - .7 < .06, 'really turning around was noticed late or never'; return f'noticed after {(at - .7) * 5280:.0f} ft'
 
+def test_slices():
+    """joining a big area in slices, so old phones don't freeze, gives the same network as doing it at once, and a newer search stops it"""
+    with site() as u, browser() as b, page(b, u, link('city', 4).replace('st=0', 'st=1')) as p:
+        same, cut, most = p.evaluate("""async()=>{const key=g=>JSON.stringify([g.segs.map(s=>[s.id,s.len,s.name,s.am.length]),g.ams.length,Object.keys(g.adj).length]),D=gather(),one=key(build(D));let n=0,m=0;const g=buildBits(D);let x,t=performance.now();while(!(x=g.next()).done){n++;m=Math.max(m,performance.now()-t);t=performance.now()}
+          const z=bySlices(buildBits(D),LG);LG++;return [key(x.value)===one&&n>20,await z===null,m]}"""); assert same, 'the network differs'; assert cut, 'an old search went on'; return f'longest slice {most:.0f} ms'
+
 def test_offline():
     """an area seen before still works without a signal"""
     with site() as u, browser() as b, page(b, u, link(), worker=True) as p:
