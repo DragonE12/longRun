@@ -725,7 +725,7 @@ function decodeTile(buf,tx,ty){const r=pb(new Uint8Array(buf)),o={L:[],N:[],A:[]
    if(nm==='transportation_name'){if(!tg.name)continue;const pn=cl==='path'||cl==='track'?1:0;for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))o.N.push([tg.name,pc,pn]);continue}
    if(cl==='path'&&WALK.test(tg.subclass||''))kd=tg.subclass==='cycleway'?'c':'p';else if(cl==='track')kd='p';
    else if(/^(minor|tertiary|secondary|primary)$/.test(cl))kd='s';else if(/^(trunk|service|motorway)$/.test(cl))kd='r';else continue;/* s: runnable with "Include streets" (big avenues too: their sidewalks are left out) */
-   const shut=kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private)$/.test(tg.foot||''));if(shut&&kd!=='s')continue;
+   const shut=kd!=='r'&&(/^(no|private)$/.test(tg.access||'')||/^(no|private|customers|permit)$/.test(tg.foot||''))/* customers: inside a zoo, say */;if(shut&&kd!=='s')continue;
    const lay=(tg.brunnel||'')+(tg.layer||0),wd={service:15,minor:20,tertiary:24,secondary:28,primary:32,trunk:34,motorway:36}[cl]||0,/* how far a sidewalk can be from the road's centre line, m */sf={paved:1,unpaved:2}[tg.surface];
    for(const ln of geom(gb))for(const pc of clip(ln,sc,X0,Y0))if(shut)o.X.push([kd,lay,pc,wd]);else o.L.push(sf?[kd,lay,pc,wd,sf]:[kd,lay,pc,wd])}}
  return o}
@@ -748,8 +748,8 @@ function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
  const ways=[],P={},ams=[];if(!L.length&&!A.size)return {ways,P,ams};
  const K=(x,y)=>x*QQ+y,al=new Map(),bnd=new Map();
  /* 1. pieces of one path cut at a tile edge meet within a unit or two: make them one point */
- for(const l of L){const p=l[2];for(const i of [0,p.length-2]){const x=p[i],y=p[i+1];
-  if(x%Q===0){const k='x'+x;(bnd.get(k)||bnd.set(k,[]).get(k)).push([y,x,y])}if(y%Q===0){const k='y'+y;(bnd.get(k)||bnd.set(k,[]).get(k)).push([x,x,y])}}}
+ for(const l of L){const p=l[2];for(const i of [0,p.length-2]){const x=p[i],y=p[i+1];/* only on one level: a bridge ending there isn't a way down to the street under it */
+  if(x%Q===0){const k=l[1]+'x'+x;(bnd.get(k)||bnd.set(k,[]).get(k)).push([y,x,y])}if(y%Q===0){const k=l[1]+'y'+y;(bnd.get(k)||bnd.set(k,[]).get(k)).push([x,x,y])}}}
  for(const arr of bnd.values()){arr.sort((a,b)=>a[0]-b[0]);let r=null;for(const e of arr){if(r&&e[0]-r[0]<=3){if(e[1]!==r[1]||e[2]!==r[2])al.set(K(e[1],e[2]),K(r[1],r[2]))}else r=e}}
  const nk=(x,y)=>{const k=K(x,y);return al.has(k)?al.get(k):k};
  /* spatial grids of segments [ax,ay,bx,by,payload] */
@@ -763,14 +763,14 @@ function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
  const NG=new Map(),RG=new Map();
  const pre=[];for(const t of tl){pre.push(prep(t,upm,st));yield}for(const q of pre){for(const v of q.n)gadd(NG,v,v);for(const v of q.r)gadd(RG,v,v);yield}/* only what lies near a tile edge: prep() did the rest */
  /* 2. name each stretch from the name layer, drop sidewalks, and split lines where the name changes */
- const runs=[];
- for(let ti=0;ti<tl.length;ti++){const t=tl[ti];yield;for(let li=0;li<t.L.length;li++){const [kd,lay,p,,m]=t.L[li],sf=t.s?m||0:-1,known=pre[ti].q[li];if(kd==='r'||(kd==='s'&&!st))continue;let cur=null;
-  for(let i=2;i<p.length;i+=2){const kn=known[(i>>1)-1];if(kn===null){cur=null;continue}
+ const runs=[],off=[],hard=[];/* left out (x, y, x, y): sidewalks and scraps, and motorways, trunk roads and big roads closed to walkers, on the ground. build() needs them to close gaps */
+ for(let ti=0;ti<tl.length;ti++){const t=tl[ti];yield;for(const [,lay,p,w] of t.X||[])if(w>=28&&!/^[bt]/.test(lay))for(let i=2;i<p.length;i+=2)hard.push(p[i-2],p[i-1],p[i],p[i+1]);for(let li=0;li<t.L.length;li++){const [kd,lay,p,,m]=t.L[li],sf=t.s?m||0:-1,known=pre[ti].q[li];if(kd==='r'&&t.L[li][3]>=34&&!/^[bt]/.test(lay))for(let i=2;i<p.length;i+=2)hard.push(p[i-2],p[i-1],p[i],p[i+1]);if(kd==='r'||(kd==='s'&&!st))continue;let cur=null;
+  for(let i=2;i<p.length;i+=2){const kn=known[(i>>1)-1];if(kn===null){cur=null;off.push(p[i-2],p[i-1],p[i],p[i+1]);continue}
    if(kn!==undefined){if(!cur||cur.name!==kn){cur={name:kn,st:kd==='s'?t.L[li][3]>=28?2:1:0,lay,sf,x:[p[i-2],p[i]],y:[p[i-1],p[i+1]]};runs.push(cur)}else{cur.x.push(p[i]);cur.y.push(p[i+1])}continue}
    const ax=p[i-2],ay=p[i-1],bx2=p[i],by2=p[i+1],mx2=(ax+bx2)/2,my2=(ay+by2)/2,dx=bx2-ax,dy=by2-ay;
    const pk=kd==='s'?0:1,nb=near(NG,mx2,my2,dx,dy,4*upm,30,s=>s[5]!==pk),name=nb?nb[4]:'';
    const side=kd==='p'&&!name&&near(RG,mx2,my2,dx,dy,36*upm,25,s=>s[4]!==lay,s=>s[5]);/* unnamed footway beside a road (wider roads: further out): a sidewalk */
-   if(side){cur=null;continue}
+   if(side){cur=null;off.push(ax,ay,bx2,by2);continue}
    if(!cur||cur.name!==name){cur={name,st:kd==='s'?t.L[li][3]>=28?2:1:0,lay,sf,x:[ax,bx2],y:[ay,by2]};runs.push(cur)}else{cur.x.push(bx2);cur.y.push(by2)}}}}
  /* 3. junctions the tile simplification dropped: a point of one path lying on another path's segment becomes a shared point */
  const EG=new Map();for(let ri=0;ri<runs.length;ri++){const w=runs[ri];if(ri%200===0)yield;for(let i=1;i<w.x.length;i++)gadd(EG,[w.x[i-1],w.y[i-1],w.x[i],w.y[i]],[w.x[i-1],w.y[i-1],w.x[i],w.y[i],ri,i])}
@@ -789,12 +789,12 @@ function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
  for(const w of runs){if(w.n.length<2)continue;for(const k of w.n)if(!par.has(k))par.set(k,k);const r0=root(w.n[0]);for(const k of w.n){const r=root(k);if(r!==r0)par.set(r,r0)}}
  const len=w=>{let d=0;for(let i=1;i<w.x.length;i++)d+=Math.hypot(w.x[i]-w.x[i-1],w.y[i]-w.y[i-1]);return d/upm};
  yield;const cl=new Map();for(const w of runs)if(w.n.length>1){const r=root(w.n[0]),c=cl.get(r)||{m:0,nm:0};c.m+=len(w);if(w.name||w.st)c.nm=1;cl.set(r,c)}
- const keep=runs.filter(w=>{if(w.n.length<2)return false;const c=cl.get(root(w.n[0]));return c.nm||c.m>=150});
+ const keep=runs.filter(w=>{if(w.n.length<2)return false;const c=cl.get(root(w.n[0]));if(c.nm||c.m>=150)return true;for(let i=1;i<w.x.length;i++)off.push(w.x[i-1],w.y[i-1],w.x[i],w.y[i])});
  yield;keep.sort((a,b)=>a.n[0]-b.n[0]||a.n[a.n.length-1]-b.n[b.n.length-1]);
  let last=null,dup=0;for(const w of keep){const f=w.n[0];dup=f===last?dup+1:0;last=f;ways.push([f.toString(36)+(dup?'.'+dup:''),w.n,w.name,w.st,w.sf,/^[bt]/.test(w.lay)?1:0]);/* last: on a bridge or in a tunnel */
   for(const k of w.n)if(!P[k]){const x=Math.floor(k/QQ),y=k-x*QQ;P[k]=[ilat(y/QQ),x/QQ*360-180]}}
  for(const [k,a] of A)ams.push([a[0],ilat(a[2]/QQ),a[1]/QQ*360-180,a[0]+k.toString(36)]);
- return {ways,P,ams}}
+ return {ways,P,ams,off,hard}}
 const HWP=['footway','path','cycleway','track','pedestrian'],STREETS=/^(living_street|residential|unclassified|tertiary|secondary)$/;
 const qCell=bb=>{const hw=HWP.concat(['living_street','residential','unclassified','tertiary','secondary']);/* streets are always fetched; "Include streets" just uses them */
  return `[out:json][timeout:25];(${hw.map(h=>`way[highway=${h}]${h==='footway'?'[footway!=sidewalk][footway!=crossing]':''}(${bb});`).join('')})->.w;.w out body qt;node(w.w);out skel qt;`+
@@ -807,7 +807,7 @@ function splitEls(els){const refs=new Set(),o={w:[],n:[],a:[]};
  for(const e of els){const t=e.tags||{},isW=t.amenity==='drinking_water'||t.amenity==='water_point'||t.drinking_water==='yes',isT=t.amenity==='toilets';
   if(isW||isT){if(/^(private|no)$/.test(t.access||''))continue;const p=e.type==='node'?[e.lat,e.lon]:e.center?[e.center.lat,e.center.lon]:null;
    if(p){if(isW)o.a.push(['w',p[0],p[1],'w'+e.type[0]+e.id]);if(isT)o.a.push(['t',p[0],p[1],'t'+e.type[0]+e.id])}continue}
-  if(e.type==='way'){if(!e.nodes||e.nodes.length<2||/^(private|no)$/.test(t.access||'')||t.foot==='no'||t.footway==='sidewalk'||t.footway==='crossing')continue;o.w.push([e.id,e.nodes,t.name||'',STREETS.test(t.highway||'')?t.highway==='secondary'?2:1:0,surf(t)]);continue}
+  if(e.type==='way'){if(!e.nodes||e.nodes.length<2||/^(private|no)$/.test(t.access||'')||/^(no|private|customers|permit)$/.test(t.foot||/^(customers|permit)$/.test(t.access||'')&&t.access||'')||t.footway==='sidewalk'||t.footway==='crossing')continue;o.w.push([e.id,e.nodes,t.name||'',STREETS.test(t.highway||'')?t.highway==='secondary'?2:1:0,surf(t)]);continue}
   if(e.type==='node'&&refs.has(e.id))o.n.push([e.id,e.lat,e.lon])}
  o.v=new Date().toISOString().slice(0,10).replace(/-/g,'');return o}
 /* The day the map copy here was made (OpenFreeMap makes one about once a week and puts the date in the address): the oldest of the pieces on screen.
@@ -919,8 +919,17 @@ function* buildBits(D){let bz=0;
  yield;const par={},root=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};for(const n in adj)par[n]=n;
  for(const s of segs){if(++bz%200===0)yield;const ra=root(String(s.a)),rb=root(String(s.bn));if(ra!==rb)par[ra]=rb}
  const NG={},gn=p=>Math.floor(p[0]/.0004)+','+Math.floor(p[1]/.0005);yield;for(const n in adj){if(++bz%200===0)yield;const k=gn(P[n]);(NG[k]||(NG[k]=[])).push(n)}
+ /* Between a bridge or tunnel and the ground, or across a motorway or such, only where something to walk on that was left out (a sidewalk, a crossing)
+    leads from one end to the other: a short gap can also be a drop from a bridge to the street under it */
+ const {off=[],hard=[]}=D,high=n=>adj[n].every(e=>e[1].up||e[1].id[0]==='g'),toSeg=(x,y,s)=>{const ex=s[2]-s[0],ey=s[3]-s[1],t=Math.max(0,Math.min(1,((x-s[0])*ex+(y-s[1])*ey)/(ex*ex+ey*ey||1)));return Math.hypot(s[0]+ex*t-x,s[1]+ey*t-y)};
+ const open=(n,m,d)=>{if(d<.002)return true;const [a,b]=[n,m].map(k=>[mx(P[k][1])*QQ,my(P[k][0])*QQ]),turn=(x,y,q,r,v,w)=>(q-x)*(w-y)-(r-y)*(v-x),L=[];
+  const by=(l,e,f)=>{const x0=Math.min(a[0],b[0])-e,x1=Math.max(a[0],b[0])+e,y0=Math.min(a[1],b[1])-e,y1=Math.max(a[1],b[1])+e;for(let i=0;i<l.length;i+=4){const x=l[i],q=l[i+2];if(x<x0&&q<x0||x>x1&&q>x1)continue;const y=l[i+1],r=l[i+3];if(y<y0&&r<y0||y>y1&&r>y1)continue;f(x,y,q,r)}};
+  let over=high(n)||high(m);if(!over)by(hard,0,(x,y,q,r)=>{if(turn(...a,...b,x,y)*turn(...a,...b,q,r)<0&&turn(x,y,q,r,...a)*turn(x,y,q,r,...b)<0)over=true});if(!over)return true;
+  by(off,40*QQ/(40075016.7*Math.cos(P[n][0]*rd)),(...s)=>L.push(s));/* what's left out within 40 m */
+  const go=L.filter(s=>toSeg(...a,s)<=3);let left=L.filter(s=>!go.includes(s));
+  while(go.length){const s=go.pop();if(toSeg(...b,s)<=3)return true;left=left.filter(t=>{const on=Math.min(toSeg(s[0],s[1],t),toSeg(s[2],s[3],t),toSeg(t[0],t[1],s),toSeg(t[2],t[3],s))<=3;if(on)go.push(t);return !on})}return false};
  if(!road)for(const n in adj){if(adj[n].length!==1)continue;if(++bz%50===0)yield;const p=P[n],[ga,gb]=gn(p).split(',').map(Number);let best=null,bd=.022;
-  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const m of NG[(ga+i)+','+(gb+j)]||[]){if(root(m)===root(n))continue;const d=hav(p,P[m]);if(d<bd){bd=d;best=m}}
+  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(const m of NG[(ga+i)+','+(gb+j)]||[]){if(root(m)===root(n))continue;const d=hav(p,P[m]);if(d<bd&&open(n,m,d)){bd=d;best=m}}
   if(best){const q=P[best],X=[mx(p[1]),mx(q[1])],Y=[my(p[0]),my(q[0])],s={id:'g'+n+'_'+best,a:+n,bn:+best,pts:[p,q],cum:[0,bd],len:bd,X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],am:[],name:'',st:0,sf:0};
    segs.push(s);segById.set(s.id,s);adj[n].push([+best,s,1]);adj[best].push([+n,s,0]);par[root(n)]=root(best)}}
  /* connected pieces of the network, so a start is never put on a tiny isolated path */
@@ -1134,9 +1143,11 @@ function hideStart(r){if(r.hid!==undefined)return r.hid;r.hid=null;const home=G.
  const e=unspan(o,at.S);return e?r.hid={r:Array(r.laps).fill(e).join('~'),p:at.p,cut:cut>=.03?cut:0,d:hav(at.p,home),dist:o.reduce((n,x)=>n+len(x),0)*r.laps}:null}
 /* Rebuild a route from its encoded segments (shared links, and keeping your pick when more map data arrives) */
 function resolve(enc){return G&&enc?rebuild(enc)||(q=>q!==enc?rebuild(q):null)(plain(enc)):null}/* the second try: links from before cuts were undone */
+/* Lines that leave the same spot are numbered (w12_0, w12.1_0), and a map update can swap the numbers: then the one that goes on from the last piece */
+const renum=(id,p)=>{const m=id.match(/^(w[0-9a-z]+)(?:\.\d+)?(_.*)$/);if(!m)return null;for(const n of ['','.1','.2']){const s=G.segById.get(m[1]+n+m[2]);if(s&&(!p||[s.pts[0],s.pts[s.pts.length-1]].some(q=>hav(q,p)<.02)))return s}return null};
 function rebuild(enc){const path=[];let ob=false;
  for(const t of enc.split('~')){const f=t.endsWith('r')?0:1,id=f?t:t.slice(0,-1),at=id.indexOf('@');let s;
-  if(at>0){const base=G.segById.get(id.slice(0,at));if(!base)return null;s=partial(base,id[at+1]==='a',+id.slice(at+2));ob=true}else s=G.segById.get(id);
+  if(at>0){const base=G.segById.get(id.slice(0,at));if(!base)return null;s=partial(base,id[at+1]==='a',+id.slice(at+2));ob=true}else{const l=path[path.length-1];s=G.segById.get(id)||renum(id,l&&l[0].pts[l[1]?l[0].pts.length-1:0])}
   if(!s)return null;path.push([s,f])}
  if(!path.length)return null;const tip=([s,f],z)=>s.pts[!f===!z?s.pts.length-1:0];for(let i=0;i<path.length;i++)if(!(path[i][0].len>0&&hav(tip(path[i],1),tip(path[(i+1)%path.length],0))<.02))return null;/* a link cut short, or edited: not a route that leads back to its start */const e=path.length-1;ob=ob&&path.every(([s,f],i)=>path[e-i][0].id===s.id&&path[e-i][1]!==f);/* a loop with a short dead end isn't one */const r=measure(path,ob?'ob':'loop');if(ob){const pc=path.find(x=>x[0].id.includes('@'))[0];r.turn=pc.pts[pc.pts.length-1]}
  r.key=keyOf(r);return r}
@@ -1596,8 +1607,8 @@ const routeTrails=r=>{const m=new Map();for(const l of r.legs)if(l.name)m.set(l.
 /* "Along the way": when you reach each trail, water stop, bathroom and the turnaround */
 /* which way the route bends at a point: compares the direction about 25 m before with 25 m after */
 const spotAt=(r,d)=>{ensureXY(r);const pd=r.pd,P=r.pts;d=Math.max(0,Math.min(r.dist,d));let a=0,b=pd.length-1;while(b-a>1){const m=a+b>>1;pd[m]<=d?a=m:b=m}const t=(d-pd[a])/((pd[b]-pd[a])||1);return [P[a][0]+(P[b][0]-P[a][0])*t,P[a][1]+(P[b][1]-P[a][1])*t]};
-function bend(r,at){const pt=d=>spotAt(r,d);
- const c=pt(at),d=((bear(c,pt(at+.016))-bear(pt(at-.016),c)+540)%360)-180,a=Math.abs(d);return a<35?'':a<145?(d<0?'left':'right'):'back'}
+function bend(r,at,w=.016){const pt=d=>spotAt(r,d);
+ const c=pt(at),d=((bear(c,pt(at+w))-bear(pt(at-w),c)+540)%360)-180,a=Math.abs(d);return a<35?'':a<145?(d<0?'left':'right'):'back'}
 const BEND={left:'Turn left',right:'Turn right',back:'Turn back'};
 /* Each time the route passes water ('w') or a bathroom ('t'), in order. Ones within a few steps are one stop. nx: how far from there to the next
    stop, or to the finish after the last one. Counted between the same points as maxW in measure(), so the longest stretch here is the "Dry stretch". */
@@ -1620,8 +1631,8 @@ function oneTurn(r,ev){const T=ev.filter(e=>e.k==='g').sort((a,b)=>a.at-b.at),cu
 function cueList(r,full){const ev=[];let last=null;
  r.legs.forEach((l,i)=>{if(i===0){ev.push({at:0,k:'s',d:IC.go,h:`Start on <b>${esc(l.name||'the path')}</b>`});last=l.name;return}
   if(!l.name&&l.len<.1||l.name===last||!full&&l.at>=r.dist/r.laps-1e-6)return;/* laps: directions for the first lap only */last=l.name;
-  const w=r.kind==='ob'&&Math.abs(l.at-r.dist/2)<.02?'':bend(r,l.at);ev.push({at:l.at,k:'g',n:l.name||'',d:w?IC[w]||IC.turn:'',h:w?BEND[w]+(l.name?` onto <b>${esc(l.name)}</b>`:' onto the connecting path'):l.name?`Continue onto <b>${esc(l.name)}</b>`:'Take the connecting path'})});
- if(G){let c=0;for(let i=0;i<r.path.length;i++){const [s,f]=r.path[i],nx=r.path[i+1];c+=s.len;if(!full&&c>=r.dist/r.laps-1e-6)break;const n=G.adj[f?s.bn:s.a];if(!n||n.length<3||c>r.dist-.02||r.kind==='ob'&&Math.abs(c-r.dist/2)<.03)continue;
+  const q=r.kind==='ob'?Math.abs(l.at-r.dist/2):1,w=q<.004?'':bend(r,l.at,Math.min(.016,q));/* beside the turnaround: look no further than that */ev.push({at:l.at,k:'g',n:l.name||'',d:w?IC[w]||IC.turn:'',h:w?BEND[w]+(l.name?` onto <b>${esc(l.name)}</b>`:' onto the connecting path'):l.name?`Continue onto <b>${esc(l.name)}</b>`:'Take the connecting path'})});
+ if(G){let c=0;for(let i=0;i<r.path.length;i++){const [s,f]=r.path[i],nx=r.path[i+1];c+=s.len;if(!full&&c>=r.dist/r.laps-1e-6)break;const n=G.adj[(f?s.bn:s.a)??(nx&&(nx[1]?nx[0].a:nx[0].bn))];/* the piece an out-and-back turns around on has no ends of its own */if(!n||n.length<3||c>r.dist-.02||r.kind==='ob'&&Math.abs(c-r.dist/2)<.03)continue;
   const w=bend(r,c);if(BEND[w]&&!ev.some(e=>Math.abs(e.at-c)<.015))ev.push({at:c,k:'g',n:s.name&&nx&&nx[0].name===s.name?s.name:'',b:w==='back',x:1,d:IC[w]||IC.turn,h:BEND[w]+(s.name&&nx&&nx[0].name===s.name?` to stay on <b>${esc(s.name)}</b>`:'')})}}
  oneTurn(r,ev);if(!full)for(let i=ev.length;i--;)if(ev[i].x)ev.splice(i,1);
  for(const s of passes(r,'w'))ev.push({at:s.at,k:'w',d:IC.drop,h:'Drinking water',s});for(const s of passes(r,'t'))ev.push({at:s.at,k:'t',d:'WC',h:'Bathroom',s});
@@ -1831,8 +1842,11 @@ const fill=(pts,set)=>eq=eq.then(()=>fillElev(pts,set)).catch(()=>{});
 const climbOf=a=>{let g=0,lo=a[0],top=a[0];for(const v of a){if(v>top)top=v;else if(top-v>8||v<lo){if(top-lo>8)g+=top-lo;lo=top=v}}return top-lo>8?g+top-lo:g};
 /* the steepest quarter mile, up or down, as rise over run (a shorter stretch would mostly measure errors in the height data) */
 function steepest(h,d){const w=Math.min(.25,(d[d.length-1]||0)/4);let m=0;if(w<.02)return 0;for(let i=0,j=0;i<h.length;i++){while(j<h.length-1&&d[j]-d[i]<w)j++;const l=d[j]-d[i];if(l>=w)m=Math.max(m,Math.abs(h[j]-h[i])/(l*5280))}return m}
+/* On a bridge or in a tunnel the height data has the ground, or the river bed, under or over it: go straight from one end to the other */
+function spanBridges(r,ft,d){let c=0,k=0;const up=d.map(x=>{while(k<r.path.length-1&&c+r.path[k][0].len<x-1e-6)c+=r.path[k++][0].len;return r.path[k][0].up}),n=up.length;
+ for(let i=0;i<n;i++){if(!up[i])continue;const a=i-1;while(i+1<n&&up[i+1])i++;const z=i+1;if(a<0&&z===n)break;for(let j=a+1;j<z;j++)ft[j]=a<0?ft[z]:z===n?ft[a]:ft[a]+(ft[z]-ft[a])*(d[j]-d[a])/(d[z]-d[a])}}
 /* Use the remembered points for a route; false if some are still missing */
-function calcEl(r){if(r.el)return true;let [o,d]=smpAll(r),ft=o.map(hgt);if(ft.includes(undefined)){[o,d]=smp(r);ft=o.map(hgt);if(ft.includes(undefined))ft=o.map(p=>EP.get(ek(p)))}/* one source per route: the two disagree a little */if(ft.some(v=>v===undefined))return false;
+function calcEl(r){if(r.el)return true;let [o,d]=smpAll(r),ft=o.map(hgt);if(ft.includes(undefined)){[o,d]=smp(r);ft=o.map(hgt);if(ft.includes(undefined))ft=o.map(p=>EP.get(ek(p)))}/* one source per route: the two disagree a little */if(ft.some(v=>v===undefined))return false;spanBridges(r,ft,d);
  const sm=ft.map((v,i)=>{const w=ft.slice(Math.max(0,i-1),i+2);return w.reduce((a,b)=>a+b)/w.length});
  /* count a rise only once it reaches 8 ft, so tiny bumps in the data don't add up to a hill */
  const gain=climbOf(sm);

@@ -458,6 +458,26 @@ def test_slices():
         same, cut, most = p.evaluate("""async()=>{const key=g=>JSON.stringify([g.segs.map(s=>[s.id,s.len,s.name,s.am.length]),g.ams.length,Object.keys(g.adj).length]),D=gather(),one=key(build(D));let n=0,m=0;const g=buildBits(D);let x,t=performance.now();while(!(x=g.next()).done){n++;m=Math.max(m,performance.now()-t);t=performance.now()}
           const z=bySlices(buildBits(D),LG);LG++;return [key(x.value)===one&&n>20,await z===null,m]}"""); assert same, 'the network differs'; assert cut, 'an old search went on'; return f'longest slice {most:.0f} ms'
 
+def test_real_paths():
+    """routes stay on what can be walked: not through a zoo with tickets, nor from a bridge down to the street under it"""
+    with site() as u, browser() as b, page(b, u, link('park', 6)) as p:
+        J = p.evaluate; assert J("G.segs.length") > 500 and J("G.segs.filter(s=>s.pts.some(q=>hav(q,[47.66683,-122.35232])<.03)).length") == 0, 'paths inside Woodland Park Zoo'
+        assert J("""()=>{S.streets=true;S.road=false;const la=47.6,lo=-122.3,m=1/111320,P={1:[la,lo],2:[la,lo+400*m],3:[la+20*m,lo+400*m],4:[la+300*m,lo+400*m]},x=l=>mx(l)*QQ,y=l=>my(l)*QQ,gap=(up,off,hard)=>build({ways:[['1',[1,2],'High Bridge',0,0,up],['2',[3,4],'Low Path',0,0,0]],P,ams:[],off,hard}).segs.some(s=>s.id[0]==='g'),
+          way=[x(P[2][1]),y(P[2][0]),x(P[3][1]),y(P[3][0])],road=[x(lo+390*m),y(la+10*m),x(lo+410*m),y(la+10*m)];return [gap(0,[],[]),gap(1,[],[]),gap(1,way,[]),gap(0,[],road),gap(0,way,road)]}""") == [True, False, True, False, True], 'gaps between two paths'
+        assert J("""()=>{const x0=Math.floor(mx(-122.3)*QQ/Q)*Q,y=Math.floor(my(47.6)*QQ/Q)*Q+Math.floor(Q/2),n=Math.floor(Q/4),side=(i,lay,d)=>({L:[['p',lay,i?[x0,y+d,x0+n,y+d]:[x0-n,y+d,x0,y+d],0]],N:[],X:[],A:[]}),
+          one=lay=>{const D=fromTiles([side(0,'0',0),side(1,lay,1)],1);return new Set(D.ways.flatMap(w=>w[1])).size};return [one('0'),one('bridge1')]}""") == [3, 4], 'pieces at the edge of a map tile'
+
+def test_bridge_heights():
+    """a bridge isn't as low as the river under it, and a turn right after a turnaround is said"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6)) as p:
+        assert p.evaluate("()=>{const go=(ups,ft)=>{const d=ft.map((_,i)=>i*.1);spanBridges({path:ups.map(up=>[{len:.1,up},1])},ft,d);return ft.map(v=>Math.round(v))};return [go([0,0,1,1,0,0],[10,10,10,-90,-80,20,20]),go([1,1,0],[-50,-50,-50,30]),go([1,1],[5,9,7])]}") == [[10, 10, 10, 13, 17, 20, 20], [30, 30, 30, 30], [5, 9, 7]]
+        bad = p.evaluate("""()=>{const o=[];for(const r of routes.filter(r=>r.kind==='ob')){const k=r.path.findIndex(x=>x[0].id.includes('@')),e=r.path[k+2]||0;if(!e)continue;const ev=cueList(r,1);let c=0;r.path.forEach(([s,f],i)=>{c+=s.len;const nx=r.path[i+1];if(!nx||c<=r.dist/2+.031||c>r.dist-.03)return;const n=G.adj[nx[1]?nx[0].a:nx[0].bn];if(n&&n.length>2&&BEND[bend(r,c)]&&!ev.some(q=>Math.abs(q.at-c)<.05))o.push([r.dist,c])})}return o}"""); assert not bad, bad
+
+def test_renumbered():
+    """a saved route still opens when a map update gives one of its paths another number"""
+    with site() as u, browser() as b, page(b, u, link('city', 4)) as p:
+        assert p.evaluate("()=>{const r=routes[sel],e=encPath(r),i=r.path.findIndex(x=>/^w[0-9a-z]+_\\d+$/.test(x[0].id)),z=e.split('~');z[i]=z[i].replace('_','.1_');if(G.segById.has(z[i].replace(/r$/,'')))return 'pick another';const q=resolve(z.join('~'));return !!q&&encPath(q)===e&&resolve(z.map((x,k)=>k===i?'wnothing_0':x).join('~'))===null}") is True
+
 def test_offline():
     """an area seen before still works without a signal"""
     with site() as u, browser() as b, page(b, u, link(), worker=True) as p:
