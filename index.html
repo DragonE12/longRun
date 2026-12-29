@@ -449,7 +449,7 @@ body.step .mshuf,body.step #st,body.run #step{display:none}.tl li{scroll-margin:
  <div class="rb"><button class="btn" id="rpause">Pause</button><button class="btn sec" id="rmute"></button><button class="btn sec" id="rend">End run</button></div></section>
 <div class="toast" id="toast" role="status" hidden></div>
 <dialog class="si" id="resume" aria-labelledby="rsh"><h2 id="rsh">Continue your run?</h2><p id="rst"></p><button class="btn" id="rsgo">Continue run</button><button class="btn sec" id="rsend">Save and finish</button></dialog>
-<dialog class="si" id="rdl" aria-labelledby="rdh"><button class="x" id="rdx" aria-label="Close">×</button><h2 id="rdh" tabindex="-1" autofocus>Directions</h2><p class="under" style="margin:0 0 8px">Choose a step to see it on the map.</p><div id="rdb"></div></dialog>
+<dialog class="si" id="rdl" aria-labelledby="rdh"><button class="x" id="rdx" aria-label="Close">×</button><h2 id="rdh" tabindex="-1" autofocus>Directions</h2><p class="under" style="margin:0 0 8px">Choose a step to see that part of the route on the map.</p><div id="rdb"></div></dialog>
 <dialog class="si" id="rstop" aria-labelledby="rth"><h2 id="rth">End this run?</h2><p id="rtt"></p><button class="btn" id="rtgo">Keep running</button><button class="btn sec" id="rthome"></button><button class="btn sec" id="rtend"></button></dialog>
 <dialog class="si" id="how" aria-labelledby="hwh"><button class="x" id="hwx" aria-label="Close">×</button><div class="hb" tabindex="0" role="group" aria-labelledby="hwh"><h2 id="hwh" tabindex="-1" autofocus>How Longrun works</h2>
  <p>A free planner for runs on real trails. It’s built around water: every route shows its fountains, its bathrooms and how far you’d go without a drink.</p>
@@ -1638,8 +1638,12 @@ function goStep(i,by){const r=routes[sel],e=CUES[i];if(!r||!e||RUN||showing!=='l
  const b=document.querySelector(`#detail [data-st="${i}"]`),d=b&&b.closest('details');if(d)d.open=true;
  if(stepTight()){if(!was)$('mw').scrollIntoView({behavior:'smooth',block:'start'})}else if(b)b.closest('li').scrollIntoView({behavior:'smooth',block:'nearest'});
  if(by==='list'&&stepTight())$('spx').focus({preventScroll:true})}
-/* close enough to see the turn, and in the part of the map the card leaves free */
-function stepView(e){const p=spotAt(STEP.r,e.at),c=$('step');RV=null;LF=null;moved=true;V.z=V.z<15?16.3:Math.min(V.z,17.5);V.x=mx(p[1]);V.y=my(p[0])-(c.offsetTop+c.offsetHeight-22)/2/sc();showSA()}
+/* the stretch that belongs to a direction, in miles from the start: from the step before it, so it's as long as its "In 0.2 mi" says. The first one: to the next step */
+const stepWay=(r,ev,i)=>i>0?[Math.min(ev[i-1].at,ev[i].at),ev[i].at]:[0,ev[1]?ev[1].at:r.dist];
+/* the whole stretch, in the part of the map the card leaves free. When that would be too far away to see the turn, the turn itself */
+function stepView(e){const r=STEP.r,p=spotAt(r,e.at),c=$('step'),top=c.offsetTop+c.offsetHeight,[a,b]=stepWay(r,CUES,STEP.i),P=[p,spotAt(r,a),spotAt(r,b)];RV=null;LF=null;moved=true;r.pd.forEach((d,i)=>{if(d>a&&d<b)P.push(r.pts[i])});
+ const X=P.map(q=>mx(q[1])),Y=P.map(q=>my(q[0])),x0=mn(X),x1=mxv(X),y0=mn(Y),y1=mxv(Y),z=Math.log2(Math.min((W-130)/Math.max(1e-9,x1-x0),Math.max(60,H-top-80)/Math.max(1e-9,y1-y0))/256),all=z>=14.5;
+ V.z=all?Math.min(z,16.6):15.5;V.x=all?(x0+x1)/2:X[0];V.y=(all?(y0+y1)/2:Y[0])-(top-10)/2/sc();showSA()}
 function stepDraw(){const s=STEP,e=s&&CUES[s.i],n=CUES.length,c=$('step');document.body.classList.toggle('step',!!e);
  for(const b of document.querySelectorAll('#detail [data-st]')){const on=!!e&&+b.dataset.st===s.i;b.closest('li').classList.toggle('on',on);if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')}
  if(c.hidden!==!e){c.hidden=!e;obst()}if(!e)return redraw();
@@ -1657,7 +1661,7 @@ function cues(r){const p=S.pace,ev=cueList(r);
  const nx=(e,i)=>`<span class="nx">${e.k!=='w'?'':(e.s.last?e.s.nx<.05?'Last water':`Last water, ${gapU(e.s.nx)} before the finish`:'Next water in '+gapU(e.s.nx))+' · '}<button class="lnk" data-am="${i}" aria-label="Report a problem with the ${e.k==='w'?'water':'bathroom'} at ${fd(e.at)}">Report</button></span>`;CUES=ev;
  /* how far it is from the line above, so it reads like directions: "In 0.2 mi, turn right" */const gap=e=>(g=>g&&`<b class="in">${g}</b>`)(stepGap(ev,ev.indexOf(e)));
  const li=e=>`<li class="k-${e.k}"><span class="dot">${e.d}</span><span><button class="stp" data-st="${ev.indexOf(e)}">${gap(e)}${e.h}</button>${e.s?nx(e,ev.indexOf(e)):''}</span><small>${fd(e.at)}<br>${fmt(e.at*p)}</small></li>`;
- return `<p class="under" style="margin:0 0 6px">Choose a step to see it on the map.</p><ol class="tl">${ev.slice(0,12).map(li).join('')}</ol>${ev.length>12?`<details class="tlm"><summary>Show ${ev.length-12} more</summary><ol class="tl">${ev.slice(12).map(li).join('')}</ol></details>`:''}`}
+ return `<p class="under" style="margin:0 0 6px">Choose a step to see that part of the route on the map.</p><ol class="tl">${ev.slice(0,12).map(li).join('')}</ol>${ev.length>12?`<details class="tlm"><summary>Show ${ev.length-12} more</summary><ol class="tl">${ev.slice(12).map(li).join('')}</ol></details>`:''}`}
 /* ---------- A fountain or bathroom that's broken, closed or gone ----------
    People can write to OpenStreetMap about it themselves (nothing is sent from here), and keep it out of routes on this device. build() leaves
    marked stops off the paths, so counts, stretches, route finding and run mode all follow. A mark wears off, since fountains get fixed. */
@@ -2789,10 +2793,10 @@ function paintMap(){
  if(!G){if(V.z>=10.5)for(const e of pk)for(const m of e.A)stamp(m.k+'d',SX(m.x),SY(m.y));return}
  const r=showing!=='trail'?routes[sel]:null,box=(p,n)=>{const [x,y]=scr(SX(mx(p[1])),SY(my(p[0])));LB.push([x-n,y-n,x+n,y+n])};LB=OB.slice();if(start!==null&&G.P[start])box(G.P[start],12);ROUTE=r&&{r,SX,SY};if(r)for(const o of [...place(r).icons,...place(r).miles]){const [x,y]=scr(SX(o.x)+o.ox,SY(o.y)+o.oy);LB.push([x-11,y-11,x+11,y+11,1])}if(r&&r.turn)box(turnAt(r).p,12);
  const hi=showing==='trail'&&selT?selT.segs:r?r.path.map(x=>x[0]):[];
- ALTS=[];if(r&&!RUN&&showing==='loop'&&routes.length>1&&$('first').hidden)drawAlts(r,SX,SY,dark);
+ ALTS=[];if(r&&!RUN&&!STEP&&showing==='loop'&&routes.length>1&&$('first').hidden)drawAlts(r,SX,SY,dark);
  if(preview>=0&&routes[preview]&&preview!==sel){const pv=routes[preview].path.map(x=>x[0]);path(pv,'#fff',w+5);path(pv,dark?'#ffb199':'#1f4a3a',Math.max(2.5,w),[8,7])}
  if(hi.length&&!r){path(hi,'#fff',w+8);path(hi,dark?'#9be3bb':'#1f4a3a',w+3.5)}
- drawNames(r,SX,SY,dark);drawNearby(r,pk,SX,SY);if(r){if(RV&&RV.r===r&&drawing(r,SX,SY));else{drawLine(r,SX,SY);drawStops(r,SX,SY)}}
+ drawNames(r,SX,SY,dark);drawNearby(r,pk,SX,SY);if(r){if(RV&&RV.r===r&&drawing(r,SX,SY));else{const ev=RUN?RUN.look&&r===RUN.r&&RUN.ev:STEP&&r===STEP.r&&CUES,i=ev?RUN?ev.indexOf(RUN.look):STEP.i:-1;drawLine(r,SX,SY,ev&&ev[i]?stepWay(r,ev,i):null);drawStops(r,SX,SY)}}
  if(start!==null&&G.P[start]){const x=SX(mx(G.P[start][1])),y=SY(my(G.P[start][0]));ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fillStyle='#1f4a3a';ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.save();ctx.translate(x,y);if(r)ctx.rotate(place(r).head);/* the arrow points the way the route sets off */ctx.beginPath();ctx.moveTo(-5,-5);ctx.lineTo(7.5,0);ctx.lineTo(-5,5);ctx.lineTo(-2.4,0);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.restore();
   const o=showing==='trail'&&selT&&lastClick;if(!o||Math.abs(SX(mx(o[1]))-x)>65||Math.abs(SY(my(o[0]))-y)>40)label(x,y,15,r&&r.laps>1?`Start · ${r.laps} laps`:'Start','#1f4a3a','#fff')}
@@ -2821,7 +2825,7 @@ function awayOf(q,r,i){const m=q.aw||(q.aw=new Map()),id=i;let l=m.get(r);if(l&&
  const dist=(x,y,t,s)=>{let d=1e9;for(let k=0;k<t.X.length;k+=s)d=Math.min(d,Math.hypot(t.X[k]-x,t.Y[k]-y));return d};
  for(let k=0;k<q.X.length;k+=sq){const d=dist(q.X[k],q.Y[k],r,sr);l.push({k,d,f:d*.15+Math.min(d,o?dist(q.X[k],q.Y[k],o,sr)*1.6:1e9)})}l.sort((a,b)=>b.f-a.f);l.id=id;m.set(r,l);return l}
 /* the other route at this spot on the map: its name, or its line where the chosen route isn't */
-function altAt(px,py,touch){if(!ALTS.length&&routes.length<2||RUN||showing!=='loop'||!$('first').hidden)return -1;const m=touch?8:2,a=ALTS.find(a=>a.b&&px>a.b[0]-m&&px<a.b[2]+m&&py>a.b[1]-m&&py<a.b[3]+m);if(a)return a.i;return -2}
+function altAt(px,py,touch){if(!ALTS.length&&routes.length<2||RUN||STEP||showing!=='loop'||!$('first').hidden)return -1;const m=touch?8:2,a=ALTS.find(a=>a.b&&px>a.b[0]-m&&px<a.b[2]+m&&py>a.b[1]-m&&py<a.b[3]+m);if(a)return a.i;return -2}
 function altLine(px,py,touch){const r=routes[sel],s=sc(),x=V.x+(px-W/2)/s,y=V.y+(py-H/2)/s,m=(touch?16:8)/s,near=t=>{let b=1e9;for(let k=1;k<t.X.length;k++){const ax=t.X[k-1],ay=t.Y[k-1],dx=t.X[k]-ax,dy=t.Y[k]-ay,l=dx*dx+dy*dy;let u=l?((x-ax)*dx+(y-ay)*dy)/l:0;u=u<0?0:u>1?1:u;const d=Math.hypot(ax+u*dx-x,ay+u*dy-y);if(d<b)b=d}return b};
  if(!r)return -1;ensureXY(r);if(near(r)<m)return -1;let bi=-1,bd=m;routes.forEach((q,i)=>{if(i===sel)return;ensureXY(q);const d=near(q);if(d<bd){bd=d;bi=i}});return bi}
 function takeRoute(i){sel=i;showing='loop';selT=null;pin=null;userPicked=true;$('tip').hidden=true;refresh();reveal(routes[i]);fly(()=>showRoute(routes[i]))}
@@ -2913,7 +2917,7 @@ $('bg').onclick=()=>{S.bg=nextBg();saveS();setBg();pushProf();toast('Map style: 
 new ResizeObserver(resize).observe(cv);
 /* ---------- How the route, its stops and the trail names look on the map ----------
    Where things go is worked out once per half zoom level and kept in world units, so dragging the map only draws. */
-const MC={line:'#e9572d',edge:'#6b1f0a',lab:'#b8401a',w:'#1b7be0',t:'#7655d6'},rw=()=>Math.max(4,Math.min(9,3.2+(V.z-12)*1.1));
+const MC={line:'#e9572d',edge:'#6b1f0a',past:'#c9c1bc',pastE:'#857a74',now:'#ffd21f',lab:'#b8401a',w:'#1b7be0',t:'#7655d6'},rw=()=>Math.max(4,Math.min(9,3.2+(V.z-12)*1.1));
 let ROUTE=null,TIPM=null,NAMES=null;
 /* small pictures of each marker, drawn once and stamped after that. Water is round and bathrooms are square, so they differ by more
    than color: w/t on the route, w0/t0 close by but not on it, wd/td dots without a route, wo/to dots away from it, u the turnaround */
@@ -2957,12 +2961,21 @@ function place(r){const z=Math.round(V.z*2)/2;if(r.pl&&r.pl.z===z&&r.pl.G===G&&r
  const h=at(0,1,22);return r.pl={z,G,u:S.units,B,icons,miles,arrows,pos,head:Math.atan2(Y[h]-Y[0],X[h]-X[0])}}
 /* The line: orange with a dark edge, which stays visible next to green trails for color-blind eyes and keeps passes side by side apart.
    Later pieces go over earlier ones. A piece run both ways has a dark middle line, like a road with two lanes. */
-function drawLine(r,SX,SY){const w=rw(),st=Math.max(1,Math.round(2**(14.5-V.z))),L=lineOf(r).runs.filter(l=>SX(l.b[2])>-20&&SX(l.b[0])<W+20&&SY(l.b[3])>-20&&SY(l.b[1])<H+20);
+/* for each bit of the line, how far into the route it's run for the last time: a path that's still needed for the way back isn't behind the runner yet */
+function lastPass(r){if(r.lp)return r.lp;const P=r.pts.map(p=>p[0].toFixed(6)+','+p[1].toFixed(6)),m=new Map(),k=i=>P[i]<P[i+1]?P[i]+' '+P[i+1]:P[i+1]+' '+P[i],n=P.length-1;for(let i=0;i<n;i++)m.set(k(i),r.pd[i]);return r.lp=Array.from({length:n},(_,i)=>m.get(k(i)))}
+/* the pieces of lineOf(), cut where what's behind (ps) and what's still to come meet */
+function cutRuns(r,at){const N=lastPass(r),o=[];for(const l of lineOf(r).runs)for(let i=l.i,j;i<l.e;i=j){const ps=N[i]<at-1e-6;j=i+1;while(j<l.e&&N[j]<at-1e-6===ps)j++;o.push({...l,i,e:j,ps,p:i===l.i&&!ps?l.p:i})}return o}
+/* wy: the stretch of the chosen direction, from and to in miles. It's bright, what comes before it is muted, and the rest stays as it was */
+function drawLine(r,SX,SY,wy){const w=rw(),st=Math.max(1,Math.round(2**(14.5-V.z))),L=(wy?cutRuns(r,wy[0]):lineOf(r).runs).filter(l=>SX(l.b[2])>-20&&SX(l.b[0])<W+20&&SY(l.b[3])>-20&&SY(l.b[1])<H+20);
  const go=(l,back=0)=>{let a=l.i;for(let d=0;a>l.p&&d<back;a--)d+=Math.hypot(SX(r.X[a])-SX(r.X[a-1]),SY(r.Y[a])-SY(r.Y[a-1]));/* start a little earlier, over the piece before it, so joints don't show */
   ctx.moveTo(SX(r.X[a]),SY(r.Y[a]));for(let i=l.i+(a===l.i?st:0);i<l.e;i+=st)ctx.lineTo(SX(r.X[i]),SY(r.Y[i]));ctx.lineTo(SX(r.X[l.e]),SY(r.Y[l.e]))},ink=(c,lw,cap)=>{ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.lineCap=cap;ctx.stroke()};
- ctx.lineJoin='round';ctx.beginPath();for(const l of L)go(l);ink('#fff',w+7,'round');
- for(const two of [false,true]){ctx.beginPath();for(const l of L)if(l.two===two)go(l);ink(MC.edge,w+(two?4.2:2.2),'round')}/* closes the ends and joints */
- for(const l of L){const v=l.two?w+2:w;ctx.beginPath();go(l);ink(MC.edge,v+2.2,'butt');ctx.beginPath();go(l,1);ink(MC.line,v,'round');if(l.two){ctx.beginPath();go(l,v);ink(MC.edge,1.3,'butt')}}}
+ const lay=(L,line,edge)=>{ctx.beginPath();for(const l of L)go(l);ink('#fff',w+7,'round');
+  for(const two of [false,true]){ctx.beginPath();for(const l of L)if(l.two===two)go(l);ink(edge,w+(two?4.2:2.2),'round')}/* closes the ends and joints */
+  for(const l of L){const v=l.two?w+2:w;ctx.beginPath();go(l);ink(edge,v+2.2,'butt');ctx.beginPath();go(l,1);ink(line,v,'round');if(l.two){ctx.beginPath();go(l,v);ink(edge,1.3,'butt')}}};
+ ctx.lineJoin='round';if(!wy)return lay(L,MC.line,MC.edge);lay(L.filter(l=>l.ps),MC.past,MC.pastE);lay(L.filter(l=>!l.ps),MC.line,MC.edge);
+ const [a,b]=wy,part=(a,b)=>{let p=spotAt(r,a);ctx.beginPath();ctx.moveTo(SX(mx(p[1])),SY(my(p[0])));for(let i=0;i<r.pd.length&&r.pd[i]<b;i++)if(r.pd[i]>a)ctx.lineTo(SX(r.X[i]),SY(r.Y[i]));p=spotAt(r,b);ctx.lineTo(SX(mx(p[1])),SY(my(p[0])))};
+ const j=r.pd.findIndex(d=>d>b);if(j>0&&lastPass(r)[j-1]<a-1e-6){part(b,r.pd[j]);ink(MC.edge,w+2.2,'butt');ink(MC.line,w,'butt')}/* a stop halfway along a straight bit: what follows is still to come */
+ if(b-a>.002){part(a,b);ink('#fff',w+11,'round');ink('#10221f',w+6.5,'round');ink(MC.now,w+2,'round')}}
 function drawStops(r,SX,SY){const p=place(r),w=rw();
  for(const o of p.arrows){const x=SX(o.x),y=SY(o.y);if(x<-10||y<-10||x>W+10||y>H+10)continue;ctx.save();ctx.translate(x,y);ctx.rotate(o.a);if(o.w)ctx.translate(0,w*.35);/* both ways: each arrow keeps to its own side */
   ctx.beginPath();ctx.moveTo(-5,-5.5);ctx.lineTo(6.5,0);ctx.lineTo(-5,5.5);ctx.lineTo(-2.6,0);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2.6;ctx.strokeStyle=MC.edge;ctx.stroke();ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
@@ -3128,7 +3141,7 @@ let TOUR=null;const tourR=()=>routes[sel]||routes[0],tourOk=()=>routes.length>0&
  {id:'kind',needs:1,at:()=>[$('sortb')],h:()=>'What kind of run do you like?',p:()=>'<p>Easy or challenging? Flat or hilly? Most water stops? Choose here, and the routes change to match.</p>',st:()=>`<b>${plural(routes.length,'route')}</b> for you so far.`},
  {id:'pick',needs:1,at:()=>[$('list')],h:()=>'Pick the one you like',p:()=>`<p>Each route shows its water, bathrooms, climb and how hard it is. ${TAP} one to choose it.</p><p><b>Shuffle</b> brings different routes.${routes.length>1?' <b>Compare</b> puts them side by side.':''}</p>`,nx:()=>`Keep route ${sel+1}`},
  {id:'map',needs:1,at:()=>[$('mw')],h:()=>'This is your route',p:()=>`<p>Move and zoom the map to look around. ${TAP} a drop or a WC sign to see that stop.</p><p>Want another start? ${TAP} an empty spot and choose “Start here”.</p>`},
- {id:'way',needs:1,at:()=>[$('elev'),$('detail').querySelector('.tl')],top:1,h:()=>'See what’s coming',p:()=>`<p>The chart shows every hill. Under it are the directions. ${TAP} one to see that turn on the map.</p>`,off:()=>{if(STEP)stepOff()}},
+ {id:'way',needs:1,at:()=>[$('elev'),$('detail').querySelector('.tl')],top:1,h:()=>'See what’s coming',p:()=>`<p>The chart shows every hill. Under it are the directions. ${TAP} one to see that part on the map.</p>`,off:()=>{if(STEP)stepOff()}},
  {id:'take',needs:1,at:()=>phone()&&!$('go').hidden?[$('go')]:[$('detail').querySelector('.actions')],h:()=>'Take it with you',p:()=>`${phone()?'<p>You’ll find these with your route:</p>':''}<ul><li>${canRun?'<b>Start this run</b> leads you to the start and says each turn.':'<b>On your phone,</b> Longrun leads you to the start and says each turn.'}</li><li><b>Send to watch</b> makes a file for Garmin, Coros and others. Garmin owners can also get one with turn alerts, under Steps for your watch.</li><li><b>Share</b> sends the route as a link${canRun?'':', to a friend or your own phone'}. <b>Save</b> keeps it for next time.</li></ul>`},
  {id:'set',at:()=>$('settings').open?[$('setnav')]:[$('gear').hidden?$('acct'):$('gear')],h:()=>$('settings').open?'These are your settings':'Make it yours',
   p:()=>$('settings').open?`<ul><li><b>Planning:</b> miles or kilometers, and your usual run.</li><li><b>Voice:</b> what’s said during a run.</li><li><b>Map:</b> map style, location, offline trails.</li><li><b>Look:</b> colors and text size, with a free sign-in.</li></ul>`:'<p>Units, your usual run, the voice, map style and offline trails are all in Settings.</p>',

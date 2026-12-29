@@ -120,6 +120,26 @@ def test_one_step():
         k, got = J("(()=>{const i=CUES.findIndex((e,i)=>isTurn(e)&&i>2);goStep(i-1);land(true);const e=CUES[i],q=spotAt(STEP.r,e.at);V.x=mx(q[1]);V.y=my(q[0]);onClick(W/2,H/2,true);return [CUES.findIndex(c=>isTurn(c)&&c.at===CUES[STEP.i].at),STEP.i]})()"); assert k == got, 'tapping a turn on the map'
         p.click('#spx'); p.wait_for_timeout(300); assert p.is_hidden('#step') and J("STEP") is None and p.locator('.tl li.on').count() == 0 and J("RUN") is None
 
+def test_step_stretch():
+    """a chosen direction lights up its stretch of the route: what's behind is muted, what's ahead isn't, also where a path is run twice"""
+    with site() as u, browser() as b, page(b, u, link('hills', 6), phone=True) as p:
+        J = p.evaluate; assert J("routes.some(r=>r.kind==='ob')")
+        for want in ("r.kind==='ob'", "r.kind==='loop'"):
+            J("w=>{const i=routes.findIndex(r=>eval(w));if(i!==sel)takeRoute(i);land(true)}", want); p.wait_for_timeout(300)
+            for i in J("[...new Set([1,2,CUES.length>>1,CUES.length-3,CUES.length-1])]"):
+                bad = J("""i=>{goStep(i);land(true);const r=STEP.r,[a,b]=stepWay(r,CUES,i),out=[],s=sc(),far=V.z===15.5;V.z=Math.max(V.z,14);paint();
+                  if(Math.abs(b-a-Math.max(0,CUES[i].at-CUES[i-1].at))>1e-9||stepGap(CUES,i)!==(b-a<.015?'Right there':'In '+gapU(b-a)))out.push('not as long as the card says');
+                  const at=d=>{const q=spotAt(r,d);return [(mx(q[1])-V.x)*sc()+W/2,(my(q[0])-V.y)*sc()+H/2]},top=$('step').offsetTop+$('step').offsetHeight;
+                  if(!far)for(const d of [a,(a+b)/2,b]){const [x,y]=at(d);if(x<0||x>W||y<top||y>H)out.push('part of the stretch is out of view')}
+                  /* which colors each part gets, from the pieces the map draws */const R=cutRuns(r,a),mid=k=>(r.pd[k]+r.pd[k+1])/2;
+                  for(const l of R)for(let k=l.i;k<l.e;k++){const p=spotAt(r,mid(k));let last=0;for(let j=0;j<r.pd.length-1;j++)if(hav(spotAt(r,mid(j)),p)<1e-6&&Math.abs(r.pd[j+1]-r.pd[j]-(r.pd[k+1]-r.pd[k]))<1e-6)last=r.pd[j];if(l.ps!==last<a-1e-6){out.push('wrong part muted at '+mid(k));break}}
+                  if(R.reduce((n,l)=>n+l.e-l.i,0)!==lineOf(r).runs.reduce((n,l)=>n+l.e-l.i,0))out.push('part of the line is missing');return out}""", i)
+                assert not bad, (want, i, bad[:3])
+        got = J("""()=>{const L=[],o=ctx.stroke;ctx.stroke=function(...a){L.push(ctx.strokeStyle);return o.apply(ctx,a)};const n=()=>{L.length=0;paint();return ['past','line','now'].map(k=>L.includes(MC[k]))},r=[];
+          goStep(CUES.length>>1);land(true);r.push(n());stepOff();land(true);r.push(n());return r}"""); assert got == [[True, True, True], [False, True, False]], got
+        J("S.mute=true;runStart(routes[sel]);RUN.pos=RUN.r.pts[0];RUN.fix=1;RUN.gt=Date.now();runDraw();runLook(3)")
+        assert J("""()=>{const L=[],o=ctx.stroke;ctx.stroke=function(...a){L.push(ctx.strokeStyle);return o.apply(ctx,a)};paint();const a=L.includes(MC.now);L.length=0;$('rfol').click();paint();return [a,L.includes(MC.now)]}""") == [True, False]; J("runEnd(false)")
+
 def test_run_directions():
     """during a run the coming direction is marked by itself, and another one can be looked at"""
     with site() as u, browser() as b, page(b, u, link(), phone=True) as p:
