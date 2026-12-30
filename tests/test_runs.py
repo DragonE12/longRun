@@ -39,6 +39,24 @@ def test_locked_over_turnaround():
                 J("i=>{const R=anew(i);jog(R,0,1.25);SKEW+=216000;jog(R,1.65,1.68)}", i)
                 assert abs(J("RUN.at") - 1.68) < .03 and abs(J("RUN.gd") - 1.68) < .06, (place, J("[RUN.at,RUN.gd]"))
 
+def test_locked_and_stood_still():
+    """after a phone was locked near the turnaround, it waits to see which way they set off: standing still isn't taken for the way back, nor the other way round"""
+    with site() as u, browser() as b, run(b, u, 'hills', 3) as p:
+        J = p.evaluate; J(JOG); assert J("routes[2].kind") == 'ob'; half = J("routes[2].dist/2")
+        for away, on in ((.14, 1), (.2, 1), (.14, -1), (.2, -1)):  # on: still on the way out, or on the way back
+            J("([a,on])=>{const R=anew(2),h=R.dist/2;jog(R,0,h-a-.1);SKEW+=300000;const s=on>0?h-a:h+a;SAY=[];jog(R,s,s+.004);window.first=$('rcue').textContent;jog(R,s+.004,s+.05);window.want=s+.05}", [away, on])
+            assert abs(J("RUN.at-want")) < .02, (away, on, J("[RUN.at,want,SAY]")); assert not J("said('Heading back')+said('heading away')"), J("SAY"); assert 'Finding your place' in J("first"), J("first")
+            assert abs(J("RUN.gd") - J("want")) < .06, (away, on, J("[RUN.gd,want]"))
+
+def test_other_path_beside():
+    """following another path or street close beside the route is noticed, but not the far side of the same street"""
+    with site() as u, browser() as b, run(b, u, 'city', 3, 1) as p:
+        J = p.evaluate; J(JOG); got = J("""()=>{const o=[];for(let ri=0;ri<routes.length&&o.length<4;ri++){const R=routes[ri];ensureXY(R);for(const g of G.segs){if(g.len<.13||o.length>3)continue;const K=[];for(let d=.02;d<g.len-.01;d+=.01){let i=1;while(g.cum[i]<d&&i<g.pts.length-1)i++;const f=(d-g.cum[i-1])/((g.cum[i]-g.cum[i-1])||1),q=[0,1].map(j=>g.pts[i-1][j]+(g.pts[i][j]-g.pts[i-1][j])*f),a=along(R,q,0,0,1e9);K.push({q,d:a.d*1609,s:a.s})}
+            const L=K[0].s<K[K.length-1].s?K:K.reverse(),a=L[0].s,z=L[L.length-1].s,leg=R.legs.filter(l=>l.at<=a).pop();if(K.some(k=>k.d<17||k.d>43)||K.reduce((n,k)=>n+k.d,0)/K.length<26||z-a<.07||a<.3||z>R.dist-.25||leg&&leg.name&&leg.name===g.name)continue;
+            anew(ri);jog(R,a-.25,a);if(RUN.off)continue;SAY=[];for(let i=1;i<L.length;i++)line(L[i-1].q,L[i].q);const heard=said('off the route');jog(R,z,z+.08,540);o.push([heard,said('Back on the route'),RUN.off])}}return o}""")
+        assert len(got) > 1 and all(x == [1, 1, 0] for x in got), got
+        J("()=>{const R=anew(0);for(let d=0;d<1.5;d+=2/540){K++;const q=spotAt(R,d),h=(bear(spotAt(R,Math.max(0,d-.01)),spotAt(R,d+.01))+90)*rd;go([q[0]+Math.cos(h)*14/111320,q[1]+Math.sin(h)*14/111320/Math.cos(q[0]*rd)],2)}}"); assert not J("said('off the route')"), J("SAY")
+
 def test_second_lap():
     """running on after the finish: no "off the route" while on it, not "the wrong way" where the route starts and ends on the same path, and quiet on the way home"""
     with site() as u, browser() as b, run(b, u, 'park', 6, 1) as p:

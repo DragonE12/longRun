@@ -2131,19 +2131,33 @@ function runShow(){const r=RUN.r;RUN.wt0=Date.now();if(location.hash!=='#run')hi
  land();document.body.classList.add('run');$('run').hidden=$('rcue').hidden=false;RUN.h='';runDraw();document.documentElement.style.setProperty('--rh',$('run').offsetHeight+'px');resize();V.z=16.3;V.x=r.X[0];V.y=r.Y[0];moved=true;
  runWatch();RUN.iv=setInterval(()=>{runHealth();runDraw();if(!RUN||!(Math.abs(Date.now()-RUN.sv)<950))saveCur(1)/* a new position has just saved it */},1000);wake();drawCps();runRoads(RUN);redraw()}
 function runErr(e){if(!RUN)return;if(e.code===1){RUN.err=1;runDraw()}}/* anything else is a passing gap in the signal: see runHealth */
+/* After a gap (the phone was locked) where the route comes by in both directions: which way were they going? Their pace can't tell someone who stood
+   still from someone who has been to the turnaround, but the way they set off again can. null: only one way here. 0: not known yet */
+function bothDirs(q,p,ex,v,dt,lim,hd){const r=q.r,x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd),w=Math.max(.012,q.acc/1609*1.3),L=[];let c=null;
+ for(let i=1;i<r.X.length;i++){const ax=r.X[i-1],ay=r.Y[i-1],dx=r.X[i]-ax,dy=r.Y[i]-ay,l=dx*dx+dy*dy;if(!l||r.pd[i]<q.at-.03||r.pd[i-1]>lim)continue;const k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l)),d=Math.hypot(ax+dx*k-x,ay+dy*k-y)*u,s=r.pd[i-1]+(r.pd[i]-r.pd[i-1])*k;
+  if(d>w)continue;if(c&&s-c.z<.03){c.z=s;if(d<c.on)Object.assign(c,{s,on:d})}else L.push(c={s,z:s,on:d})}
+ if(L.length<2)return null;for(const o of L)o.b=bear(spotAt(r,o.s-.006),spotAt(r,o.s+.006));if(!L.some(o=>adiff(o.b,L[0].b)>120))return null;if(hd==null)return 0;
+ const far=q.at+v*dt*1.4+.05,moved=hav(q.ln?q.ln.p:q.rp||p,p)<.02?0:.1,cost=o=>Math.min(Math.abs(o.s-ex),Math.abs(o.s-q.at)+moved)+3*Math.max(0,o.s-far),F=L.filter(o=>adiff(o.b,hd)<70).sort((a,b)=>cost(a)-cost(b));return F[0]||null}
+/* On a different path or street beside the route, closer than the distance that always counts as off it: the map tells it apart from shaky GPS or the
+   other side of the same street. Said once they've followed it for 25 seconds, with a good signal only */
+function besidePath(q,p,d,s){if(d<.0155||d<q.acc/1609*2||q.acc>15)return false;const r=q.r,x=mx(p[1]),y=my(p[0]),u=2*Math.PI*R*Math.cos(p[0]*rd),m=Math.min(.0075,d*.4),e=m/u,leg=r.legs.filter(l=>l.at<=s+1e-6).pop(),nm=leg&&leg.name;
+ for(const l of [G?G.segs:[],q.rd?q.rd.L:[]])for(const g of l){if(g.b[0]>x+e||g.b[2]<x-e||g.b[1]>y+e||g.b[3]<y-e||nm&&(g.name||g.n)===nm)continue;
+  for(let i=1;i<g.X.length;i++){const ax=g.X[i-1],ay=g.Y[i-1],dx=g.X[i]-ax,dy=g.Y[i]-ay,ll=dx*dx+dy*dy,k=ll?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/ll)):0,cx=ax+dx*k,cy=ay+dy*k;if(Math.hypot(cx-x,cy-y)*u<m&&along(r,[ilat(cy),ilon(cx)],0,0,1e9).d>.0124)return true}}return false}
 function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=RUN;q.err=0;q.pos=p;q.acc=c.accuracy||0;q.head=c.speed>.6&&c.heading!=null&&!isNaN(c.heading)?c.heading:null;
  q.slow=c.speed!=null&&c.speed<.5;if(q.acc<=60)runSeen(q,p);
  if(q.t&&q.acc<=60){/* rough fixes only move the dot */
   const ts=g.timestamp,far=t=>.02+(ts-t)/1000*.0056;/* nobody runs faster than 20 mph */
   if(!q.last){q.last={p,t:ts};q.tr.push([[...p,ts]])}else{const d=hav(q.last.p,p);if(d>.004&&d>q.acc/1609*.4){if(d<far(q.last.t))q.tr[q.tr.length-1].push([...p,ts]);q.last={p,t:ts}}}
   /* after a gap (the phone was locked), expect the runner to have kept their pace */
-  const dt=q.mt?(ts-q.mt)/1000:0,v=Math.min(.0056,q.cnt>.2&&q.mt?q.cnt/((ts-q.m0)/1000-dt||1):1/S.pace/60);const ex=dt>30&&q.ref!==null?Math.min(q.r.dist,q.at+v*dt):q.hw,lim=q.fix?Math.max(q.hw,q.at+.15+dt*.0056):1e9;let a=along(q.r,p,q.hw,ex,lim,q.head??q.hdg,1e9,q.fix&&q.off<2&&dt<=30?Math.max(q.hw,q.at)+.03+dt*.0056:1e9),jump=dt>30||q.off>=2;const thr=Math.max(.028,q.acc/1609*1.8)/* a phone that says 100 ft can be 150 ft out for a few seconds */;
-  if(ex!==q.hw){const b=along(q.r,p,q.hw,q.hw,lim,q.head??q.hdg);if(b.on<=thr&&Math.abs(b.s-q.at)+(hav(q.ln?q.ln.p:q.rp,p)<.02?0:.1)<Math.abs(a.s-ex))a=b}/* or they stood still for most of it */
+  const dt=q.mt?(ts-q.mt)/1000:0,v=Math.min(.0056,q.cnt>.2&&q.mt?q.cnt/((ts-q.m0)/1000-dt||1):1/S.pace/60);const ex=dt>30&&q.ref!==null?Math.min(q.r.dist,q.at+v*dt):q.hw,lim=q.fix?Math.max(q.hw,q.at+.15+dt*.0056):1e9;let a=along(q.r,p,q.hw,ex,lim,q.head??q.hdg,1e9,q.fix&&q.off<2&&dt<=30?Math.max(q.hw,q.at)+.03+dt*.0056:1e9),jump=dt>30||q.off>=2;const thr=q.near?Math.max(.0095,q.acc/1609*1.2):Math.max(.028,q.acc/1609*1.8)/* a phone that says 100 ft can be 150 ft out for a few seconds */;
+  if(ex!==q.hw){const b=along(q.r,p,q.hw,q.hw,lim,q.head??q.hdg);if(b.on<=thr&&Math.abs(b.s-q.at)+(hav(q.ln?q.ln.p:q.rp,p)<.02?0:.1)<Math.abs(a.s-ex))a=b/* or they stood still for most of it */;
+   if(a.on<=thr){const w=bothDirs(q,p,ex,v,dt,lim,q.head??q.hdg);if(w===0){q.back1=1;/* ask again once they've moved */saveCur(1);if(q.fol)runView();runDraw();return redraw()}if(w)a={...a,s:w.s,on:w.on,co:1}}}
   const nr=Math.max(.012,q.acc/1609);if(q.fix&&a.on>thr&&a.d<=nr&&q.off>=2){a=along(q.r,p,0,q.at,1e9,null,nr);if(Math.abs(a.s-q.at)>.2)q.jp=a.s}/* on another part of the route: they took a shortcut */
   if(a.on<=thr){q.lh=Math.abs(a.s-q.ls)<.03+dt*.0056+q.acc/1609?Math.max(q.lh,a.s):a.s;q.ls=a.s}/* the furthest since the last jump along the route */
   /* out and back uses the same path twice: 400 ft the other way means they turned around */
   let flip=false;if(q.r.kind==='ob'&&a.s!==null&&a.on<=thr&&q.hw-a.s>.075&&a.co<.3&&q.lh-a.s>.03){a={...a,s:q.r.dist-a.s};flip=true;q.lh=q.ls=a.s;speak(a.s>q.r.dist/2?'Heading back. '+near2(q.r.dist-a.s)+' to the start.':'You’re heading away from the start again. '+near2(q.r.dist-a.s)+' left this way.')}
-  if(!q.fix&&a.on<=thr&&a.s>q.r.dist/2&&hav(p,q.r.pts[0])<=thr)a=along(q.r,p,0,0,.1);const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);q.d=a.d;q.np=a.m;const off=a.on>thr||held;
+  if(!q.fix&&a.on<=thr&&a.s>q.r.dist/2&&hav(p,q.r.pts[0])<=thr)a=along(q.r,p,0,0,.1);const held=!q.fix&&a.on<=thr&&leadHolds(q,p,a.s,thr);
+  if(q.fix&&!q.near&&!q.off&&!q.done){const n=Math.min(3,(ts-(q.sbt||ts))/1000);q.sbt=ts;q.sb=besidePath(q,p,a.on,a.s)?(q.sb||0)+n:Math.max(0,(q.sb||0)-2*n);if(q.sb>25)q.near=1}q.d=a.d;q.np=a.m;const off=a.on>thr||held||!!q.near&&!q.off;
   /* Distance: on the route, how far along it moved, so shaky GPS doesn't add miles. Off it, straight lines longer than the GPS error. */
   const line=()=>{const d=hav(q.rp,p);return d<far(q.rts)?d:0},mark=s=>{q.ref=s;q.rp=p;q.rts=ts;q.ln={p,t:ts,d:0}};let more=0;
   /* ran: the ground covered since the last mark, in steps longer than the GPS error, the way a watch measures. The drawn line is longer than that
@@ -2161,7 +2175,7 @@ function runFix(g){if(!RUN)return;const c=g.coords,p=[c.latitude,c.longitude],q=
   q.gd=q.cnt+more;if(!off){if(!q.mt)q.m0=ts;q.mt=ts}
   if(off){q.off+=q.fix?1:3;/* on the way to the start, say so right away */if(!q.fix)leadFix(q,p,thr);if(q.off===3){if(!q.fix)speak('Head to the start. It is '+near2(hav(p,q.r.pts[0]))+' away.');else if(!q.done){q.offT=ts;speak('You’re off the route. It’s '+runWhere()+'.');navigator.vibrate&&navigator.vibrate([200,100,200])}}
    else if(q.fix&&!q.done&&q.off>3&&ts-q.offT>6e4&&q.d>.05){q.offT=ts;speak('Still off the route. It’s '+runWhere()+'.')}}
-  else{if(q.off>=3&&!q.done)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
+  else{if(q.off>=3&&!q.done)speak(q.fix?'Back on the route.':hav(p,q.r.pts[0])<.06?'You’re at the start.':'You’re at the route.');if(q.off)q.near=q.sb=0;q.off=0;if(!q.fix)q.g0=q.gd;q.fix=1;q.lead=q.lg=null;q.at=a.s;q.hw=flip||a.s<q.hw-.3?a.s:Math.max(q.hw,a.s);
    if(q.hb){q.hb=0;goHome(homeWay())}/* a continued run that was already on its way home */
    else{runWay(q,a.s,flip||jump,ts,a.co<-.3&&a.on<=Math.max(.012,q.acc/1609),p,a.co);if(!q.ww)runTalk(q);runDone(q,ts)}}
   split(q);saveCur(1)}
@@ -2185,7 +2199,7 @@ $('cps').onclick=()=>{S.nup=!S.nup;saveS();drawCps();if(!RUN)return;if(RUN.fol&&
    without names is used, and Longrun writes them itself, always the right way up. They come from the map pieces already here, also without a signal */
 async function runRoads(q){const pts=q.lead?q.r.pts.concat(q.lead.r.pts):q.r.pts,m=.25/69,la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),k=m/Math.cos(la[0]*rd),cells=cellsIn([mn(la)-m,mn(lo)-k,mxv(la)+m,mxv(lo)+k]).filter(c=>cstore.has(ckey(c)));if(!cells.length)return;
  try{const D=await bySlices(gatherBits(cells.map(keyOf2),true),LG);if(!D||RUN!==q)return;const near=new Set(),C0=.003,id=(a,b)=>Math.floor(a/C0)+','+Math.floor(b/C0);for(const p of pts)for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)near.add(id(p[0]+i*C0,p[1]+j*C0));
-  const M=new Map(),L=[];for(const w of D.ways){if(!w[3])continue;const P=w[1].map(n=>D.P[n]).filter(Boolean);if(P.length<2||!P.some(p=>near.has(id(p[0],p[1]))))continue;const X=P.map(p=>mx(p[1])),Y=P.map(p=>my(p[0])),s={X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],e:[w[1][0],w[1][w[1].length-1]]};L.push(s);if(w[2])(M.get(w[2])||M.set(w[2],[]).get(w[2])).push(s)}
+  const M=new Map(),L=[];for(const w of D.ways){if(!w[3])continue;const P=w[1].map(n=>D.P[n]).filter(Boolean);if(P.length<2||!P.some(p=>near.has(id(p[0],p[1]))))continue;const X=P.map(p=>mx(p[1])),Y=P.map(p=>my(p[0])),s={X,Y,n:w[2],b:[mn(X),mn(Y),mxv(X),mxv(Y)],e:[w[1][0],w[1][w[1].length-1]]};L.push(s);if(w[2])(M.get(w[2])||M.set(w[2],[]).get(w[2])).push(s)}
   q.rd={L,G:[...M].map(([name,l])=>({name,rd:1,len:l.reduce((n,s)=>n+Math.hypot(s.b[2]-s.b[0],s.b[3]-s.b[1]),0),ch:roadCh(l)}))};redraw()}catch(e){console.warn(e)}}
 /* pieces of one street, joined end to end so a name has room */
 function roadCh(l){const left=new Set(l),o=[];for(const s of l){if(!left.delete(s))continue;let {X,Y}=s,e=[...s.e];for(const side of [1,0])for(;;){const t=[...left].find(t=>t.e.includes(e[side]));if(!t)break;left.delete(t);const fwd=t.e[side?0:1]===e[side],x=fwd?t.X:[...t.X].reverse(),y=fwd?t.Y:[...t.Y].reverse();
@@ -2226,7 +2240,7 @@ function runDraw(){const q=RUN;if(!q)return;if(q.fol)q.look=null;runMark();runHi
  else if(!q.t){ic=RI.pause;a='Paused';b=`Tap Resume ${q.done?'to run some more':'to keep going'}.`}
  else if(q.acc>900&&(!q.gt||q.weak)){ic=IC.warn;a='Only a rough location';b='Turn on Precise Location for your browser in your phone’s settings.'}
  else if(!q.gt){a='Finding your location…';b=Date.now()-q.wt0>15e3?'It works best outside, with a clear view of the sky.':''}
- else if(q.back1)a='Finding your place on the route…';
+ else if(q.back1){a='Finding your place on the route…';b=q.gt&&Date.now()-q.gt<5e3?'It comes back once you’ve moved a little.':''}
  else if(q.weak){ic=IC.warn;a='Weak GPS signal';b=q.fix?'Follow the orange line for now. Turns come back with the signal.':'Turns start when it’s better.'}
  else if(q.done){ic=IC.flag;a='You’re back at the start';b='Nice run! Tap Finish to save it.'}
  else if(q.off>=3&&!q.fix){const L=q.lead,go=`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q.r.pts[0].map(v=>v.toFixed(5)).join()}&travelmode=walking">Google Maps</a>`,far=hav(q.pos,q.r.pts[0]);
@@ -2375,7 +2389,7 @@ function leadPaint(q,L,SX,SY){const r=L.r,at=L.at,dots=(a,b)=>{ctx.beginPath();c
 function homeWay(){const q=RUN;if(!q||!q.pos||!G||start===null||!G.adj[start])return null;let S=G.segs.filter(s=>G.comp[s.a]===G.comp[start]);const n=nearestOn(q.pos,S);if(!n||n.d>.2)return null;
  /* with paths side by side, the closest one can be the long way round: look at up to 5 within 40 ft of it */const N=[n];for(let m=n;m&&N.length<5;){const o=m.s;S=S.filter(s=>s!==o&&!s.up);m=nearestOn(q.pos,S);if(!m||m.d>n.d+.0075)break;N.push(m)}
  const w=N.flatMap(n=>[true,false].map(f=>{const p=astar(f?n.s.a:n.s.bn,start);return p&&measure([[partial(n.s,f,f?n.off:n.s.len-n.off),0],...p],'loop')})).filter(Boolean).sort((a,b)=>a.dist-b.dist)[0];if(w)ensureXY(w);return w||null}
-function runSwap(o){const q=RUN;routes[sel]=o.r;/* the one drawn on the map */Object.assign(q,o,{ref:null,rp:null,off:0,done:0,fin:null,nr:null,ww:0,jp:null,ls:null,lh:null,dir:1,fix:1,hi:o.at,cnt:q.gd,g0:q.gd,h:''});runDraw();redraw();saveCur(1)}
+function runSwap(o){const q=RUN;routes[sel]=o.r;/* the one drawn on the map */Object.assign(q,o,{ref:null,rp:null,off:0,done:0,fin:null,nr:null,ww:0,near:0,sb:0,jp:null,ls:null,lh:null,dir:1,fix:1,hi:o.at,cnt:q.gd,g0:q.gd,h:''});runDraw();redraw();saveCur(1)}
 function goHome(r){const q=RUN;if(!q||!r)return;runSwap({r,ev:runCues(r),at:0,hw:0,back:q.back||{r:q.r,ev:q.ev,at:q.at,hw:q.hw}});runRoads(q);speak('Taking you back to the start. '+near2(r.dist)+'.')}
 function runStop(){const q=RUN,c=runRec(),l=Math.max(0,q.r.dist-q.at),keep=c.d>=.05,w=q.back?null:homeWay();
  $('rtt').textContent=keep?`${fd(c.d,2)} in ${clock(c.s)} so far.${l>.05&&q.fix?` ${fd(l)} left on ${q.back?'the way back':'your route'}.`:''}`:'You’ve only just started, so this run won’t be saved.';$('rtgo').textContent=q.t?'Keep running':'Go back';
