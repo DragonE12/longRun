@@ -181,6 +181,33 @@ def test_silent_choice():
         if J("IOS"):
             assert 'keeps playing' in J("$('setvn').textContent"); J("$('setsl').click()"); assert J("S.sil===true&&JSON.parse(localStorage.getItem('lr:settings')).sil") and 'silent mode off' not in J("$('setvn').textContent")
 
+def test_nothing_drawn_disappears():
+    """all trail, both and all road: every trail drawn while the map moves is still there when it rests"""
+    with site() as u, browser() as b:
+        for st in '012':
+            with page(b, u, link('city').replace('st=0', 'st=' + st)) as p:
+                p.evaluate("""()=>{const lines=f=>{const x=W/2/sc(),y=H/2/sc(),l=linesIn([...PEEK.values()].filter(Boolean),V.x-x,V.y-y,V.x+x,V.y+y);for(const g of [...l.mj,...l.mi])for(let i=1;i<g.X.length;i++){const a=(g.X[i]+g.X[i-1])/2,b=(g.Y[i]+g.Y[i-1])/2;if(Math.abs(a-V.x)<x&&Math.abs(b-V.y)<y)f(a,b,g)}};
+                    window.look=()=>lines((a,b,g)=>SEEN2.set(a+','+b,[a,b,g.name]));window.gone=()=>{const G2=new Map(),k=(a,b)=>Math.floor(a*2e6)+','+Math.floor(b*2e6),x=W/2/sc(),y=H/2/sc(),L=linesIn([...PEEK.values()].filter(Boolean),V.x-x,V.y-y,V.x+x,V.y+y);
+                      for(const g of [...L.mj,...L.mi])for(let i=1;i<g.X.length;i++){const dx=g.X[i]-g.X[i-1],dy=g.Y[i]-g.Y[i-1],n=Math.ceil(Math.hypot(dx,dy)*8e6)||1;for(let t=0;t<=n;t++)G2.set(k(g.X[i-1]+dx*t/n,g.Y[i-1]+dy*t/n),1)}
+                      return [...SEEN2.values()].filter(([a,b])=>{for(const u of [-5e-7,0,5e-7])for(const v of [-5e-7,0,5e-7])if(G2.has(k(a+u,b+v)))return false;return true}).map(q=>q[2]||'no name')};window.SEEN2=new Map()}""")
+                al = lost = 0
+                for a, c in ((.7, 0), (.7, .3), (-.3, .8)):
+                    p.evaluate("([a,c])=>{SEEN2.clear();V.x+=W*a/sc();V.y+=H*c/sc();moved=true;showSA();redraw()}", [a, c])
+                    for _ in range(8): p.evaluate("look()"); p.wait_for_timeout(120)
+                    p.wait_for_function("!active&&![...PEEK].some(([k])=>ACTIVE.has(k))", timeout=30000); n, g = p.evaluate("[SEEN2.size,gone()]"); assert n > 300 and not [x for x in g if x != 'no name'], (st, a, n, g[:5]); al += n; lost += len(g)
+                assert lost < .005 * al, f'{lost} of {al} pieces disappeared, setting {st}'  # what's left: a sidewalk at the outer edge of the loaded map
+
+def test_all_road_keeps_trails_on_the_map():
+    """in all road, trails stay on the map after it's moved, no route uses one, and tapping one can include trails"""
+    with site() as u, browser() as b, page(b, u, link('park').replace('st=0', 'st=2'), phone=True) as p:
+        J = p.evaluate; seen = "()=>{const x=W/2/sc(),y=H/2/sc();return linesIn([...PEEK.values()].filter(Boolean),V.x-x,V.y-y,V.x+x,V.y+y).mj.filter(g=>g.b[2]>V.x-x&&g.b[0]<V.x+x&&g.b[3]>V.y-y&&g.b[1]<V.y+y).length}"
+        for k in range(3):
+            assert J(seen) > 20, ('the trails disappeared', k, J(seen)); assert J("G.segs.every(s=>s.st)&&routes.every(r=>r.path.every(([s])=>s.st))"), 'a trail in the all road network'
+            J("()=>{V.x+=W*.45/sc();V.y+=H*.2/sc();moved=true;showSA();redraw()}"); p.wait_for_timeout(900); p.wait_for_function("!active&&![...PEEK].some(([k])=>ACTIVE.has(k))", timeout=30000)
+        J("()=>{const s=G.tg.find(g=>g.name==='Green Lake Trail').segs.find(s=>s.pts.some(q=>nearestOn(q,G.segs).d>.04)),m=s.pts.find(q=>nearestOn(q,G.segs).d>.04);V.x=mx(m[1]);V.y=my(m[0]);V.z=16;moved=true;redraw();window.at=m;onClick(W/2,H/2,true)}")
+        assert 'can’t use Green Lake Trail' in p.inner_text('#pop') and p.inner_text('#gb') == 'Include trails', p.inner_text('#pop'); p.click('#gb'); p.wait_for_function("!S.road&&!active&&routes.length>0", timeout=60000)
+        assert J("S.streets&&routes.some(r=>r.trail>0)&&hav(G.P[start],at)<.03"), 'the start is not on the trail that was tapped'
+
 def test_run_on():
     """all trail has no streets and all road has no trails, also in a link and in a saved usual run"""
     with site() as u, browser() as b:

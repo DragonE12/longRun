@@ -741,9 +741,9 @@ async function fetchTile(c,first){tDown();const u=(await tileTpl()).replace('{z}
 async function bytes(r,more){if(!r.body||!r.body.getReader)return r.arrayBuffer();const q=r.body.getReader(),a=[];let n=0;for(;;){const {done,value}=await q.read();if(done)break;more();dlAt=performance.now();a.push(value);n+=value.length}
  const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o.buffer}
 /* Rebuild a routable network (ways of node ids, like OpenStreetMap's) from the tiles' lines */
-const fromTiles=(tl,upm)=>allAtOnce(joinTiles(tl,upm));
+const fromTiles=(tl,upm,solo)=>allAtOnce(joinTiles(tl,upm,undefined,solo));/* solo: one piece, to look at. An unnamed path by its edge waits: the next piece may show that it's a sidewalk */
 /* yields now and then, so a big area can be joined a little at a time (see bySlices) */
-function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
+function* joinTiles(tl,upm=upmOf(tl),st=S.streets,solo){const L=[],A=new Map();
  for(const t of tl){for(const l of t.L)L.push(l);for(const a of t.A)A.set(a[1]*QQ+a[2],a)}
  const ways=[],P={},ams=[];if(!L.length&&!A.size)return {ways,P,ams};
  const K=(x,y)=>x*QQ+y,al=new Map(),bnd=new Map();
@@ -770,7 +770,7 @@ function* joinTiles(tl,upm=upmOf(tl),st=S.streets){const L=[],A=new Map();
    const ax=p[i-2],ay=p[i-1],bx2=p[i],by2=p[i+1],mx2=(ax+bx2)/2,my2=(ay+by2)/2,dx=bx2-ax,dy=by2-ay;
    const pk=kd==='s'?0:1,nb=near(NG,mx2,my2,dx,dy,4*upm,30,s=>s[5]!==pk),name=nb?nb[4]:'';
    const side=kd==='p'&&!name&&near(RG,mx2,my2,dx,dy,36*upm,25,s=>s[4]!==lay,s=>s[5]);/* unnamed footway beside a road (wider roads: further out): a sidewalk */
-   if(side){cur=null;off.push(ax,ay,bx2,by2);continue}
+   if(side||solo&&kd==='p'&&!name){cur=null;off.push(ax,ay,bx2,by2);continue}
    if(!cur||cur.name!==name){cur={name,st:kd==='s'?t.L[li][3]>=28?2:1:0,lay,sf,x:[ax,bx2],y:[ay,by2]};runs.push(cur)}else{cur.x.push(bx2);cur.y.push(by2)}}}}
  /* 3. junctions the tile simplification dropped: a point of one path lying on another path's segment becomes a shared point */
  const EG=new Map();for(let ri=0;ri<runs.length;ri++){const w=runs[ri];if(ri%200===0)yield;for(let i=1;i<w.x.length;i++)gadd(EG,[w.x[i-1],w.y[i-1],w.x[i],w.y[i]],[w.x[i-1],w.y[i-1],w.x[i],w.y[i],ri,i])}
@@ -935,9 +935,9 @@ function* buildBits(D){let bz=0;
  /* connected pieces of the network, so a start is never put on a tiny isolated path */
  yield;const comp={},clen=[],cnam=[];for(const n in adj){if(comp[n]!==undefined)continue;const id=clen.length,stk=[n];comp[n]=id;let L=0,nm=0;
   while(stk.length){if(++bz%300===0)yield;const u=stk.pop();for(const [v,s] of adj[u]){L+=s.len/2;if(s.name||s.st)nm=1;if(comp[v]===undefined){comp[v]=id;stk.push(v)}}}clen.push(L);cnam.push(nm)}
- /* unnamed pieces under a quarter mile, even after joining gaps, are leftover sidewalk and crossing bits: too small to run, and noise on the map */
- yield;const tiny=s=>!cnam[comp[s.a]]&&clen[comp[s.a]]<.25;
- if(segs.some(s=>!tiny(s))){for(let i=segs.length-1;i>=0;i--)if(tiny(segs[i])){const s=segs[i];s.drop=1;segs.splice(i,1);segById.delete(s.id)}
+ /* unnamed pieces under a quarter mile, even after joining gaps, are leftover sidewalk and crossing bits: too small to run. They stay on the map, faintly (tr), so nothing drawn while it moves disappears when it rests */
+ yield;const tr=[],tiny=s=>!cnam[comp[s.a]]&&clen[comp[s.a]]<.25;
+ if(segs.some(s=>!tiny(s))){for(let i=segs.length-1;i>=0;i--)if(tiny(segs[i])){const s=segs[i];s.drop=s.minor=1;if(s.id[0]!=='g')tr.push(s);segs.splice(i,1);segById.delete(s.id)}
   for(const n in adj)if(adj[n].length&&adj[n][0][1].drop)delete adj[n]}
  /* Water and bathrooms count for every path that passes within ~35 m (parks often have several paths side by side), and
     for the nearest path within ~60 m. Every one is drawn on the map, even when no path passes close. */
@@ -959,7 +959,14 @@ function* buildBits(D){let bz=0;
   const u=k=>new Set(g.segs.flatMap(s=>s.am.filter(m=>m.k===k).map(m=>m.id))).size;g.nw=u('w');g.nt=u('t');
   g.box=[mn(g.segs.map(s=>s.b[0])),mn(g.segs.map(s=>s.b[1])),mxv(g.segs.map(s=>s.b[2])),mxv(g.segs.map(s=>s.b[3]))]});
  const box=[mn(groups.map(g=>g.box[0])),mn(groups.map(g=>g.box[1])),mxv(groups.map(g=>g.box[2])),mxv(groups.map(g=>g.box[3]))];
- return {segs,adj,ams:keep,groups,box,P,comp,clen,segById};
+ /* all road: the trails are still drawn on the map, on their own (tr, and tg by name), where no route can reach them */
+ const tm=new Map();if(road){const up={},top=x=>{while(up[x]!==x){up[x]=up[up[x]];x=up[x]}return x},cs={},all=[];
+  for(const [id,ns,name,street] of D.ways){if(street)continue;if(++bz%50===0)yield;for(const n of ns)if(up[n]===undefined)up[n]=n;for(const n of ns)up[top(n)]=top(ns[0]);if(!ns.every(n=>P[n]))continue;
+   const pts=[P[ns[0]]];for(let j=1;j<ns.length;j++)pts.push(...dense(P[ns[j-1]],P[ns[j]]));const cum=[0];for(let j=1;j<pts.length;j++)cum.push(cum[j-1]+hav(pts[j-1],pts[j]));const X=pts.map(p=>mx(p[1])),Y=pts.map(p=>my(p[0]));
+   all.push({id:'t'+id,a:ns[0],bn:ns[ns.length-1],pts,cum,len:cum[cum.length-1],X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],name,st:0})}
+  yield;for(const s of all){const c=cs[top(s.a)]||(cs[top(s.a)]={l:0,n:0,nm:0});c.l+=s.len;c.n++;if(s.name)c.nm=1}
+  for(const s of all){const c=cs[top(s.a)];if(!c.nm&&c.l<.25)s.drop=1;s.minor=c.l<.3||!c.nm&&(c.l<1.2||c.l/c.n<.022);tr.push(s);if(!s.name)continue;const g=tm.get(s.name)||{name:s.name,segs:[],len:0,st:0};g.segs.push(s);g.len+=s.len;tm.set(s.name,g)}}
+ return {segs,adj,ams:keep,groups,box,P,comp,clen,segById,tr,tg:[...tm.values()]};
 }
 function nearestNode(p,minLen=0){let bd=1e9,bn=null;for(const n in G.adj){const q=G.P[n];if(!q)continue;const d=hav(q,p)+(G.clen[G.comp[n]]<minLen?3:0);if(d<bd){bd=d;bn=+n}}return bn}
 /* The point on these path pieces closest to p (lat/lon): {s, i, t, p, off, d} with d in miles. Small networks count as further away. */
@@ -1435,7 +1442,7 @@ function unhide(p){if(unhide.p===p)return;unhide.p=p;const m=cv.getBoundingClien
  if(x>q.left-m.left-20&&x<q.right-m.left+20&&y>top-26){V.y+=(y-Math.max(50,top-40))/sc();redraw()}}
 /* the main button for whatever is selected, always in the same place on a phone */
 function goBar(){const mh=!routes.length||!G||waiting()||showing!=='loop';if($('msh').hidden!==mh||$('mb').hidden!==!HP){$('msh').hidden=mh;$('mb').hidden=!HP;obst()}const r=routes[sel];let a=null;
- if(showing==='pin'&&pin)a=['Start your run here?',pinTxt()[0].replace(/^Routes will start and finish at/,'At'),['Start here','Start at path','Start on street'][pinTxt()[1]],()=>pinTxt()[1]===2?streetAt(pin):setStartAt(pin)];
+ if(showing==='pin'&&pin)a=['Start your run here?',pinTxt()[0].replace(/^Routes will start and finish at/,'At'),['Start here','Start at path','Start on street','Include trails'][pinTxt()[1]],()=>pinTxt()[1]===3?streetAt(pin,false):pinTxt()[1]===2?streetAt(pin):setStartAt(pin)];
  else if(showing==='trail'&&selT)a=[selT.name||(selT.st?'Unnamed street':'Unnamed path'),fd(selT.len)+' · '+fmt(selT.len*S.pace)+' one way','Start routes here',()=>startHere(selT)];
  else if(r&&G&&!waiting()&&$('first').hidden)/* not for the example a first visit opens on */a=[S.mode==='time'?fmt(r.dist*S.pace)+' · '+fd(r.dist):fd(r.dist)+' · '+fmt(r.dist*S.pace),`Route ${sel+1}${routes.length>1?' of '+routes.length:''}`,canRun?'Start this run':'Send to watch',()=>canRun?runStart(r):$('gpx').onclick()];
  $('go').hidden=!a;document.body.classList.toggle('hasgo',!!a);if(a){$('gt').textContent=a[0];$('gs').textContent=a[1];if(showing==='loop'&&r)$('gs').insertAdjacentHTML('beforeend',` <span class="gst"><span class="sr">, ${r.nw?plural(r.nw,'water stop'):'no water'}, ${r.nt?plural(r.nt,'bathroom'):'no bathroom'}</span><span class="${r.nw?'w':'z'}" aria-hidden="true">${IC.drop}${r.nw}</span> <span class="${r.nt?'t':'z'}" aria-hidden="true">${IC.wc}${r.nt}</span></span>`);$('gb').textContent=a[2];$('gb').onclick=a[3]}nextBtn(!!a&&showing==='loop')}
@@ -1450,13 +1457,14 @@ const keepNow=()=>{try{if(RUN)return;if(SHARED){/* not open yet: a reload tries 
 addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')keepNow()});
 function backTo(){const y=YB;if(!y||!routes.length)return;YB=null;if(scrollY<5&&y[0])scrollTo(0,y[0]);const d=document.querySelector('.side');if(d.scrollTop<5&&y[1])d.scrollTop=y[1]}
 /* where a run from this spot would really start, and whether that's far enough away to offer the street instead */
-function pinTxt(){const h=G&&goodSpot(nearestOn(pin,G.segs,.3)),d=h?hav(h.p,pin):9,w=S.streets?'street or path':'path';
+function pinTxt(){const h=G&&goodSpot(nearestOn(pin,G.segs,.3)),d=h?hav(h.p,pin):9,w=S.road?'street':S.streets?'street or path':'path',t=G&&S.road?nearestOn(pin,G.tr.filter(s=>!s.drop)):null;
+ if(t&&t.d<Math.min(.03,d))return ['Your run is set to all road, so it can’t use '+(t.s.name||'this trail')+'.',3];
  return d<.35?[d>.05?`The nearest ${w} is ${gapU(d)} away.`:`Routes will start and finish at the nearest ${w}.`,!S.streets&&d>.05?1:0]:[`No ${w} is close to here.`,S.streets?0:2]}
 function popup(){
  goBar();const el=$('pop');
  if(showing==='pin'&&pin){el.hidden=false;
-  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>Start your run here?</b><div class="muted">${pinTxt()[0]}</div><div class="actions">${pinTxt()[1]===2?`<button class="btn inbar" id="ls">${IC.flag}Start on the street</button><button class="btn sec" id="lf">Find the closest path</button>`:`<button class="btn inbar" id="lf">${IC.flag}${pinTxt()[1]?'Start at that path':'Start here'}</button>${pinTxt()[1]?'<button class="btn sec" id="ls">Start on the street</button>':''}`}<button class="btn sec" id="pc">Cancel</button><a class="lnk" id="pmiss" target="_blank" rel="noopener" href="${noteAt(pin)}">Report a missing fountain or bathroom<span class="sr"> here, on OpenStreetMap (opens in a new tab)</span></a></div>`;
-  $('px').onclick=$('pc').onclick=()=>{pin=null;showing='loop';refresh()};$('lf').onclick=()=>setStartAt(pin);if($('ls'))$('ls').onclick=()=>streetAt(pin);unhide(pin);return}
+  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>Start your run here?</b><div class="muted">${esc(pinTxt()[0])}</div><div class="actions">${pinTxt()[1]===3?`<button class="btn inbar" id="pinc">${IC.flag}Include trails</button><button class="btn sec" id="ls">Start on the street</button>`:pinTxt()[1]===2?`<button class="btn inbar" id="ls">${IC.flag}Start on the street</button><button class="btn sec" id="lf">Find the closest path</button>`:`<button class="btn inbar" id="lf">${IC.flag}${pinTxt()[1]?'Start at that path':'Start here'}</button>${pinTxt()[1]?'<button class="btn sec" id="ls">Start on the street</button>':''}`}<button class="btn sec" id="pc">Cancel</button><a class="lnk" id="pmiss" target="_blank" rel="noopener" href="${noteAt(pin)}">Report a missing fountain or bathroom<span class="sr"> here, on OpenStreetMap (opens in a new tab)</span></a></div>`;
+  $('px').onclick=$('pc').onclick=()=>{pin=null;showing='loop';refresh()};if($('pinc'))$('pinc').onclick=()=>streetAt(pin,false);if($('lf'))$('lf').onclick=()=>setStartAt(pin);if($('ls'))$('ls').onclick=()=>streetAt(pin);unhide(pin);return}
  if(showing!=='trail'||!selT){el.hidden=true;return}
  const g=selT,p=S.pace;el.hidden=false;
  el.innerHTML=`<button class="x" id="px" aria-label="Close">×</button><b>${esc(g.name||(g.st?'Unnamed street':'Unnamed path'))}</b>
@@ -1472,7 +1480,7 @@ let asked=null;const spot=()=>asked||(startAuto&&C.pt?[C.lat,C.lon]:null),offSpo
 /* streets on or off: start again from the exact spot, so turning them on starts the run there and not at the path it had moved to */
 function setStreets(on,road=on&&S.road){S.streets=on;S.road=road;gndDraw();saveS();lgst();sortTxt();userPicked=false;const p=asked;asked=null;
  if(p){if(C.lat!==p[0]||C.lon!==p[1])C={lat:p[0],lon:p[1],label:'your start point',pt:1};start=null;startPt=null;startAuto=true;refresh()}loadArea(areaFor(C),false)}
-function streetAt(p){firstOff();pin=null;showing='loop';selT=null;noShuf();asked=p;setStreets(true)}
+function streetAt(p,road){firstOff();pin=null;showing='loop';selT=null;noShuf();asked=p;setStreets(true,road)}/* road: false after tapping a trail in all road, to include trails */
 /* Start wherever the person clicked: snap to the nearest path, or load that area first */
 function setStartAt(p){firstOff();pin=null;showing='loop';selT=null;userPicked=false;noShuf();
  const h=G?goodSpot(nearestOn(p,G.segs,.3)):null;/* the closest point on a path, not just the closest junction */
@@ -2790,7 +2798,7 @@ function finerPics(z,x,y,L,dx,dy,ts,tn){for(const k of [2,1]){const m=2**k,h=ts/
 let lineKeep=null;
 function linesIn(pk,x0,y0,x1,y1){const o=lineKeep;if(o&&o.G===G&&o.n===(G?G.segs.length:0)&&o.z===V.z&&o.str===S.streets&&o.pk.length===pk.length&&o.pk.every((e,i)=>e===pk[i])&&x0>=o.b[0]&&y0>=o.b[1]&&x1<=o.b[2]&&y1<=o.b[3])return o;
  const still=!!o&&o.z===V.z,mw=still?(x1-x0)*.35:0,mh=still?(y1-y0)*.35:0,b=[x0-mw,y0-mh,x1+mw,y1+mh],vis=[],add=l=>{for(const g of l)if(!(g.b[2]<b[0]||g.b[0]>b[2]||g.b[3]<b[1]||g.b[1]>b[3]))vis.push(g)};
- if(G)add(G.segs);for(const e of pk)add(e.L);const tv=vis.filter(g=>!g.st),mj=tv.filter(g=>!g.minor),r={G,n:G?G.segs.length:0,z:V.z,str:S.streets,pk,b,st:vis.filter(g=>g.st),mi:tv.filter(g=>g.minor),mj,un:mj.filter(g=>!g.name),nd:mj.filter(g=>g.name)};
+ if(G){add(G.segs);add(G.tr)}for(const e of pk)add(e.L);const tv=vis.filter(g=>!g.st),mj=tv.filter(g=>!g.minor),r={G,n:G?G.segs.length:0,z:V.z,str:S.streets,pk,b,st:vis.filter(g=>g.st),mi:tv.filter(g=>g.minor),mj,un:mj.filter(g=>!g.name),nd:mj.filter(g=>g.name)};
  if(still)for(const k of ['st','mi','mj','un','nd'])r[k].keep=1;/* not while zooming: every frame is new then */return lineKeep=r}
 function lineP(l,s,st){if(l.p)return l;const p=new Path2D(),cx=l.x=V.x,cy=l.y=V.y;for(const g of l){const X=g.X,Y=g.Y,e=X.length-1;p.moveTo((X[0]-cx)*s,(Y[0]-cy)*s);for(let i=st;i<=e;i+=st)p.lineTo((X[i]-cx)*s,(Y[i]-cy)*s);if(e%st)p.lineTo((X[e]-cx)*s,(Y[e]-cy)*s)}l.p=p;return l}
 function ensureXY(r){if(r.X)return;r.X=r.pts.map(p=>mx(p[1]));r.Y=r.pts.map(p=>my(p[0]));r.bb=[mn(r.X),mn(r.Y),mxv(r.X),mxv(r.Y)];r.pd=[0];for(let i=1;i<r.pts.length;i++)r.pd.push(r.pd[i-1]+hav(r.pts[i-1],r.pts[i]))}
@@ -3038,7 +3046,7 @@ function chains(g){if(g.ch)return g.ch;const left=new Set(g.segs),out=[];
 function names(r){const z=Math.round(V.z*2)/2,pl=r&&place(r);const rds=ownNames()?RUN.rd:null;if(NAMES&&NAMES.z===z&&NAMES.G===G&&NAMES.pl===pl&&NAMES.rds===rds)return NAMES;
  const K=256*2**z,B=new Map(),L=[],put=(x,y,d)=>{const k=Math.floor(x/32)+','+Math.floor(y/32);(B.get(k)||B.set(k,[]).get(k)).push([x,y,d])},busy=(x,y)=>{const i=Math.floor(x/32),j=Math.floor(y/32);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(const o of B.get((i+a)+','+(j+b))||[])if(Math.hypot(o[0]-x,o[1]-y)<o[2]+7)return true},mine=new Set(r?r.path.map(x=>x[0].g):[]);ctx.font='700 11px system-ui,sans-serif';
  for(const m of G.ams)put(m.x*K,m.y*K,z>=14.5?7:4);if(pl){for(const b of pl.B)put(...b);for(let i=1;i<r.X.length;i++){const x=r.X[i-1]*K,y=r.Y[i-1]*K,dx=r.X[i]*K-x,dy=r.Y[i]*K-y,n=Math.ceil(Math.hypot(dx,dy)/12);for(let t=1;t<=n;t++)put(x+dx*t/n,y+dy*t/n,rw()/2+1)}}
- const gs=G.groups.filter(g=>g.name&&!g.st).sort((a,b)=>mine.has(b)-mine.has(a)||b.len-a.len).slice(0,90);
+ const gs=[...G.groups,...G.tg].filter(g=>g.name&&!g.st).sort((a,b)=>mine.has(b)-mine.has(a)||b.len-a.len).slice(0,90);
  if(rds){const on=new Set(r?r.legs.map(l=>l.name):[]),had=new Set(gs.map(g=>g.name)),l=rds.G.filter(g=>!had.has(g.name));for(const g of l)if(on.has(g.name))mine.add(g);gs.push(...l.sort((a,b)=>mine.has(b)-mine.has(a)||b.len-a.len))}
  for(const g of gs){const name=g.name.length>30?g.name.slice(0,29)+'…':g.name,tw=ctx.measureText(name).width,off=(mine.has(g)?rw()/2+5:4)+7;let last=[];
   for(const [X,Y] of chains(g)){const c=[0];for(let i=1;i<X.length;i++)c.push(c[i-1]+Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1])*K);const len=c[c.length-1];if(len<tw+16)continue;
@@ -3085,7 +3093,7 @@ async function peekOne(){pkN++;const c=pkW.shift(),k=ckey(c);PEEK.set(keyOf2(c),
  finally{pkN--;if(pkW.length)peekOne()}}
 /* one piece per frame, so the map keeps moving smoothly */
 function peekDraw(){pkR=0;const q=pkQ.shift();if(!q)return;if(PEEK.has(q[0])&&!q[1].o){PEEK.set(q[0],peekLines(q[1]));for(const k of PEEK.keys()){if(PEEK.size<=130)break;PEEK.delete(k)}redraw()}if(pkQ.length)pkR=requestAnimationFrame(peekDraw)}
-function peekLines(t){const on=tilesOn(),D=fromTiles([t],upmOf(on.length?on:[t])),par=new Map(),root=k=>{while(par.get(k)!==k)k=par.get(k);return k},m=new Map(),L=[];
+function peekLines(t){const on=tilesOn(),D=fromTiles([t],upmOf(on.length?on:[t]),1),par=new Map(),root=k=>{while(par.get(k)!==k)k=par.get(k);return k},m=new Map(),L=[];
  for(const [,ns] of D.ways){for(const n of ns)if(!par.has(n))par.set(n,n);const a=root(ns[0]);for(const n of ns){const b=root(n);if(b!==a)par.set(b,a)}}
  for(const [,ns,name,st] of D.ways){const X=ns.map(k=>Math.floor(k/QQ)/QQ),Y=ns.map((k,i)=>(k-Math.floor(k/QQ)*QQ)/QQ),s={X,Y,b:[mn(X),mn(Y),mxv(X),mxv(Y)],name,st,c:root(ns[0])};let len=0;for(let i=1;i<X.length;i++)len+=Math.hypot(X[i]-X[i-1],Y[i]-Y[i-1]);
   const u=2*Math.PI*R*Math.cos(ilat(Y[0])*rd),e=m.get(s.c)||{l:0,n:0,nm:0,edge:0};e.l+=len*u;e.n++;if(name||st)e.nm=1;if([ns[0],ns[ns.length-1]].some(k=>{const x=Math.floor(k/QQ);return x%Q===0||(k-x*QQ)%Q===0}))e.edge=1;m.set(s.c,e);L.push(s)}
