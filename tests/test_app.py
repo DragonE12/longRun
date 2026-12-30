@@ -198,15 +198,31 @@ def test_nothing_drawn_disappears():
                 assert lost < .005 * al, f'{lost} of {al} pieces disappeared, setting {st}'  # what's left: a sidewalk at the outer edge of the loaded map
 
 def test_all_road_keeps_trails_on_the_map():
-    """in all road, trails stay on the map after it's moved, no route uses one, and tapping one can include trails"""
+    """in all road, trails stay on the map after it's moved, no route uses one, and one that's tapped lights up and can be the start"""
     with site() as u, browser() as b, page(b, u, link('park').replace('st=0', 'st=2'), phone=True) as p:
         J = p.evaluate; seen = "()=>{const x=W/2/sc(),y=H/2/sc();return linesIn([...PEEK.values()].filter(Boolean),V.x-x,V.y-y,V.x+x,V.y+y).mj.filter(g=>g.b[2]>V.x-x&&g.b[0]<V.x+x&&g.b[3]>V.y-y&&g.b[1]<V.y+y).length}"
         for k in range(3):
             assert J(seen) > 20, ('the trails disappeared', k, J(seen)); assert J("G.segs.every(s=>s.st)&&routes.every(r=>r.path.every(([s])=>s.st))"), 'a trail in the all road network'
             J("()=>{V.x+=W*.45/sc();V.y+=H*.2/sc();moved=true;showSA();redraw()}"); p.wait_for_timeout(900); p.wait_for_function("!active&&![...PEEK].some(([k])=>ACTIVE.has(k))", timeout=30000)
         J("()=>{const s=G.tg.find(g=>g.name==='Green Lake Trail').segs.find(s=>s.pts.some(q=>nearestOn(q,G.segs).d>.04)),m=s.pts.find(q=>nearestOn(q,G.segs).d>.04);V.x=mx(m[1]);V.y=my(m[0]);V.z=16;moved=true;redraw();window.at=m;onClick(W/2,H/2,true)}")
-        assert 'can’t use Green Lake Trail' in p.inner_text('#pop') and p.inner_text('#gb') == 'Include trails', p.inner_text('#pop'); p.click('#gb'); p.wait_for_function("!S.road&&!active&&routes.length>0", timeout=60000)
-        assert J("S.streets&&routes.some(r=>r.trail>0)&&hav(G.P[start],at)<.03"), 'the start is not on the trail that was tapped'
+        assert J("[showing,selT.name,selT.nw>0]") == ['trail', 'Green Lake Trail', True] and p.inner_text('#gt') == 'Green Lake Trail' and p.inner_text('#gb') == 'Start routes here' and 'from all road to both' in p.inner_text('#pop'), p.inner_text('#pop')
+        J("()=>{V.x+=W*.4/sc();moved=true;showSA();redraw()}"); p.wait_for_timeout(1200); p.wait_for_function("!active"); assert J("showing==='trail'&&selT.name==='Green Lake Trail'"), 'the trail was let go of when the map moved'
+        p.click('#gb'); p.wait_for_function("!S.road&&!active&&routes.length>0", timeout=60000); p.wait_for_timeout(600)
+        assert J("S.streets&&routes.some(r=>r.trail>0)&&hav(G.P[start],at)<.03"), 'the start is not on the trail that was tapped'; assert J("Math.abs(V.x-mx(G.P[start][1]))*sc()<W/2&&Math.abs(V.y-my(G.P[start][0]))*sc()<H/2"), 'the map does not show the new start'
+
+def test_trail_taps():
+    """a tap on a named trail chooses that trail, not a street, a small path or another route beside it"""
+    with site() as u, browser() as b:
+        for st, least in (('0', .8), ('1', .8), ('2', .85)):
+            with page(b, u, link('37.21500,-121.86000').replace('st=0', 'st=' + st), phone=True) as p:
+                n, ok = p.evaluate("""()=>{let n=0,ok=0;V.z=15;for(const g of (S.road?G.tg:G.groups).filter(g=>g.name&&!g.st&&g.len>.3).sort((a,b)=>b.len-a.len).slice(0,12))for(const s of g.segs.slice(0,6)){const q=s.pts[s.pts.length>>1];V.x=mx(q[1]);V.y=my(q[0]);paint();showing='loop';selT=pin=null;n++;onClick(W/2+6,H/2-6,true);if(selT&&selT.name===g.name)ok++;selT=pin=null;showing='loop'}refresh();return [n,ok]}""")
+                assert n > 30 and ok >= least * n, f'{ok} of {n} taps chose the trail, setting {st}'
+
+def test_step_keeps_the_way_back():
+    """on a phone, "Back to the list" stays in reach while a direction is shown on the map"""
+    with site() as u, browser() as b, page(b, u, link(), phone=True) as p:
+        p.locator('.route').nth(1).click(); p.wait_for_timeout(800); p.locator('.stp').nth(2).click(); p.wait_for_timeout(1200)
+        assert p.evaluate("(()=>{const r=$('bk').getBoundingClientRect(),h=document.elementFromPoint(r.left+60,r.top+r.height/2);return !!STEP&&h===$('bk')})()"), 'it is behind the map'; p.tap('#bk')
 
 def test_run_on():
     """all trail has no streets and all road has no trails, also in a link and in a saved usual run"""
