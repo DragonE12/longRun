@@ -27,7 +27,7 @@ def outside(route, change=None):
     """Every request that leaves the project ends up here."""
     r = route.request; u = r.url
     if u.startswith(('http://localhost', 'blob:', 'data:')): return route.fallback()
-    if r.method != 'GET' or any(x in u for x in ('supabase', 'cloudflareinsights', 'open-meteo', 'google', 'jsdelivr')): return route.abort()
+    if r.method != 'GET' or any(x in u for x in ('supabase', 'cloudflareinsights', 'open-meteo', 'google', 'jsdelivr', 'sanjoseca.gov', 'data.sf.gov', 'cityofnewyork')): return route.abort()
     f = os.path.join(REC, hashlib.sha256(u.encode()).hexdigest())
     try:
         if not os.path.exists(f):

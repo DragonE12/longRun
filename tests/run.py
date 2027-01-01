@@ -3,7 +3,7 @@
 import os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); a = sys.argv[1:]; t = time.time()
 if '--fresh' in a: a.remove('--fresh'); shutil.rmtree(os.path.join(HERE, '.recorded'), ignore_errors=True)
-files = ['test_app.py', 'test_runs.py', 'test_buttons.py', 'test_safety.py', 'test_database.py']
+files = ['test_app.py', 'test_runs.py', 'test_roads.py', 'test_buttons.py', 'test_safety.py', 'test_database.py']
 runs = [(f, subprocess.Popen([sys.executable, os.path.join(HERE, f), *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)) for f in files]  # side by side
 out = [(f, p.communicate()[0], p.returncode) for f, p in runs]
 for f, s, _ in out: print(f'\n{f}\n{s.rstrip()}')

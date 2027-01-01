@@ -32,6 +32,7 @@ Examples:
 - Water and bathrooms come from OpenStreetMap. They can be missing, closed, or off in winter, so tell people to check first.
 - Every direction under "Along the way" is a button that shows it on the map, with the stretch leading to it in yellow. "Previous" (id "spv"), "Next" (id "snx") and "Close" (id "spx") move through them.
 - Difficulty (beginner-friendly, moderate, challenging) comes from distance, climb, steepness and surface. "How hard" (id "lvl") shows only one of them, and "Leaving" (id "lv") sets the hour for the weather and daylight.
+- Closed roads: routes avoid roads that San José, San Francisco and New York City list as closed, and ones that runners marked as blocked. The box above the routes (id "clo") lists them. Anywhere else Longrun doesn't know about closures, so tell people to follow the signs.
 - Longrun does not know which paths are lit, shaded or safe.
 
 ## More

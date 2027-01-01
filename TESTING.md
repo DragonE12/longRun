@@ -17,6 +17,7 @@
 - [ ] On an Android phone in Chrome, play music and tap Play a sample. The music should get quieter, then go back to normal.
 - [ ] Pause for a minute, then resume. Time and distance shouldn't have moved.
 - [ ] Leave the route on purpose for about 200 ft. It should tell you, and tell you when you're back.
+- [ ] Press “Blocked?” while standing at a corner, then Find a way around. Does the new way make sense, and does it lead back to your route? Remove the mark afterwards (the box above the routes, then It's open).
 - [ ] Lock the phone for a minute, then unlock it. It should find you again.
 - [ ] Take a shortcut to a later part of the route. The next turn and the distance left should fit where you are.
 - [ ] Pause, walk back a bit, then resume. It shouldn't think you're further along.
