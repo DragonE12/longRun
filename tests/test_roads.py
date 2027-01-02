@@ -28,6 +28,9 @@ def test_city_closure():
         J = p.evaluate; name, line = J(STREET); cross = J("CROSS"); was = J("routes.map(r=>r.key)"); short = name.upper().replace(' DRIVE', ' DR').replace(' AVENUE', ' AVE').replace(' ROAD', ' RD') + ' NB'
         city(p, [(short, line, True, 9, -2), (short, line, True, -3, 9)]); assert J("routes.map(r=>r.key)") == was and not J("G.cl.length"), 'one that is over, or days away, counted'
         city(p, [(short, line, False, 1, 9)]); assert J("routes.map(r=>r.key)") == was and J("workOn(routes[0]).length") == 1; assert 'not listed as closed' in J("$('clos').textContent") and 'road work on ' + name in J("$('detail').textContent"), J("$('clos').textContent")
+        J("()=>{window.MID=ST.pts[ST.pts.length>>1];V.x=mx(MID[1]);V.y=my(MID[0]);V.z=17;moved=true;redraw()}"); p.wait_for_timeout(300); m = J("(()=>{const r=cv.getBoundingClientRect();return [r.left+W/2,r.top+H/2]})()"); assert not J("$('lgwk').hidden") and J("$('lgcl').hidden")
+        p.mouse.move(m[0] + 30, m[1] + 30); p.mouse.move(*m); p.wait_for_timeout(300); assert 'Road work until' in J("$('tip').textContent"), J("$('tip').textContent")
+        J("pick(G.segById.get(ST.id).g,MID)"); p.wait_for_timeout(200); assert 'Road work until' in J("$('pop').textContent"); J("()=>{selT=null;showing='loop';refresh()}")
         city(p, [(short, line, True, 1, 9)]); assert J(CLEAN), 'a route still uses it'; t = J("$('clos').textContent"); assert name in t and 'go around it' in t and 'City of San José' in t, t
         assert J("G.segById.get(ST.id)?.shut!=null") and not J(ALONG, cross), 'a street that only crosses it was closed too'; assert not J("$('lgcl').hidden") and 'changed to go around' in J("$('toast').textContent")
         for _ in range(3): J("$('more').click()"); p.wait_for_timeout(700); p.wait_for_function("!active&&routes.length"); assert J(CLEAN), 'Shuffle brought it back'
